@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>New billing: Changing &amp; cancelling · StoreEase Handbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+<link rel="stylesheet" href="assets/billing.css">
+</head>
+<body>
+<div class="frame">
+<aside class="side">
+<a class="brand" href="index.html"><b>St<i></i>reEase</b><span>Handbook</span></a>
+<nav class="nav" aria-label="Handbook pages">
+<div class="grp">Start</div>
+<a href="index.html">Start here</a>
+<div class="grp">The business</div>
+<a href="product.html">The product</a>
+<a href="pricing.html">Plans & billing</a>
+<a href="template-platform.html">Template platform</a>
+<a href="brand-colours.html">Brand colours</a>
+<a href="google-login.html">Google login</a>
+<div class="grp">New billing (planned)</div>
+<a href="billing.html">Overview</a>
+<a href="billing-checkout.html">Plans &amp; checkout</a>
+<a href="billing-changes.html" aria-current="page">Changing &amp; cancelling</a>
+<a href="billing-payments.html">Payments &amp; prices</a>
+<a href="billing-services.html">Services &amp; quotes</a>
+<a href="billing-credit.html">Coupons &amp; credit</a>
+<a href="billing-admin.html">Super admin</a>
+<a href="billing-next.html">Tax &amp; what's next</a>
+<div class="grp">How it is built</div>
+<a href="architecture.html">Architecture</a>
+<a href="tenancy.html">Keeping stores apart</a>
+<a href="apps.html">The apps</a>
+<a href="backend.html">API & data</a>
+<div class="grp">Running it</div>
+<a href="deploy.html">Deploy & operate</a>
+<a href="local.html">Run it locally</a>
+<div class="grp">Reference</div>
+<a href="decisions.html">Decisions & open items</a>
+<a href="glossary.html">Glossary</a>
+</nav>
+</aside>
+<main>
+<header class="top">
+  <span class="eyebrow">Planned · billing</span>
+  <h1>Changing &amp; <span class="hl">cancelling</span></h1>
+  <p class="lead">Upgrades happen at once. Downgrades and cancellations wait for the end of what was paid. Every grace period is 7 days.</p>
+</header>
+
+<section>
+  <div class="sec-head"><h2>When does each change happen?</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Change</th><th>Takes effect</th><th>Money</th></tr></thead>
+    <tbody>
+      <tr><td><b>Upgrade</b> to Full Thali</td><td>At once</td><td>Unused value becomes credit and is used immediately</td></tr>
+      <tr><td><b>Downgrade</b> to Chai</td><td>End of the paid period</td><td>No refund; can be undone before then</td></tr>
+      <tr><td><b>Longer billing length</b></td><td>Next renewal, or "switch now"</td><td>"Switch now" gives credit for the unused value</td></tr>
+      <tr><td><b>Shorter billing length</b></td><td>Next renewal</td><td>Nothing now</td></tr>
+      <tr><td><b>Cancel</b></td><td>End of the paid period, then 7 days</td><td>No refund</td></tr>
+    </tbody></table></div>
+  <p class="hint" style="margin-top:10px">Only one change can be waiting at a time. It can be replaced or undone until it happens.</p>
+</section>
+
+<section id="upgrade">
+  <div class="sec-head"><h2>Upgrade: nothing paid is wasted</h2><p>Credit = amount paid × unused paid days ÷ paid days. Paid days count as used first. Welcome Days are worth no money, but unused ones move to the new plan.</p></div>
+  <div class="demo">
+    <div>
+      <div class="field"><b>Chai was bought for</b><div class="seg" id="uOld" role="group" aria-label="Current length"><button type="button" data-v="1" aria-pressed="false">1 month</button><button type="button" data-v="6" aria-pressed="false">6 months</button><button type="button" data-v="12" aria-pressed="true">1 year</button></div></div>
+      <div class="field"><label for="uDay">Upgrading after <span id="uDayVal"></span></label><input type="range" id="uDay" min="0" max="365" value="60"></div>
+      <div class="field"><b>Full Thali billed every</b><div class="seg" id="uNew" role="group" aria-label="New length"><button type="button" data-v="1" aria-pressed="true">1 month</button><button type="button" data-v="6" aria-pressed="false">6 months</button><button type="button" data-v="12" aria-pressed="false">1 year</button></div></div>
+      <label class="tick"><input type="checkbox" id="uFirst" checked> Chai was the first purchase (has Welcome Days)</label>
+    </div>
+    <div><div class="bill" id="uBill" aria-live="polite"></div></div>
+  </div>
+  <p class="hint" style="margin-top:10px">The old plan ends only when the new one is confirmed. If the payment fails, nothing changes. The demo counts 30, 182 and 365 days.</p>
+</section>
+
+<section id="downgrade">
+  <div class="sec-head"><h2>Downgrade: the owner chooses what stays</h2><p>It starts when the paid period ends. For 7 more days everything stays visible while the owner picks a ₹499 template and 50 products. Reminders go out on day 1 and day 5. They may also pick in advance.</p></div>
+  <ol class="tl">
+    <li><b>Any day</b><i></i><div><strong>Owner chooses Chai</strong>Nothing changes yet.</div></li>
+    <li><b>Paid end</b><i></i><div><strong>Chai starts</strong>The dashboard shows what to choose. No new products beyond the limit.</div></li>
+    <li class="w"><b>Days 1 to 7</b><i></i><div><strong>Choose template and products</strong>Everything is still visible to shoppers.</div></li>
+    <li class="w"><b>Day 7</b><i></i><div><strong>If nothing was chosen</strong>Default ₹499 template. Best sellers of the last 90 days stay on sale, then the newest, up to 50.</div></li>
+    <li><b>Any time after</b><i></i><div><strong>Swap freely</strong>Hide one product, put another on sale.</div></li>
+  </ol>
+  <h3 style="margin:10px 0">Try the swap (this demo shop may keep 4 of 7)</h3>
+  <p class="hint" id="pMsg" aria-live="polite" style="margin-bottom:10px"></p>
+  <div class="prods" id="prods"></div>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card"><h3>Also on downgrade</h3><ul><li>Extra staff are deactivated; the owner picks who stays</li><li>Inventory history becomes read-only</li><li>A custom design is switched off but saved</li></ul></div>
+    <div class="card green"><h3>Never deleted</h3><p>Products become <b>Hidden</b>, the same switch the catalogue has today. Upgrading again brings everything back. Needed: bulk selection and a "choose your 50" screen.</p></div>
+  </div>
+</section>
+
+<section id="cancel">
+  <div class="sec-head"><h2>Cancel: finish your orders, then pause</h2></div>
+  <ol class="tl">
+    <li><b>Cancel</b><i></i><div><strong>Auto-pay stops renewing</strong>The shop stays fully live until the paid end date. One tap undoes it.</div></li>
+    <li class="w"><b>7 days after</b><i></i><div><strong>Not taking new orders</strong>A banner says so, adding to cart shows the message, and the server refuses checkout. Existing orders and returns continue.</div></li>
+    <li class="r"><b>Then</b><i></i><div><strong>Paused</strong>The owner can still sign in and pay.</div></li>
+    <li><b>Later</b><i></i><div><strong>Come back</strong>Everything is restored. No Welcome Days the second time. Shop data and link are kept 180 days, with a warning before removal.</div></li>
+  </ol>
+  <div class="callout warn" style="margin-top:8px"><b>Auto-pay removed in the UPI app</b>If an owner revokes or pauses it there, StoreEase treats it as a cancellation and tells them at once. Resuming then needs a new approval.</div>
+</section>
+
+<nav class="pager" aria-label="Next and previous page"><a href="billing-checkout.html">← Plans &amp; checkout</a><a href="billing-payments.html">Payments &amp; prices →</a></nav>
+<footer class="foot">A plan, not yet built. Source of truth: the private <code>storeease-context</code> repo, <code>plans/billing-v2.md</code>. When this page and that file disagree, the file wins.</footer>
+</main>
+</div>
+<script src="assets/billing.js"></script>
+<script>
+(function () {
+  const B = Billing, el = id => document.getElementById(id);
+  let oldC, newC;
+  function upgrade() {
+    const o = +oldC(), n = +newC(), total = B.DAYS[o], first = el('uFirst').checked;
+    const bonus = first ? B.WELCOME[o] : 0, range = el('uDay');
+    range.max = total + bonus; const day = Math.min(+range.value, total + bonus);
+    const paid = B.price('chai', o), unusedPaid = Math.max(total - day, 0);
+    const credit = Math.floor(paid * unusedPaid / total);
+    const bonusLeft = bonus - Math.max(day - total, 0);
+    const cost = B.price('thali', n), used = Math.min(credit, cost), left = credit - used;
+    el('uDayVal').textContent = day + (day === 1 ? ' day' : ' days');
+    let h = B.line('Chai paid', B.rs(paid)) + B.line('Unused paid days', unusedPaid + ' of ' + total) +
+      B.line('Full Thali, ' + B.CYCLE[n], B.rs(cost)) + B.line('Credit from Chai (' + B.rs(credit) + ' available)', '− ' + B.rs(used), 'minus') +
+      B.line('Pay today', B.rs(cost - used), 'total');
+    if (bonusLeft > 0) h += B.line('Welcome Days moved over', '+ ' + bonusLeft + ' days', 'minus');
+    h += '<p class="note">' + (left > 0 ? B.rs(left) + ' stays as credit and pays the coming renewals automatically.' : 'Renewals are ' + B.rs(cost) + '.') + '</p>';
+    el('uBill').innerHTML = h;
+  }
+  oldC = B.seg('uOld', v => { el('uDay').value = Math.min(+el('uDay').value, B.DAYS[+v]); upgrade(); });
+  newC = B.seg('uNew', upgrade);
+  el('uDay').addEventListener('input', upgrade); el('uFirst').addEventListener('change', upgrade); upgrade();
+
+  const items = [['Mango pickle', 1], ['Lime pickle', 1], ['Garlic chutney', 1], ['Podi', 1], ['Murabba', 0], ['Papad', 0], ['Gift box', 0]];
+  const LIMIT = 4;
+  function products(msg) {
+    const on = items.filter(i => i[1]).length;
+    el('pMsg').textContent = msg || on + ' of ' + LIMIT + ' on sale. Tap a product to switch it.';
+    el('prods').innerHTML = items.map((i, k) => '<button type="button" data-k="' + k + '" aria-pressed="' + !!i[1] + '"><b>' + i[0] + '</b><span>' + (i[1] ? 'On sale' : 'Hidden') + '</span></button>').join('');
+  }
+  el('prods').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const i = items[+b.dataset.k];
+    if (!i[1] && items.filter(x => x[1]).length >= LIMIT) return products('All ' + LIMIT + ' places are used. Hide a product first, then put ' + i[0] + ' on sale.');
+    i[1] = i[1] ? 0 : 1; products();
+    el('prods').querySelector('[data-k="' + b.dataset.k + '"]').focus();
+  });
+  products();
+})();
+</script>
+</body>
+</html>

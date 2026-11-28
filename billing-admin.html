@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>New billing: Super admin · StoreEase Handbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+<link rel="stylesheet" href="assets/billing.css">
+</head>
+<body>
+<div class="frame">
+<aside class="side">
+<a class="brand" href="index.html"><b>St<i></i>reEase</b><span>Handbook</span></a>
+<nav class="nav" aria-label="Handbook pages">
+<div class="grp">Start</div>
+<a href="index.html">Start here</a>
+<div class="grp">The business</div>
+<a href="product.html">The product</a>
+<a href="pricing.html">Plans & billing</a>
+<a href="template-platform.html">Template platform</a>
+<a href="brand-colours.html">Brand colours</a>
+<a href="google-login.html">Google login</a>
+<div class="grp">New billing (planned)</div>
+<a href="billing.html">Overview</a>
+<a href="billing-checkout.html">Plans &amp; checkout</a>
+<a href="billing-changes.html">Changing &amp; cancelling</a>
+<a href="billing-payments.html">Payments &amp; prices</a>
+<a href="billing-services.html">Services &amp; quotes</a>
+<a href="billing-credit.html">Coupons &amp; credit</a>
+<a href="billing-admin.html" aria-current="page">Super admin</a>
+<a href="billing-next.html">Tax &amp; what's next</a>
+<div class="grp">How it is built</div>
+<a href="architecture.html">Architecture</a>
+<a href="tenancy.html">Keeping stores apart</a>
+<a href="apps.html">The apps</a>
+<a href="backend.html">API & data</a>
+<div class="grp">Running it</div>
+<a href="deploy.html">Deploy & operate</a>
+<a href="local.html">Run it locally</a>
+<div class="grp">Reference</div>
+<a href="decisions.html">Decisions & open items</a>
+<a href="glossary.html">Glossary</a>
+</nav>
+</aside>
+<main>
+<header class="top">
+  <span class="eyebrow">Planned · billing</span>
+  <h1>Super <span class="hl">admin</span></h1>
+  <p class="lead">Everything money-related can be changed without a developer, and every action leaves a trail.</p>
+</header>
+
+<section>
+  <div class="sec-head"><h2>Admin screens</h2></div>
+  <div class="grid g2">
+    <div class="card"><h3>Prices &amp; discounts</h3><p>Edit plan prices, service prices and the 6-month and yearly discounts. Shows how many shops are affected, and asks whether to keep or move them. <a href="billing-payments.html#price">How changes reach owners →</a></p></div>
+    <div class="card"><h3>Coupons</h3><p>Create, target, disable, and see every use. <a href="billing-credit.html">Rules →</a></p></div>
+    <div class="card"><h3>Quotes &amp; service work</h3><p>Incoming requests, quotes, payments and status of each job. <a href="billing-services.html">Flow →</a></p></div>
+    <div class="card"><h3>Subscribers</h3><p>One timeline per shop: purchases, charges, changes, emails, credit.</p></div>
+    <div class="card"><h3>Tax settings</h3><p>GST switch and seller details. <a href="billing-next.html">More →</a></p></div>
+    <div class="card"><h3>Audit log</h3><p>Who did what, when and why.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Tools for one shop</h2><p>Each needs a reason.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Tool</th><th>Use it for</th></tr></thead>
+    <tbody>
+      <tr><td><b>Extend days / free plan</b></td><td>Partners, demos, goodwill</td></tr>
+      <tr><td><b>Record offline payment</b></td><td>Money received outside the website</td></tr>
+      <tr><td><b>Adjust credit</b></td><td>Corrections and goodwill</td></tr>
+      <tr><td><b>Raise a limit</b></td><td>More than 250 products on request, with a note and optional end date</td></tr>
+      <tr><td><b>Cancel auto-pay</b></td><td>Stop future charges while the shop stays on until a chosen date</td></tr>
+    </tbody></table></div>
+</section>
+
+<section id="cancel">
+  <div class="sec-head"><h2>Cancel a shop's auto-pay</h2><p>Refunds are handled personally for now. The admin records any refund and chooses how long the shop stays on.</p></div>
+  <div class="demo">
+    <div>
+      <div class="field"><b>Refund given?</b><div class="seg" id="aRef" role="group" aria-label="Refund"><button type="button" data-v="no" aria-pressed="true">No refund</button><button type="button" data-v="yes" aria-pressed="false">Refunded</button></div></div>
+      <div class="field"><label for="aEnd">Shop stays on until</label><select id="aEnd"><option value="period">End of the paid period</option><option value="week">7 days from today</option></select></div>
+    </div>
+    <div><div class="bill" id="aOut" aria-live="polite"></div></div>
+  </div>
+  <p class="hint" style="margin-top:10px">Any chosen date is allowed; the demo shows the two defaults. Self-service money-back is a later phase.</p>
+</section>
+
+<nav class="pager" aria-label="Next and previous page"><a href="billing-credit.html">← Coupons &amp; credit</a><a href="billing-next.html">Tax &amp; what's next →</a></nav>
+<footer class="foot">A plan, not yet built. Source of truth: the private <code>storeease-context</code> repo, <code>plans/billing-v2.md</code>. When this page and that file disagree, the file wins.</footer>
+</main>
+</div>
+<script src="assets/billing.js"></script>
+<script>
+(function () {
+  const B = Billing, el = id => document.getElementById(id);
+  let ref;
+  function run() {
+    const yes = ref() === 'yes', week = el('aEnd').value === 'week';
+    let h = B.line('Example shop', 'Yearly, paid until 12 Nov 2027') + B.line('Auto-pay', 'Cancelled now') + B.line('Refund', yes ? 'Recorded on the bill' : 'None') + B.line('Shop stays on until', week ? '7 days from today' : '12 Nov 2027', 'total');
+    if (yes && !week) h += '<p class="note"><span class="chip c-warn">Check</span> Refunding a yearly plan and keeping the shop on until it ends gives a free year.</p>';
+    if (!yes && week) h += '<p class="note"><span class="chip c-warn">Check</span> The owner has paid for longer than this and gets nothing back.</p>';
+    el('aOut').innerHTML = h;
+  }
+  ref = B.seg('aRef', v => { el('aEnd').value = v === 'yes' ? 'week' : 'period'; run(); });
+  el('aEnd').addEventListener('change', run); run();
+})();
+</script>
+</body>
+</html>

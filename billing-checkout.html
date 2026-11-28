@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>New billing: Plans &amp; checkout · StoreEase Handbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+<link rel="stylesheet" href="assets/billing.css">
+</head>
+<body>
+<div class="frame">
+<aside class="side">
+<a class="brand" href="index.html"><b>St<i></i>reEase</b><span>Handbook</span></a>
+<nav class="nav" aria-label="Handbook pages">
+<div class="grp">Start</div>
+<a href="index.html">Start here</a>
+<div class="grp">The business</div>
+<a href="product.html">The product</a>
+<a href="pricing.html">Plans & billing</a>
+<a href="template-platform.html">Template platform</a>
+<a href="brand-colours.html">Brand colours</a>
+<a href="google-login.html">Google login</a>
+<div class="grp">New billing (planned)</div>
+<a href="billing.html">Overview</a>
+<a href="billing-checkout.html" aria-current="page">Plans &amp; checkout</a>
+<a href="billing-changes.html">Changing &amp; cancelling</a>
+<a href="billing-payments.html">Payments &amp; prices</a>
+<a href="billing-services.html">Services &amp; quotes</a>
+<a href="billing-credit.html">Coupons &amp; credit</a>
+<a href="billing-admin.html">Super admin</a>
+<a href="billing-next.html">Tax &amp; what's next</a>
+<div class="grp">How it is built</div>
+<a href="architecture.html">Architecture</a>
+<a href="tenancy.html">Keeping stores apart</a>
+<a href="apps.html">The apps</a>
+<a href="backend.html">API & data</a>
+<div class="grp">Running it</div>
+<a href="deploy.html">Deploy & operate</a>
+<a href="local.html">Run it locally</a>
+<div class="grp">Reference</div>
+<a href="decisions.html">Decisions & open items</a>
+<a href="glossary.html">Glossary</a>
+</nav>
+</aside>
+<main>
+<header class="top">
+  <span class="eyebrow">Planned · billing</span>
+  <h1>Plans &amp; <span class="hl">checkout</span></h1>
+  <p class="lead">Pick a plan, pick a length, see exactly what you pay today and next time.</p>
+</header>
+
+<section>
+  <div class="sec-head"><h2>Two plans</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>What you get</th><th>Chai · ₹499 / month</th><th>Full Thali · ₹999 / month</th></tr></thead>
+    <tbody>
+      <tr><td><b>Templates</b></td><td>Those marked ₹499</td><td>All of them</td></tr>
+      <tr><td><b>Products</b></td><td>50</td><td>250, more on request</td></tr>
+      <tr><td><b>Staff</b></td><td>Owner + 3</td><td>Owner + 20</td></tr>
+      <tr><td><b>Analytics</b></td><td>Yes</td><td>Yes</td></tr>
+      <tr><td><b>Inventory</b></td><td>Stock count and "out of stock"</td><td>Full: sales channels and stock history</td></tr>
+      <tr><td><b>Custom design</b></td><td>Not included</td><td>Can ask (paid, <a href="billing-services.html">quoted</a>)</td></tr>
+    </tbody></table></div>
+  <div class="callout info" style="margin-top:14px"><b>Who decides a template's plan</b>The developer marks each template ₹499 or ₹999 when creating it. The admin sees this at publishing and can change it. At least one ₹499 template is always published.</div>
+</section>
+
+<section id="calc">
+  <div class="sec-head"><h2>Price calculator</h2><p>The order is always: plan price → length discount → one coupon → StoreEase credit → amount to pay. The demo coupon <code>FIRST100</code> takes ₹100 off a first purchase.</p></div>
+  <div class="demo">
+    <div>
+      <div class="field"><b>Plan</b><div class="seg" id="cPlan" role="group" aria-label="Plan"><button type="button" data-v="chai" aria-pressed="true">Chai</button><button type="button" data-v="thali" aria-pressed="false">Full Thali</button></div></div>
+      <div class="field"><b>Pay every</b><div class="seg" id="cCycle" role="group" aria-label="Billing length"><button type="button" data-v="1" aria-pressed="false">1 month</button><button type="button" data-v="6" aria-pressed="false">6 months · 8% off</button><button type="button" data-v="12" aria-pressed="true">1 year · 17% off</button></div></div>
+      <label class="tick"><input type="checkbox" id="cFirst" checked> This is the shop's first purchase</label>
+      <div class="field"><label for="cCoupon">Coupon</label><input type="text" id="cCoupon" placeholder="Try FIRST100" autocomplete="off"><span class="hint" id="cCouponMsg" aria-live="polite"></span></div>
+      <div class="field"><label for="cCredit">Credit balance: <span id="cCreditVal"></span></label><input type="range" id="cCredit" min="0" max="6000" step="50" value="0"></div>
+    </div>
+    <div><div class="bill" id="cBill" aria-live="polite"></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Welcome Days</h2><p>There is no free trial. Instead, the first purchase gets extra days on top of the paid period.</p></div>
+  <div class="grid g3">
+    <div class="stat"><b>+7 days</b><span>first purchase of 1 month</span></div>
+    <div class="stat"><b>+15 days</b><span>first purchase of 6 months</span></div>
+    <div class="stat"><b>+30 days</b><span>first purchase of 1 year</span></div>
+  </div>
+  <div class="prose" style="margin-top:16px"><ul>
+    <li>Once per shop and per owner (mobile and email). A second shop or a return after a lapse gets none.</li>
+    <li>The next charge falls after the paid period <b>and</b> the Welcome Days.</li>
+    <li>An unpaid shop has the Chai limits, can preview every template, and can take as long as it likes to build. The admin can grant free days to partners or demos.</li>
+  </ul></div>
+</section>
+
+<section id="screen">
+  <div class="sec-head"><h2>The new Billing screen</h2><p>One status card, one sentence, one main button. Phone first. Tap a situation.</p></div>
+  <div class="seg" id="sState" role="group" aria-label="Situation">
+    <button type="button" data-v="new" aria-pressed="true">Not paid yet</button><button type="button" data-v="ok" aria-pressed="false">All good</button><button type="button" data-v="fail" aria-pressed="false">Payment failed</button><button type="button" data-v="cancel" aria-pressed="false">Cancelled</button><button type="button" data-v="paused" aria-pressed="false">Paused</button>
+  </div>
+  <div class="phone" style="margin-top:18px" id="sPhone" aria-live="polite"></div>
+  <div class="callout ok" style="margin:18px auto 0"><b>Plain words only</b>"Auto-pay", "bill" and "paused". Never "mandate" or "past due". Cancel is easy to find, with no tricks.</div>
+</section>
+
+<nav class="pager" aria-label="Next and previous page"><a href="billing.html">← Overview</a><a href="billing-changes.html">Changing &amp; cancelling →</a></nav>
+<footer class="foot">A plan, not yet built. Source of truth: the private <code>storeease-context</code> repo, <code>plans/billing-v2.md</code>. When this page and that file disagree, the file wins.</footer>
+</main>
+</div>
+<script src="assets/billing.js"></script>
+<script>
+(function () {
+  const B = Billing, el = id => document.getElementById(id);
+  let plan, cycle;
+  function bill() {
+    const p = plan(), m = +cycle(), first = el('cFirst').checked;
+    const full = B.full(p, m), after = B.price(p, m);
+    const code = el('cCoupon').value.trim().toUpperCase();
+    let coupon = 0, msg = '';
+    if (code) {
+      if (code === 'FIRST100' && first) { coupon = Math.min(100, after); msg = 'Coupon applied.'; }
+      else msg = "This coupon isn't valid for this purchase.";
+    }
+    el('cCouponMsg').textContent = msg;
+    const have = +el('cCredit').value;
+    const used = Math.min(have, after - coupon);
+    const now = after - coupon - used;
+    el('cCreditVal').textContent = B.rs(have);
+    const today = new Date(); const start = new Date(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()));
+    const extra = first ? B.WELCOME[m] : 0;
+    const next = B.addDays(B.addMonths(start, m), extra);
+    let h = B.line(B.PLANS[p].name + ', ' + B.CYCLE[m], B.rs(full));
+    if (full > after) h += B.line('Length discount (' + B.DISCOUNT[m] + '%)', '− ' + B.rs(full - after), 'minus');
+    if (coupon) h += B.line('Coupon ' + code, '− ' + B.rs(coupon), 'minus');
+    if (used) h += B.line('StoreEase credit', '− ' + B.rs(used), 'minus');
+    h += B.line('Pay today', B.rs(now), 'total');
+    if (extra) h += B.line('Welcome Days', '+ ' + extra + ' days', 'minus');
+    h += '<p class="note">Next payment: <b>' + B.rs(after) + '</b> on <b>' + B.date(next) + '</b>' + (have > used ? ', less your remaining credit of ' + B.rs(have - used) : '') + '. Auto-pay is set up even when nothing is due today.</p>';
+    el('cBill').innerHTML = h;
+  }
+  plan = B.seg('cPlan', bill); cycle = B.seg('cCycle', bill);
+  ['cFirst', 'cCoupon', 'cCredit'].forEach(i => el(i).addEventListener('input', bill));
+  bill();
+
+  const S = {
+    new: ['c-info', 'Not published', 'Your shop is ready when you are', 'Choose a plan to publish it. Your first purchase gets extra days.', 'Choose a plan'],
+    ok: ['c-ok', 'Live', 'Chai · paid until 12 Jan', 'Next payment ₹499 on 12 Jan, by auto-pay.', 'Change plan'],
+    fail: ['c-warn', 'Live · action needed', "We couldn't take your payment", 'Your shop stays open until 19 Jan. Pay before then to keep it open.', 'Pay now'],
+    cancel: ['c-warn', 'Live until 12 Jan', 'Your plan is cancelled', 'Your shop runs until 12 Jan. From 13 to 19 Jan you can finish orders, but no new ones come in.', 'Keep my plan'],
+    paused: ['c-bad', 'Paused', 'Your shop is paused', 'Your products and orders are safe. Pay to open it again.', 'Open my shop again']
+  };
+  function screen(k) {
+    const s = S[k];
+    el('sPhone').innerHTML = '<div class="status"><span class="chip ' + s[0] + '" style="justify-self:start">' + s[1] + '</span><h3>' + s[2] + '</h3><p class="muted small">' + s[3] + '</p><button type="button" class="main" tabindex="-1">' + s[4] + '</button></div>' +
+      '<div class="link"><span>Services</span><span>›</span></div><div class="link"><span>Payments and bills</span><span>›</span></div><div class="link"><span>Credit balance</span><span>₹0</span></div>' +
+      (k === 'ok' || k === 'fail' ? '<p class="small muted" style="text-align:center"><u>Cancel plan</u></p>' : '');
+  }
+  B.seg('sState', screen); screen('new');
+})();
+</script>
+</body>
+</html>
