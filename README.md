@@ -8,6 +8,7 @@ open `index.html` in a browser, no build step or server needed (fonts load from 
 | `index.html` | What StoreEase is, who uses it, the four repos, where things stand |
 | `product.html` | A store's life, order statuses, features for owners, shoppers and the team |
 | `pricing.html` | Plans, add-ons, trial / grace / suspension timeline, instant vs Razorpay mode |
+| `billing.html`, `billing-*.html` | **Planned:** the new billing system in 8 linked pages: overview, plans and checkout, changing and cancelling, payments and price changes, services and quotes, coupons and credit, super admin, tax and next steps (interactive; shared `assets/billing.css` and `billing.js`; source of truth: the private `storeease-context` repo, `plans/billing-v2.md`) |
 | `template-platform.html` | **Planned:** the template platform: owner editor, frozen versions, Private templates, plans, the developer skill, build plan (source of truth: the private `storeease-context` repo, `plans/template-platform.md`) |
 | `brand-colours.html` | **Proposal for review:** colour schemes for templates: suggestions from the shop's logo, template recipes, readability checks, the approval test (with a demo); source of truth: the private `storeease-context` repo, `plans/brand-colours.md` |
 | `google-login.html` | **Planned:** Continue with Google for owners and staff: how it works (with a demo), what changes, safety, decisions (source of truth: the private `storeease-context` repo, `plans/google-login.md`) |

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>New billing: Payments &amp; prices · StoreEase Handbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+<link rel="stylesheet" href="assets/billing.css">
+</head>
+<body>
+<div class="frame">
+<aside class="side">
+<a class="brand" href="index.html"><b>St<i></i>reEase</b><span>Handbook</span></a>
+<nav class="nav" aria-label="Handbook pages">
+<div class="grp">Start</div>
+<a href="index.html">Start here</a>
+<div class="grp">The business</div>
+<a href="product.html">The product</a>
+<a href="pricing.html">Plans & billing</a>
+<a href="template-platform.html">Template platform</a>
+<a href="brand-colours.html">Brand colours</a>
+<a href="google-login.html">Google login</a>
+<div class="grp">New billing (planned)</div>
+<a href="billing.html">Overview</a>
+<a href="billing-checkout.html">Plans &amp; checkout</a>
+<a href="billing-changes.html">Changing &amp; cancelling</a>
+<a href="billing-payments.html" aria-current="page">Payments &amp; prices</a>
+<a href="billing-services.html">Services &amp; quotes</a>
+<a href="billing-credit.html">Coupons &amp; credit</a>
+<a href="billing-admin.html">Super admin</a>
+<a href="billing-next.html">Tax &amp; what's next</a>
+<div class="grp">How it is built</div>
+<a href="architecture.html">Architecture</a>
+<a href="tenancy.html">Keeping stores apart</a>
+<a href="apps.html">The apps</a>
+<a href="backend.html">API & data</a>
+<div class="grp">Running it</div>
+<a href="deploy.html">Deploy & operate</a>
+<a href="local.html">Run it locally</a>
+<div class="grp">Reference</div>
+<a href="decisions.html">Decisions & open items</a>
+<a href="glossary.html">Glossary</a>
+</nav>
+</aside>
+<main>
+<header class="top">
+  <span class="eyebrow">Planned · billing</span>
+  <h1>Payments &amp; <span class="hl">price changes</span></h1>
+  <p class="lead">One auto-pay approval, renewals worked out by StoreEase, and no surprise price rise.</p>
+</header>
+
+<section>
+  <div class="sec-head"><h2>One approval, any amount up to a limit</h2><p>The owner approves auto-pay once, with a maximum of ₹15,000. For each renewal StoreEase works out the amount (plan, discount, credit) and charges it. So a new discount, an upgrade or a credit needs no new approval.</p></div>
+  <figure class="fig">
+    <svg class="wide" viewBox="0 0 860 230" role="img" aria-label="The owner approves auto-pay once in Razorpay; on each due date StoreEase works out the amount, asks Razorpay to charge it, and applies the confirmed result">
+      <defs><marker id="p1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" class="arrow"/></marker></defs>
+      <rect x="10" y="30" width="170" height="70" rx="14" class="box"/><text x="95" y="58" text-anchor="middle" class="t-b">Owner</text><text x="95" y="78" text-anchor="middle" class="t-xs">approves once</text>
+      <rect x="345" y="30" width="170" height="70" rx="14" class="box-i"/><text x="430" y="58" text-anchor="middle" class="t-b">Razorpay</text><text x="430" y="78" text-anchor="middle" class="t-xs">auto-pay, max ₹15,000</text>
+      <rect x="680" y="30" width="170" height="70" rx="14" class="box-g"/><text x="765" y="58" text-anchor="middle" class="t-b">Bank / UPI app</text><text x="765" y="78" text-anchor="middle" class="t-xs">notice a day before</text>
+      <rect x="170" y="150" width="200" height="70" rx="14" class="box"/><text x="270" y="178" text-anchor="middle" class="t-b">1. Work out the bill</text><text x="270" y="198" text-anchor="middle" class="t-xs">price − discount − credit</text>
+      <rect x="500" y="150" width="200" height="70" rx="14" class="box"/><text x="600" y="178" text-anchor="middle" class="t-b">3. Apply the result</text><text x="600" y="198" text-anchor="middle" class="t-xs">bill, new period, email</text>
+      <path d="M182 65 H341" class="wire" marker-end="url(#p1)"/>
+      <path d="M517 65 H676" class="wire" marker-end="url(#p1)"/>
+      <path d="M300 146 L390 104" class="wire" marker-end="url(#p1)"/><text x="268" y="128" class="t-xs">2. charge</text>
+      <path d="M470 104 L560 146" class="wire" marker-end="url(#p1)"/><text x="528" y="128" class="t-xs">confirmed by webhook</text>
+    </svg>
+    <figcaption>To be confirmed with Razorpay before building. If this kind of auto-pay is not available, the owner approves again whenever the amount changes.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Renewals and failed payments</h2></div>
+  <h3 style="margin-bottom:10px">A normal renewal</h3>
+  <div class="flow">
+    <div class="step"><b>15 days before</b><span>Email, for 6-month and yearly plans</span></div><span class="arr">→</span>
+    <div class="step"><b>7 days before</b><span>Email for every plan</span></div><span class="arr">→</span>
+    <div class="step g"><b>Due date</b><span>Charged for the same length. Bill sent</span></div>
+  </div>
+  <h3 style="margin:22px 0 10px">If the payment fails</h3>
+  <div class="flow">
+    <div class="step w"><b>Charge fails</b><span>Owner told; payment retried</span></div><span class="arr">→</span>
+    <div class="step w"><b>7-day grace</b><span>Shop stays fully live</span></div><span class="arr">→</span>
+    <div class="step r"><b>Paused</b><span>If still unpaid</span></div><span class="arr">→</span>
+    <div class="step g"><b>Pays</b><span>Shop reopens</span></div>
+  </div>
+  <div class="callout info" style="margin-top:16px"><b>Which date does the new period start from?</b>Paid during the 7-day grace: from the <b style="font-size:inherit">original due date</b>, because the shop stayed live. A monthly plan due on 10 April and paid on 15 April runs from 10 April, and the next payment is on 10 May. Paid after the shop was paused: from the day of payment.</div>
+</section>
+
+<section id="price">
+  <div class="sec-head"><h2>When the price changes</h2><p>A cheaper price or bigger discount applies at the next renewal. For a dearer one, the admin chooses to keep the old price for current subscribers, or move them with notice: an email and dashboard banner when saved, and the new price only at the first renewal at least 30 days later.</p></div>
+  <div class="demo">
+    <div>
+      <div class="field"><b>The change</b><div class="seg" id="rKind" role="group" aria-label="Kind of change"><button type="button" data-v="up" aria-pressed="true">₹499 → ₹549</button><button type="button" data-v="down" aria-pressed="false">₹499 → ₹449</button></div></div>
+      <div class="field" id="rChoiceBox"><b>Current subscribers</b><div class="seg" id="rChoice" role="group" aria-label="Existing subscribers"><button type="button" data-v="move" aria-pressed="true">Move with notice</button><button type="button" data-v="keep" aria-pressed="false">Keep old price</button></div></div>
+      <div class="field"><label for="rSaved">Admin saves the change on</label><input type="date" id="rSaved" value="2027-03-01"></div>
+      <div class="field"><label for="rRenew">This monthly shop renews next on</label><input type="date" id="rRenew" value="2027-03-10"></div>
+    </div>
+    <div><ol class="tl" id="rOut" aria-live="polite"></ol></div>
+  </div>
+  <div class="grid g3" style="margin-top:18px">
+    <div class="card"><h3>Never mid-period</h3><p>A period already paid keeps its price.</p></div>
+    <div class="card"><h3>Email must go out</h3><p>If the notice can't be sent, the old price stays and the admin is told.</p></div>
+    <div class="card"><h3>History kept</h3><p>Each price is stored with its start date; each subscription records its current and next terms.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Safety nets</h2></div>
+  <div class="grid g2">
+    <div class="card"><h3>One charge per period</h3><p>Double clicks and repeated or late messages from Razorpay change nothing twice.</p></div>
+    <div class="card"><h3>Daily check</h3><p>StoreEase compares its records with Razorpay's. Money that arrives when it shouldn't is flagged, and refunded by hand.</p></div>
+    <div class="card"><h3>Admin pause wins</h3><p>A payment never reopens a shop an admin paused for another reason.</p></div>
+    <div class="card"><h3>Indian dates</h3><p>All dates use India time. Month ends are handled (31 Jan → 28 or 29 Feb).</p></div>
+  </div>
+</section>
+
+<nav class="pager" aria-label="Next and previous page"><a href="billing-changes.html">← Changing &amp; cancelling</a><a href="billing-services.html">Services &amp; quotes →</a></nav>
+<footer class="foot">A plan, not yet built. Source of truth: the private <code>storeease-context</code> repo, <code>plans/billing-v2.md</code>. When this page and that file disagree, the file wins.</footer>
+</main>
+</div>
+<script src="assets/billing.js"></script>
+<script>
+(function () {
+  const B = Billing, el = id => document.getElementById(id);
+  let kind, choice;
+  const read = id => { const v = el(id).value; return v ? new Date(v + 'T00:00:00Z') : null; };
+  function run() {
+    const up = kind() === 'up', saved = read('rSaved'), first = read('rRenew');
+    el('rChoiceBox').hidden = !up;
+    if (!saved || !first || first < saved) { el('rOut').innerHTML = B.timeline([['Check', 'Pick two dates', 'The next renewal must be on or after the day the change is saved.', 'w']]); return; }
+    const renewals = [first]; let n = 1;
+    const need = B.addDays(saved, 30);
+    while (renewals[renewals.length - 1] < need || renewals.length < 2) renewals.push(B.addMonths(first, n++));
+    const items = [];
+    if (!up) {
+      items.push([B.date(saved), 'Price lowered', 'No notice period needed.']);
+      items.push([B.date(first), 'Charged ₹449', 'The next renewal already uses the new price.']);
+    } else if (choice() === 'keep') {
+      items.push([B.date(saved), 'New price for new buyers', 'This shop is not affected.']);
+      items.push([B.date(first), 'Charged ₹499', 'It keeps paying the old price.']);
+    } else {
+      items.push([B.date(saved), 'Email and banner', '"From a later date your plan costs ₹549."', 'w']);
+      const target = renewals.find(d => d >= need);
+      renewals.filter(d => d < target).forEach(d => items.push([B.date(d), 'Charged ₹499', 'Less than 30 days after the email.']));
+      items.push([B.date(B.addDays(target, -7)), 'Reminder', '"Your next payment is ₹549."', 'w']);
+      items.push([B.date(target), 'Charged ₹549', 'The first renewal at least 30 days after the email.']);
+      items.sort((a, b) => new Date(a[0]) - new Date(b[0]));
+    }
+    el('rOut').innerHTML = B.timeline(items);
+  }
+  kind = B.seg('rKind', run); choice = B.seg('rChoice', run);
+  el('rSaved').addEventListener('input', run); el('rRenew').addEventListener('input', run); run();
+})();
+</script>
+</body>
+</html>

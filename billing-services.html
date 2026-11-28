@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>New billing: Services &amp; quotes · StoreEase Handbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+<link rel="stylesheet" href="assets/billing.css">
+</head>
+<body>
+<div class="frame">
+<aside class="side">
+<a class="brand" href="index.html"><b>St<i></i>reEase</b><span>Handbook</span></a>
+<nav class="nav" aria-label="Handbook pages">
+<div class="grp">Start</div>
+<a href="index.html">Start here</a>
+<div class="grp">The business</div>
+<a href="product.html">The product</a>
+<a href="pricing.html">Plans & billing</a>
+<a href="template-platform.html">Template platform</a>
+<a href="brand-colours.html">Brand colours</a>
+<a href="google-login.html">Google login</a>
+<div class="grp">New billing (planned)</div>
+<a href="billing.html">Overview</a>
+<a href="billing-checkout.html">Plans &amp; checkout</a>
+<a href="billing-changes.html">Changing &amp; cancelling</a>
+<a href="billing-payments.html">Payments &amp; prices</a>
+<a href="billing-services.html" aria-current="page">Services &amp; quotes</a>
+<a href="billing-credit.html">Coupons &amp; credit</a>
+<a href="billing-admin.html">Super admin</a>
+<a href="billing-next.html">Tax &amp; what's next</a>
+<div class="grp">How it is built</div>
+<a href="architecture.html">Architecture</a>
+<a href="tenancy.html">Keeping stores apart</a>
+<a href="apps.html">The apps</a>
+<a href="backend.html">API & data</a>
+<div class="grp">Running it</div>
+<a href="deploy.html">Deploy & operate</a>
+<a href="local.html">Run it locally</a>
+<div class="grp">Reference</div>
+<a href="decisions.html">Decisions & open items</a>
+<a href="glossary.html">Glossary</a>
+</nav>
+</aside>
+<main>
+<header class="top">
+  <span class="eyebrow">Planned · billing</span>
+  <h1>Services &amp; <span class="hl">quotes</span></h1>
+  <p class="lead">Owners ask, we quote, they pay on the website, alone or together with a plan, and watch the work move.</p>
+</header>
+
+<section>
+  <div class="sec-head"><h2>What we sell once</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Service</th><th>Price shown</th><th>How to get it</th></tr></thead>
+    <tbody>
+      <tr><td><b>Done-for-you store setup</b><br>Up to 50 products, one revision, 48 hours from when all material arrives</td><td>₹1,299</td><td><span class="chip c-ok">Buy</span> either plan</td></tr>
+      <tr><td><b>Small change</b><br>One defined change to a custom design</td><td>From ₹1,499</td><td><span class="chip c-info">Request a quote</span></td></tr>
+      <tr><td><b>Custom look</b><br>An existing template restyled</td><td>From ₹3,999</td><td><span class="chip c-info">Request a quote</span></td></tr>
+      <tr><td><b>New custom design</b><br>A new storefront design</td><td>From ₹9,999</td><td><span class="chip c-info">Request a quote</span></td></tr>
+      <tr><td><b>New feature</b><br>Needs new data or connections; built so other shops can reuse it</td><td>Quote only</td><td><span class="chip c-info">Request a quote</span></td></tr>
+    </tbody></table></div>
+</section>
+
+<section id="flow">
+  <div class="sec-head"><h2>Walk through a custom design</h2><p>Tap each step to see what the owner and the StoreEase team do. For store setup, steps 1 to 3 are replaced by a single Buy button.</p></div>
+  <div class="stepper" id="qSteps" role="group" aria-label="Quote steps"></div>
+  <div class="grid g2" style="margin-top:14px" aria-live="polite">
+    <div class="card bold"><span class="chip c-info" style="justify-self:start">Owner sees</span><h3 id="qTitle"></h3><p id="qOwner"></p></div>
+    <div class="card bold"><span class="chip c-ok" style="justify-self:start">StoreEase does</span><h3 id="qStatus"></h3><p id="qTeam"></p></div>
+  </div>
+  <div class="row" style="margin-top:14px"><button type="button" class="btn" id="qPrev">← Back</button><button type="button" class="btn go" id="qNext">Next step →</button></div>
+  <p class="hint" style="margin-top:10px">A quote can also end as <b>declined</b>, <b>expired</b> (after 15 days), <b>cancelled</b> or <b>refunded</b>. The admin can send a quote without any request.</p>
+</section>
+
+<section id="split">
+  <div class="sec-head"><h2>Paying a quote</h2><p>Under ₹10,000 is paid in full. ₹10,000 and above is half to start and half before going live. A plan can be paid in the same checkout; only the plan renews.</p></div>
+  <div class="demo">
+    <div>
+      <div class="field"><label for="qAmt">Quoted price (₹)</label><input type="number" id="qAmt" min="1499" step="500" value="12000"></div>
+      <label class="tick"><input type="checkbox" id="qUp" checked> Shop is on Chai, so add Full Thali (1 month)</label>
+    </div>
+    <div><div class="bill" id="qBill" aria-live="polite"></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Rules</h2></div>
+  <div class="grid g3">
+    <div class="card"><h3>Needs Full Thali</h3><p>A Chai shop can ask; the checkout adds the upgrade. Without Full Thali the shop uses a basic template, and the custom design is kept for later.</p></div>
+    <div class="card"><h3>Refunds</h3><p>Full refund before work starts. After that, StoreEase decides case by case.</p></div>
+    <div class="card"><h3>Plan ends mid-work</h3><p>Work pauses. Nothing goes live until Full Thali is active again.</p></div>
+    <div class="card"><h3>Ownership</h3><p>StoreEase owns the code and may reuse general parts. The shop's brand and photos stay the shop's.</p></div>
+    <div class="card"><h3>Delivery</h3><p>Designs ship as <a href="template-platform.html">Private templates</a>, visible only to that shop.</p></div>
+    <div class="card"><h3>Running late</h3><p>The owner is told and offered a refund.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>First-purchase offers</h2><p>For the first Full Thali purchase. Each arrives as a private <a href="billing-credit.html">coupon</a>, valid 90 days and shown on the Services page. The admin can edit or switch these off.</p></div>
+  <div class="grid g2">
+    <div class="card bold green"><h3>6 months</h3><p>Free done-for-you store setup (worth ₹1,299).</p></div>
+    <div class="card bold green"><h3>1 year</h3><p>₹4,000 off custom design work.</p></div>
+  </div>
+</section>
+
+<nav class="pager" aria-label="Next and previous page"><a href="billing-payments.html">← Payments &amp; prices</a><a href="billing-credit.html">Coupons &amp; credit →</a></nav>
+<footer class="foot">A plan, not yet built. Source of truth: the private <code>storeease-context</code> repo, <code>plans/billing-v2.md</code>. When this page and that file disagree, the file wins.</footer>
+</main>
+</div>
+<script src="assets/billing.js"></script>
+<script>
+(function () {
+  const B = Billing, el = id => document.getElementById(id);
+  const S = [
+    ['Request', 'Request a quote', 'Picks the kind of work, describes it, adds reference links or photos and a phone number.', 'Requested', 'Sees the request in admin and may call to understand it.'],
+    ['Quote', 'Your quote is ready', 'Email and dashboard badge: items, price, delivery date, number of revisions. Valid 15 days.', 'Quoted', 'Writes the quote and sends it.'],
+    ['Decide', 'Accept, ask or decline', 'Accept and pay, ask a question (the messages stay on the quote), or decline.', 'Quoted', 'Answers questions; can replace the quote.'],
+    ['Pay', 'One checkout', 'Plan and service in one payment, shown as separate lines.', 'Paid', 'The work order opens once payment is confirmed.'],
+    ['Material', 'Send your material', 'Uploads photos, text and price list.', 'Waiting for material', 'Checks it is complete. The delivery clock starts.'],
+    ['Build', 'Work in progress', 'Watches the status and delivery date.', 'In progress', 'Builds the design.'],
+    ['Review', 'Look before it goes live', 'Opens a preview and uses the included revision.', 'Ready for review', 'Applies the changes.'],
+    ['Live', 'Your design is live', 'Pays the second half first, if the price was split.', 'Live', 'Publishes the design for the shop.']
+  ];
+  let at = 0;
+  function show() {
+    el('qSteps').innerHTML = S.map((s, i) => '<button type="button" data-i="' + i + '" aria-pressed="' + (i === at) + '"><span class="n">' + (i + 1) + '</span>' + s[0] + '</button>').join('');
+    el('qTitle').textContent = S[at][1]; el('qOwner').textContent = S[at][2]; el('qStatus').textContent = 'Status: ' + S[at][3]; el('qTeam').textContent = S[at][4];
+    el('qPrev').disabled = at === 0; el('qNext').disabled = at === S.length - 1;
+  }
+  el('qSteps').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; at = +b.dataset.i; show(); el('qSteps').querySelector('[data-i="' + at + '"]').focus(); });
+  el('qPrev').addEventListener('click', () => { at--; show(); }); el('qNext').addEventListener('click', () => { at++; show(); }); show();
+  function bill() {
+    const q = Math.max(0, Math.floor(+el('qAmt').value || 0)), up = el('qUp').checked;
+    const first = q >= 10000 ? Math.ceil(q / 2) : q, plan = up ? B.price('thali', 1) : 0;
+    let h = B.line(q >= 10000 ? 'Custom design: first half' : 'Custom design: in full', B.rs(first));
+    if (up) h += B.line('Full Thali, 1 month', B.rs(plan));
+    h += B.line('Pay today', B.rs(first + plan), 'total');
+    h += '<p class="note">' + (q > first ? B.rs(q - first) + ' is due before the design goes live. ' : '') + (up ? 'Auto-pay renews the plan only (' + B.rs(plan) + ' a month).' : 'This payment does not renew.') + (up ? ' Any unused Chai value is taken off as credit.' : '') + '</p>';
+    el('qBill').innerHTML = h;
+  }
+  el('qAmt').addEventListener('input', bill); el('qUp').addEventListener('change', bill); bill();
+})();
+</script>
+</body>
+</html>

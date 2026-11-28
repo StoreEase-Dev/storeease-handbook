@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>New billing: Coupons &amp; credit · StoreEase Handbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+<link rel="stylesheet" href="assets/billing.css">
+</head>
+<body>
+<div class="frame">
+<aside class="side">
+<a class="brand" href="index.html"><b>St<i></i>reEase</b><span>Handbook</span></a>
+<nav class="nav" aria-label="Handbook pages">
+<div class="grp">Start</div>
+<a href="index.html">Start here</a>
+<div class="grp">The business</div>
+<a href="product.html">The product</a>
+<a href="pricing.html">Plans & billing</a>
+<a href="template-platform.html">Template platform</a>
+<a href="brand-colours.html">Brand colours</a>
+<a href="google-login.html">Google login</a>
+<div class="grp">New billing (planned)</div>
+<a href="billing.html">Overview</a>
+<a href="billing-checkout.html">Plans &amp; checkout</a>
+<a href="billing-changes.html">Changing &amp; cancelling</a>
+<a href="billing-payments.html">Payments &amp; prices</a>
+<a href="billing-services.html">Services &amp; quotes</a>
+<a href="billing-credit.html" aria-current="page">Coupons &amp; credit</a>
+<a href="billing-admin.html">Super admin</a>
+<a href="billing-next.html">Tax &amp; what's next</a>
+<div class="grp">How it is built</div>
+<a href="architecture.html">Architecture</a>
+<a href="tenancy.html">Keeping stores apart</a>
+<a href="apps.html">The apps</a>
+<a href="backend.html">API & data</a>
+<div class="grp">Running it</div>
+<a href="deploy.html">Deploy & operate</a>
+<a href="local.html">Run it locally</a>
+<div class="grp">Reference</div>
+<a href="decisions.html">Decisions & open items</a>
+<a href="glossary.html">Glossary</a>
+</nav>
+</aside>
+<main>
+<header class="top">
+  <span class="eyebrow">Planned · billing</span>
+  <h1>Coupons &amp; <span class="hl">credit</span></h1>
+  <p class="lead">Coupons are offers the admin creates. Credit is value a shop already holds with StoreEase.</p>
+</header>
+
+<section>
+  <div class="sec-head"><h2>What a coupon says</h2></div>
+  <div class="tbl"><table>
+    <tbody>
+      <tr><td><b>Code</b></td><td>Random by default; capital letters don't matter</td></tr>
+      <tr><td><b>Discount</b></td><td>A percentage (with an optional maximum) or a fixed amount</td></tr>
+      <tr><td><b>For what</b></td><td>Chosen plans, billing lengths and one-time services</td></tr>
+      <tr><td><b>For whom</b></td><td>Public, or private to one or more shops</td></tr>
+      <tr><td><b>How often</b></td><td>A total number of uses (default 1); never twice by the same shop</td></tr>
+      <tr><td><b>When</b></td><td>Start and expiry dates, optionally first purchase only, and an on/off switch</td></tr>
+      <tr><td><b>On renewals</b></td><td>No: the first payment only</td></tr>
+    </tbody></table></div>
+</section>
+
+<section id="check">
+  <div class="sec-head"><h2>Can this shop use it?</h2><p>Demo coupon <b>THALI20</b>: 20% off (up to ₹1,000), Full Thali yearly only, private to Priya's Pickles, 1 use.</p></div>
+  <div class="demo">
+    <div>
+      <div class="field"><label for="kShop">Shop</label><select id="kShop"><option value="priya">Priya's Pickles</option><option value="asha">Asha's Bakes</option></select></div>
+      <div class="field"><b>Buying</b><div class="seg" id="kItem" role="group" aria-label="Item"><button type="button" data-v="thali-12" aria-pressed="true">Full Thali · 1 year</button><button type="button" data-v="thali-1" aria-pressed="false">Full Thali · 1 month</button><button type="button" data-v="chai-12" aria-pressed="false">Chai · 1 year</button></div></div>
+      <label class="tick"><input type="checkbox" id="kUsed"> The coupon was already used</label>
+    </div>
+    <div><div class="bill" id="kBill" aria-live="polite"></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Keeping coupons safe</h2></div>
+  <div class="flow">
+    <div class="step"><b>Apply</b><span>Server checks every rule</span></div><span class="arr">→</span>
+    <div class="step w"><b>Held 20 minutes</b><span>Nobody else can take that use</span></div><span class="arr">→</span>
+    <div class="step"><b>Pay</b><span>Rules checked again</span></div><span class="arr">→</span>
+    <div class="step g"><b>Confirmed</b><span>Marked used. If payment fails, released</span></div>
+  </div>
+  <div class="prose" style="margin-top:16px"><ul>
+    <li>The browser sends only the code and the choice; the server computes every amount.</li>
+    <li>Unknown and ineligible codes get the same "not valid" message, and repeated attempts are limited.</li>
+    <li>The database itself prevents a second use.</li>
+    <li>A used coupon can be disabled but not edited. A refund does not restore it unless the admin does.</li>
+    <li>The amount to pay is ₹0 or at least ₹1. At ₹0, auto-pay is still set up for renewal.</li>
+  </ul></div>
+</section>
+
+<section id="credit">
+  <div class="sec-head"><h2>StoreEase credit</h2><p>A history of entries that adds up to the balance, not one editable number. It is used automatically, after any coupon, at checkout and at renewal. No box to tick.</p></div>
+  <div class="demo">
+    <div>
+      <b>Priya's Pickles</b>
+      <div class="row"><button type="button" class="btn go" id="wUp">Upgrade (adds ₹4,153)</button><button type="button" class="btn" id="wPay">Charge Full Thali ₹999</button><button type="button" class="btn" id="wReset">Reset</button></div>
+      <p class="hint">Upgrade the shop, then charge month after month and watch the balance.</p>
+    </div>
+    <div><div class="bill" id="wBill" aria-live="polite"></div></div>
+  </div>
+  <div class="grid g3" style="margin-top:18px">
+    <div class="card"><h3>Where it comes from</h3><p>Unused value on an upgrade or length change, or an admin adjustment with a reason.</p></div>
+    <div class="card"><h3>Partial use</h3><p>A bigger bill charges only the rest. A rest under ₹1 is not charged. It is deducted only when the payment succeeds.</p></div>
+    <div class="card"><h3>Limits</h3><p>Cannot be withdrawn or moved to another shop, and does not expire. Accounting treatment to be checked with a CA.</p></div>
+  </div>
+</section>
+
+<nav class="pager" aria-label="Next and previous page"><a href="billing-services.html">← Services &amp; quotes</a><a href="billing-admin.html">Super admin →</a></nav>
+<footer class="foot">A plan, not yet built. Source of truth: the private <code>storeease-context</code> repo, <code>plans/billing-v2.md</code>. When this page and that file disagree, the file wins.</footer>
+</main>
+</div>
+<script src="assets/billing.js"></script>
+<script>
+(function () {
+  const B = Billing, el = id => document.getElementById(id);
+  let item;
+  function check() {
+    const [plan, m] = item().split('-'), cost = B.price(plan, +m);
+    const ok = el('kShop').value === 'priya' && item() === 'thali-12' && !el('kUsed').checked;
+    const off = ok ? Math.min(Math.floor(cost * 20 / 100), 1000) : 0;
+    let h = B.line(B.PLANS[plan].name + ', ' + B.CYCLE[+m], B.rs(cost));
+    if (ok) h += B.line('Coupon THALI20', '− ' + B.rs(off), 'minus');
+    h += B.line('Pay today', B.rs(cost - off), 'total');
+    h += '<p class="note"><span class="chip ' + (ok ? 'c-ok">Coupon applied' : 'c-bad">This coupon isn\'t valid') + '</span></p>';
+    el('kBill').innerHTML = h;
+  }
+  item = B.seg('kItem', check); el('kShop').addEventListener('change', check); el('kUsed').addEventListener('change', check); check();
+  let rows = [], upgraded = false, last = '';
+  function wallet() {
+    const bal = rows.reduce((s, r) => s + r[1], 0);
+    el('wBill').innerHTML = (rows.length ? rows.map(r => B.line(r[0], (r[1] > 0 ? '+ ' : '− ') + B.rs(Math.abs(r[1])), r[1] > 0 ? 'minus' : '')).join('') : '<p class="note">No entries yet.</p>') + B.line('Balance', B.rs(bal), 'total') + (last ? '<p class="note">' + last + '</p>' : '');
+    el('wUp').disabled = upgraded;
+  }
+  el('wUp').addEventListener('click', () => { upgraded = true; rows.push(['Unused Chai yearly', 4153]); last = 'Credit added with the upgrade.'; wallet(); });
+  el('wPay').addEventListener('click', () => {
+    const bal = rows.reduce((s, r) => s + r[1], 0), use = Math.min(bal, 999);
+    if (use) rows.push(['Used for Full Thali', -use]);
+    last = '₹999 bill: ' + B.rs(use) + ' from credit, <b>' + B.rs(999 - use) + '</b> charged by auto-pay.'; wallet();
+  });
+  el('wReset').addEventListener('click', () => { rows = []; upgraded = false; last = ''; wallet(); });
+  wallet();
+})();
+</script>
+</body>
+</html>
