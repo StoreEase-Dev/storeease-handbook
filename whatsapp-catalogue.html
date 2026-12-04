@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WhatsApp catalogue · StoreEase Handbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+</head>
+<body>
+<div class="frame">
+<aside class="side">
+<a class="brand" href="index.html"><b>St<i></i>reEase</b><span>Handbook</span></a>
+<nav class="nav" aria-label="Handbook pages">
+<div class="grp">Start</div>
+<a href="index.html">Start here</a>
+<div class="grp">The business</div>
+<a href="product.html">The product</a>
+<a href="pricing.html">Plans & billing</a>
+<a href="template-platform.html">Template platform</a>
+<a href="brand-colours.html">Brand colours</a>
+<a href="google-login.html">Google login</a>
+<a href="whatsapp-catalogue.html" aria-current="page">WhatsApp catalogue</a>
+<div class="grp">New billing (planned)</div>
+<a href="billing.html">Overview</a>
+<a href="billing-checkout.html">Plans &amp; checkout</a>
+<a href="billing-changes.html">Changing &amp; cancelling</a>
+<a href="billing-payments.html">Payments &amp; prices</a>
+<a href="billing-services.html">Services &amp; quotes</a>
+<a href="billing-credit.html">Coupons &amp; credit</a>
+<a href="billing-admin.html">Super admin</a>
+<a href="billing-next.html">Tax &amp; what's next</a>
+<div class="grp">How it is built</div>
+<a href="architecture.html">Architecture</a>
+<a href="tenancy.html">Keeping stores apart</a>
+<a href="apps.html">The apps</a>
+<a href="backend.html">API & data</a>
+<div class="grp">Running it</div>
+<a href="deploy.html">Deploy & operate</a>
+<a href="local.html">Run it locally</a>
+<div class="grp">Reference</div>
+<a href="decisions.html">Decisions & open items</a>
+<a href="glossary.html">Glossary</a>
+</nav>
+</aside>
+<main>
+<header class="top" id="top">
+  <span class="eyebrow">Planned · 28 Nov 2026</span>
+  <h1>Add and update products <span class="hl">from WhatsApp</span>.</h1>
+  <p class="lead">Merchants message one StoreEase WhatsApp number. Two <b>WhatsApp Flows</b> (Add product, Update product) collect typed form data, Meta pushes each submission to our webhook, and the same <code>CatalogueService</code> the dashboard uses upserts the product and refreshes the storefront. No AI and no text parsing on the main path.</p>
+  <p class="script" style="margin-top:14px">type it once, it's on your shop</p>
+  <div class="grid g4" style="margin-top:24px">
+    <div class="stat"><b>1 number</b><span>for all merchants; sender <code>wa_id</code> picks the store</span></div>
+    <div class="stat"><b>2 Flows</b><span>Add and Update, one JSON for every store</span></div>
+    <div class="stat"><b>1 webhook</b><span>every input arrives at the same URL</span></div>
+    <div class="stat"><b>0 endpoints</b><span>the Flow data endpoint waits for phase 2</span></div>
+  </div>
+</header>
+
+<section id="how">
+  <div class="sec-head"><h2>How an edit reaches the shop</h2><p>Per-store data (categories, custom fields, prefill values) is injected when the Flow is <em>sent</em>, so the MVP needs no Flow data endpoint and no encryption setup.</p></div>
+  <div class="flow">
+    <div class="step"><b>Merchant taps "Add a product"</b><span>ice breaker, <code>/add</code> or menu row</span></div><span class="arr">→</span>
+    <div class="step"><b>Backend sends the Flow</b><span>with that store's categories and field slots in <code>data</code></span></div><span class="arr">→</span>
+    <div class="step"><b>Merchant fills 2 screens</b><span>details, then 1–5 photos; taps Publish</span></div><span class="arr">→</span>
+    <div class="step"><b>Meta posts <code>nfm_reply</code></b><span>to <code>/webhooks/whatsapp</code>; worker validates, downloads photos</span></div><span class="arr">→</span>
+    <div class="step g"><b>CatalogueService upserts</b><span>storefront refreshes; card with Edit / Undo goes back</span></div>
+  </div>
+  <div class="callout info" style="margin-top:14px"><b>One adapter, no second write path</b>The WhatsApp module only translates events into calls on the catalogue API below. Validation, revisions and storefront refreshes stay identical whether an edit comes from WhatsApp or the dashboard.</div>
+</section>
+
+<section id="meta-setup">
+  <div class="sec-head"><h2>One-time Meta setup</h2><p>Done once in Meta Business Suite and the developer portal. No subscription: incoming messages are free, outbound is billed after 1,000 service messages a month.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Step</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td><b>1 · Business portfolio</b></td><td>Create it at business.facebook.com and start <b>Business Verification</b>: registration documents, a live site showing the legal name, an email on the storeease.in domain.</td></tr>
+      <tr><td><b>2 · Meta app</b></td><td>At developers.facebook.com create an app of type <b>Business</b> and add the WhatsApp product. This creates the <b>WABA</b> (WhatsApp Business Account) and a test number.</td></tr>
+      <tr><td><b>3 · Production number</b></td><td>A dedicated number not registered on WhatsApp. Verify by SMS/call, register with the two-step PIN, request display-name approval for "StoreEase".</td></tr>
+      <tr><td><b>4 · System user + token</b></td><td>Business Settings → Users → System users: an admin system user assigned the app and the WABA. Generate a <b>permanent token</b> with <code>whatsapp_business_messaging</code> and <code>whatsapp_business_management</code>. Secret manager only, never the repo.</td></tr>
+      <tr><td><b>5 · Webhook</b></td><td>App → WhatsApp → Configuration: callback <code>https://api.storeease.in/webhooks/whatsapp</code> + a verify token. Subscribe <code>messages</code>, <code>flows</code>, <code>message_template_status_update</code>, <code>phone_number_quality_update</code>, <code>account_update</code>.</td></tr>
+      <tr><td><b>6 · App secret</b></td><td>App → Settings → Basic. Verifies <code>X-Hub-Signature-256</code> on every webhook.</td></tr>
+      <tr><td><b>7 · Payment method</b></td><td>WhatsApp Manager → Payment settings, for messages beyond the free tier.</td></tr>
+      <tr><td><b>8 · Environments</b></td><td>Two Meta apps: <b>StoreEase-Dev</b> on the test number → staging webhook, and <b>StoreEase-Prod</b>. Flows live per WABA, so publish them in each.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3>Credentials that come out of it</h3><ul>
+      <li><code>WA_PHONE_NUMBER_ID</code>, <code>WA_WABA_ID</code> — WhatsApp → API Setup</li>
+      <li><code>WA_ACCESS_TOKEN</code> — the system-user token (step 4)</li>
+      <li><code>WA_APP_SECRET</code> — step 6 · <code>WA_VERIFY_TOKEN</code> — we choose it (step 5)</li>
+      <li><code>FLOW_ID_ADD_PRODUCT</code>, <code>FLOW_ID_UPDATE_PRODUCT</code> — returned when the Flows are created</li>
+      <li><code>WA_GRAPH_VERSION</code> — pin one Graph API version, upgrade deliberately</li>
+      <li><code>FLOW_PRIVATE_KEY</code> — phase 2 only, for the encrypted Flow endpoint</li>
+    </ul></div>
+    <div class="card"><h3>Registered once with Meta</h3><p>Conversational components, via <code>POST /{phone_number_id}/conversational_automation</code>:</p><ul>
+      <li><b>Welcome message</b> on: first open fires a <code>request_welcome</code> webhook → menu (known merchant) or onboarding pitch (unknown number).</li>
+      <li><b>Ice breakers</b> (max 4): "Add a product", "Update a product", "View my shop", "Help".</li>
+      <li><b>Commands</b> on typing <code>/</code>: <code>/add</code>, <code>/edit</code>, <code>/stock</code>, <code>/shop</code>, <code>/menu</code>, <code>/help</code>.</li>
+    </ul><p class="muted small">Taps and commands arrive as ordinary <code>text</code> messages: route on exact matches.</p></div>
+  </div>
+</section>
+
+<section id="whatsapp-side">
+  <div class="sec-head"><h2>What we build on the WhatsApp side</h2><p>Four things. Only the Flows and the conversational components are registered with Meta; the menu and the replies are messages our backend sends.</p></div>
+  <div class="grid g2">
+    <div class="card"><h3>Main menu</h3><p>An interactive list sent on "hi", <code>/menu</code>, a welcome event, or anything unrecognised. Rows: <b>Add a product</b> (sends the Add Flow), <b>Update a product</b> (sends the product picker), <b>Stock / price</b> (recent-products list), <b>View my shop</b> (storefront link), <b>Help</b>. Limits: button label 20 chars, row title 24, max 10 rows.</p></div>
+    <div class="card"><h3>Two Flows, versioned in the repo</h3><p>Flow JSON lives at <code>whatsapp/flows/*.json</code> and is deployed by CI, never by hand: <code>POST /{WABA_ID}/flows</code> (create once) → <code>POST /{FLOW_ID}/assets</code> (upload JSON; fail the build on <code>validation_errors</code>) → preview link for QA → <code>POST /{FLOW_ID}/publish</code>.</p><ul>
+      <li><b>Published Flows can't be edited.</b> Ship <code>…_v2</code>, publish, switch the <code>FLOW_ID_*</code> config; deprecate the old one after its 24 h tokens expire.</li>
+      <li><b>One JSON for all merchants.</b> Everything per-store is passed as <code>data</code> at send time. Never a Flow per merchant.</li>
+      <li>Test drafts on our own number with <code>"mode": "draft"</code> before publishing.</li>
+    </ul></div>
+    <div class="card"><h3>Add Product Flow · 2 screens</h3><p><b>DETAILS:</b> name (required, 2–80), category Dropdown from <code>${data.categories}</code> with a "+ New category" row, price (required, number), MRP, stock, description, and three custom-field slots <code>ct1</code>/<code>ct2</code>/<code>cs1</code> whose visibility and labels come from <code>data</code>. <b>PHOTOS:</b> a PhotoPicker, 1–5 photos, 5 MB each — it gets its own screen because only one PhotoPicker is allowed per screen. The Footer fires <code>complete</code>, which delivers the submission to the messages webhook: no endpoint needed.</p></div>
+    <div class="card"><h3>Update Product Flow · same, prefilled</h3><p>The product is picked <em>in chat</em> first; the Flow is sent with that product's current values as <code>p_*</code> data and every input carries <code>init-value</code>. Adds a Show on shop / Hide radio. <b>Photos can't be prefilled</b> (a WhatsApp limit), so the PHOTOS screen shows "3 photos on your shop now" and a choice: <b>Keep</b> / <b>Replace</b> / <b>Add</b>, with the picker at min 0. <code>product_code</code> and <code>version</code> ride along hidden into the <code>complete</code> payload.</p></div>
+  </div>
+  <div class="callout ok" style="margin-top:14px"><b>Automated replies are a message catalogue, not templates</b>Every reply is sent inside the 24-hour service window, so no Meta template approval is needed. One <code>msg_key</code> per outcome (MENU, ADD_INVITE, EDIT_PICKER, PRODUCT_CARD, DUP_CHECK, DELETE_CONFIRM, ASK_MISSING, UNDONE, NOT_ALLOWED, ERR_MEDIA, ERR_GENERIC, UNSUPPORTED), English and Hindi variants, sent only through the Outbound module. One reply per outcome: beyond 1,000 service messages a month each one is billed, so never a "received" and then a "done".</div>
+</section>
+
+<section id="merchant">
+  <div class="sec-head"><h2>What the merchant actually does</h2><p>Fixed rules and taps, nothing to learn. Staff can add, edit and change stock or price; delete and settings are owner-only.</p></div>
+  <div class="grid g3">
+    <div class="card green"><h3>Insert a product</h3><p>Tap "Add a product" (or <code>/add</code>) → fill name, category, price → add 1–5 photos → <b>Publish product</b>. It goes live immediately; the reply is a product card (cover photo, price, link) with <b>Edit / Add another / Undo</b> buttons. Undo works for 24 h.</p></div>
+    <div class="card"><h3>Update a product</h3><p><b>Primary path: the merchant sends the product's code.</b> <code>#42</code> or <code>edit 42</code> → a cheap existence check on the per-store code → the prefilled Edit Flow. One outbound message, works at any catalogue size. Not found → "No product #572. Send a few letters of the name to search." Shortcuts: <b>reply</b> to any product card (its code is printed on it) or pick from the 10-row <b>recent list</b>. Name search (<code>edit chai</code>) is the fallback: 1 hit sends the Flow, 2–9 one list, more → "be more specific" — never a second page. The reply after saving is a diff: "✅ Updated #42: price ₹120 → ₹99" + Undo.</p></div>
+    <div class="card"><h3>Quick actions</h3><p>For regular users: send a <b>photo + caption</b> ("Masala chai 250g ₹120") for a quick add — albums buffer 30 s, a missing price gets asked back; <code>#42 price 99</code>, <code>#42 stock 0</code>, <code>#42 hide</code>, <code>#42 delete</code> (delete always asks to confirm). A new name matching an existing product gets <b>Update #42 / Create new</b> buttons.</p></div>
+  </div>
+  <div class="callout info" style="margin-top:14px"><b>Large catalogues: inbound is free, outbound is the budget</b>A list message holds 10 rows, so "browsing" a 1,000-product catalogue in chat would burn ~100 billable messages for one pick — the picker must never paginate. The typed-code path costs nothing extra, which is why it's primary. Two more free tricks: a pasted storefront link (<code>sharma.storeease.in/p/42</code>) resolves to the code in <code>TextCommandHandler</code>, and for bulk edits one message with the dashboard catalogue link beats any chat picker. Stores past ~200 products get the phase-2 <b>in-Flow search</b>: search box, results and the prefilled edit screen all live inside one Flow message, and <code>data_exchange</code> round-trips aren't billed.</div>
+  <div class="callout warn" style="margin-top:14px"><b>Validation happens on our server, not in the Flow</b>The <code>complete</code> action can't show inline errors. If a submission fails (missing required slot, MRP &lt; price), it's saved as a draft and the reply is "Almost there: Weight is required" with a <b>Fix it</b> button that resends the Flow prefilled from the draft, so nothing typed is lost.</div>
+</section>
+
+<section id="webhooks">
+  <div class="sec-head"><h2>Webhooks: one URL, a router, a queue</h2><p>No webhook per form. Everything lands on one callback; the work is in sorting events by type and processing them exactly once, in order per merchant.</p></div>
+  <pre><code>GET  /webhooks/whatsapp?hub.mode=subscribe&amp;hub.verify_token=…&amp;hub.challenge=n
+→ 200 text/plain n                     (403 if the verify token doesn't match)
+
+POST /webhooks/whatsapp                 X-Hub-Signature-256: sha256=HMAC(raw body, WA_APP_SECRET)
+→ 200 within ~1 s once the signature is valid and the raw event is stored
+→ 401 on a bad signature, never processed</code></pre>
+  <p class="muted small" style="margin:10px 0 16px">The envelope is <code>entry[].changes[]</code>; one POST can carry several messages and statuses, so loop. Events are stored in <code>wa_inbound_events</code> (PK <code>wamid</code>: a duplicate delivery is a no-op) and queued <b>grouped by <code>wa_id</code></b>, so one merchant's events run in order while merchants run in parallel.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Inbound type</th><th>Meaning → handler</th></tr></thead>
+    <tbody>
+      <tr><td><code>interactive / nfm_reply</code></td><td><b>A Flow was submitted.</b> <code>response_json</code> is a JSON <em>string</em> (parse twice); photos arrive as ordinary media IDs with <code>sha256</code>. Look up the <code>flow_token</code> → validate → upsert → product card.</td></tr>
+      <tr><td><code>interactive / list_reply</code></td><td>Menu or product-list pick: <code>id</code> = <code>menu_add</code>, <code>edit:42</code>, …</td></tr>
+      <tr><td><code>interactive / button_reply</code></td><td>Card and confirm buttons: <code>undo:rv_991</code>, <code>dup_update:42</code>, <code>del_yes:42</code>, …</td></tr>
+      <tr><td><code>text</code></td><td>Greeting, ice breaker, <code>/command</code>, a product code (<code>#42</code>, <code>edit 42</code>), a pasted product link, <code>#42 price 99</code>; with <code>context.id</code>, a reply to one of our messages → resolve the product via <code>wa_outbound</code>. Fixed patterns only; anything else gets the menu.</td></tr>
+      <tr><td><code>image</code></td><td>Quick add: buffer the album 30 s per <code>wa_id</code>, then parse the caption.</td></tr>
+      <tr><td><code>request_welcome</code></td><td>First open → menu, or the onboarding pitch for unknown numbers.</td></tr>
+      <tr><td><code>statuses[]</code></td><td><code>sent/delivered/read</code> update <code>wa_outbound</code>; <code>failed</code> code <code>131047</code> = the 24 h window closed, stop free-form replies until they write again. <code>pricing.*</code> feeds a per-store cost counter.</td></tr>
+      <tr><td><code>flows</code>, <code>phone_number_quality_update</code>, <code>account_update</code></td><td>Operational alerts: Flow status, a falling quality rating, a WABA restriction (page the on-call: every merchant is affected).</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout info" style="margin-top:14px"><b>Every Flow send is tracked in <code>flow_sessions</code></b>Before sending, a row stores the <code>flow_token</code>, store, <code>wa_id</code>, purpose and a 24 h expiry. Before processing a submission: the token exists and is still <code>sent</code>; <code>session.wa_id == message.from</code> (a forwarded or replayed form can't write to another store); the purpose matches; and the session is marked completed <em>in the same transaction</em> as the upsert, so a duplicate delivery is ignored. Router order matters: <code>nfm_reply</code> first, then button/list IDs, then replies with <code>context.id</code>, then images, then text patterns, then the menu fallback.</div>
+</section>
+
+<section id="api">
+  <div class="sec-head"><h2>Our API: what the WhatsApp worker calls</h2><p>The internal catalogue API, shared with the dashboard. The <code>Idempotency-Key</code> is the inbound <code>wamid</code> (or <code>flow_token</code>); a repeat call returns the stored first response.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Endpoint</th><th>Purpose</th><th>Headers</th></tr></thead>
+    <tbody>
+      <tr><td><code>POST /v1/stores/{id}/products</code></td><td>Create (the Add Flow)</td><td><code>Idempotency-Key</code></td></tr>
+      <tr><td><code>PUT /v1/stores/{id}/products/{code}</code></td><td>Full update (the Update Flow sends the whole desired state; a cleared field means "clear it")</td><td><code>Idempotency-Key</code>, <code>If-Match: &lt;version&gt;</code></td></tr>
+      <tr><td><code>PATCH /v1/stores/{id}/products/{code}</code></td><td>Partial: <code>#42 price 99</code>, stock, hide</td><td><code>Idempotency-Key</code></td></tr>
+      <tr><td><code>DELETE /v1/stores/{id}/products/{code}</code></td><td>Soft delete, after the confirm buttons</td><td><code>Idempotency-Key</code></td></tr>
+      <tr><td><code>GET /v1/stores/{id}/products/{code}</code></td><td>Existence check for a typed code; returns the <code>p_*</code> prefill data for the Edit Flow</td><td></td></tr>
+      <tr><td><code>GET /v1/stores/{id}/products?q=&amp;recent=1</code></td><td>Name search (trigram) and the recent list</td><td></td></tr>
+      <tr><td><code>PUT /v1/stores/{id}/products/{code}/images</code></td><td>Set the ordered image list after media processing</td><td><code>Idempotency-Key</code></td></tr>
+      <tr><td><code>POST /v1/stores/{id}/revisions/{rev}/undo</code></td><td>The Undo button; every write makes a <code>product_revisions</code> row</td><td><code>Idempotency-Key</code></td></tr>
+      <tr><td><code>GET/PUT /v1/stores/{id}/field-config</code> · <code>…/members</code></td><td>Custom-field slots and staff numbers (dashboard)</td><td></td></tr>
+      <tr><td><code>GET /v1/admin/wa-events?status=failed</code> · <code>POST …/{wamid}/replay</code></td><td>Ops: replay failed events safely (everything is idempotent)</td><td>Admin auth</td></tr>
+    </tbody>
+  </table></div>
+  <pre style="margin-top:16px"><code>POST /v1/stores/st_81/products          Idempotency-Key: ft_01JDX8Q2M7_add
+{ "name": "Masala Chai 250g", "category_id": "c1", "price_paise": 12000, "stock": 20,
+  "attributes": { "weight": "250 g" }, "images": [ { "staged_key": "tmp/st_81/9f….jpg" } ],
+  "actor": { "wa_id": "919876543210", "via": "wa_flow" } }
+
+201 { "product": { "code": 42, "version": 1, "url": "https://sharma.storeease.in/p/42", … },
+      "revision_id": "rv_991" }
+409 VERSION_CONFLICT   → "changed elsewhere", resend the Edit Flow with fresh data
+409 DUPLICATE_NAME     → Update #42 / Create new buttons
+422 VALIDATION         → save a draft, reply with Fix it
+403 ROLE               → NOT_ALLOWED</code></pre>
+  <p class="muted small" style="margin-top:10px">Every successful write emits <code>product.changed</code>; the storefront refreshes that store's pages and the worker sends the card. Photos: <code>GET /{media_id}</code> returns a short-lived URL (download immediately, bearer token) → verify SHA-256 → detect type from magic bytes (JPEG/PNG/WebP only) → ≥400 px short side, ≤5 MB → auto-rotate then <b>strip EXIF</b> (merchant photos carry home GPS) → WebP at 200/600/1200 px on the CDN → dedupe per store by hash. First photo is the cover; never publish a product with no image.</p>
+</section>
+
+<section id="rules">
+  <div class="sec-head"><h2>Rules that keep it honest</h2><p>Most production bugs in WhatsApp integrations come from duplicates, out-of-order events and silent failures, not the happy path.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Concern</th><th>Rule</th></tr></thead>
+    <tbody>
+      <tr><td><b>Tenant isolation</b></td><td>The store comes only from <code>wa_id</code> → <code>store_members</code>, or from the <code>flow_token</code>. Never from IDs inside message text or a Flow payload. Reject <code>phone_number_id</code> values that aren't ours.</td></tr>
+      <tr><td><b>Idempotency</b></td><td><code>wamid</code> is the inbound PK; the catalogue key is the <code>wamid</code>/<code>flow_token</code>; Flow sessions complete in the write's transaction.</td></tr>
+      <tr><td><b>Concurrency</b></td><td><code>products.version</code> with <code>If-Match</code>. A dashboard edit while an Edit Flow is open produces a conflict message and a fresh Flow, never a lost update.</td></tr>
+      <tr><td><b>Window &amp; cost</b></td><td>Free-form replies only within 24 h of the merchant's last message; later nudges need an approved (billed) template. Budget ≈2 outbound messages per product action; track <code>pricing.category</code> per store.</td></tr>
+      <tr><td><b>Rate limits</b></td><td>Per store: 60 catalogue writes/min, 300 inbound events/h before throttling with one warning. Outbound: token bucket with retry on 429.</td></tr>
+      <tr><td><b>Secrets &amp; privacy</b></td><td>Token, app secret and keys in the secret manager; rotate quarterly; mask phone numbers in logs (<code>9198****3210</code>). Raw webhooks purged after 30 days; phone numbers and photos are personal data under the DPDP Act.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="rollout">
+  <div class="sec-head"><h2>Rollout</h2><p>Each phase ends at a checkable gate; 5–10 friendly merchants use it before everyone does.</p></div>
+  <div class="flow">
+    <div class="step"><b>1 · Foundation</b><span>Meta setup, ingress + signature, identity, outbound, menu. Gate: "hi" gets the menu; a webhook replayed 3× makes 1 event</span></div><span class="arr">→</span>
+    <div class="step"><b>2 · Add product</b><span>Add Flow via CI, media pipeline, card, Undo. Gate: submit → live in &lt;15 s p95; no duplicate from a duplicate <code>nfm_reply</code></span></div><span class="arr">→</span>
+    <div class="step"><b>3 · Update + quick</b><span>pickers, prefilled Flow, <code>#42</code> commands, photo+caption, custom slots. Gate: a concurrent dashboard edit conflicts, never overwrites</span></div><span class="arr">→</span>
+    <div class="step w"><b>4 · Phase 2</b><span>encrypted Flow data endpoint (in-Flow search, thumbnails, inline errors), bulk Excel import, low-stock templates</span></div>
+  </div>
+  <div class="callout warn" style="margin-top:14px"><b>Open questions</b>Are variants (size/weight) needed in v1? Does any store exceed 200 categories (the Dropdown limit — above it the phase-2 search screen becomes necessary)? Is a WhatsApp-update quota per plan wanted (Chai vs Chai + bun maska)?</div>
+  <nav class="pager" aria-label="Next and previous page"><a href="google-login.html">← Google login</a><a href="architecture.html">Architecture →</a></nav>
+  <footer class="foot">Planned, not built yet. Source of truth for building it: <i>StoreEase WhatsApp Catalogue — Build Plan</i> (28 Nov 2026), which carries the full Flow JSON, table schemas and test plan.</footer>
+</section>
+</main>
+</div>
+</body>
+</html>
