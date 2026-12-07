@@ -91,6 +91,8 @@
       <tr><td><b>6 to 8</b></td><td>Reminders, retries in the 7-day grace, and noticing a removed auto-pay.</td></tr>
       <tr><td><b>9 to 12</b></td><td>Testing, fees, going live and refunds by hand.</td></tr>
       <tr><td><b>13</b></td><td>The fallback, and a check on how one-time amounts work today.</td></tr>
+      <tr><td><b>14</b></td><td>In plain words: how Razorpay tells our server that an owner cancelled auto-pay or a payment failed. We use it to turn the owner's plan off after the 7 grace days, and to email them. Without the right events we would not know.</td></tr>
+      <tr><td><b>15</b></td><td>In plain words: services (store setup, custom design) are paid one time, not by auto-pay. We need to know they can be paid with an ordinary Razorpay payment, with no limit that stops a Rs 50,000 order, and that half of a payment can be given back if the work is cancelled.</td></tr>
     </tbody></table></div>
   <div class="row" style="margin-bottom:10px"><button type="button" class="btn go" id="mCopy">Copy email</button><span class="hint" id="mMsg" aria-live="polite"></span></div>
 <pre id="mail" style="white-space:pre-wrap;overflow-wrap:anywhere">Subject: Variable-amount recurring payments for our software subscription
@@ -114,6 +116,8 @@ We would like a customer to approve auto-pay once, with a maximum of Rs 15,000, 
 11. Which registration documents and bank account are needed to use this in live mode, for each type of business (individual, proprietorship, partnership, company)?
 12. Can we refund a mandate payment, fully or partly, from the Dashboard? How long does it take?
 13. If we use Subscriptions instead: can a UPI-authorised subscription be changed, and can one-time upfront amounts ("add-ons") be collected on it?
+14. When a customer cancels, pauses or fails to pay a mandate, which webhook events do we receive, and what does each one mean? Please list the event names we should handle.
+15. We also sell one-time services (a store setup, a custom design) from about Rs 1,000 up to Rs 50,000 or more, quoted per customer and sometimes paid in two halves. Can these be paid as ordinary one-time payments (Standard Checkout or a payment link) at the same time as the auto-pay, and are there any limits per payment? Can a customer pay a Rs 0 order, and can we refund half of a payment?
 
 Thank you. We are happy to join a call.
 
