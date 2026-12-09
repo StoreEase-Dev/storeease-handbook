@@ -310,7 +310,7 @@
     </ul></div>
     <div class="card"><h3>How its versions are kept</h3><ul>
       <li>The SDK has a version number, <b>major.minor.patch</b>. Adding something is a minor release, a fix is a patch, and only a major release may break a template.</li>
-      <li>Each template says which major it was built for. The shop page refuses a template built for another major, so a change to the SDK can never break a shop that is already live.</li>
+      <li>Each template says which major it was built for. The shop page refuses a template built for another major and shows the built-in template instead, so a mismatch never produces a broken page. Major releases are rare and planned.</li>
       <li>The SDK's code lives with the engine in the frontend repo. Each released version is stored as one file on the CDN next to the templates and never overwritten. The templates repo installs an exact version.</li>
     </ul></div>
   </div>
