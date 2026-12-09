@@ -91,7 +91,7 @@ npm ci</code></pre>
     <p>The code is React and TypeScript in <code>templates/bakery/src/</code>. <code>index.tsx</code> exports the template; <code>styles.css</code> is its one stylesheet. Read the starter first: it shows a header, home page, catalogue, product page and cart, and how each reads its settings.</p>
     <ul>
       <li><b>Pages you build:</b> the browsing pages (home, shop, product, cart view). <b>Pages you do not build:</b> login, checkout, account, orders, returns and the UPI pay panel belong to the shop engine and appear automatically.</li>
-      <li><b>Data comes from the SDK:</b> <code>useStore</code>, <code>useProducts</code>, <code>useProduct</code>, <code>useCategories</code>, <code>useCart</code>, <code>useCustomer</code>. Prices are whole paise; show them with <code>formatPaise</code>.</li>
+      <li><b>Data comes from the SDK:</b> <code>useStore</code>, <code>useProducts</code>, <code>useProduct</code>, <code>useCategories</code>, <code>useCart</code>, <code>useCustomer</code>. Prices are whole paise; show them with <code>formatPaise</code>. The SDK also gives <code>ProductRating</code>, <code>AfterSaleBadges</code>, <code>AfterSaleNote</code> and <code>isApiError</code> (to tell a missing product from another failure). Fonts: a template cannot bundle one; use the shop's font (<code>--sf-font</code>), or name <code>'Manrope Variable'</code> or <code>'Bricolage Grotesque'</code>, which the shop page loads for every template.</li>
       <li><b>Prefix every CSS class</b> (the starter uses <code>st-</code>) so two templates can never clash.</li>
       <li><b>Colours</b> come from the role variables <code>--se-bg</code>, <code>--se-text</code>, <code>--se-accent</code> and friends, never fixed colour codes. Use them and a shop's brand and a later brand-colour change just work.</li>
       <li><b>Design for 390 px (phone) and 1440 px (desktop).</b> Most shoppers are on phones.</li>
@@ -226,7 +226,7 @@ git push -u origin add-bakery-template</code></pre>
 <section id="later">
   <div class="sec-head"><h2>Good to know</h2></div>
   <div class="grid g3">
-    <div class="card"><h3>SDK versions</h3><p>The SDK is installed from a packaged file kept in the repo for now (the CDN address replaces it once the AWS setup exists). A template is built for one SDK <i>major</i>; a shop shows its template only if the shop page carries that major, otherwise it shows the built-in design. A new major is rare and planned: how it is rolled out has still to be designed, so ask before depending on one.</p></div>
+    <div class="card"><h3>SDK versions</h3><p>The SDK (now 1.1.0; a new minor version only adds things) is installed from a packaged file kept in the repo for now (the CDN address replaces it once the AWS setup exists). A template is built for one SDK <i>major</i>; a shop shows its template only if the shop page carries that major, otherwise it shows the built-in design. A new major is rare and planned: how it is rolled out has still to be designed, so ask before depending on one.</p></div>
     <div class="card"><h3>Changing a released template</h3><p>Branch, change, bump the version, check, pull request. Only the admin publishing the new version makes it visible, and only owners moving to it change their shop. You can never alter a live shop by merging.</p></div>
     <div class="card"><h3>Private templates</h3><p>A template made for one shop is built exactly like any other. The admin marks it Private and picks the shop; no other shop can see or load it. Nothing in the code differs.</p></div>
   </div>
