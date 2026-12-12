@@ -19,6 +19,7 @@ open `index.html` in a browser, no build step or server needed (fonts load from 
 | `tenancy.html` | How stores are kept apart (RLS), DB roles, logins, the login hand-over, staff roles |
 | `apps.html` | Frontend apps and packages, templates, brand and design rules |
 | `backend.html` | API areas, data groups, background loops, emails, conventions, speed, tests |
+| `setup.html` | Setting up StoreEase from scratch, e.g. in a new AWS account: every step in order, plus test data. **Any change that affects setup updates this page in the same change** |
 | `deploy.html` | The Deploy workflow, the server, everyday commands, costs, first-deploy lessons |
 | `local.html` | Running everything on a laptop, the dev gateway, test data, checks |
 | `decisions.html` | Key decisions with their ids, open items, deliberately deferred work |

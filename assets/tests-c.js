@@ -171,7 +171,7 @@ t('ADM-10', 'Coupons', C_ADMIN, 'A shop with no plan.', [
   'Try the same coupon on the shop’s second payment, then a wrong code, then after switching the coupon off.'
 ], [
   'The coupon reduces the first payment only.',
-  'Every refusal shows the same single message (“coupon not valid”) so nobody can guess which part was wrong.'
+  'Every refusal shows the same single message (“This coupon isn’t valid for this business, plan and period.”) so nobody can guess which part was wrong.'
 ]);
 
 t('ADM-11', 'Offers for a first Full Thali purchase', C_ADMIN, 'Logged in to the admin portal.', [

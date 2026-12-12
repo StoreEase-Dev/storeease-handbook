@@ -31,7 +31,7 @@ t('ACC-03', 'Verify your email with the code', A_OWNER, 'A shop from ACC-01 that
   'Press the resend button right away.',
   'Open your email, find the newest message with the 6-digit code and type it in.'
 ], [
-  'The wrong code shows a clear “wrong code” message and you can try again (only 5 tries).',
+  'The wrong code shows a clear message such as “That code isn’t right. Check the email and try again.” and you can try again (only 5 tries).',
   'The resend button is greyed out with a countdown of about 60 seconds and cannot be pressed twice quickly.',
   'The right code marks the email as verified. The locked checklist steps open up.'
 ]);
@@ -298,7 +298,7 @@ t('INV-05', 'Your own sales channels', A_OWNER, 'A top-plan shop.', [
   'The channel exists and can be chosen when recording a sale.'
 ]);
 
-t('INV-06', 'A staff member records a sale that needs approval', 'Shop owner and one staff member', 'A top-plan shop. A role whose “record sales” level is “with approval” and a staff member with it (see STF-01 and STF-02).', [
+t('INV-06', 'A staff member records a sale that needs approval', 'Shop owner and one staff member', 'A top-plan shop. A role whose “record sales” level is “Record sales (needs approval)” and a staff member with it (see STF-01 and STF-02).', [
   'Log in as the staff member and record a sale.',
   'Log in as the owner. Open the sales list and find it waiting for approval.',
   'Approve it. Then record another as the staff member and **reject** it.'
