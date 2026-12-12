@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tester guide · StoreEase Handbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+<link rel="stylesheet" href="assets/tester.css">
+</head>
+<body>
+<div class="frame">
+<aside class="side">
+<a class="brand" href="index.html"><b>St<i></i>reEase</b><span>Handbook</span></a>
+<nav class="nav" aria-label="Handbook pages">
+<div class="grp">Start</div>
+<a href="index.html">Start here</a>
+<div class="grp">The business</div>
+<a href="product.html">The product</a>
+<a href="pricing.html">Plans & billing</a>
+<a href="template-platform.html">Template platform</a>
+<a href="template-developer.html">Build &amp; release a template</a>
+<a href="brand-colours.html">Brand colours</a>
+<a href="google-login.html">Google login</a>
+<a href="whatsapp-catalogue.html">WhatsApp catalogue</a>
+<div class="grp">New billing (planned)</div>
+<a href="billing.html">Overview</a>
+<a href="billing-checkout.html">Plans &amp; checkout</a>
+<a href="billing-changes.html">Changing &amp; cancelling</a>
+<a href="billing-payments.html">Payments &amp; prices</a>
+<a href="billing-services.html">Services &amp; quotes</a>
+<a href="billing-credit.html">Coupons &amp; credit</a>
+<a href="billing-admin.html">Super admin</a>
+<a href="billing-next.html">Tax &amp; what's next</a>
+<div class="grp">How it is built</div>
+<a href="architecture.html">Architecture</a>
+<a href="tenancy.html">Keeping stores apart</a>
+<a href="apps.html">The apps</a>
+<a href="backend.html">API & data</a>
+<div class="grp">Running it</div>
+<a href="deploy.html">Deploy & operate</a>
+<a href="local.html">Run it locally</a>
+<div class="grp">Testing</div>
+<a href="testing-guide.html" aria-current="page">Tester guide</a>
+<a href="device-setup.html">Tester device setup</a>
+<div class="grp">Reference</div>
+<a href="decisions.html">Decisions & open items</a>
+<a href="glossary.html">Glossary</a>
+</nav>
+</aside>
+<main>
+<header class="top" id="top">
+  <span class="eyebrow">For testers · list version <span id="tg-version"></span></span>
+  <h1>The <span class="hl">tester guide</span>.</h1>
+  <p class="lead"><b id="tg-total"></b> tests that cover StoreEase from the shop owner, the shopper and the StoreEase team’s point of view. Each test has an <b>ID</b> (like <code>ORD-02</code>) that never changes, so you can note it down, and each says exactly what to click and what you should see. Hover over (or tap) a word with a dotted line to read what it means.</p>
+  <div class="callout ok" style="margin-top:16px"><b>First time here?</b><span>Do the <a href="device-setup.html">device setup</a> once (it takes about 20 minutes). Then come back and start with <code>ACC-01</code>.</span></div>
+</header>
+
+<section id="how">
+  <div class="sec-head"><h2>How this page works</h2></div>
+  <div class="grid g3">
+    <div class="card"><h3>1. Do a test</h3><ul><li>Open a test (press its title)</li><li>Follow the steps, one by one</li><li>Compare with “You should see”</li><li>Choose <b>Pass</b>, <b>Fail</b>, <b>Blocked</b> or <b>Skipped</b> and write a comment</li></ul></div>
+    <div class="card"><h3>2. Save your progress</h3><ul><li>This page has no server. It cannot save anything for you online.</li><li>Press <b>Save my progress</b>: a small file downloads to your device. <b>That file is your save.</b></li><li>Do it at the end of every session, and whenever you finish an important test</li></ul></div>
+    <div class="card"><h3>3. Continue next time</h3><ul><li>Open this page, press <b>Load my progress</b> and choose your latest file</li><li>Everything comes back: results, comments, your name</li><li>Tests added since your last save are marked <span class="tg-new">NEW</span></li></ul></div>
+  </div>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><h3>What the results mean</h3><ul><li><b>Pass:</b> everything matched “You should see”</li><li><b>Fail:</b> something was different. Write what you saw.</li><li><b>Blocked:</b> you could not do the test (something it needs is missing or broken)</li><li><b>Skipped:</b> you were told not to do it, or it does not apply</li></ul></div>
+    <div class="card"><h3>A good comment for a Fail</h3><ul><li>Which step number</li><li>What you expected</li><li>What happened instead (copy any red message word for word)</li><li>The time, the device and the name of your screenshot file</li></ul></div>
+    <div class="card"><h3>Safety rules</h3><ul><li>Only test on the test system (<code>storeease.in</code> dev) with test shops that you made.</li><li>Start every test business name with <b>TEST</b>.</li><li>Never use real customers’ details, real card numbers or your real bank details.</li><li>Never share the admin login in chat or notes.</li></ul></div>
+  </div>
+</section>
+
+<section id="tests">
+  <div class="sec-head"><h2>The tests</h2><p>You can do them in any order within an area, but follow the order of the areas for your first pass: later tests need shops, products and orders made by earlier ones.</p></div>
+  <div class="tg-bar" aria-label="Your progress">
+    <div class="tg-meter" id="tg-meter" role="img" aria-label="Progress"></div>
+    <div class="tg-counts" id="tg-counts"></div>
+    <div class="tg-actions"><button class="btn go sm" id="btn-save" type="button">Save my progress</button><span id="tg-save-state"></span></div>
+  </div>
+  <div class="tg-actions" style="margin-top:12px">
+    <button class="btn" id="btn-load" type="button">Load my progress</button>
+    <button class="btn quiet" id="btn-next" type="button">Take me to the next test</button>
+    <button class="btn quiet" id="btn-csv" type="button">Download a report (CSV)</button>
+    <button class="btn quiet" onclick="window.print()" type="button">Print</button>
+    <input type="file" id="file-load" accept=".json,application/json" hidden>
+  </div>
+  <div id="tg-msg" class="tg-msg callout ok" hidden></div>
+  <div class="tg-form" style="margin-top:14px">
+    <label>Your name<input id="in-tester" autocomplete="name" placeholder="For example Asha"></label>
+    <label>Your device<input id="in-device" placeholder="For example Windows laptop, Chrome"></label>
+    <label>Environment tested<input id="in-env" placeholder="For example dev, storeease.in"></label>
+  </div>
+  <div class="tg-form" style="margin-top:12px">
+    <label>Area<select id="f-area"></select></label>
+    <label>Show<select id="f-status"><option value="">All results</option><option value="todo">Not run yet</option><option value="fail">Failed</option><option value="blocked">Blocked</option><option value="pass">Passed</option><option value="skip">Skipped</option></select></label>
+    <label>Search by ID or word<input id="f-q" type="search" placeholder="ORD-02, refund, stock…"></label>
+    <label style="align-content:end"><span><input id="f-new" type="checkbox" style="width:auto"> Only tests marked NEW</span></label>
+  </div>
+  <div id="tg-list"></div>
+  <p style="margin-top:14px"><button class="btn quiet" id="btn-reset" type="button">Clear everything on this page</button> <span style="color:var(--muted);font-size:.9rem">Only after saving a file you want to keep.</span></p>
+</section>
+
+<section id="glossary">
+  <div class="sec-head"><h2>Words you will meet</h2><p>The same explanations pop up inside the tests. Search here when you want to look something up.</p></div>
+  <label style="display:grid;gap:3px;font-weight:700;font-size:.88rem;max-width:380px;margin-bottom:12px">Search<input id="gl-q" type="search" class="tg-gl-q" style="font:inherit;color:var(--fg);background:var(--paper);border:2px solid var(--line);border-radius:10px;padding:8px 10px" placeholder="refund, QR, draft…"></label>
+  <dl class="gl-list" id="gl-list"></dl>
+</section>
+
+<section id="keep">
+  <div class="sec-head"><h2>Keeping this page up to date</h2></div>
+  <div class="callout info"><b>For the people building StoreEase</b><span>Every new feature or changed behaviour adds its tests here, in the same change: add a row in <code>assets/tests-*.js</code> (the file header explains how), give it the next free ID in its area (never reuse or renumber an ID), raise <code>LIST_VERSION</code> to today’s date and add any new technical word to the glossary list in <code>assets/tests-core.js</code>. Testers then see the new tests marked NEW the next time they load their save file.</span></div>
+</section>
+</main>
+</div>
+<script src="assets/tests-core.js"></script>
+<script src="assets/tests-a.js"></script>
+<script src="assets/tests-b.js"></script>
+<script src="assets/tests-c.js"></script>
+<script src="assets/tester.js"></script>
+</body>
+</html>

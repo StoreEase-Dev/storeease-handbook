@@ -128,7 +128,6 @@
 <a href="pricing.html">Plans & billing</a>
 <a href="template-platform.html" aria-current="page">Template platform</a>
 <a href="template-developer.html">Build &amp; release a template</a>
-<a href="template-testing.html">Test the templates</a>
 <a href="brand-colours.html">Brand colours</a>
 <a href="google-login.html">Google login</a>
 <a href="whatsapp-catalogue.html">WhatsApp catalogue</a>
@@ -149,6 +148,9 @@
 <div class="grp">Running it</div>
 <a href="deploy.html">Deploy & operate</a>
 <a href="local.html">Run it locally</a>
+<div class="grp">Testing</div>
+<a href="testing-guide.html">Tester guide</a>
+<a href="device-setup.html">Tester device setup</a>
 <div class="grp">Reference</div>
 <a href="decisions.html">Decisions & open items</a>
 <a href="glossary.html">Glossary</a>
@@ -422,7 +424,7 @@ Wrote params.json, updated 6 files, report in SKILL-REPORT.md</div>
 </section>
 
 <section id="build">
-  <div class="sec-head"><h2>Build plan</h2><p>Built one small slice at a time, each reviewed on its own (the original plan was three waves of agents). Open a wave for what it delivers.</p><div class="callout info" style="margin-top:14px"><b>Where we are (10 Dec 2026)</b>Built and in review: the database and rules for templates, the admin and owner back end, the downgrade rule, the SDK, the shop-page loader with its fallback, the templates repo with its release pipeline, the CDN rules and upload roles (written, not applied yet), the admin Templates screens, and the owner's gallery and editor with live preview. The three templates we have today (Clean Store, Modern D2C, Dark Futuristic) are now also in the templates repo as version 1.0.0, with an admin action to move shops onto them and a before-and-after screenshot check on every live shop. The end-to-end test, the tester guide (<a href="template-testing.html">Test the templates</a>) and the flow diagrams below are written too. What remains is putting it on AWS and running the steps in the rollout runbook. The steps to merge and switch it all on are in the rollout runbook in the context repo.</div></div>
+  <div class="sec-head"><h2>Build plan</h2><p>Built one small slice at a time, each reviewed on its own (the original plan was three waves of agents). Open a wave for what it delivers.</p><div class="callout info" style="margin-top:14px"><b>Where we are (10 Dec 2026)</b>Built and in review: the database and rules for templates, the admin and owner back end, the downgrade rule, the SDK, the shop-page loader with its fallback, the templates repo with its release pipeline, the CDN rules and upload roles (written, not applied yet), the admin Templates screens, and the owner's gallery and editor with live preview. The three templates we have today (Clean Store, Modern D2C, Dark Futuristic) are now also in the templates repo as version 1.0.0, with an admin action to move shops onto them and a before-and-after screenshot check on every live shop. The end-to-end test, the tester guide (<a href="testing-guide.html#area-TPL">tester guide</a>) and the flow diagrams below are written too. What remains is putting it on AWS and running the steps in the rollout runbook. The steps to merge and switch it all on are in the rollout runbook in the context repo.</div></div>
   <div class="grid" style="gap:10px">
     <details class="wave" open><summary><span class="chip">Before</span> Prepare</summary><div class="in"><ul>
       <li>You create the empty private repo <code>storeease-templates</code>.</li>

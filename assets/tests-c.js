@@ -1,0 +1,429 @@
+/* Tests: analytics, billing, admin, domain, templates, emails, safety, phone. See tests-core.js for how to add one. */
+var C_ADMIN = 'Platform admin (you need the admin login from the StoreEase owner: it is never written in this guide)';
+
+t('ANA-01', 'Sales numbers match the orders', 'Shop owner', 'A shop with some delivered, some cancelled orders.', [
+  'Open **Analytics** and choose a date range that contains your orders.',
+  'Add up the delivered orders yourself from the Orders page.',
+  'Compare with the revenue figure.'
+], [
+  'Revenue counts delivered orders only; cancelled orders are not counted.',
+  'Changing the date range changes the numbers. Dates follow Indian time.'
+]);
+
+t('ANA-02', 'Top products and customers', 'Shop owner', 'Orders of at least three products from two shoppers.', [
+  'Look at the top-products list and the customers figures (new and returning).',
+  'Use the **View as table** option under a chart.'
+], [
+  'The most ordered product is first. A shopper who ordered twice counts as returning.',
+  'Each chart can be read as a table, and a chart with fewer than two points shows a number instead.'
+]);
+
+t('ANA-03', 'What needs your attention', 'Shop owner', 'A pending order.', [
+  'Open the dashboard Home.'
+], [
+  'Pending orders, payments to confirm and other waiting items are listed with a way to open each.'
+]);
+
+t('BIL-01', 'A new shop has no plan', 'Shop owner', 'A brand-new verified shop, nobody has recorded a payment.', [
+  'Open **Billing**.'
+], [
+  'There is a clear banner that no plan is active, the lowest plan’s limits apply, and the shop cannot be published until a plan is paid.'
+]);
+
+t('BIL-02', 'After a payment is recorded', 'Shop owner and admin', 'The admin records a payment for your shop (ADM-04).', [
+  'Refresh **Billing**.',
+  'Look at the plan card, the invoice list and your email.'
+], [
+  'The plan card shows the plan, the period, the date paid until, Welcome Days and your usage against the limits.',
+  'An invoice is listed and a receipt email arrives.'
+]);
+
+t('BIL-03', 'Download an invoice', 'Shop owner', 'At least one invoice.', [
+  'In **Billing** press the download for an invoice. Open the PDF.'
+], [
+  'A PDF opens with the business name, invoice number, plan, period and amount. If GST is on (ADM-14) it shows the tax.'
+]);
+
+t('BIL-04', 'Ask for a cheaper plan or to stop renewing', 'Shop owner', 'A shop on a paid plan.', [
+  'In **Billing** choose a cheaper plan (or a shorter period) for when the paid time ends.',
+  'Look at what the page says. Then undo your request.'
+], [
+  'Nothing is paid or refunded by asking. The page says what will change and when.',
+  'Undoing removes the request. Renewing the old plan while a request stands is refused until you undo it.'
+]);
+
+t('BIL-05', 'Cancel with a refund', 'Shop owner and admin', 'A shop that paid for more than 29 days still unused (a 6- or 12-month plan).', [
+  'In **Billing** choose to cancel and read what the page offers.',
+  'Confirm. Look at the new state.',
+  'As the admin open **Refunds** and find the refund due (ADM-13).'
+], [
+  'The owner is told a refund is due and a 7-day grace period starts; the shop keeps working during it.',
+  'The admin sees a refund due for the unused money; StoreEase does not move the money itself.'
+]);
+
+t('BIL-06', 'Cancel with little time left', 'Shop owner', 'A shop whose paid period has 29 days or fewer left.', [
+  'Choose to cancel.'
+], [
+  'It turns into “stop renewing”: no refund, the shop runs until the paid date.'
+]);
+
+t('BIL-07', 'Move to a smaller plan: choose what stays', 'Shop owner and admin', 'A shop with more products than the smaller plan allows (a 50-product limit is typical). The admin moves the shop to the smaller plan (ADM-05 or ADM-04).', [
+  'Open the dashboard. Look for the **choose what stays** screen.',
+  'Pick the products and staff that stay, then confirm.',
+  'Or do nothing for 7 days (an admin can tell you when the automatic choice runs).'
+], [
+  'You are asked to pick within 7 days. Products you do not pick are hidden (never deleted); staff you do not pick are deactivated.',
+  'If you do nothing, the system keeps the best-selling products and longest-serving staff.'
+]);
+
+t('BIL-08', 'Buy a service', 'Shop owner and admin', 'A shop and the admin’s service catalogue (ADM-12).', [
+  'In **Billing** or the services area open the list of services.',
+  'Buy a fixed-price service. Then ask for a quote for a custom service.',
+  'The admin sends a quote (ADM-12). Accept it as the owner.'
+], [
+  'A fixed service makes an order at today’s price, to be paid by recording a payment on it.',
+  'A quote must be accepted by the owner before it can be paid.'
+]);
+
+t('ADM-01', 'Admin login', C_ADMIN, 'The admin address `https://admin.storeease.in` and your login.', [
+  'Open `https://admin.storeease.in`. Try a wrong password.',
+  'Log in correctly.',
+  'Open the admin address with a shop owner’s login in another window.'
+], [
+  'A wrong password is refused with one clear message.',
+  'The admin menu appears after login. A shop owner’s login never works on the admin portal.'
+]);
+
+t('ADM-02', 'Find a business', C_ADMIN, 'Logged in to the admin portal.', [
+  'Open **Businesses**. Search by business name, then by the shop link, then by the owner’s email.',
+  'Use the status filter and sort by newest, name, and 30-day orders.'
+], [
+  'Every search finds the right business; the numbers (plan, products, 30-day orders) are shown. Paging works.'
+]);
+
+t('ADM-03', 'A business’s page', C_ADMIN, 'A business that has orders and a plan.', [
+  'Open a business from the list.',
+  'Look at the overview, plan and payments and the billing log.'
+], [
+  'You see the owner, plan and subscription dates, the payments and a log of what admins did to its billing.'
+]);
+
+t('ADM-04', 'Record a payment (new subscription)', C_ADMIN, 'A shop with no plan (BIL-01). The owner says they paid (by UPI, bank transfer or cash).', [
+  'Open the business and choose to record a payment.',
+  'Pick a plan, a period of 1, 6 or 12 months and how it was paid. Read the preview.',
+  'Record it.',
+  'Check the owner’s email and Billing page.'
+], [
+  'The preview shows the price, any Welcome Days and the date it will be paid until.',
+  'After recording: an invoice and a receipt email exist, the business is on the plan, and the owner can publish (SET-06). Welcome Days appear on a first purchase only.',
+  'Recording a first purchase for the same owner and phone on another shop gives no second Welcome Days.'
+]);
+
+t('ADM-05', 'Upgrade in the middle of a plan (credit)', C_ADMIN, 'A shop with an active paid plan.', [
+  'Record a payment for a different plan or period.',
+  'Read the preview: it shows the unused value turning into credit.',
+  'Record it, once spending some credit and once without.',
+  'Look at the credit balance on the business.'
+], [
+  'The old subscription ends, its unused paid value becomes credit, unused Welcome Days move to the new plan.',
+  'The invoice shows the full price, the payment shows the cash actually paid.',
+  'You can add or remove credit by hand with a reason; the balance never goes below zero.'
+]);
+
+t('ADM-06', 'Extend days', C_ADMIN, 'A shop with an active plan.', [
+  'On the business page choose **Extend days**. Type a number of days and a reason. Save.',
+  'Look at the billing log.'
+], [
+  'The paid-until date moves later by those days. The action and your reason are in the billing log.'
+]);
+
+t('ADM-07', 'Suspend and reactivate a business', C_ADMIN, 'A test business with an owner, a staff member and a published shop.', [
+  'Suspend it. A reason is required: try without one first.',
+  'Open the shop address; log in as the owner; as the staff member.',
+  'Reactivate it with a note.'
+], [
+  'Without a reason it is refused. The owner is emailed the reason.',
+  'The public shop shows a “closed” page. Staff are signed out; the owner can still log in and sees why.',
+  'After reactivating, everything works again.'
+]);
+
+t('ADM-08', 'Delete and restore a business', C_ADMIN, 'A TEST business you do not need.', [
+  'Delete it: type a reason and type the shop link to confirm.',
+  'Open its shop address and try to sign up with the same shop link.',
+  'Restore it.'
+], [
+  'After deleting, the shop address says it is not a shop and the link cannot be reused.',
+  'Restoring brings the business back with its data.'
+]);
+
+t('ADM-09', 'Plans and prices', C_ADMIN, 'Logged in to the admin portal. Change nothing on a plan real customers use; edit only a test plan, or put values back after the test.', [
+  'Open **Plans**. Open a plan to edit: change the description and a limit.',
+  'Switch the “premium templates” option on or off.',
+  'Add a new price that starts on a future date.'
+], [
+  'The changes show on the owners’ Billing page.',
+  'A scheduled price leaves current subscribers on the price they bought at.'
+]);
+
+t('ADM-10', 'Coupons', C_ADMIN, 'A shop with no plan.', [
+  'Open **Coupons** and make a coupon: a code, a percentage with a cap, a number of uses.',
+  'Record a first payment using the coupon (ADM-04).',
+  'Try the same coupon on the shop’s second payment, then a wrong code, then after switching the coupon off.'
+], [
+  'The coupon reduces the first payment only.',
+  'Every refusal shows the same single message (“coupon not valid”) so nobody can guess which part was wrong.'
+]);
+
+t('ADM-11', 'Offers for a first Full Thali purchase', C_ADMIN, 'Logged in to the admin portal.', [
+  'Open **Offers**. Edit the wording or amount of the offer for 6 months.',
+  'Switch one off and back on.'
+], [
+  'Changes affect later purchases only. A switched-off offer is not given.'
+]);
+
+t('ADM-12', 'Services and quotes', C_ADMIN, 'Logged in. A business that asked for a quote (BIL-08).', [
+  'Open **Services**. Edit a fixed service’s price and switch one off and on.',
+  'Open the order and send a quote with lines, a delivery date and days valid.',
+  'Edit the quote before it is paid.',
+  'Make a quote of ₹10,000 or more and record the payments.'
+], [
+  'A quote you edit has to be accepted again by the owner.',
+  'A quote of ₹10,000 or more is paid in two halves.',
+  'A service payment makes a service invoice and never a plan payment.'
+]);
+
+t('ADM-13', 'Refunds owed', C_ADMIN, 'A refund due from a cancel (BIL-05).', [
+  'Open **Refunds**.',
+  'Press **Mark paid** and type the bank or Razorpay reference.'
+], [
+  'The refund moves from Due to Paid. A reference is required.'
+]);
+
+t('ADM-14', 'GST on invoices', C_ADMIN, 'Logged in.', [
+  'Open **Tax settings**. Switch GST on without filling the seller details.',
+  'Fill the seller name, address, state, GSTIN and rate, save, then record a payment.',
+  'Switch GST off and record another.'
+], [
+  'Switching on with missing details is refused with the server’s message.',
+  'With GST on the invoice shows the tax (prices include it). With GST off there is no tax line.'
+]);
+
+t('ADM-15', 'Grace days', C_ADMIN, 'Logged in.', [
+  'Open **Billing settings** and set the grace days to 5, then try 40.'
+], [
+  '5 is saved. A number above 30 is refused.'
+]);
+
+t('ADM-16', 'Platform analytics', C_ADMIN, 'Logged in.', [
+  'Open **Analytics**. Change the date range.',
+  'Look at the tiles (income per month, paying and suspended businesses, signups, orders).'
+], [
+  'Figures change with the range and compare to the previous period. Months before the first record say there is no data rather than showing zero.'
+]);
+
+t('DOM-01', 'Add a custom domain (first half only)', 'Shop owner', 'Only if the owner gives you a domain to use. Otherwise mark **Skipped**.', [
+  'Open **Domain**. Add a subdomain you own, such as `shop.yourdomain.com`.',
+  'Copy the two records shown (a TXT and a CNAME) and give them to whoever manages the domain.',
+  'Press **Check now** before the records exist, then again after.',
+  'Remove the domain.'
+], [
+  'Before the records exist the check says not yet; nothing breaks.',
+  'After they exist it becomes verified.',
+  'Note: full HTTPS for a custom domain is not finished yet, so do not expect the shop to open on it.'
+]);
+
+t('TPL-01', 'A new template reaches the admin (developer side)', 'Developer or the person who merges templates', 'The release set-up is done (see the rollout runbook).', [
+  'Merge a template change whose `version` is new and watch the **Release** workflow on GitHub.',
+  'Run the Release workflow again with no changes.',
+  'Change a file but keep the same version and merge.'
+], [
+  'The first run ends green and the admin **Templates** page lists it under **Waiting to be set up**.',
+  'The second run succeeds and does nothing new.',
+  'The third fails and says to raise the version number.'
+]);
+
+t('TPL-02', 'Screenshots are required before a template goes on sale', C_ADMIN, 'A template waiting to be set up (TPL-01) and four picture files (PNG, JPG or WebP, each under 5 MB): a desktop and a phone view of the home page, a product page and the cart.', [
+  'In **Templates** press **Set up as a new template** (Regular, Public) and create it.',
+  'Open it. Without adding screenshots press **Publish** on its version and write release notes.',
+  'Under **Screenshots** read the line that says how many are needed. Add three pictures.',
+  'Try to publish again.',
+  'Add a fourth. Then try a PDF file instead of a picture.',
+  'Move one picture earlier, remove one, and add it back.'
+], [
+  'The page says “0 of 4 needed” and publishing is refused with a message about screenshots.',
+  'With three it is still refused; with four the line says enough and publishing works.',
+  'A PDF is refused before it is sent. Order changes and removals show at once. The first picture is the one on the gallery card.'
+]);
+
+t('TPL-03', 'Publish a version and put the template on sale', C_ADMIN, 'A template with four screenshots (TPL-02).', [
+  'Check the owner’s Templates gallery first: the template should not be there yet.',
+  'Publish the version with release notes (try with the notes empty first).',
+  'Press **Put on sale** if it is not on sale already.',
+  'Open the owner’s gallery again.'
+], [
+  'Empty notes are refused. After publishing, the status is **On sale**.',
+  'The template now shows in the owner’s gallery with its first screenshot.'
+]);
+
+t('TPL-04', 'The owner’s gallery', 'Shop owner', 'A shop on the lowest plan and a template on sale.', [
+  'Open **Templates** in the dashboard.',
+  'Use the tag filter.',
+  'Open a regular template and press **Start designing**.'
+], [
+  'Cards show a screenshot, a plan badge and tags. A Premium card says it is part of a higher plan with a button to see plans, and no way in.',
+  'The owner’s live shop does not change by opening a template.'
+]);
+
+t('TPL-05', 'Edit with live preview and autosave', 'Shop owner', 'A template started (TPL-04).', [
+  'Change the headline text. Watch the preview.',
+  'Wait for “Saved”, then refresh the page.',
+  'Type more than the limit, then type a bad link such as `not a link`.',
+  'Switch the preview between Desktop and Mobile.'
+], [
+  'The preview updates as you type; the page shows saving then saved; your text is still there after a refresh.',
+  'Each problem shows a message beside the setting and the review button stays blocked until it is fixed.',
+  'The preview narrows to a phone width on Mobile.'
+]);
+
+t('TPL-06', 'Photos and galleries in the editor', 'Shop owner', 'A template that has a photo setting and a photo gallery setting.', [
+  'Upload a photo to a photo setting, then two photos to a gallery.',
+  'Reorder and remove gallery photos.',
+  'Try a file that is not a picture.'
+], [
+  'Photos upload and appear in the preview; the gallery order changes; a non-picture is refused.'
+]);
+
+t('TPL-07', 'Review, publish, discard, go back', 'Shop owner', 'A design with unpublished changes.', [
+  'Press **Review and publish** and read the list of changes.',
+  'Publish. Open the shop address in a Private window.',
+  'Make more changes, do not publish: look at the shop again.',
+  'Throw the changes away (confirm). Then publish twice with different text and press **Go back to the earlier design**.'
+], [
+  'The review lists exactly what changes. Publish makes it live; unpublished edits never show to shoppers.',
+  'Throwing away returns the editor to what is published. Going back asks first and restores the earlier published design.'
+]);
+
+t('TPL-08', 'Only one design is live at a time', 'Shop owner', 'Two templates available.', [
+  'Choose and publish a second template.',
+  'Look at the shop and the first template’s page.'
+], [
+  'The shop shows the second design. The first is no longer live (its settings are kept).'
+]);
+
+t('TPL-09', 'A new version arrives', 'Admin and shop owner', 'A live shop on version 1.0.0 and a version 1.1.0 released by the pipeline (TPL-01).', [
+  'As the admin add the new build as a version of the template and publish it with release notes.',
+  'Look at the live shop.',
+  'As the owner open the template: you should be told a newer version is ready. Open it as a draft, read the review, publish.'
+], [
+  'The live shop does NOT change when the version is published.',
+  'The owner sees “A newer version is ready”, the release notes, and what was added or dropped (settings that still exist are kept).',
+  'Only after the owner publishes does the shop move to 1.1.0.'
+]);
+
+t('TPL-10', 'Retire a version', C_ADMIN, 'A published version some shop uses and a newer one.', [
+  'Retire the older version.',
+  'As an owner on the retired version try **Go back** to it from a newer one.'
+], [
+  'Shops already on it keep working. The retired version cannot be newly chosen and going back to it is refused with a clear message.'
+]);
+
+t('TPL-11', 'Plans: premium templates are locked', 'Shop owner and admin', 'A template set to Premium and two shops: one on a plan with premium templates, one without.', [
+  'As the lower shop try to open the Premium template.',
+  'As the other shop open it.'
+], [
+  'The lower shop sees it locked with a link to see plans; trying to choose it is refused by the server too.',
+  'The other shop can use it.'
+]);
+
+t('TPL-12', 'A Private template', 'Admin and two shop owners', 'A Private template made for shop A only, A on a premium plan.', [
+  'As shop A open the gallery. As shop B open the gallery.',
+  'As shop A start designing it.'
+], [
+  'Only shop A sees it, marked “Made for you”. Shop B never sees that it exists.',
+  'Shop A can use it (and sees it locked with an upgrade offer if not on a premium plan).'
+]);
+
+t('TPL-13', 'Dropping to a lower plan', 'Shop owner and admin', 'A shop using a Premium template on a premium plan.', [
+  'The admin moves the shop to a plan without premium templates.',
+  'Open the owner’s Templates page and the shop.',
+  'Wait 7 days (or ask a developer to run the plan sweep) and look again.'
+], [
+  'The design stays, read-only, with the date the grace period ends. Shoppers see no change for 7 days.',
+  'After the grace the shop shows the default design and the owner’s settings are kept. Upgrading lets the owner publish the kept design again.'
+]);
+
+t('TPL-14', 'Move the built-in designs onto templates', C_ADMIN, 'The three built-in templates released and on sale (runbook steps 4 and 5). A test shop on a built-in design.', [
+  'Open **Templates**, then **Move shops off the built-in designs**, then **Check what would move**.',
+  'Type one test shop’s number and move only that shop.',
+  'Open the shop as the owner and as a shopper. Compare it with before.',
+  'Move again.'
+], [
+  'The first check changes nothing and reports counts per design (and says if a template is not on sale yet).',
+  'The moved shop now has a live design on the matching template and looks the same; the owner can edit it.',
+  'A second run moves nobody who was already moved.'
+]);
+
+t('EML-01', 'Order emails', 'Shopper and shop owner', 'An order flow (SHP-05, ORD-02, ORD-03).', [
+  'Tick off the emails as you go: shopper confirmation, confirmed, shipped, cancelled by the shop, and the owner’s new-order email.',
+  'In **Settings** switch off order emails to customers and place another order.'
+], [
+  'Each email arrives once, from a StoreEase address, with the shop’s name and the right order details; replying goes to the shop.',
+  'With the setting off the shopper gets none of the order emails.',
+  'Delivered orders do not email the shopper.'
+]);
+
+t('EML-02', 'Account emails', 'Shop owner', 'The flows ACC-01, ACC-03, ACC-06, ACC-08, STF-02.', [
+  'For each flow confirm an email arrives: verification code, password reset, email change, staff invitation.'
+], [
+  'Each email arrives within a couple of minutes, explains what to do and its link or code works once.',
+  'If an email never arrives check the spam folder, then write down the time and mark the test Blocked.'
+]);
+
+t('SEC-01', 'You cannot read another shop’s data', 'Shop owner of shop A, with shop B available', 'Two shops with orders. Open an order of B in shop B’s dashboard and note its address.', [
+  'Log in to shop A’s dashboard.',
+  'Change the order number or id in the address bar to one of shop B’s.',
+  'Do the same with a product and a customer.'
+], [
+  'You are shown “not found”, never the other shop’s data.'
+]);
+
+t('SEC-02', 'Pages need a login', 'Anyone', 'A Private window with nobody logged in.', [
+  'Open `https://<your shop>.storeease.in/dashboard/orders`.',
+  'Open `https://admin.storeease.in/businesses`.',
+  'Open a shopper page such as `.../account/orders` on a shop website.'
+], [
+  'Each takes you to a login page. No data is shown.'
+]);
+
+t('SEC-03', 'A shopper cannot use the dashboard', 'Shopper', 'A shopper who has ordered.', [
+  'Try to log in to `https://dashboard.storeease.in` with the shopper’s email.'
+], [
+  'It does not work: shoppers have no dashboard account.'
+]);
+
+t('SEC-04', 'A shopper sees only their own orders', 'Two shoppers', 'Two shoppers each with an order in the same shop.', [
+  'As shopper 1 open an order and copy its web address.',
+  'Log in as shopper 2 and open that address.'
+], [
+  'Shopper 2 sees “not found”, not shopper 1’s order.'
+]);
+
+t('MOB-01', 'The shop on a phone', 'Shopper', 'A phone (or the browser narrowed to phone width).', [
+  'Walk through SHP-01 to SHP-05 on the phone.'
+], [
+  'Nothing is cut off or overlapping, buttons are large enough to press, you never need to scroll sideways.'
+]);
+
+t('MOB-02', 'The dashboard on a phone', 'Shop owner', 'A phone.', [
+  'Log in. Open Orders, Products, Settings and Billing.',
+  'Open the menu.'
+], [
+  'Every page is usable on a small screen and the menu opens and closes.'
+]);
+
+t('MOB-03', 'Keyboard only', 'Anyone', 'A computer with a keyboard. Do not touch the mouse.', [
+  'On the login page press the Tab key repeatedly, then Enter on the log in button.',
+  'Repeat on the shop’s checkout.'
+], [
+  'You can always see which item is selected, reach every control in a sensible order and press it with Enter or Space.'
+]);

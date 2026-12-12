@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tester device setup · StoreEase Handbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+<link rel="stylesheet" href="assets/tester.css">
+<style>.steps{counter-reset:s;display:grid;gap:14px;margin:0;padding:0;list-style:none}.steps>li{counter-increment:s;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:16px 18px 16px 62px;position:relative;display:grid;gap:8px}.steps>li::before{content:counter(s);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--green);color:var(--ink);font-weight:800;display:grid;place-items:center}.steps h3{font-size:1.1rem}.steps p,.steps li li{color:var(--muted);font-size:.95rem}.steps ul{margin:0;padding-left:20px;display:grid;gap:4px}.chk{list-style:none;padding:0;margin:0;display:grid;gap:6px}.chk label{display:flex;gap:10px;align-items:flex-start;font-weight:650}.chk input{margin-top:5px}</style>
+</head>
+<body>
+<div class="frame">
+<aside class="side">
+<a class="brand" href="index.html"><b>St<i></i>reEase</b><span>Handbook</span></a>
+<nav class="nav" aria-label="Handbook pages">
+<div class="grp">Start</div>
+<a href="index.html">Start here</a>
+<div class="grp">The business</div>
+<a href="product.html">The product</a>
+<a href="pricing.html">Plans & billing</a>
+<a href="template-platform.html">Template platform</a>
+<a href="template-developer.html">Build &amp; release a template</a>
+<a href="brand-colours.html">Brand colours</a>
+<a href="google-login.html">Google login</a>
+<a href="whatsapp-catalogue.html">WhatsApp catalogue</a>
+<div class="grp">New billing (planned)</div>
+<a href="billing.html">Overview</a>
+<a href="billing-checkout.html">Plans &amp; checkout</a>
+<a href="billing-changes.html">Changing &amp; cancelling</a>
+<a href="billing-payments.html">Payments &amp; prices</a>
+<a href="billing-services.html">Services &amp; quotes</a>
+<a href="billing-credit.html">Coupons &amp; credit</a>
+<a href="billing-admin.html">Super admin</a>
+<a href="billing-next.html">Tax &amp; what's next</a>
+<div class="grp">How it is built</div>
+<a href="architecture.html">Architecture</a>
+<a href="tenancy.html">Keeping stores apart</a>
+<a href="apps.html">The apps</a>
+<a href="backend.html">API & data</a>
+<div class="grp">Running it</div>
+<a href="deploy.html">Deploy & operate</a>
+<a href="local.html">Run it locally</a>
+<div class="grp">Testing</div>
+<a href="testing-guide.html">Tester guide</a>
+<a href="device-setup.html" aria-current="page">Tester device setup</a>
+<div class="grp">Reference</div>
+<a href="decisions.html">Decisions & open items</a>
+<a href="glossary.html">Glossary</a>
+</nav>
+</aside>
+<main>
+<header class="top" id="top">
+  <span class="eyebrow">For testers · about 20 minutes, once</span>
+  <h1>Set up your <span class="hl">testing device</span>.</h1>
+  <p class="lead">Everything you need on your computer and phone before you start the <a href="testing-guide.html">tester guide</a>: a browser, email addresses, folders, the six web addresses and how to take screenshots. No technical knowledge is needed. Follow the steps in order and tick the check list at the end.</p>
+  <div class="callout warn" style="margin-top:16px"><b>You are testing on a practice copy</b><span>Everything you do happens on the test copy of StoreEase. Use made-up shops and made-up customers. Never type real card numbers, real bank details or real customers’ details.</span></div>
+</header>
+
+<section id="need">
+  <div class="sec-head"><h2>What you need</h2></div>
+  <div class="grid g3">
+    <div class="card"><h3>Devices</h3><ul><li>A computer (Windows 10 or 11, or a Mac) with a keyboard and a mouse</li><li>A smartphone (Android or iPhone) for the phone tests</li><li>Internet, a normal home connection is fine</li></ul></div>
+    <div class="card"><h3>Accounts</h3><ul><li>One Gmail address of your own (or another mailbox you can open)</li><li>A spreadsheet program: Excel, or Google Sheets (free)</li><li>The <b>admin login</b>, only if you will do the <code>ADM</code> tests: the StoreEase owner gives it to you privately</li></ul></div>
+    <div class="card"><h3>Time</h3><ul><li>Setup: about 20 minutes, once</li><li>One test: about 3 to 10 minutes</li><li>Whole list: several days of work. Do a little at a time and save often.</li></ul></div>
+  </div>
+</section>
+
+<section id="steps">
+  <div class="sec-head"><h2>The steps</h2></div>
+  <ol class="steps">
+    <li><h3>Use Google Chrome, up to date</h3>
+      <p>The tests are written for Chrome. Other browsers mostly work, but when something fails, the first question will be “did it fail in Chrome?”.</p>
+      <ul><li>Install Chrome from <code>google.com/chrome</code> if you do not have it.</li><li>To check it is up to date: open Chrome, type <code>chrome://settings/help</code> in the address bar and press Enter. It updates itself and asks you to press <b>Relaunch</b>.</li></ul></li>
+    <li><h3>Make a folder for your testing files</h3>
+      <p>Create a folder called <code>StoreEase testing</code> in Documents, with two folders inside: <code>Save files</code> and <code>Screenshots</code>. When the guide downloads your save file, move it into <code>Save files</code>. Keep every save file: each one is a complete copy of your progress at that time, so an old one is a backup.</p></li>
+    <li><h3>Get enough email addresses from one inbox</h3>
+      <p>Tests need several different people: shop owners, shoppers, staff. One Gmail inbox can act as many people with a trick called a <b>plus address</b>: put <code>+something</code> before the @. If your Gmail is <code>asha@gmail.com</code>, all of these arrive in your one inbox but count as different people:</p>
+      <div class="tbl"><table><tr><th>Use it for</th><th>Type this address</th></tr>
+        <tr><td>Shop owner 1</td><td><code>asha+owner1@gmail.com</code></td></tr>
+        <tr><td>Shop owner 2 (a second shop)</td><td><code>asha+owner2@gmail.com</code></td></tr>
+        <tr><td>Shopper 1 and shopper 2</td><td><code>asha+shopper1@gmail.com</code>, <code>asha+shopper2@gmail.com</code></td></tr>
+        <tr><td>Staff member</td><td><code>asha+staff1@gmail.com</code></td></tr>
+        <tr><td>New address for the email-change test</td><td><code>asha+owner1new@gmail.com</code></td></tr></table></div>
+      <p>Replace <code>asha</code> with your own Gmail name. Mail from StoreEase can land in <b>Spam</b>: look there too, and press “Not spam” the first time.</p>
+      <div class="callout warn"><b>Ask whether email is open yet</b><span>Until StoreEase has full email-sending permission, emails may reach only addresses the owner has approved first. Send the owner your list of addresses before you start (each plus address counts separately). If the first email never arrives, this is the first thing to ask.</span></div></li>
+    <li><h3>Know the five web addresses</h3>
+      <div class="tbl"><table><tr><th>What</th><th>Address</th></tr>
+        <tr><td>Create an account, log in, choose a shop</td><td><code>https://dashboard.storeease.in</code></td></tr>
+        <tr><td>One shop’s dashboard (after logging in)</td><td><code>https://&lt;shop link&gt;.storeease.in/dashboard</code></td></tr>
+        <tr><td>That shop’s public website</td><td><code>https://&lt;shop link&gt;.storeease.in</code></td></tr>
+        <tr><td>The StoreEase team’s admin portal</td><td><code>https://admin.storeease.in</code></td></tr>
+        <tr><td>This tester guide</td><td><code>https://storeease-dev.github.io/storeease-handbook/testing-guide.html</code></td></tr></table></div>
+      <p>The “shop link” is the word you chose when you created the shop, for example <code>testbakery1</code>. Bookmark these in Chrome: press the star at the right end of the address bar.</p></li>
+    <li><h3>Learn the Private window</h3>
+      <p>The system remembers who is logged in. To act as two different people at once, use a separate <b>Private window</b> (called Incognito in Chrome) for each: open the Chrome menu (three dots, top right) and choose <b>New Incognito window</b>, or press <b>Ctrl+Shift+N</b> (Mac: Command+Shift+N).</p>
+      <ul><li>One Private window per person (owner, shopper, staff, admin).</li><li>Closing a Private window logs that person out and forgets everything.</li><li>Put a sticky note or a window title on which window is which person.</li></ul></li>
+    <li><h3>Set up your phone</h3>
+      <p>Put Chrome (Android) or Safari or Chrome (iPhone) on the phone, and bookmark the shop address once you have created your first shop. Phone tests are in the <code>MOB</code> area and parts of the shopper tests.</p></li>
+    <li><h3>Learn to take a screenshot</h3>
+      <p>A screenshot is the best proof of a problem. Take one whenever a test fails.</p>
+      <ul><li><b>Windows:</b> press <b>Windows key + Shift + S</b>, drag over the area, then open Paint or Word and paste (Ctrl+V), or find it in the Screenshots folder.</li><li><b>Mac:</b> press <b>Shift + Command + 4</b>, drag over the area; the file lands on the Desktop.</li><li><b>Android and iPhone:</b> press the power button and the volume-down button together (iPhone: side button and volume-up).</li></ul>
+      <p>Name each one after the test: <code>ORD-02-fail-step4.png</code>, and keep them in your <code>Screenshots</code> folder. Write the file name in the test’s comment.</p></li>
+    <li><h3>Collect the practice material</h3>
+      <ul><li><b>Pictures:</b> four small pictures (JPG or PNG, each under 5 MB) to use as logos, product photos and screenshots; one very large picture (over 5 MB) and one PDF file, for the “this should be refused” steps.</li><li><b>Made-up details:</b> a phone number such as <code>9876543210</code> (Indian numbers have 10 digits), an address such as “12 Test Street, Pune 411001”, a UPI ID such as <code>testshop@upi</code>.</li><li><b>Names:</b> start every business name with <b>TEST</b> (for example “TEST Bakery 1”) so nobody mistakes it for a real one.</li></ul></li>
+    <li><h3>Practise saving and loading</h3>
+      <p>This is the most important habit. Do it now, once:</p>
+      <ul><li>Open the <a href="testing-guide.html">tester guide</a>. Type your name and your device at the top.</li><li>Press the title of the first test, choose <b>Skipped</b>, type “practice” as the comment.</li><li>Press <b>Save my progress</b>. A file whose name starts with <code>storeease-test-progress</code> downloads. Move it into your <code>Save files</code> folder.</li><li>Press <b>Clear everything on this page</b> and confirm. The result is gone.</li><li>Press <b>Load my progress</b>, choose the file. The result and comment return.</li><li>Now change the first test back to <b>Not run</b>.</li></ul>
+      <p>From now on: <b>Save my progress at the end of every session.</b> The page also keeps a spare copy in this browser, but clearing the browser’s history or using another computer loses it. The file is the real save.</p></li>
+    <li><h3>Tick the check list</h3>
+      <ul class="chk">
+        <li><label><input type="checkbox"> Chrome is open and up to date on my computer</label></li>
+        <li><label><input type="checkbox"> I have the <code>StoreEase testing</code> folder with <code>Save files</code> and <code>Screenshots</code></label></li>
+        <li><label><input type="checkbox"> I can receive email at four different plus addresses, and I know where Spam is</label></li>
+        <li><label><input type="checkbox"> I told the owner which addresses I will use and he/she confirmed email will arrive</label></li>
+        <li><label><input type="checkbox"> I can open a Private window and tell which person it is</label></li>
+        <li><label><input type="checkbox"> I can reach the five addresses above (the admin one only if I have the login)</label></li>
+        <li><label><input type="checkbox"> I can take a screenshot and know where it goes</label></li>
+        <li><label><input type="checkbox"> I practised saving and loading my progress</label></li>
+        <li><label><input type="checkbox"> My phone has a browser and I can open the shop addresses on it</label></li>
+      </ul></li>
+  </ol>
+</section>
+
+<section id="stuck">
+  <div class="sec-head"><h2>If something goes wrong with your setup</h2></div>
+  <div class="tbl"><table>
+    <tr><th style="width:36%">What happens</th><th>Try this</th></tr>
+    <tr><td>An email never arrives</td><td>Wait 3 minutes, check Spam, check you typed the plus address exactly. Then tell the owner the address and the time you asked for it.</td></tr>
+    <tr><td>A page looks old or broken</td><td>Press <b>Ctrl+F5</b> (Mac: Command+Shift+R) to load it fresh. Still broken: try a Private window.</td></tr>
+    <tr><td>You are logged in as the wrong person</td><td>Log out, or close the Private window and open a new one.</td></tr>
+    <tr><td>The save file does not download</td><td>Chrome may have asked “allow multiple downloads”: allow it. Check the Downloads folder (Ctrl+J opens the list).</td></tr>
+    <tr><td>You lost your save file</td><td>Open the tester guide in the same browser on the same computer: it keeps a spare copy and shows your results. Press <b>Save my progress</b> at once to make a new file.</td></tr>
+    <tr><td>You forgot a password for a test shop</td><td>Use <b>Forgot password</b> (test ACC-06). Or make a new test shop: they are free.</td></tr>
+    <tr><td>You cannot tell if it is a bug or you</td><td>Mark the test <b>Fail</b> or <b>Blocked</b>, write down what you did, and move on. A clear note is more useful than guessing.</td></tr>
+  </table></div>
+</section>
+</main>
+</div>
+</body>
+</html>
