@@ -1,5 +1,6 @@
 /* The tester guide's data. HOW TO ADD A TEST (do this in the same change that adds a feature):
-   1. Add a row to the right tests-*.js file: t('AREA-nn', title, who, before, [steps], [what you should see]).
+   1. Add a row to the right tests-*.js file: t('AREA-nn', title, who, before, [steps], [what you should see], '<the new LIST_VERSION>').
+      The last value dates the test; without it the test counts as part of the first list and is never marked NEW.
       Never reuse or renumber an id: testers note ids down and their save files refer to them.
    2. Raise LIST_VERSION below to today's date. Tests whose `added` date is later than a tester's save file are shown as NEW.
    3. A technical word a beginner may not know goes into GLOSSARY: it is explained automatically where it appears.

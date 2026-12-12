@@ -373,7 +373,7 @@ t('TPL-15', 'Preview a template before publishing it', C_ADMIN, 'A template that
   'The pages open inside the preview; the admin menu stays where it is.',
   'Phone shows a narrow screen, Desktop a wide one.',
   'Nothing was published by looking.'
-]);
+], '2026-12-13');
 
 t('EML-01', 'Order emails', 'Shopper and shop owner', 'An order flow (SHP-05, ORD-02, ORD-03).', [
   'Tick off the emails as you go: shopper confirmation, confirmed, shipped, cancelled by the shop, and the owner’s new-order email.',
