@@ -41,7 +41,7 @@ t('BIL-02', 'After a payment is recorded', 'Shop owner and admin', 'The admin re
 t('BIL-03', 'Download an invoice', 'Shop owner', 'At least one invoice.', [
   'In **Billing** press the download for an invoice. Open the PDF.'
 ], [
-  'A PDF opens with the business name, invoice number, plan, period and amount. If GST is on (ADM-14) it shows the tax.'
+  'A PDF opens with the business name, invoice number, plan, period and amount. It works with GST off too; with GST on (ADM-14) it also shows the tax.'
 ]);
 
 t('BIL-04', 'Ask for a cheaper plan or to stop renewing', 'Shop owner', 'A shop on a paid plan.', [
