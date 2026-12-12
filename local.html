@@ -109,7 +109,6 @@ npm run dev:gateway</code></pre><p>Astro on 5104, shown through the gateway.</p>
     <div class="card"><h3>A big demo store</h3><pre><code>psql "&lt;storeease_admin url&gt;" -f scripts/demo-data/seed_demo_store.sql</code></pre><p>Owner <code>owner.demo-store@example.com</code> / <code>demo-password-123</code>. Then run <code>ANALYZE</code> as the migrator, or some pages are slow until autovacuum catches up.</p></div>
     <div class="card"><h3>A whole platform</h3><pre><code>psql "&lt;storeease_admin url&gt;" -v stores=40 -f scripts/demo-data/seed_platform.sql</code></pre><p>Stores <code>seed-001</code>… with 12 months of trials, payments, churn and orders, for the admin charts.</p></div>
     <div class="card"><h3>A platform admin</h3><pre><code>python -m app.cli.admin create --email ops@example.com --name Ops</code></pre></div>
-    <div class="card"><h3>Switch on the inventory add-on</h3><pre><code>python -m app.cli.admin addon activate --tenant demo-store --addon inventory_management</code></pre></div>
   </div>
 </section>
 

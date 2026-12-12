@@ -85,9 +85,9 @@
       <tr><td><b>Ratings are stars only, verified purchases only</b>; stores can't edit or hide them</td><td>Q13, Q36</td></tr>
       <tr><td><b>Shoppers cancel only while pending</b>; stores from pending or confirmed</td><td>Q22</td></tr>
       <tr><td><b>Real roles for staff</b>, one per person, a level per area; no role = no access</td><td>Q25</td></tr>
-      <tr><td><b>Inventory is an add-on</b>; website orders reduce stock for everyone for free</td><td>Q16-Q19</td></tr>
-      <tr><td><b>Plans Chai ₹499 / Samosa ₹999 / Full Thali ₹1,499</b>; only Chai on sale; limits checked only when adding. Inventory is the ₹199 "Bun maska" add-on, not part of Chai</td><td>Q87, Q88, Q99, FQ41</td></tr>
-      <tr><td><b>14-day free trial, then 7 days' grace</b> before suspension; the grace is free</td><td>Q48, Q53</td></tr>
+      <tr><td><b>Full inventory is part of Full Thali</b> (no paid add-on since the 2026 billing plan); website orders reduce stock for everyone for free</td><td>Q16-Q19, Q109</td></tr>
+      <tr><td><b>Plans Chai ₹499 / Full Thali ₹999</b>, set by an admin; limits checked only when adding</td><td>Q109, Q110</td></tr>
+      <tr><td><b>No free trial; Welcome Days on the first purchase</b>, then grace days (default 7, admin sets 0 to 30) before a store is paused</td><td>Q109, slice 7</td></tr>
       <tr><td><b>Deleting a business is soft</b> and restorable; data kept, address reserved</td><td>Q40</td></tr>
       <tr><td><b>No WhatsApp ordering or UPI on the homepage pitch</b>; the hero shows a storefront only</td><td>homepage</td></tr>
     </tbody></table></div>
@@ -131,8 +131,6 @@
   <div class="sec-head"><h2>Open items</h2><p>Things someone has to decide or do.</p></div>
   <div class="grid g2">
     <div class="card"><span class="chip c-ok" style="justify-self:start">decided</span><h3>Shopper online payment</h3><p>Closed on 5 Nov 2026: shops take COD and their own UPI (Q100). If card collection ever returns it is a new decision: StoreEase's Razorpay with Route payouts, or each store's own keys.</p></div>
-    <div class="card"><span class="chip c-warn" style="justify-self:start">needs a decision</span><h3>Homepage vs app plans</h3><p>Decided for the app: Chai ₹499 / Samosa ₹999 / Full Thali ₹1,499, and "Bun maska" = the ₹199 inventory add-on. The homepage was kept as it is: "chai + bun maska" there means ₹499 + ₹1,299 done-for-you setup. Decide how the two should line up.</p></div>
-    <div class="card bold"><span class="chip c-bad" style="justify-self:start">needs a decision</span><h3>Trial length in the docs</h3><p>The backend runs a 14-day trial (Q48). The frontend log (FQ25) mentions a "7-day trial". Confirm 14 + 7 days' grace and fix FQ25.</p></div>
     <div class="card"><span class="chip c-warn" style="justify-self:start">to do</span><h3>Razorpay end to end</h3><p>Ask Razorpay to enable Subscriptions on the test account, add the keys in SSM, run the checklist in <code>billing-setup.md</code>.</p></div>
     <div class="card"><span class="chip c-warn" style="justify-self:start">to do</span><h3>SES production access</h3><p>SES is built (Terraform, DKIM, bounce topic). Re-run <code>bootstrap/</code>, apply, deploy, then ask AWS to lift the sandbox. Until it is granted, only verified addresses get mail.</p></div>
     <div class="card"><span class="chip c-info" style="justify-self:start">later</span><h3>Bounces back into the app</h3><p>Bounces and complaints reach an email address through SNS, but the app does not read them yet, so it will keep mailing a dead address.</p></div>
