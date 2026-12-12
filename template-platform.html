@@ -155,7 +155,7 @@
 <main>
 
 <header class="top" id="top">
-  <span class="eyebrow">Planned · decided 22 Nov 2026</span>
+  <span class="eyebrow">In build · decided 22 Nov 2026 · started 8 Dec 2026</span>
   <h1>From three templates to <span class="hl">a template platform</span>.</h1>
   <p class="lead">Our developers ship templates from one repo. The admin publishes them as Regular, Premium or Private to one shop. Owners pick one from a gallery, choose its version, customise it with a live preview, and publish when they're happy. A shop never changes until its owner says so.</p>
   <p class="script" style="margin-top:14px">your shop, your look, your timing</p>
@@ -285,7 +285,35 @@
       <tr><td><b>Customisation and versions</b></td><td colspan="2">Same editor, same version rules</td></tr>
     </tbody>
   </table></div>
-  <div class="callout info" style="margin-top:14px"><b>Moving down from Premium</b>The shop keeps its Premium or Private template until the end of the paid month, gets an email a few days before, then moves to its last Regular template (or the default one). Its Premium settings are kept in case it upgrades again.</div>
+  <div class="callout info" style="margin-top:14px"><b>Moving down from Premium</b>When the paid period of the higher plan ends, the shop keeps its Premium or Private template for 7 more days so the owner can choose a Regular one. If they publish another allowed template or upgrade, the countdown stops. Otherwise the design stops being live and the shop shows its default template. The owner's settings are never deleted.</div>
+</section>
+
+<section id="sdk">
+  <div class="sec-head"><h2>The SDK: the toolbox every template uses</h2><p>The SDK (software development kit) is a small set of ready-made pieces. It is the only thing a template imports besides the page-drawing basics. It exists so every template reads the owner's settings, shows photos and makes links in the same safe way.</p></div>
+  <div class="grid g2">
+    <div class="card"><h3>What it gives a template</h3><ul>
+      <li><b>The owner's settings:</b> read a text, a photo, a colour, a list or a switch by its name, with the template's default when the owner left it empty.</li>
+      <li><b>Safe by construction:</b> texts are always shown as text, links must be a shop page or <code>https://</code>, photos must be the shop's own uploads.</li>
+      <li><b>What the engine already offers:</b> the shop's details, categories, products, cart and customer, plus links to login, checkout, account, orders and returns.</li>
+    </ul></div>
+    <div class="card"><h3>Every template has its own settings</h3><ul>
+      <li>The developer lists the settings in <code>params.json</code>: any names, any number. One template can have a photo slider and a story, another neither.</li>
+      <li>Only the <b>kinds</b> of setting are fixed: short text, long text, formatted text, photo, photo gallery, colour, on/off, choice, font, link, repeating group, category and products.</li>
+      <li>Colours become style variables (for example <code>--param-hero-accent</code>), so changing a colour never needs a new template version.</li>
+    </ul></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>How a template reaches a shop</h3><ul>
+      <li>The shop page is one program for every shop. It asks the backend which template this shop published, checks it, downloads it from the CDN and draws it with the owner's settings.</li>
+      <li>React and the SDK are <b>not packed into each template</b>. The shop page shares its own copy with the template at run time (a shared shelf in the browser), so there is only one copy, templates stay small, and an SDK fix reaches every shop without rebuilding any template.</li>
+      <li>If anything goes wrong (the CDN is down, the template needs another SDK version, the file is broken) the shop shows its built-in template instead. A shop is never blank.</li>
+    </ul></div>
+    <div class="card"><h3>How its versions are kept</h3><ul>
+      <li>The SDK has a version number, <b>major.minor.patch</b>. Adding something is a minor release, a fix is a patch, and only a major release may break a template.</li>
+      <li>Each template says which major it was built for. The shop page refuses a template built for another major and shows the built-in template instead, so a mismatch never produces a broken page. Major releases are rare and planned.</li>
+      <li>The SDK's code lives with the engine in the frontend repo. Each released version is stored as one file on the CDN next to the templates and never overwritten. The templates repo installs an exact version.</li>
+    </ul></div>
+  </div>
 </section>
 
 <section id="skill">
@@ -330,12 +358,16 @@ Wrote params.json, updated 6 files, report in SKILL-REPORT.md</div>
       <tr><td><b>Going live</b></td><td>Drafts save automatically; shoppers see changes only after Review and Publish</td><td>No half-finished shop in front of customers</td></tr>
       <tr><td><b>Plans</b></td><td>Chai = Regular ₹499, Full Thali = Premium ₹999; Premium and Private templates both need ₹999; a downgrade keeps the template to the end of the paid month</td><td>Uses the plans that exist; fair to owners who paid</td></tr>
       <tr><td><b>Shop pages</b></td><td>Login, checkout, account, orders, returns and UPI payment stay in the shared engine, styled by each template</td><td>New features reach every template at once</td></tr>
+      <tr><td><b>Settings</b></td><td>Every template defines its own settings (any names, any number); only the kinds of setting are fixed</td><td>Templates can differ freely; owner input stays safe</td></tr>
+      <tr><td><b>SDK and React</b></td><td>Shared with templates at run time through the shop page, not packed into each template; the SDK is versioned and a shop refuses a template built for another major</td><td>One copy of React, small templates, fixes without rebuilds, no surprise breakage</td></tr>
+      <tr><td><b>SDK files</b></td><td>The SDK's source stays in the frontend repo; each version is one file on the CDN bucket (never overwritten) that the templates repo installs by exact address</td><td>No access tokens or extra registry; uses the AWS we already have</td></tr>
+      <tr><td><b>If a template fails</b></td><td>The shop shows its built-in template and a warning is logged</td><td>A shop always has a home page</td></tr>
     </tbody>
   </table></div>
 </section>
 
 <section id="build">
-  <div class="sec-head"><h2>Build plan</h2><p>Three waves of at most three agents each, then a wrap-up. Open a wave for what it delivers.</p></div>
+  <div class="sec-head"><h2>Build plan</h2><p>Built one small slice at a time, each reviewed on its own (the original plan was three waves of agents). Open a wave for what it delivers.</p><div class="callout info" style="margin-top:14px"><b>Where we are (9 Dec 2026)</b>Built and in review: the database and rules for templates, the admin and owner back end, the downgrade rule, the SDK, and the shop-page loader with its fallback. Next: the templates repo and its release pipeline, then the CDN rules, the admin and owner screens, converting the three templates we have today, and the end-to-end tests.</div></div>
   <div class="grid" style="gap:10px">
     <details class="wave" open><summary><span class="chip">Before</span> Prepare</summary><div class="in"><ul>
       <li>You create the empty private repo <code>storeease-templates</code>.</li>
@@ -344,8 +376,8 @@ Wrote params.json, updated 6 files, report in SKILL-REPORT.md</div>
     </ul></div></details>
     <details class="wave"><summary><span class="chip c-info">Wave 1</span> Backend, SDK and pipeline, infra</summary><div class="in"><ul>
       <li><b>Backend:</b> tables <code>template_builds</code> (every uploaded version), <code>templates</code> (the catalogue: details, tier, Public or Private, shops for Private, status) and <code>store_designs</code> (per shop and template: chosen version, draft values, published values, history). Owner, admin and pipeline APIs; plan and Private checks; the downgrade rule in the billing sweep.</li>
-      <li><b>SDK and templates repo:</b> the SDK package (<code>useParam</code>, data hooks, engine pages), the parameter-file format, a starter template, the Claude Code skill, and the release pipeline (validate, build, render test, speed check, upload a frozen version, register it).</li>
-      <li><b>Infra:</b> a <code>templates/</code> path on the CDN with permanent caching, the storefront's browser rules allowing that host, and an upload role only the templates repo can use.</li>
+      <li><b>SDK and templates repo:</b> the SDK package (<code>useParam</code>, data hooks, engine links) published as one file per version, the parameter-file format, a starter template, the Claude Code skill, and the release pipeline (validate, build, render test, speed check, upload a frozen version, register it).</li>
+      <li><b>Infra:</b> a <code>templates/</code> path and an <code>sdk/</code> path on the CDN with permanent caching, the storefront's browser rules allowing that host, and upload roles that can write only those paths.</li>
     </ul></div></details>
     <details class="wave"><summary><span class="chip c-info">Wave 2</span> Owner screens, admin screens, converting today's templates</summary><div class="in"><ul>
       <li><b>Dashboard, Templates:</b> gallery with tiers, "Made for you" and filters; version picker and "Update available"; the editor with the Desktop / Mobile switch; Review with what changed; Publish, discard and go back. Template choice leaves Store settings.</li>
@@ -358,7 +390,7 @@ Wrote params.json, updated 6 files, report in SKILL-REPORT.md</div>
     </ul></div></details>
   </div>
   <nav class="pager" aria-label="Next and previous page"><a href="pricing.html">← Plans & billing</a><a href="brand-colours.html">Brand colours →</a></nav>
-  <footer class="foot">Planned, not built yet. Source of truth for building it: the team's context repo (<code>plans/template-platform.md</code>).</footer>
+  <footer class="foot">In build. Source of truth: the team's context repo (<code>plans/template-platform.md</code>).</footer>
 </section>
 
 <!-- <section id="rollout">
@@ -387,7 +419,7 @@ Wrote params.json, updated 6 files, report in SKILL-REPORT.md</div>
     </ul></div>
   </div>
   <nav class="pager" aria-label="Next and previous page"><a href="pricing.html">← Plans & billing</a><a href="brand-colours.html">Brand colours →</a></nav>
-  <footer class="foot">Planned, not built yet. Source of truth for building it: the team's context repo (<code>plans/template-platform.md</code>).</footer>
+  <footer class="foot">In build. Source of truth: the team's context repo (<code>plans/template-platform.md</code>).</footer>
 </section> -->
 
 </main>
