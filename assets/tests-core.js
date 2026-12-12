@@ -5,7 +5,7 @@
    2. Raise LIST_VERSION below to today's date. Tests whose `added` date is later than a tester's save file are shown as NEW.
    3. A technical word a beginner may not know goes into GLOSSARY: it is explained automatically where it appears.
    Write for someone who has never worked in IT: say where to click, what to type, what appears. */
-window.LIST_VERSION = '2026-12-13';
+window.LIST_VERSION = '2026-12-14';
 window.TESTS = [];
 window.AREAS = [
   { k: 'ACC', n: 'Sign up and sign in (shop owner)', d: 'Making an account, verifying the email, logging in and out, passwords, profile.' },
@@ -61,7 +61,8 @@ window.GLOSSARY = [
   { t: 'Credit', d: 'Money value left over from an unused part of a plan when the owner moves to a different plan. It can be spent on the next payment.' },
   { t: 'Coupon', a: ['coupons'], d: 'A code that takes money off a first payment.' },
   { t: 'Invoice', a: ['invoices'], d: 'The bill a business receives from StoreEase for a payment. Can be downloaded as a PDF.' },
-  { t: 'GST', d: 'Goods and Services Tax, the Indian sales tax. The admin can switch it on for invoices.' },
+  { t: 'GSTIN', d: 'The 15-character number a business gets when it registers for GST. For testing use `27AABCU9603R1ZX`.' },
+  { t: 'GST', d: 'Goods and Services Tax, the Indian sales tax. StoreEase and each shop can switch it on; prices then include it or have it added.' },
   { t: 'Quote', a: ['quotes'], d: 'A price offer from StoreEase for a custom service. The owner must accept it before any payment.' },
   { t: 'COD', a: ['cash on delivery'], d: 'Cash on delivery: the shopper pays the delivery person in cash when the order arrives.' },
   { t: 'UPI', d: 'The Indian instant bank-transfer system (Google Pay, PhonePe and so on). A shop can ask shoppers to pay to its UPI ID, outside StoreEase.' },

@@ -116,6 +116,22 @@ t('SHP-12', 'Shop that is not live, closed or unknown', 'Shopper', 'A second sho
   'Each case shows its own friendly page (coming soon, closed, not a shop yet). Never a blank page or an ugly error.'
 ]);
 
+t('SHP-13', 'GST at checkout and on the invoice', 'Shopper and shop owner', 'A published shop with GST on and **Exclude GST** (SET-08), and a product priced ₹250.', [
+  'As the shopper browse the shop, put 2 of the product in the cart and go to checkout with a Maharashtra address.',
+  'Place the order, open it under **Account → Orders**, and download the GST invoice. As the owner open the same order and download it too.',
+  'Change the shop to **Include GST** and place another order, this time with a Karnataka address.'
+], [
+  'Under the shop’s pages and the cart a line says prices exclude GST. Checkout shows items ₹500, GST ₹90 and **To pay ₹590**.',
+  'The order, the confirmation email and both invoices show ₹590 with CGST ₹45 and SGST ₹45. A UPI payment asks for ₹590.',
+  'The new order totals ₹500 with the GST inside it, and the first order is unchanged.'
+], '2026-12-14');
+
+t('RET-09', 'Refund of an order with GST added', 'Shop owner', 'A delivered order from SHP-13 with GST added on top, and a returnable product.', [
+  'As the shopper ask to return one item. As the owner approve it, receive it and open the refund step.'
+], [
+  'The most you can refund is the item price plus its GST (₹295 for a ₹250 item).'
+], '2026-12-14');
+
 t('ORD-01', 'A new order arrives', 'Shop owner', 'An order placed in SHP-05.', [
   'Check the shop owner’s inbox for a new-order email.',
   'Open **Orders** in the dashboard and find it. Open the order.'

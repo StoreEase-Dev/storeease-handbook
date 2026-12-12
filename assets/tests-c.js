@@ -85,6 +85,14 @@ t('BIL-08', 'Buy a service', 'Shop owner and admin', 'A shop and the admin’s s
   'A quote must be accepted by the owner before it can be paid.'
 ]);
 
+t('BIL-09', 'GST note on StoreEase’s prices', 'Shop owner and admin', 'GST switched on in the admin’s Tax settings (ADM-14).', [
+  'As the owner open **Billing**.',
+  'Have the admin change **Include GST** to **Exclude GST**, then reload. Then switch GST off and reload.'
+], [
+  'Next to the plan prices and the service prices a line says whether they include GST or exclude it, with the rate.',
+  'With GST off there is no such line.'
+], '2026-12-14');
+
 t('ADM-01', 'Admin login', C_ADMIN, 'The admin address `https://admin.storeease.in` and your login.', [
   'Open `https://admin.storeease.in`. Try a wrong password.',
   'Log in correctly.',
@@ -199,20 +207,28 @@ t('ADM-13', 'Refunds owed', C_ADMIN, 'A refund due from a cancel (BIL-05).', [
   'The refund moves from Due to Paid. A reference is required.'
 ]);
 
-t('ADM-14', 'GST on invoices', C_ADMIN, 'Logged in.', [
-  'Open **Tax settings**. Switch GST on without filling the seller details.',
-  'Fill the seller name, address, state, GSTIN and rate, save, then record a payment.',
-  'Switch GST off and record another.'
+t('ADM-14', 'GST on StoreEase’s own charges', C_ADMIN, 'Logged in.', [
+  'Open **Tax settings**. Tick **Charge GST** and press Save with the other boxes empty.',
+  'Choose **Include GST**, keep rate 18, type any name and address and the GSTIN `27AABCU9603R1ZX`, save, then record a payment.',
+  'Change **Your prices** to **Exclude GST**, save, and record another payment.',
+  'Untick **Charge GST**, save, and record another.'
 ], [
-  'Switching on with missing details is refused with the server’s message.',
-  'With GST on the invoice shows the tax (prices include it). With GST off there is no tax line.'
-]);
+  'Saving with missing details is refused with a message naming them. No state is asked for.',
+  'Include: the amount to collect is the plan price; the invoice PDF shows how much of it is GST.',
+  'Exclude: before you save the payment you see the GST and a higher amount to collect (₹999 becomes ₹1,178.82); the invoice says GST is added to the price.',
+  'Off: the invoice has no GST.'
+], '2026-12-14');
 
-t('ADM-15', 'Grace days', C_ADMIN, 'Logged in.', [
-  'Open **Billing settings** and set the grace days to 5, then try 40.'
+t('ADM-15', 'Billing settings', C_ADMIN, 'Logged in.', [
+  'Open **Billing settings**. Set the grace days to 5 and save, then try 40.',
+  'Set the earlier reminder to 3 while the reminder is 7, and save.',
+  'Set **Services paid in two halves from** to 5000, save, and open a service order priced ₹6,000.',
+  'Put every value back: 5 → 7, 7, 15, 29, 10000, 7.'
 ], [
-  '5 is saved. A number above 30 is refused.'
-]);
+  'Every value is saved and still there after reloading. 40 grace days is refused.',
+  'An earlier reminder that is not further ahead than the reminder is refused (0 means none).',
+  'The ₹6,000 order now asks for ₹3,000 first.'
+], '2026-12-14');
 
 t('ADM-16', 'Platform analytics', C_ADMIN, 'Logged in.', [
   'Open **Analytics**. Change the date range.',

@@ -180,6 +180,15 @@ t('SET-07', 'Take the shop offline again', A_OWNER, 'A published shop.', [
   'Publishing brings the shop back at once.'
 ]);
 
+t('SET-08', 'GST settings of the shop', A_OWNER, 'A verified shop, and a staff login for the same shop.', [
+  'As the owner open **Settings** and find **GST**. Tick **Charge GST** and press **Save GST settings** with the boxes empty.',
+  'Fill the registered name, address and GSTIN `27AABCU9603R1ZX`, choose **Exclude GST**, and save.',
+  'Sign in as the staff member and open Settings. Sign in as another shop’s owner and open Settings.'
+], [
+  'Missing details are refused with a message. With everything filled in it saves.',
+  'Staff do not see the GST section. The other shop’s GST settings are its own and unchanged.'
+], '2026-12-14');
+
 t('CAT-01', 'Create categories', A_OWNER, 'A verified shop.', [
   'Open **Products** then **Categories**. Add a category named `Cakes`.',
   'Add another named `cakes` (small letters).',
