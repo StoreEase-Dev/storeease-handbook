@@ -240,7 +240,7 @@ t('RET-07', 'The shopper changes their mind', 'Shopper', 'A requested return the
   'The refund complaint tells the shop and shows on the request.'
 ]);
 
-t('RET-08', 'Staff who can only view returns', 'Shop owner and one staff member', 'A role with Returns set to **view** and a staff member with it (STF-01, STF-02).', [
+t('RET-08', 'Staff who can only view returns', 'Shop owner and one staff member', 'A role with Returns set to **View only** and a staff member with it (STF-01, STF-02).', [
   'Log in as that staff member and open a return that has bank details.',
   'Try to approve it.'
 ], [
@@ -285,7 +285,7 @@ t('CUS-04', 'Export the customer list', 'Shop owner', 'Several customers, one wi
 
 t('STF-01', 'Create a role', 'Shop owner', 'Logged in as the owner.', [
   'Open **Staff & roles**, then roles. Create a role called `Shop assistant`.',
-  'Set orders to **manage**, catalogue to **view**, everything else to none, and “record sales” to “with approval”.',
+  'Set orders to **View and change**, catalogue to **View only**, record sales to **Record sales (needs approval)**, everything else to **No access**.',
   'Save and reopen it.'
 ], [
   'The role is saved with exactly those levels.'

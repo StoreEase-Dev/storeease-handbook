@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Set up from scratch · StoreEase Handbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+<link rel="stylesheet" href="assets/tester.css">
+<style>.steps{counter-reset:s;display:grid;gap:14px;margin:0;padding:0;list-style:none}.steps>li{counter-increment:s;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:16px 18px 16px 62px;position:relative;display:grid;gap:8px}.steps>li::before{content:counter(s);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--green);color:var(--ink);font-weight:800;display:grid;place-items:center}.steps h3{font-size:1.1rem}.steps p,.steps li li{color:var(--muted);font-size:.95rem}.steps ul{margin:0;padding-left:20px;display:grid;gap:4px}.chk{list-style:none;padding:0;margin:0;display:grid;gap:6px}.chk label{display:flex;gap:10px;align-items:flex-start;font-weight:650}.chk input{margin-top:5px}section{margin-top:28px}pre{overflow-x:auto;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:12px;font-size:.82rem}table{display:block;overflow-x:auto;border-collapse:collapse}td,th{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}.steps>li{min-width:0}</style>
+</head>
+<body>
+<div class="frame">
+<aside class="side">
+<a class="brand" href="index.html"><b>St<i></i>reEase</b><span>Handbook</span></a>
+<nav class="nav" aria-label="Handbook pages">
+<div class="grp">Start</div>
+<a href="index.html">Start here</a>
+<div class="grp">The business</div>
+<a href="product.html">The product</a>
+<a href="pricing.html">Plans & billing</a>
+<a href="template-platform.html">Template platform</a>
+<a href="template-developer.html">Build &amp; release a template</a>
+<a href="brand-colours.html">Brand colours</a>
+<a href="google-login.html">Google login</a>
+<a href="whatsapp-catalogue.html">WhatsApp catalogue</a>
+<div class="grp">New billing (planned)</div>
+<a href="billing.html">Overview</a>
+<a href="billing-checkout.html">Plans &amp; checkout</a>
+<a href="billing-changes.html">Changing &amp; cancelling</a>
+<a href="billing-payments.html">Payments &amp; prices</a>
+<a href="billing-services.html">Services &amp; quotes</a>
+<a href="billing-credit.html">Coupons &amp; credit</a>
+<a href="billing-admin.html">Super admin</a>
+<a href="billing-next.html">Tax &amp; what's next</a>
+<div class="grp">How it is built</div>
+<a href="architecture.html">Architecture</a>
+<a href="tenancy.html">Keeping stores apart</a>
+<a href="apps.html">The apps</a>
+<a href="backend.html">API & data</a>
+<div class="grp">Running it</div>
+<a href="deploy.html">Deploy & operate</a>
+<a href="setup.html" aria-current="page">Set up from scratch</a>
+<a href="local.html">Run it locally</a>
+<div class="grp">Testing</div>
+<a href="testing-guide.html">Tester guide</a>
+<a href="device-setup.html">Tester device setup</a>
+<div class="grp">Reference</div>
+<a href="decisions.html">Decisions & open items</a>
+<a href="glossary.html">Glossary</a>
+</nav>
+</aside>
+<main>
+<header class="top" id="top">
+  <span class="eyebrow">For the person running StoreEase · about a day, plus waiting for DNS and AWS</span>
+  <h1>Set up StoreEase <span class="hl">from scratch</span>.</h1>
+  <p class="lead">Everything needed to run StoreEase in a new AWS account, in the order to do it. Words in <code>&lt;angle brackets&gt;</code> are yours to fill in. Never write a password, key, token or account number into this handbook or a chat: it is public.</p>
+  <div class="callout warn" style="margin-top:16px"><b>Not yet rehearsed</b><span>This was written from the code and the repo documents. The whole list has not been run on a second AWS account. When a step is wrong or missing, fix this page in the same change.</span></div>
+</header>
+
+<section id="need">
+  <h2>0. What you need first</h2>
+  <ul>
+    <li><b>Accounts:</b> a new AWS account (with card), access to the GitHub organisation, access to the company where the domain was bought, and the operations email inbox.</li>
+    <li><b>On your computer:</b> Git, GitHub CLI, AWS CLI, AWS Session Manager plugin, Terraform 1.10 or newer, Node 22, PostgreSQL 17 (for <code>psql</code>). Commands are in <code>storeease-context/setup/README.md</code>.</li>
+    <li><b>Decide:</b> the same domain as before, or a new one.</li>
+    <li><b>Costs:</b> a server, a public IP address, DNS and a little storage. The budget alarm in the settings file emails you at 80% of the monthly limit.</li>
+  </ul>
+</section>
+
+<section id="old">
+  <h2>1. Only if you are moving from an old account</h2>
+  <ul class="chk">
+    <li><label><input type="checkbox" data-k="old-backup">Copy what you want to keep: a database backup (<code>sudo /opt/storeease/bin/backup-db.sh</code> on the old server, then download it), and the files in the uploads and private-uploads buckets.</label></li>
+    <li><label><input type="checkbox" data-k="old-dns">Write down every DNS record of the domain (mail records above all).</label></li>
+    <li><label><input type="checkbox" data-k="old-cf">Same domain: remove the domain names from the old account's three CloudFront distributions <b>before</b> the new Terraform apply. AWS refuses the same name on two distributions. The site is down from this moment until step 5 finishes.</label></li>
+  </ul>
+</section>
+
+<section id="config">
+  <h2>2. Fill in the settings file</h2>
+  <p>Use a <b>fresh clone</b> of <code>storeease-infra</code>. A clone used with the old account still holds the old Terraform state (<code>bootstrap/terraform.tfstate</code> and <code>envs/dev/.terraform</code>) and would try to manage old things. Then edit <code>config/project.yaml</code>, the only settings file:</p>
+  <table>
+    <tr><th>Setting</th><th>What to put</th></tr>
+    <tr><td><code>aws.account_id</code></td><td><code>aws sts get-caller-identity --query Account --output text</code></td></tr>
+    <tr><td><code>aws.region</code></td><td><code>ap-south-1</code> (Mumbai)</td></tr>
+    <tr><td><code>domain.root</code>, <code>domain.ops_email</code></td><td>Your domain; the inbox for certificates, alerts and bounced mail</td></tr>
+    <tr><td><code>domain.extra_records</code></td><td>The mail and other records you wrote down, so they survive the DNS move</td></tr>
+    <tr><td><code>github.org</code>, <code>org_id</code></td><td>Organisation name and number: <code>gh api orgs/&lt;org&gt; --jq .id</code></td></tr>
+    <tr><td><code>github.*_repo_id</code>, <code>repos</code></td><td>Repo numbers: <code>gh api repos/&lt;org&gt;/&lt;repo&gt; --jq .id</code>, for infra, templates and frontend. The frontend repo is now called <code>storeease-frontend</code>; a different name must also be changed in <code>bootstrap/main.tf</code></td></tr>
+    <tr><td><code>mail.*</code></td><td>Support address and the sending address (<code>no-reply@&lt;domain&gt;</code>)</td></tr>
+    <tr><td><code>backend.*</code>, <code>budget.monthly_usd</code></td><td>Server size and the alert limit</td></tr>
+  </table>
+</section>
+
+<section id="bootstrap">
+  <h2>3. Create the foundations (once, from your computer)</h2>
+  <ol class="steps">
+    <li><h3>Run the bootstrap</h3><pre><code>aws sts get-caller-identity     # must show the NEW account
+cd bootstrap
+terraform init
+terraform apply</code></pre><p>Keep <code>bootstrap/terraform.tfstate</code> safe. Note the outputs <code>templates_role_arn</code>, <code>sdk_role_arn</code> and <code>uploads_bucket</code>.</p></li>
+    <li><h3>Commit the generated file</h3><p>Bootstrap rewrites <code>envs/dev/backend.tf</code>. Commit it through a pull request: the Deploy workflow needs it.</p></li>
+  </ol>
+</section>
+
+<section id="github">
+  <h2>4. GitHub settings for the infra repo</h2>
+  <ul class="chk">
+    <li><label><input type="checkbox" data-k="gh-token">Repository <b>secret</b> <code>REPOS_READ_TOKEN</code>: a fine-grained token with read-only Contents on the infra, backend, frontend and homepage repos.</label></li>
+    <li><label><input type="checkbox" data-k="gh-env">Settings → Environments → <code>dev</code>, with yourself as required reviewer. This is the only repo that uses an environment.</label></li>
+  </ul>
+</section>
+
+<section id="deploy">
+  <h2>5. First deploy</h2>
+  <ol class="steps">
+    <li><h3>Run Deploy with every box ticked</h3><p>Actions → Deploy → Run workflow: Terraform apply, Backend, Frontend, Homepage. Leave <code>refs</code> empty. Read the plan, then approve the <code>infra</code> job.</p></li>
+    <li><h3>Point the domain at AWS while it waits</h3><p>The apply waits for the HTTPS certificate. Copy the four <code>awsdns</code> name servers from Route 53 → Hosted zones into the domain company's Nameservers setting. Check with <code>nslookup -type=NS &lt;domain&gt;</code>. It can take minutes or up to two days. If the apply times out, run it again.</p></li>
+    <li><h3>Confirm the alert emails</h3><p>AWS sends subscription emails to the operations address. Click <b>Confirm subscription</b> in each.</p></li>
+  </ol>
+  <p>Terraform creates all the server secrets itself (database passwords, login secrets, the template pipeline token). The first backend deploy also creates the database roles and tables, the server certificate and the nightly backup.</p>
+</section>
+
+<section id="email">
+  <h2>6. Email</h2>
+  <ul class="chk">
+    <li><label><input type="checkbox" data-k="ses-req">AWS console, Mumbai → SES → Account dashboard → <b>Request production access</b>. Until it is granted, mail reaches only addresses you verify in SES.</label></li>
+    <li><label><input type="checkbox" data-k="ses-test">Sign up on <code>https://dashboard.&lt;domain&gt;</code> with a Gmail address. In the code mail: ⋮ → Show original must say SPF, DKIM and DMARC <code>PASS</code>.</label></li>
+  </ul>
+</section>
+
+<section id="admin">
+  <h2>7. The first admin and the business settings</h2>
+  <ol class="steps">
+    <li><h3>Create the platform admin</h3><pre><code>$id = aws ssm get-parameter --name /storeease/dev/infra/backend_instance_id --query Parameter.Value --output text
+aws ssm start-session --target $id
+# on the server:
+sudo -i; cd /opt/storeease
+docker compose exec api python -m app.cli.admin create --email &lt;you&gt; --name "&lt;your name&gt;"</code></pre></li>
+    <li><h3>Set up the business side in <code>https://admin.&lt;domain&gt;</code></h3><p>Check <b>Plans</b> and prices (the starting plans come with the database). Set <b>Billing settings</b> (grace days), <b>Tax settings</b> (GST, off until a CA says otherwise), and recreate <b>Services</b>, <b>Coupons</b> and <b>Offers</b>.</p></li>
+  </ol>
+  <div class="callout"><b>Razorpay</b><span>No keys are needed today. Payments are recorded by an admin. Online payment is not built yet; when it is, add its steps here.</span></div>
+</section>
+
+<section id="templates">
+  <h2>8. Templates (in this order)</h2>
+  <ol class="steps">
+    <li><h3>GitHub variables</h3><p>Settings → Secrets and variables → Actions → <b>Variables</b> (repository, not environment).</p>
+      <table>
+        <tr><th>Repo</th><th>Name</th><th>Value</th></tr>
+        <tr><td>templates</td><td><code>TEMPLATES_PUBLISH_ROLE_ARN</code></td><td><code>templates_role_arn</code></td></tr>
+        <tr><td>templates</td><td><code>TEMPLATES_BUCKET</code></td><td><code>uploads_bucket</code></td></tr>
+        <tr><td>templates</td><td><code>CDN_URL</code></td><td><code>https://cdn.&lt;domain&gt;</code></td></tr>
+        <tr><td>templates</td><td><code>API_URL</code></td><td><code>https://admin.&lt;domain&gt;</code></td></tr>
+        <tr><td>frontend</td><td><code>SDK_PUBLISH_ROLE_ARN</code></td><td><code>sdk_role_arn</code></td></tr>
+        <tr><td>frontend</td><td><code>SDK_BUCKET</code></td><td><code>uploads_bucket</code></td></tr>
+        <tr><td>frontend</td><td><code>SDK_CDN_URL</code></td><td><code>https://cdn.&lt;domain&gt;</code></td></tr>
+      </table>
+    </li>
+    <li><h3>The pipeline token (a secret)</h3><p>In the templates repo, add the <b>secret</b> <code>TEMPLATE_PIPELINE_TOKEN</code>. Read its value with <code>aws ssm get-parameter --name /storeease/dev/backend/TEMPLATE_PIPELINE_TOKEN --with-decryption --query Parameter.Value --output text</code> and paste it only into that box.</p></li>
+    <li><h3>Publish the SDK</h3><p>Frontend repo → Actions → <b>Publish template SDK</b> (branch <code>main</code>). The templates repo cannot install until this file exists.</p></li>
+    <li><h3>Point the templates repo at it</h3><p>The new file is not byte-for-byte the old one, so its recorded fingerprint no longer matches. In the templates repo run <code>npm install @storeease/template-sdk@https://cdn.&lt;domain&gt;/sdk/&lt;version&gt;/storeease-template-sdk-&lt;version&gt;.tgz</code> and merge the change to <code>package.json</code> and <code>package-lock.json</code>.</p></li>
+    <li><h3>Release and set up</h3><p>Templates repo → Actions → <b>Release</b>. In the admin: Templates → set up each uploaded build (Regular, Public), add at least <b>4 screenshots</b>, publish the version.</p></li>
+  </ol>
+</section>
+
+<section id="data">
+  <h2>9. Data: bring the old, or make test data</h2>
+  <h3>Bring the old data (moving accounts)</h3>
+  <p>Upload the database backup to the new artifacts bucket under <code>backups/db/</code>, run <code>sudo bin/restore-db.sh backups/db/&lt;file&gt;</code> on the server, and copy the old files into the new uploads and private-uploads buckets. Everyone has to sign in again. Stored picture addresses contain the domain, so keep the same domain. <b>This has not been tried.</b></p>
+  <h3>Make test shops (test system only, never with real customers)</h3>
+  <p>Open a tunnel to the database in one PowerShell window and leave it open:</p>
+  <pre><code>$id = aws ssm get-parameter --name /storeease/dev/infra/backend_instance_id --query Parameter.Value --output text
+aws ssm start-session --target $id --document-name AWS-StartPortForwardingSession --parameters '{"portNumber":["5432"],"localPortNumber":["15432"]}'</code></pre>
+  <p>In a second window, from the <code>storeease-backend</code> folder. Use <b>your own</b> Gmail plus-addresses so you can receive the mail:</p>
+  <pre><code>$u = aws ssm get-parameter --name /storeease/dev/backend/STOREEASE_ADMIN_DATABASE_URL --with-decryption --query Parameter.Value --output text
+$env:PGPASSWORD = [regex]::Match($u, '://[^:]+:([^@]+)@').Groups[1].Value
+$db = "host=127.0.0.1 port=15432 user=storeease_admin dbname=storeease"
+
+# a top-plan shop
+psql $db -v subdomain=demo-store -v owner_email=&lt;you&gt;+demo@gmail.com -v staff_email=&lt;you&gt;+demostaff@gmail.com -v customers=200 -v days=90 -v orders_per_day=5 -f scripts/demo-data/seed_demo_store.sql
+
+# a lower-plan shop
+psql $db -v subdomain=demo-chai -v business_name="Demo Chai Shop" -v addon=false -v owner_email=&lt;you&gt;+chai@gmail.com -v staff_email=&lt;you&gt;+chaistaff@gmail.com -v customers=50 -v days=60 -v orders_per_day=2 -v products=20 -f scripts/demo-data/seed_demo_store.sql
+
+$env:PGPASSWORD = $null</code></pre>
+  <ul>
+    <li>The first password of these logins is written in <code>scripts/demo-data/README.md</code> in the backend repo. It is fixed and known to anyone with that repo, so <b>change it</b> right away (Forgot password).</li>
+    <li>Their plan ends at the end of the current month. In the admin, open each business and use <b>Extend days</b>.</li>
+    <li>Shoppers in this data have made-up addresses. Do not send them mail.</li>
+    <li>Remove a shop with <code>remove_demo_store.sql</code> and the same <code>-v subdomain=…</code>.</li>
+  </ul>
+</section>
+
+<section id="check">
+  <h2>10. Check it all works</h2>
+  <ul class="chk">
+    <li><label><input type="checkbox" data-k="c-hosts"><code>https://&lt;domain&gt;</code>, <code>dashboard.</code>, <code>admin.</code> and a shop address open.</label></li>
+    <li><label><input type="checkbox" data-k="c-health"><code>https://dashboard.&lt;domain&gt;/healthz</code> answers OK.</label></li>
+    <li><label><input type="checkbox" data-k="c-upload">A product photo uploads and shows.</label></li>
+    <li><label><input type="checkbox" data-k="c-order">An order placed on a test shop appears in its dashboard, with its emails.</label></li>
+    <li><label><input type="checkbox" data-k="c-template">A test shop can choose a template and publish it.</label></li>
+    <li><label><input type="checkbox" data-k="c-backup">A backup appears in the artifacts bucket the next morning.</label></li>
+  </ul>
+  <p>Then run the <a href="testing-guide.html">tester guide</a>.</p>
+</section>
+
+<section id="rule">
+  <h2>Keeping this page true</h2>
+  <p>Any change that affects setting up StoreEase updates this page in the same piece of work: a new setting, secret, variable, AWS service, outside account, manual step or a change in their order.</p>
+  <p><b>Last updated 2026-12-12.</b> Fuller detail: <code>storeease-infra/docs/first-deploy.md</code> and <code>operations.md</code>.</p>
+</section>
+</main>
+</div>
+<script>
+(function(){var k='storeease-setup-ticks',s={};try{s=JSON.parse(localStorage.getItem(k))||{}}catch(e){}
+document.querySelectorAll('input[data-k]').forEach(function(c){c.checked=!!s[c.dataset.k];c.addEventListener('change',function(){s[c.dataset.k]=c.checked;try{localStorage.setItem(k,JSON.stringify(s))}catch(e){}})})})();
+</script>
+</body>
+</html>
