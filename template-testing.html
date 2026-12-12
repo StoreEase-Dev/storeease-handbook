@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Test the templates · StoreEase Handbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+<style>.lanes{display:grid;gap:16px}.lanes .card.bold h3{font-size:1.15rem}.lanes ol{margin:0;padding-left:20px;display:grid;gap:4px;color:var(--muted)}</style>
+</head>
+<body>
+<div class="frame">
+<aside class="side">
+<a class="brand" href="index.html"><b>St<i></i>reEase</b><span>Handbook</span></a>
+<nav class="nav" aria-label="Handbook pages">
+<div class="grp">Start</div>
+<a href="index.html">Start here</a>
+<div class="grp">The business</div>
+<a href="product.html">The product</a>
+<a href="pricing.html">Plans & billing</a>
+<a href="template-platform.html">Template platform</a>
+<a href="template-developer.html">Build &amp; release a template</a>
+<a href="template-testing.html" aria-current="page">Test the templates</a>
+<a href="brand-colours.html">Brand colours</a>
+<a href="google-login.html">Google login</a>
+<a href="whatsapp-catalogue.html">WhatsApp catalogue</a>
+<div class="grp">New billing (planned)</div>
+<a href="billing.html">Overview</a>
+<a href="billing-checkout.html">Plans &amp; checkout</a>
+<a href="billing-changes.html">Changing &amp; cancelling</a>
+<a href="billing-payments.html">Payments &amp; prices</a>
+<a href="billing-services.html">Services &amp; quotes</a>
+<a href="billing-credit.html">Coupons &amp; credit</a>
+<a href="billing-admin.html">Super admin</a>
+<a href="billing-next.html">Tax &amp; what's next</a>
+<div class="grp">How it is built</div>
+<a href="architecture.html">Architecture</a>
+<a href="tenancy.html">Keeping stores apart</a>
+<a href="apps.html">The apps</a>
+<a href="backend.html">API & data</a>
+<div class="grp">Running it</div>
+<a href="deploy.html">Deploy & operate</a>
+<a href="local.html">Run it locally</a>
+<div class="grp">Reference</div>
+<a href="decisions.html">Decisions & open items</a>
+<a href="glossary.html">Glossary</a>
+</nav>
+</aside>
+<main>
+<header class="top" id="top">
+  <span class="eyebrow">For testers · written 10 Dec 2026</span>
+  <h1>Test <span class="hl">the templates</span>.</h1>
+  <p class="lead">What to try, in what order, and what you should see, for the whole template system: releasing, the admin, the owner's editor, the shopper, versions, plans, Private templates and moving the three built-in designs. The diagrams of each flow are on the <a href="template-platform.html#flows">Template platform page</a>.</p>
+  <div class="callout warn" style="margin-top:16px"><b>Test on dev, never on production first</b>Several of these steps change a shop's look. Use shops you made for testing. If something looks wrong, stop and write down the steps, what you expected and what happened, with a screenshot.</div>
+</header>
+
+<section id="need">
+  <div class="sec-head"><h2>Before you start</h2></div>
+  <div class="grid g3">
+    <div class="card"><h3>You need</h3><ul><li>A platform admin login (the admin portal)</li><li>Three test shops with verified emails: one on a Regular plan, one on the Premium plan, one spare</li><li>The three built-in templates released and on sale (the rollout runbook, step 4)</li></ul></div>
+    <div class="card"><h3>Tip</h3><ul><li>Use a private window per role, so logins do not mix</li><li>Check phone width as well as desktop (the preview has a Desktop / Mobile switch)</li></ul></div>
+    <div class="card"><h3>Not yet covered</h3><ul><li>Real AWS upload and the CDN rules (first run is part of the rollout)</li><li>The screenshot check on real shops</li><li>Rolling out a new SDK major version (not designed yet)</li></ul></div>
+  </div>
+</section>
+
+<section id="tests">
+  <div class="sec-head"><h2>The tests</h2><p>Do them in order: each one sets up the next.</p></div>
+  <div class="lanes">
+  <div class="card bold"><h3>1. Releasing (developer, then admin)</h3>
+    <p>A developer merges a template; the admin turns it into something owners can use.</p>
+    <div class="tbl"><table>
+      <tr><th style="width:42%">Do this</th><th>You should see</th></tr>
+      <tr><td>Merge a template change whose <code>version</code> is new and watch the Release workflow</td><td>It finishes green. The admin portal → Templates lists the build under "Waiting to be set up"</td></tr>
+      <tr><td>Re-run the Release workflow without changing anything</td><td>It succeeds and does nothing new (the same files are skipped)</td></tr>
+      <tr><td>Change a file but keep the same version and merge</td><td>The workflow fails and says to bump the version</td></tr>
+      <tr><td>In the admin: Set up as a new template (Regular, Public), then Publish the version with notes, then Put on sale</td><td>Status goes Draft, then On sale. Publishing without release notes is refused</td></tr>
+      <tr><td>Before publishing, open an owner dashboard → Templates</td><td>The template is not in the gallery</td></tr>
+    </table></div>
+  </div>
+  <div class="card bold"><h3>2. The owner chooses and edits</h3>
+    <p>Templates menu in a Regular shop.</p>
+    <div class="tbl"><table>
+      <tr><th style="width:42%">Do this</th><th>You should see</th></tr>
+      <tr><td>Open Templates</td><td>A gallery of cards with a screenshot, a Regular / Premium badge and tag filters. Premium cards say "Part of a higher plan" with See plans</td></tr>
+      <tr><td>Open a Regular template, press Start designing</td><td>The settings appear beside a preview. The shop page shoppers see has not changed</td></tr>
+      <tr><td>Type a new headline</td><td>The preview updates as you type; "Saving…" then "Saved" shows. Refresh the page: the text is still there</td></tr>
+      <tr><td>Type more than the limit, or a bad link</td><td>The setting shows a message and Review stays blocked until fixed</td></tr>
+      <tr><td>Add a photo, a gallery with two photos, reorder them</td><td>Photos upload and show in the preview; the order changes</td></tr>
+      <tr><td>Switch the preview to Mobile</td><td>The preview narrows to a phone width</td></tr>
+    </table></div>
+  </div>
+  <div class="card bold"><h3>3. Publish, discard, go back</h3>
+    <p>What makes a change live.</p>
+    <div class="tbl"><table>
+      <tr><th style="width:42%">Do this</th><th>You should see</th></tr>
+      <tr><td>Press Review and publish</td><td>A list of exactly what changes. Publish puts it live</td></tr>
+      <tr><td>Open the shop address in another window</td><td>Shoppers see the published design. Edit more without publishing: shoppers still see the old one</td></tr>
+      <tr><td>Press Throw away changes and confirm</td><td>The editor returns to what is published</td></tr>
+      <tr><td>Publish twice, then press Go back to the earlier design</td><td>The earlier published design returns; it asks first</td></tr>
+      <tr><td>Choose a second template and publish it</td><td>The first stops being live: a shop shows one design at a time</td></tr>
+    </table></div>
+  </div>
+  <div class="card bold"><h3>4. A new version</h3>
+    <p>Versions never change a live shop by themselves.</p>
+    <div class="tbl"><table>
+      <tr><th style="width:42%">Do this</th><th>You should see</th></tr>
+      <tr><td>Release version 1.1.0 of the template and publish it in the admin with notes</td><td>The live shop is unchanged</td></tr>
+      <tr><td>Open the template as the owner</td><td>"A newer version is ready". Open it as a draft: settings that still exist are kept, removed ones are listed</td></tr>
+      <tr><td>Review shows the version notes and what was added or dropped; publish</td><td>The shop is now on 1.1.0</td></tr>
+      <tr><td>In the admin, retire the old version</td><td>Shops on it keep working. "Go back" to a retired version is refused with a clear message</td></tr>
+    </table></div>
+  </div>
+  <div class="card bold"><h3>5. Plans and Private templates</h3>
+    <p>Needs the Regular-plan shop and the Premium-plan shop.</p>
+    <div class="tbl"><table>
+      <tr><th style="width:42%">Do this</th><th>You should see</th></tr>
+      <tr><td>As the Regular shop, try to open a Premium template</td><td>It is locked with See plans; the server also refuses</td></tr>
+      <tr><td>Make a Private template for the Premium shop only</td><td>Only that shop sees it, marked "Made for you". The spare shop does not see that it exists</td></tr>
+      <tr><td>Lower the Premium shop to Regular</td><td>The design stays, read-only, with the date the grace ends. Nothing changes for shoppers for 7 days</td></tr>
+      <tr><td>After the grace, or after upgrading again</td><td>After the grace the shop shows the default design and the settings are kept. After upgrading the owner can publish the kept design again</td></tr>
+    </table></div>
+  </div>
+  <div class="card bold"><h3>6. Moving the built-in designs</h3>
+    <p>The rollout runbook, step 5, is the full procedure; this checks the result.</p>
+    <div class="tbl"><table>
+      <tr><th style="width:42%">Do this</th><th>You should see</th></tr>
+      <tr><td>Admin → Templates → Move shops off the built-in designs → Check what would move</td><td>Counts per design. A design whose template is not on sale says so. Nothing is written</td></tr>
+      <tr><td>Type one shop's number and move that one shop</td><td>The shop now has a live design on the matching template. Open it as owner: Templates shows it live, with default settings</td></tr>
+      <tr><td>Compare the shop before and after (the screenshot gate)</td><td>The gate passes: home, shop and product pages match at phone and desktop width</td></tr>
+      <tr><td>Move a second time</td><td>Nothing moves again: already-moved shops are "left alone"</td></tr>
+    </table></div>
+  </div>
+  </div>
+</section>
+
+<section id="report">
+  <div class="sec-head"><h2>When something looks wrong</h2></div>
+  <div class="grid g3">
+    <div class="card"><h3>Write down</h3><ul><li>Which shop and which template and version</li><li>The steps, in order</li><li>What you expected, what happened, a screenshot</li></ul></div>
+    <div class="card"><h3>Also useful</h3><ul><li>Phone or desktop width</li><li>The time (so the logs can be found)</li><li>Whether a refresh fixes it</li></ul></div>
+    <div class="card"><h3>Do not</h3><ul><li>Edit a released version to fix it: a version is frozen; the fix is a new version</li><li>Move more shops when the gate fails</li></ul></div>
+  </div>
+</section>
+</main>
+</div>
+</body>
+</html>

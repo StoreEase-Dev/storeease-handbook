@@ -127,6 +127,8 @@
 <a href="product.html">The product</a>
 <a href="pricing.html">Plans & billing</a>
 <a href="template-platform.html" aria-current="page">Template platform</a>
+<a href="template-developer.html">Build &amp; release a template</a>
+<a href="template-testing.html">Test the templates</a>
 <a href="brand-colours.html">Brand colours</a>
 <a href="google-login.html">Google login</a>
 <a href="whatsapp-catalogue.html">WhatsApp catalogue</a>
@@ -226,7 +228,7 @@
       </div>
     </div>
   </div>
-  <p class="hint" style="margin-top:10px">Example shop and values. In the real editor the panel is built from the template's parameter file, and the preview shows the owner's own products.</p>
+  <p class="hint" style="margin-top:10px">Example shop and values. In the real editor the panel is built from the template's parameter file, and the preview is the shop page with sample products, wearing the shop's own name, colours, font and logo. The owner's changes reach it as they type, and nothing is saved for shoppers until Publish.</p>
 </section>
 
 <section id="versions">
@@ -366,8 +368,61 @@ Wrote params.json, updated 6 files, report in SKILL-REPORT.md</div>
   </table></div>
 </section>
 
+<section id="flows">
+  <div class="sec-head"><h2>The flows, end to end</h2><p>Who does what, in order. Plain boxes are steps, green is what a shopper or owner ends up with, amber is a safety rule. The testing page walks through each flow with what to check.</p></div>
+  <div class="grid" style="gap:14px">
+    <div class="card"><h3>1. A new template reaches shops</h3>
+      <div class="flow">
+        <div class="step"><b>Developer</b><span>builds it in the templates repo, opens a pull request</span></div><span class="arr">→</span>
+        <div class="step"><b>Checks</b><span>rules, types, size, every page, Lighthouse</span></div><span class="arr">→</span>
+        <div class="step"><b>Merge to main</b><span>release workflow uploads it once, never overwrites</span></div><span class="arr">→</span>
+        <div class="step"><b>Registered</b><span>waits in the admin's "Waiting to be set up"</span></div><span class="arr">→</span>
+        <div class="step"><b>Admin</b><span>sets it up, publishes a version with notes, puts it on sale</span></div><span class="arr">→</span>
+        <div class="step g"><b>Owners see it</b><span>in their Templates gallery</span></div>
+      </div>
+    </div>
+    <div class="card"><h3>2. An owner designs and publishes</h3>
+      <div class="flow">
+        <div class="step"><b>Choose</b><span>a template their plan allows; nothing changes for shoppers</span></div><span class="arr">→</span>
+        <div class="step"><b>Edit</b><span>settings save by themselves as a draft; live preview beside them</span></div><span class="arr">→</span>
+        <div class="step"><b>Review</b><span>lists exactly what changes</span></div><span class="arr">→</span>
+        <div class="step"><b>Publish</b><span>the draft becomes the published design</span></div><span class="arr">→</span>
+        <div class="step g"><b>Shoppers</b><span>get the published design, never the draft</span></div>
+      </div>
+    </div>
+    <div class="card"><h3>3. A new version of a template</h3>
+      <div class="flow">
+        <div class="step"><b>Developer</b><span>bumps the version, same path as flow 1</span></div><span class="arr">→</span>
+        <div class="step"><b>Admin</b><span>publishes it with release notes</span></div><span class="arr">→</span>
+        <div class="step w"><b>Live shops</b><span>do not change by themselves</span></div><span class="arr">→</span>
+        <div class="step"><b>Owner</b><span>sees "a newer version is ready", opens it as a draft</span></div><span class="arr">→</span>
+        <div class="step"><b>Review and publish</b><span>or go back to the earlier design</span></div>
+      </div>
+    </div>
+    <div class="card"><h3>4. Plans and Private templates</h3>
+      <div class="flow">
+        <div class="step"><b>Premium or Private</b><span>needs the Premium plan</span></div><span class="arr">→</span>
+        <div class="step w"><b>Plan lapses</b><span>design kept, read-only, 7 days' grace</span></div><span class="arr">→</span>
+        <div class="step w"><b>After the grace</b><span>the shop shows the default design; settings are kept</span></div><span class="arr">→</span>
+        <div class="step g"><b>Upgrade again</b><span>the owner can publish the kept design</span></div>
+      </div>
+      <p style="margin:10px 0 0;color:var(--muted)">A Private template is shown only to the shops the admin named; other shops never see that it exists.</p>
+    </div>
+    <div class="card"><h3>5. The three built-in designs move over</h3>
+      <div class="flow">
+        <div class="step"><b>Release</b><span>Clean Store, Modern D2C, Dark Futuristic at 1.0.0 (flow 1)</span></div><span class="arr">→</span>
+        <div class="step"><b>"Before" shots</b><span>every live shop, phone and desktop</span></div><span class="arr">→</span>
+        <div class="step"><b>Pilot shop</b><span>admin moves one shop</span></div><span class="arr">→</span>
+        <div class="step w"><b>Gate</b><span>"after" shots must match (under 0.5% changed)</span></div><span class="arr">→</span>
+        <div class="step"><b>All shops</b><span>admin moves the rest; shots match again</span></div><span class="arr">→</span>
+        <div class="step g"><b>Fallback stays</b><span>until the gate has passed in production</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="build">
-  <div class="sec-head"><h2>Build plan</h2><p>Built one small slice at a time, each reviewed on its own (the original plan was three waves of agents). Open a wave for what it delivers.</p><div class="callout info" style="margin-top:14px"><b>Where we are (9 Dec 2026)</b>Built and in review: the database and rules for templates, the admin and owner back end, the downgrade rule, the SDK, and the shop-page loader with its fallback. Next: the templates repo and its release pipeline, then the CDN rules, the admin and owner screens, converting the three templates we have today, and the end-to-end tests.</div></div>
+  <div class="sec-head"><h2>Build plan</h2><p>Built one small slice at a time, each reviewed on its own (the original plan was three waves of agents). Open a wave for what it delivers.</p><div class="callout info" style="margin-top:14px"><b>Where we are (10 Dec 2026)</b>Built and in review: the database and rules for templates, the admin and owner back end, the downgrade rule, the SDK, the shop-page loader with its fallback, the templates repo with its release pipeline, the CDN rules and upload roles (written, not applied yet), the admin Templates screens, and the owner's gallery and editor with live preview. The three templates we have today (Clean Store, Modern D2C, Dark Futuristic) are now also in the templates repo as version 1.0.0, with an admin action to move shops onto them and a before-and-after screenshot check on every live shop. The end-to-end test, the tester guide (<a href="template-testing.html">Test the templates</a>) and the flow diagrams below are written too. What remains is putting it on AWS and running the steps in the rollout runbook. The steps to merge and switch it all on are in the rollout runbook in the context repo.</div></div>
   <div class="grid" style="gap:10px">
     <details class="wave" open><summary><span class="chip">Before</span> Prepare</summary><div class="in"><ul>
       <li>You create the empty private repo <code>storeease-templates</code>.</li>

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Build and release a template · StoreEase Handbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+<style>.lanes{display:grid;gap:16px}.lanes .card.bold h3{font-size:1.15rem}.lanes ol{margin:0;padding-left:20px;display:grid;gap:4px;color:var(--muted)}</style>
+</head>
+<body>
+<div class="frame">
+<aside class="side">
+<a class="brand" href="index.html"><b>St<i></i>reEase</b><span>Handbook</span></a>
+<nav class="nav" aria-label="Handbook pages">
+<div class="grp">Start</div>
+<a href="index.html">Start here</a>
+<div class="grp">The business</div>
+<a href="product.html">The product</a>
+<a href="pricing.html">Plans & billing</a>
+<a href="template-platform.html">Template platform</a>
+<a href="template-developer.html" aria-current="page">Build &amp; release a template</a>
+<a href="template-testing.html">Test the templates</a>
+<a href="brand-colours.html">Brand colours</a>
+<a href="google-login.html">Google login</a>
+<a href="whatsapp-catalogue.html">WhatsApp catalogue</a>
+<div class="grp">New billing (planned)</div>
+<a href="billing.html">Overview</a>
+<a href="billing-checkout.html">Plans &amp; checkout</a>
+<a href="billing-changes.html">Changing &amp; cancelling</a>
+<a href="billing-payments.html">Payments &amp; prices</a>
+<a href="billing-services.html">Services &amp; quotes</a>
+<a href="billing-credit.html">Coupons &amp; credit</a>
+<a href="billing-admin.html">Super admin</a>
+<a href="billing-next.html">Tax &amp; what's next</a>
+<div class="grp">How it is built</div>
+<a href="architecture.html">Architecture</a>
+<a href="tenancy.html">Keeping stores apart</a>
+<a href="apps.html">The apps</a>
+<a href="backend.html">API & data</a>
+<div class="grp">Running it</div>
+<a href="deploy.html">Deploy & operate</a>
+<a href="local.html">Run it locally</a>
+<div class="grp">Reference</div>
+<a href="decisions.html">Decisions & open items</a>
+<a href="glossary.html">Glossary</a>
+</nav>
+</aside>
+<main>
+
+<header class="top" id="top">
+  <span class="eyebrow">For template developers · written 9 Dec 2026</span>
+  <h1>Build and release <span class="hl">a template</span>.</h1>
+  <p class="lead">Everything a developer needs, in order: set up, create a template, make its content editable, check it, release it, and what happens after. The tooling lives in the <code>storeease-templates</code> repo; the <a href="template-platform.html">Template platform</a> page explains the idea behind it.</p>
+  <div class="callout warn" style="margin-top:16px"><b>What works today, and what does not yet</b>Steps 1 to 7 work now: you can build, preview and fully check a template locally. The automatic upload on merge (step 9) is built but waits for the AWS setup (slice T8), so a release cannot run yet. Until then, a merged template is not published anywhere.</div>
+</header>
+
+<section id="need">
+  <div class="sec-head"><h2>Before you start</h2></div>
+  <div class="grid g3">
+    <div class="card"><h3>You need</h3><ul><li>Node 22 or newer and npm</li><li>Access to the <code>StoreEase-Dev/storeease-templates</code> repo</li><li>Chrome (only for the Lighthouse check)</li></ul></div>
+    <div class="card"><h3>You get</h3><ul><li>A starter you copy</li><li>One command that runs every check</li><li>A local preview over a made-up shop</li></ul></div>
+    <div class="card"><h3>You do not need</h3><ul><li>The backend or a database</li><li>Any StoreEase account</li><li>To know how the shop page loads a template</li></ul></div>
+  </div>
+  <pre style="margin-top:14px"><code>git clone https://github.com/StoreEase-Dev/storeease-templates
+cd storeease-templates
+npm ci</code></pre>
+</section>
+
+<section id="steps">
+  <div class="sec-head"><h2>The steps</h2><p>Work on a branch. Nothing reaches <code>main</code> except through a reviewed pull request.</p></div>
+  <div class="lanes">
+
+  <div class="card bold"><h3>1. Create the template</h3>
+    <pre><code>npm run new -- bakery "Warm Bakery"</code></pre>
+    <p>This copies the starter to <code>templates/bakery/</code>. The folder name is the template's id: lowercase letters, digits and dashes, 2 to 40 characters, starting with a letter. It cannot change later.</p>
+    <p>Open <code>templates/bakery/template.json</code> and fill it in:</p>
+    <div class="tbl"><table>
+      <tr><th>Field</th><th>Meaning</th></tr>
+      <tr><td><code>id</code></td><td>Same as the folder name.</td></tr>
+      <tr><td><code>name</code>, <code>description</code></td><td>What the admin and owners see in the gallery.</td></tr>
+      <tr><td><code>version</code></td><td>Three numbers, like <code>1.0.0</code>. Start at <code>1.0.0</code>. See step 8.</td></tr>
+      <tr><td><code>tags</code></td><td>Kinds of shop it suits ("bakery", "fashion"), at most 10.</td></tr>
+      <tr><td><code>tier</code></td><td>A suggestion: <code>regular</code> or <code>premium</code>. The admin sets the real tier and who may see it.</td></tr>
+      <tr><td><code>sdk</code></td><td>The SDK major version it is built for. The checks refuse a number that differs from the installed SDK.</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card bold"><h3>2. Design it</h3>
+    <p>The code is React and TypeScript in <code>templates/bakery/src/</code>. <code>index.tsx</code> exports the template; <code>styles.css</code> is its one stylesheet. Read the starter first: it shows a header, home page, catalogue, product page and cart, and how each reads its settings.</p>
+    <ul>
+      <li><b>Pages you build:</b> the browsing pages (home, shop, product, cart view). <b>Pages you do not build:</b> login, checkout, account, orders, returns and the UPI pay panel belong to the shop engine and appear automatically.</li>
+      <li><b>Data comes from the SDK:</b> <code>useStore</code>, <code>useProducts</code>, <code>useProduct</code>, <code>useCategories</code>, <code>useCart</code>, <code>useCustomer</code>. Prices are whole paise; show them with <code>formatPaise</code>. The SDK also gives <code>ProductRating</code>, <code>AfterSaleBadges</code>, <code>AfterSaleNote</code> and <code>isApiError</code> (to tell a missing product from another failure). Fonts: a template cannot bundle one; use the shop's font (<code>--sf-font</code>), or name <code>'Manrope Variable'</code> or <code>'Bricolage Grotesque'</code>, which the shop page loads for every template.</li>
+      <li><b>Prefix every CSS class</b> (the starter uses <code>st-</code>) so two templates can never clash.</li>
+      <li><b>Colours</b> come from the role variables <code>--se-bg</code>, <code>--se-text</code>, <code>--se-accent</code> and friends, never fixed colour codes. Use them and a shop's brand and a later brand-colour change just work.</li>
+      <li><b>Design for 390 px (phone) and 1440 px (desktop).</b> Most shoppers are on phones.</li>
+      <li><b>Reserve space</b> for things that load (a product grid, an image) so the page does not jump. The starter's Lighthouse score dropped to 88 until it did.</li>
+    </ul>
+  </div>
+
+  <div class="card bold"><h3>3. Make the content editable</h3>
+    <p>Anything an owner might want to change is a <b>setting</b>: headlines, button words, photos, colours, a block you can show or hide, lists of repeating things. You describe settings in <code>params.json</code> and read them in the code. You pick the names and the number of settings; only the <i>kinds</i> are fixed.</p>
+    <p>If you use Claude Code, <code>/parameterize-template templates/bakery</code> does this step for you: it lists what an owner would change, writes <code>params.json</code>, replaces the hard-coded content, and runs the checks. Read what it did before you commit.</p>
+    <p><b>The kinds of setting</b></p>
+    <div class="tbl"><table>
+      <tr><th>Kind</th><th>The owner gets</th><th>In code</th><th>Limit</th></tr>
+      <tr><td><code>text</code></td><td>One line</td><td><code>useParam('hero.title')</code></td><td>200 characters</td></tr>
+      <tr><td><code>longtext</code></td><td>A paragraph</td><td><code>useParam</code></td><td>2000</td></tr>
+      <tr><td><code>richtext</code></td><td>Bold, italic, links, lists</td><td><code>&lt;RichText id="about.body" /&gt;</code></td><td>4000</td></tr>
+      <tr><td><code>image</code></td><td>Upload a photo (optional <code>ratio</code> like <code>16:9</code>)</td><td><code>&lt;ParamImage id="hero.image" alt="" /&gt;</code></td><td></td></tr>
+      <tr><td><code>gallery</code></td><td>Several photos</td><td><code>useParamGallery</code></td><td>20 photos</td></tr>
+      <tr><td><code>colour</code></td><td>A colour picker</td><td>becomes a CSS variable</td><td></td></tr>
+      <tr><td><code>toggle</code></td><td>On or off</td><td><code>useParamToggle('about.show', true)</code></td><td></td></tr>
+      <tr><td><code>choice</code></td><td>One of your options (<code>{ "value", "label" }</code>)</td><td><code>useParam</code></td><td>20 options</td></tr>
+      <tr><td><code>font</code></td><td>One of the allowed fonts</td><td><code>useParam</code></td><td></td></tr>
+      <tr><td><code>link</code></td><td>A shop page or an <code>https://</code> address</td><td><code>useParamLink</code></td><td></td></tr>
+      <tr><td><code>list</code></td><td>Repeating items, each with up to 10 settings of its own</td><td><code>useParamList</code> + <code>paramText</code></td><td>20 items; no list inside a list</td></tr>
+      <tr><td><code>category</code></td><td>Pick one of the shop's categories</td><td>(value is a category)</td><td></td></tr>
+      <tr><td><code>products</code></td><td>Pick products</td><td>(value is a product list)</td><td>12 products</td></tr>
+    </table></div>
+    <p style="margin-top:10px">Settings are grouped into sections, and every setting is addressed as <code>section.field</code>. A small example:</p>
+<pre><code>{ "sections": [ {
+  "id": "hero", "label": "Top banner",
+  "fields": [
+    { "id": "title", "type": "text", "label": "Headline", "max": 60,
+      "default": { "from": "brand.business_name" } },
+    { "id": "image", "type": "image", "label": "Banner photo", "ratio": "16:9" }
+  ] } ] }</code></pre>
+    <ul style="margin-top:10px">
+      <li><b>Every setting has a label</b> in plain words (at most 60 characters). Add a <code>help</code> line (at most 200) when it is not obvious.</li>
+      <li><b>Defaults:</b> give one wherever you can. Use the shop's brand so a new shop already looks like itself: <code>{ "from": "brand.business_name" }</code>. The brand values are <code>business_name</code>, <code>about_text</code>, <code>logo</code>, <code>primary_color</code>, <code>secondary_color</code>, <code>accent_color</code> and <code>font</code>, and each only fits its own kind of setting.</li>
+      <li><b>Always set limits</b> (<code>max</code>, <code>ratio</code>) so an owner's long text cannot break your layout.</li>
+      <li>An owner never has to fill anything in. Every setting must show something sensible when it is empty or hidden.</li>
+    </ul>
+  </div>
+
+  <div class="card bold"><h3>4. Rules the code must follow</h3>
+    <p>The checks enforce these; knowing them saves time.</p>
+    <div class="tbl"><table>
+      <tr><th>Do</th><th>Never</th></tr>
+      <tr><td>Import only <code>react</code>, <code>react/jsx-runtime</code>, <code>react-dom</code>, <code>react-router</code> (ten names only: <code>Link</code>, <code>NavLink</code>, <code>Navigate</code>, <code>Outlet</code>, <code>useHref</code>, <code>useInRouterContext</code>, <code>useLocation</code>, <code>useNavigate</code>, <code>useParams</code>, <code>useSearchParams</code>; the shop owns the routes), <code>@storeease/template-sdk</code> and your own files</td><td>Import any other package. The build fails and names it. The shop already loads React, so you never bundle your own copy.</td></tr>
+      <tr><td>Show owner text as text</td><td>Use <code>dangerouslySetInnerHTML</code> or <code>innerHTML</code> on owner values</td></tr>
+      <tr><td>Show photos with <code>ParamImage</code> or the SDK's image helpers</td><td>Put an owner value straight into <code>img src</code></td></tr>
+      <tr><td>Get data from the SDK hooks</td><td>Call <code>fetch</code>, <code>XMLHttpRequest</code> or <code>WebSocket</code></td></tr>
+      <tr><td>Keep state in React</td><td>Use <code>localStorage</code>, <code>sessionStorage</code> or cookies (the engine keeps the cart)</td></tr>
+      <tr><td>Write all styles in your own <code>styles.css</code></td><td>Load outside CSS, fonts or scripts; add tracking; use <code>eval</code> or a dynamic <code>import()</code></td></tr>
+      <tr><td>Give images a text alternative (<code>alt</code>), make everything usable by keyboard</td><td>Leave an image without <code>alt</code></td></tr>
+    </table></div>
+    <div class="callout info" style="margin-top:12px"><b>Need something the SDK does not give?</b>Do not work around it. Open an engine request issue in <code>storeease-frontend</code> describing the design that needs it. The SDK and the engine are changed there, with a version number.</div>
+  </div>
+
+  <div class="card bold"><h3>5. Preview it</h3>
+    <pre><code>npm run dev</code></pre>
+    <p>Open the address it prints. Pick your template, a page, a shop with products or an empty one, and phone or desktop width. The settings box lets you type the owner's values as JSON (the keys are <code>section.field</code>); "Fill every setting" fills them all, so you can see your longest case. The shop here is made up: you never connect to a real one.</p>
+  </div>
+
+  <div class="card bold"><h3>6. Check it</h3>
+    <pre><code>npm run check -- bakery</code></pre>
+    <p>One command, five steps. If it passes, the pipeline's checks pass too.</p>
+    <ol>
+      <li><b>The two JSON files:</b> every mistake is listed with its path, like <code>hero.fields[2].max</code>.</li>
+      <li><b>Source rules:</b> the table in step 4.</li>
+      <li><b>Types:</b> TypeScript against the installed SDK.</li>
+      <li><b>Build and size:</b> at most 25 KB compressed (JavaScript and CSS together).</li>
+      <li><b>Render:</b> every page, in the real shop engine, in six cases (with products, empty shop, defaults only, every setting filled, hostile owner text, and an accessibility check).</li>
+    </ol>
+    <pre><code>npm run lighthouse -- bakery</code></pre>
+    <p>Lighthouse on the phone-size home and shop pages: performance and accessibility must each reach 90. Needs Chrome.</p>
+  </div>
+
+  <div class="card bold"><h3>7. Take the screenshots</h3>
+    <p>Save <code>desktop.png</code> (1440 wide) and <code>mobile.png</code> (390 wide) in <code>templates/bakery/screenshots/</code>, taken from the preview with products. They are for the admin portal's gallery.</p>
+  </div>
+
+  <div class="card bold"><h3>8. Set the version, then open the pull request</h3>
+    <p><b>A version is frozen once released.</b> The release refuses to overwrite one, so every change that should reach shops needs a new number in <code>template.json</code>:</p>
+    <div class="tbl"><table>
+      <tr><th>Change</th><th>Bump</th><th>Example</th></tr>
+      <tr><td>A fix, or a small look change</td><td>last number</td><td>1.0.0 → 1.0.1</td></tr>
+      <tr><td>A new setting or section</td><td>middle number</td><td>1.0.1 → 1.1.0</td></tr>
+      <tr><td>A redesign, or settings removed or renamed</td><td>first number</td><td>1.1.0 → 2.0.0</td></tr>
+    </table></div>
+    <p style="margin-top:10px">Owners keep the version they chose until they move themselves. When they do, settings with the same name keep their values and the editor tells them what is new or no longer used. So <b>never rename a setting for tidiness</b>: it silently empties it for everyone who upgrades.</p>
+    <p>Then:</p>
+<pre><code>git switch -c add-bakery-template
+git add templates/bakery
+git commit -m "Add the Warm Bakery template 1.0.0"
+git push -u origin add-bakery-template</code></pre>
+    <p>Open a pull request. A teammate reviews it, and the <b>Check</b> workflow runs the same checks and Lighthouse. Merge once both are green.</p>
+  </div>
+
+  <div class="card bold"><h3>9. What happens when it merges</h3>
+    <p>The <b>Release</b> workflow runs by itself on <code>main</code>:</p>
+    <ol>
+      <li>Runs the checks and Lighthouse again on every template.</li>
+      <li>Uploads <code>template.js</code>, <code>template.css</code> and <code>manifest.json</code> to the CDN folder <code>templates/&lt;id&gt;/&lt;version&gt;/</code>. A folder that already exists is never overwritten.</li>
+      <li>Tells the StoreEase backend. The version now appears in the admin portal under <b>uploaded builds</b>.</li>
+    </ol>
+    <p>Releasing is safe to repeat. If a run fails half way, run it again: an identical upload is skipped, and a changed one under the same version fails with "bump the version".</p>
+  </div>
+
+  <div class="card bold"><h3>10. In the admin portal</h3>
+    <p>This is not done by the developer's tools. A platform admin takes the new build, gives a new template its name, description and tier (Regular or Premium) and visibility (public, or private to named shops), or adds a new version to an existing template; writes the release notes; and publishes it. <b>Nothing is shown to any shop until the admin publishes</b>, and owners then choose when to move to it.</p>
+  </div>
+
+  </div>
+</section>
+
+<section id="fix">
+  <div class="sec-head"><h2>When a check fails</h2></div>
+  <div class="tbl"><table>
+    <tr><th>You see</th><th>What it means and what to do</th></tr>
+    <tr><td><code>hero.fields[1].default: … is not a brand value</code></td><td>A <code>{ "from": "brand.x" }</code> default with a name that is not in the list in step 3. The message lists the valid ones.</td></tr>
+    <tr><td><code>sdk: … installed SDK major</code></td><td><code>template.json</code> asks for a different SDK major than the repo has installed. Change <code>sdk</code> only if you really rebuilt the design for that major.</td></tr>
+    <tr><td>A build error naming a package</td><td>You imported something that is not on the allowed list. Use the SDK, or write it yourself.</td></tr>
+    <tr><td>A source-rule message naming a file and line</td><td>Fetch, storage, HTML from owner text, outside CSS, <code>eval</code> or a dynamic import. Remove it.</td></tr>
+    <tr><td>Over the size budget</td><td>The built files are above 25 KB compressed. Show the owner's photos instead of bundling pictures, drop unused code, and avoid large inline data.</td></tr>
+    <tr><td>A render test fails "under attack"</td><td>Your template broke on hostile owner text (very long words, markup, script-like strings). Use <code>max</code>, wrap long text with CSS, and always render as text.</td></tr>
+    <tr><td>An accessibility finding</td><td>Usually a missing <code>alt</code>, a missing label, a low-contrast colour, or a link with no words. Fix as listed.</td></tr>
+    <tr><td>Lighthouse performance under 90</td><td>Most often layout jump (reserve the space), large images without a size, or too much CSS. The failing audits are printed under the score.</td></tr>
+    <tr><td>Release: "already uploaded with different files"</td><td>You changed a released version. Bump <code>version</code> in <code>template.json</code>.</td></tr>
+  </table></div>
+</section>
+
+<section id="later">
+  <div class="sec-head"><h2>Good to know</h2></div>
+  <div class="grid g3">
+    <div class="card"><h3>SDK versions</h3><p>The SDK (now 1.1.0; a new minor version only adds things) is installed from a packaged file kept in the repo for now (the CDN address replaces it once the AWS setup exists). A template is built for one SDK <i>major</i>; a shop shows its template only if the shop page carries that major, otherwise it shows the built-in design. A new major is rare and planned: how it is rolled out has still to be designed, so ask before depending on one.</p></div>
+    <div class="card"><h3>Changing a released template</h3><p>Branch, change, bump the version, check, pull request. Only the admin publishing the new version makes it visible, and only owners moving to it change their shop. You can never alter a live shop by merging.</p></div>
+    <div class="card"><h3>Private templates</h3><p>A template made for one shop is built exactly like any other. The admin marks it Private and picks the shop; no other shop can see or load it. Nothing in the code differs.</p></div>
+  </div>
+</section>
+
+</main>
+</div>
+</body>
+</html>
