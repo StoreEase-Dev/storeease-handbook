@@ -4,7 +4,7 @@
    2. Raise LIST_VERSION below to today's date. Tests whose `added` date is later than a tester's save file are shown as NEW.
    3. A technical word a beginner may not know goes into GLOSSARY: it is explained automatically where it appears.
    Write for someone who has never worked in IT: say where to click, what to type, what appears. */
-window.LIST_VERSION = '2026-12-12';
+window.LIST_VERSION = '2026-12-13';
 window.TESTS = [];
 window.AREAS = [
   { k: 'ACC', n: 'Sign up and sign in (shop owner)', d: 'Making an account, verifying the email, logging in and out, passwords, profile.' },
@@ -26,8 +26,8 @@ window.AREAS = [
   { k: 'MOB', n: 'Phone and keyboard', d: 'The same journeys on a small phone screen and with the keyboard only.' }
 ];
 /* Short helper used by the test files. */
-window.t = function (id, title, who, pre, steps, expect) {
-  window.TESTS.push({ id: id, title: title, who: who, pre: pre, steps: steps, expect: expect, added: '2026-12-10' });
+window.t = function (id, title, who, pre, steps, expect, added) {
+  window.TESTS.push({ id: id, title: title, who: who, pre: pre, steps: steps, expect: expect, added: added || '2026-12-10' });
 };
 window.GLOSSARY = [
   { t: 'Browser', a: ['web browser'], d: 'The program you use to open websites: Chrome, Edge, Safari or Firefox. This guide assumes Google Chrome.' },
