@@ -48,8 +48,9 @@
     var area = el('div', 'db-area');
     area.id = 'area-' + i;
     area.appendChild(el('h2', null, g.title));
-    var fig = el('figure', 'fig');
+    var fig = el('figure', 'fig db-fig');
     var pre = el('pre', 'mermaid', diagram(g));
+    area.appendChild(el('p', 'small muted', 'Scroll or swipe the diagram to see all of it.'));
     fig.appendChild(pre);
     area.appendChild(fig);
     g.tables.forEach(function (t) {
@@ -75,7 +76,7 @@
   });
   // Without the drawing library (offline) the diagram text is hidden and the tables still say everything.
   if (window.mermaid) {
-    window.mermaid.initialize({ startOnLoad: false, theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'neutral', securityLevel: 'strict' });
+    window.mermaid.initialize({ startOnLoad: false, theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'neutral', securityLevel: 'strict', er: { useMaxWidth: false } });
     window.mermaid.run({ querySelector: '#schema .mermaid' });
   } else {
     [].forEach.call(box.querySelectorAll('figure'), function (f) { f.hidden = true; });
