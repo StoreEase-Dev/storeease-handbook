@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sign-in and accounts · StoreEase Handbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+</head>
+<body>
+<div class="frame">
+<aside class="side"></aside>
+<main>
+<header class="top">
+  <span class="eyebrow">Backend modules</span>
+  <h1>Sign-in and accounts</h1>
+  <p class="lead">Three kinds of people sign in, each in its own way: owners and staff with a password, shoppers with a code by email, and our own team with a separate login.</p>
+</header>
+<section>
+  <div class="sec-head"><h2>Who signs in how</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Owners and staff</th><th>Shoppers</th><th>StoreEase team</th></tr></thead>
+    <tbody>
+      <tr><td>Where</td><td><code>dashboard.storeease.in</code></td><td>The shop's own address</td><td><code>admin.storeease.in</code></td></tr>
+      <tr><td>With</td><td>Email and password</td><td>A 6-digit code by email, no password</td><td>Email and password (12 characters or more)</td></tr>
+      <tr><td>Account</td><td>One person, many businesses</td><td>One account across all shops; each shop sees only its own customers</td><td>Created from the command line only</td></tr>
+      <tr><td>Short key (access token)</td><td>15 minutes</td><td>30 minutes</td><td>15 minutes</td></tr>
+      <tr><td>Stays signed in</td><td>14 days, at most 30</td><td>30 days, at most 90</td><td>12 hours, at most 24</td></tr>
+    </tbody></table></div>
+</section>
+<section>
+  <div class="sec-head"><h2>The two keys</h2></div>
+  <p>Signing in gives the browser two things.</p><div class="grid g2"><div class="card"><h3>Access token</h3><p>A signed note (JWT) saying who you are, for which business, until when. It lives only in the page's memory and is sent with every request.</p></div><div class="card"><h3>Refresh token</h3><p>A long random string in a cookie that scripts cannot read, tied to one address. Its only job is to get a new access token. The database keeps only its fingerprint.</p></div></div><p>Every use of a refresh token replaces it with a new one. If an already-used one turns up, someone has a copy: the whole chain is cancelled and the person signs in again.</p>
+</section>
+<section>
+  <div class="sec-head"><h2>A password sign-in</h2></div>
+  <div class="flow"><div class="step "><b>Email + password</b><span>Sent to the shared dashboard address</span></div><span class="arr">→</span><div class="step "><b>Checked</b><span>bcrypt. 5 wrong tries lock the account for 15 minutes</span></div><span class="arr">→</span><div class="step "><b>Which business?</b><span>More than one: a picker, valid 5 minutes</span></div><span class="arr">→</span><div class="step g"><b>Signed in</b><span>Handed over to that shop's address</span></div></div>
+</section>
+<section>
+  <div class="sec-head"><h2>A shopper's code</h2></div>
+  <div class="flow"><div class="step "><b>Email</b><span>Asks for a code on the shop's address</span></div><span class="arr">→</span><div class="step "><b>Sent</b><span>Valid 10 minutes. At most 1 a minute and 5 an hour</span></div><span class="arr">→</span><div class="step "><b>Typed in</b><span>5 wrong tries lock that code</span></div><span class="arr">→</span><div class="step g"><b>Signed in</b><span>The first time also creates the account</span></div></div>
+</section>
+<section>
+  <div class="sec-head"><h2>What every request is checked for</h2></div>
+  <ul><li><b>Which shop?</b> Taken from the address the request came to, never from anything the browser claims.</li><li><b>A genuine, unexpired token</b> made for this kind of user. A shopper's token never works in the dashboard; a shop's token never works in admin.</li><li><b>The token's business matches the address.</b></li><li><b>Still allowed?</b> A deactivated staff member, a blocked shopper or a suspended store is refused at once, without waiting for the token to run out.</li><li><b>Staff role.</b> Each area of the dashboard has levels; no role means no access. See <a href='tenancy.html'>Keeping stores apart</a>.</li></ul>
+</section>
+<section>
+  <div class="sec-head"><h2>Codes, links and account changes</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Event</th><th>How it works</th><th>Valid</th></tr></thead>
+    <tbody>
+      <tr><td>New owner's email check</td><td>6-digit code. Until verified the owner cannot change the store, add products, publish or pay</td><td>10 minutes</td></tr>
+      <tr><td>Forgotten password</td><td>A link by email. Using it signs the person out everywhere</td><td>30 minutes</td></tr>
+      <tr><td>Staff invitation</td><td>A link to set a password; it also verifies the email</td><td>7 days</td></tr>
+      <tr><td>Changing the sign-in email</td><td>Confirmed from the new address; the old one is told</td><td>24 hours</td></tr>
+    </tbody></table></div>
+</section>
+<section>
+  <div class="sec-head"><h2>Not built yet</h2></div>
+  <p><a href='google-login.html'>Google login</a> for owners and staff is planned. Endpoints: <a href='api-auth.html'>Sign-in API</a>.</p>
+</section>
+
+<nav class="pager"></nav>
+<footer class="foot">Built from the code and docs on main, 13 Dec 2026. When a page and a repo disagree, the repo wins; fix this page in storeease-handbook.</footer>
+</main>
+</div>
+<script src="assets/site.js"></script><script src="assets/shell.js"></script>
+</body>
+</html>

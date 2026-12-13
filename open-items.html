@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Open items · StoreEase Handbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+</head>
+<body>
+<div class="frame">
+<aside class="side"></aside>
+<main>
+<header class="top">
+  <span class="eyebrow">Open items and decisions</span>
+  <h1>Open items</h1>
+  <p class="lead">Things someone still has to decide or do. New ideas go to Plans; this list is for loose ends.</p>
+</header>
+<section>
+  <div class="sec-head"><h2>Waiting on the owner</h2></div>
+  <div class="grid g2"><div class="card"><div><span class="chip c-warn">decide</span></div><h3>Google login</h3><p>Confirm the four recommendations on <a href='google-login.html'>the plan</a> and create the Google client.</p></div><div class="card"><div><span class="chip c-warn">decide</span></div><h3>Colour picker</h3><p>Review <a href='brand-colours.html'>brand colours</a> and answer its decision table.</p></div><div class="card"><div><span class="chip c-warn">decide</span></div><h3>Delivery, pricing and WhatsApp</h3><p>The delivery model, the case for our prices, and the WhatsApp trials.</p></div><div class="card"><div><span class="chip c-info">to do</span></div><h3>Razorpay questions</h3><p>Send the email on <a href='plan-online-payments.html'>Online payment</a>.</p></div><div class="card"><div><span class="chip c-info">to do</span></div><h3>Company, bank account, GST</h3><p>Needed for live payments and tax invoices.</p></div><div class="card"><div><span class="chip c-info">to do</span></div><h3>SES production access</h3><p>Until AWS grants it, email reaches only approved addresses.</p></div><div class="card"><div><span class="chip c-info">to do</span></div><h3>Homepage contact details</h3><p>WhatsApp, email and Instagram are placeholders.</p></div><div class="card"><div><span class="chip c-info">to do</span></div><h3>Old AWS key file</h3><p>Deactivate the key, then delete the file from the laptop.</p></div></div>
+</section>
+<section>
+  <div class="sec-head"><h2>Engineering loose ends</h2></div>
+  <div class="grid g2"><div class="card"><div><span class="chip c-info">to do</span></div><h3>Upload size limit</h3><p>A photo upload has no maximum size. Add one before opening to the public.</p></div><div class="card"><div><span class="chip c-info">to do</span></div><h3>Run the tester guide</h3><p>Go through it on the live system and fix what it finds.</p></div><div class="card"><div><span class="chip c-info">to do</span></div><h3>Load test</h3><p>Prove 25 people at once with several API workers.</p></div><div class="card"><div><span class="chip ">later</span></div><h3>Bounced email</h3><p>The app does not read bounces, so it keeps mailing a dead address.</p></div><div class="card"><div><span class="chip ">later</span></div><h3>Cleaning up old codes</h3><p>Expired login codes and old tokens are not yet deleted on a schedule.</p></div><div class="card"><div><span class="chip ">later</span></div><h3>Resized photos and newest-first sorting</h3><p>Small backend requests from the frontend.</p></div></div>
+</section>
+<section>
+  <div class="sec-head"><h2>Put off on purpose</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Feature</th><th>Build when</th></tr></thead>
+    <tbody>
+      <tr><td>Platform health monitoring</td><td>An incident goes unnoticed that it would have caught</td></tr>
+      <tr><td>Faster analytics</td><td>A real shop's dashboard is measured as slow</td></tr>
+      <tr><td>₹ sign and Hindi in PDF invoices</td><td>An owner or accountant asks</td></tr>
+      <tr><td>Asymmetric token signing</td><td>A second service must check tokens</td></tr>
+    </tbody></table></div>
+</section>
+<section>
+  <div class="sec-head"><h2>Where else to look</h2></div>
+  <p>Plans with their own questions are on <a href='plans.html'>All plans</a>. Settled choices are on <a href='decisions.html'>Decisions made</a>.</p>
+</section>
+
+<nav class="pager"></nav>
+<footer class="foot">Checked against the code and the team's status notes on 13 Dec 2026.</footer>
+</main>
+</div>
+<script src="assets/site.js"></script><script src="assets/shell.js"></script>
+</body>
+</html>

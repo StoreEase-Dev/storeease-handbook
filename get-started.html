@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>On a new computer · StoreEase Handbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+</head>
+<body>
+<div class="frame">
+<aside class="side"></aside>
+<main>
+<header class="top">
+  <span class="eyebrow">Set up StoreEase</span>
+  <h1>On a new computer</h1>
+  <p class="lead">From a brand new laptop to the whole of StoreEase running on it: the homepage, the dashboard, a shop, the admin portal and a test inbox. Allow about an hour the first time.</p>
+</header>
+<section>
+  <div class="sec-head"><h2>Pick your computer</h2></div>
+  <div class="grid g3"><a class="card bold" href="setup-windows.html"><h3>Windows 10 or 11</h3><p>The team's everyday setup, tried and used.</p><span class="go">Windows steps →</span></a><a class="card bold" href="setup-mac.html"><h3>macOS</h3><p>Uses Homebrew. Written from the project files, not yet tried on a Mac.</p><span class="go">Mac steps →</span></a><a class="card bold" href="setup-linux.html"><h3>Linux</h3><p>Ubuntu or Debian. Written from the project files, not yet tried on Linux.</p><span class="go">Linux steps →</span></a></div>
+</section>
+<section>
+  <div class="sec-head"><h2>The path is the same everywhere</h2></div>
+  <div class="flow"><div class="step "><b>1. Access</b><span>A GitHub account that has been added to StoreEase-Dev</span></div><span class="arr">→</span><div class="step "><b>2. Tools</b><span>Git, Node, Python, PostgreSQL, Mailpit</span></div><span class="arr">→</span><div class="step "><b>3. Code</b><span>All repositories side by side in one folder</span></div><span class="arr">→</span><div class="step "><b>4. Database</b><span>Create it, its three logins and its tables</span></div><span class="arr">→</span><div class="step "><b>5. Settings</b><span>A private settings file with your own made-up passwords</span></div><span class="arr">→</span><div class="step g"><b>6. Run</b><span>Three terminals, then open the addresses</span></div></div>
+</section>
+<section>
+  <div class="sec-head"><h2>What you need first</h2></div>
+  <div class="grid g3"><div class="card"><h3>Access</h3><p>Ask the owner to add your GitHub account to the <code>StoreEase-Dev</code> organisation. Most repositories are private.</p></div><div class="card"><h3>Hardware</h3><p>8 GB of memory is enough to run it; 16 GB is comfortable for running all the tests. About 10 GB of free disk.</p></div><div class="card"><h3>Never</h3><p>Never copy production passwords or keys to a laptop. Everything here uses your own local ones.</p></div></div>
+</section>
+<section>
+  <div class="sec-head"><h2>What does not work on a laptop</h2></div>
+  <ul><li><b>Uploading photos and PDF invoices</b> need an Amazon storage bucket. Without one the upload fails; everything else works.</li><li><b>Real email.</b> Every email lands in Mailpit, a local test inbox, and nowhere else.</li><li><b>Taking money.</b> Payments to StoreEase are recorded by hand in the admin portal.</li></ul>
+</section>
+<section>
+  <div class="sec-head"><h2>Then</h2></div>
+  <p>Daily running, test data and common problems are on <a href='local.html'>Run it day to day</a>. Putting StoreEase on the internet is <a href='setup.html'>Set up production</a>.</p>
+</section>
+
+<nav class="pager"></nav>
+<footer class="foot">Built from the code and docs on main, 13 Dec 2026. When a page and a repo disagree, the repo wins; fix this page in storeease-handbook.</footer>
+</main>
+</div>
+<script src="assets/site.js"></script><script src="assets/shell.js"></script>
+</body>
+</html>

@@ -4,64 +4,26 @@
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Decisions &amp; Open Items · StoreEase Handbook</title>
+<title>Decisions made · StoreEase Handbook</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
 <link rel="stylesheet" href="assets/handbook.css">
 </head>
 <body>
 <div class="frame">
-<aside class="side">
-<a class="brand" href="index.html"><b>St<i></i>reEase</b><span>Handbook</span></a>
-<nav class="nav" aria-label="Handbook pages">
-<div class="grp">Start</div>
-<a href="index.html">Start here</a>
-<div class="grp">The business</div>
-<a href="product.html">The product</a>
-<a href="pricing.html">Plans & billing</a>
-<a href="template-platform.html">Template platform</a>
-<a href="template-developer.html">Build &amp; release a template</a>
-<a href="brand-colours.html">Brand colours</a>
-<a href="google-login.html">Google login</a>
-<a href="whatsapp-catalogue.html">WhatsApp catalogue</a>
-<div class="grp">New billing (planned)</div>
-<a href="billing.html">Overview</a>
-<a href="billing-checkout.html">Plans &amp; checkout</a>
-<a href="billing-changes.html">Changing &amp; cancelling</a>
-<a href="billing-payments.html">Payments &amp; prices</a>
-<a href="billing-services.html">Services &amp; quotes</a>
-<a href="billing-credit.html">Coupons &amp; credit</a>
-<a href="billing-admin.html">Super admin</a>
-<a href="billing-next.html">Tax &amp; what's next</a>
-<div class="grp">How it is built</div>
-<a href="architecture.html">Architecture</a>
-<a href="tenancy.html">Keeping stores apart</a>
-<a href="apps.html">The apps</a>
-<a href="backend.html">API & data</a>
-<div class="grp">Running it</div>
-<a href="deploy.html">Deploy & operate</a>
-<a href="setup.html">Set up from scratch</a>
-<a href="local.html">Run it locally</a>
-<div class="grp">Testing</div>
-<a href="testing-guide.html">Tester guide</a>
-<a href="device-setup.html">Tester device setup</a>
-<div class="grp">Reference</div>
-<a href="decisions.html" aria-current="page">Decisions & open items</a>
-<a href="glossary.html">Glossary</a>
-</nav>
-</aside>
+<aside class="side"></aside>
 <main>
 <header class="top">
   <span class="eyebrow">Reference</span>
-  <h1>Decisions &amp; open items</h1>
-  <p class="lead">The choices that shape StoreEase, what's still undecided, and what was put off on purpose. Each decision keeps its id from the repo's log, so you can look up the full reasoning.</p>
+  <h1>Decisions made</h1>
+  <p class="lead">The choices that shape StoreEase. Each keeps its id from a repo's log, so you can look up the full reasoning. What is still undecided is on <a href="open-items.html">Open items</a>.</p>
 </header>
 
 <section>
   <div class="sec-head"><h2>Where the full logs live</h2></div>
   <div class="grid g4">
-    <div class="card"><span class="chip">Q1…Q99</span><h3>Backend</h3><p><code>docs/database-schema.md</code> §14</p></div>
-    <div class="card"><span class="chip">FQ1…FQ41</span><h3>Frontend</h3><p><code>docs/decisions.md</code></p></div>
+    <div class="card"><span class="chip">Q1 onwards</span><h3>Backend</h3><p><code>docs/database-schema.md</code> §14</p></div>
+    <div class="card"><span class="chip">FQ1 onwards</span><h3>Frontend</h3><p><code>docs/decisions.md</code></p></div>
     <div class="card"><span class="chip">D-AWS · D-CI · D-SES</span><h3>Infra</h3><p><code>docs/decisions.md</code></p></div>
     <div class="card"><span class="chip">dated list</span><h3>Homepage</h3><p><code>CLAUDE.md</code></p></div>
   </div>
@@ -72,6 +34,11 @@
   <div class="tbl"><table>
     <thead><tr><th>Decision</th><th>Id</th></tr></thead>
     <tbody>
+      <tr><td><b>Two plans, three lengths, services quoted</b>; no paid add-ons; credit and coupons worked out by the server</td><td>billing v2, 29 Nov 2026</td></tr>
+      <tr><td><b>Templates are a platform</b>: frozen versions, owners update by themselves, Private templates, only our team builds them</td><td>22 Nov 2026</td></tr>
+      <tr><td><b>GST is switched on by each seller</b> for itself, included in prices or added on top; invoices exist with or without it</td><td>12 Dec 2026</td></tr>
+      <tr><td><b>The admin can try every template setting</b> before publishing; nothing tried is saved</td><td>FQ65</td></tr>
+      <tr><td><b>Plan first.</b> Ideas are written under Plans and move to Architecture only when built; this handbook is the official documentation</td><td>13 Dec 2026</td></tr>
       <tr><td><b>Shoppers never pay online through StoreEase.</b> The store collects COD or UPI itself; checkout says so</td><td>Q21</td></tr>
       <tr><td><b>Two ways to pay, both outside StoreEase:</b> Cash on delivery and "Pay to my UPI" (the shop's own UPI ID). Razorpay stays for StoreEase's own subscriptions only (owner, 5 Nov 2026)</td><td>Q100</td></tr>
       <tr><td><b>UPI orders are matched without asking the shopper for references:</b> the pay link fills in the exact amount and a note with the order number. The order is <b>paid only when the shop taps "Payment received"</b></td><td>Q100, FQ42</td></tr>
@@ -133,44 +100,10 @@
     </tbody></table></div>
 </section>
 
-<section>
-  <div class="sec-head"><h2>Open items</h2><p>Things someone has to decide or do.</p></div>
-  <div class="grid g2">
-    <div class="card"><span class="chip c-ok" style="justify-self:start">decided</span><h3>Shopper online payment</h3><p>Closed on 5 Nov 2026: shops take COD and their own UPI (Q100). If card collection ever returns it is a new decision: StoreEase's Razorpay with Route payouts, or each store's own keys.</p></div>
-    <div class="card"><span class="chip c-warn" style="justify-self:start">to do</span><h3>Razorpay end to end</h3><p>Ask Razorpay to enable Subscriptions on the test account, add the keys in SSM, run the checklist in <code>billing-setup.md</code>.</p></div>
-    <div class="card"><span class="chip c-warn" style="justify-self:start">to do</span><h3>SES production access</h3><p>SES is built (Terraform, DKIM, bounce topic). Re-run <code>bootstrap/</code>, apply, deploy, then ask AWS to lift the sandbox. Until it is granted, only verified addresses get mail.</p></div>
-    <div class="card"><span class="chip c-info" style="justify-self:start">later</span><h3>Bounces back into the app</h3><p>Bounces and complaints reach an email address through SNS, but the app does not read them yet, so it will keep mailing a dead address.</p></div>
-    <div class="card"><span class="chip c-info" style="justify-self:start">small ask</span><h3>Upload size limit</h3><p>A presigned photo upload enforces no maximum size. Add one before opening to the public.</p></div>
-    <div class="card"><span class="chip c-info" style="justify-self:start">later</span><h3>Erase a shopper</h3><p>One action that removes a person from every shop (permanent erasure is deferred, <code>next-phase.md</code>).</p></div>
-    <div class="card"><span class="chip c-warn" style="justify-self:start">to do</span><h3>Custom domains end to end</h3><p>Verification and routing are built. Missing: HTTPS per domain, automated with CloudFront's SaaS features (backend #108, infra#3).</p></div>
-    <div class="card"><span class="chip c-warn" style="justify-self:start">to do</span><h3>Tidy up after the first deploy</h3><p>Stop the old homepage server, delete the unused Route 53 zone, and revoke the old <code>gh_token</code>.</p></div>
-    <div class="card"><span class="chip c-warn" style="justify-self:start">to do</span><h3>Homepage contact details</h3><p>WhatsApp, email and Instagram are placeholders in <code>home.json</code>. Launch target: 31 Dec 2026.</p></div>
-    <div class="card"><span class="chip c-warn" style="justify-self:start">to do</span><h3>Load test on the server</h3><p>Prove 25 users at once with several API workers.</p></div>
-    <div class="card"><span class="chip c-info" style="justify-self:start">small backend asks</span><h3>From the frontend team</h3><p>Newest-first product sort (G10), error codes for lockout and signup clashes (G11), reserve the <code>dashboard</code> address (G12), resized images (G13).</p></div>
-    <div class="card"><span class="chip c-info" style="justify-self:start">phase 2</span><h3>Bigger infrastructure</h3><p>RDS + Elastic Beanstalk, monitoring, a staging environment, premium templates on higher plans.</p></div>
-  </div>
-</section>
-
-<section>
-  <div class="sec-head"><h2>Put off on purpose</h2><p>From <code>storeease-backend/docs/next-phase.md</code>. Each waits for a clear trigger.</p></div>
-  <div class="tbl"><table>
-    <thead><tr><th>Feature</th><th>Build when</th></tr></thead>
-    <tbody>
-      <tr><td>Platform health monitoring</td><td>An incident goes unnoticed that it would have caught</td></tr>
-      <tr><td>Analytics scaling</td><td>A real store's dashboard is measured as slow</td></tr>
-      <tr><td>Written reviews</td><td>Stars alone aren't enough for shoppers to trust a store</td></tr>
-      <tr><td>WhatsApp notifications</td><td>Stores ask, or customers miss order emails often</td></tr>
-      <tr><td>Card or UPI collection by StoreEase for shoppers</td><td>Stores ask to be paid online through StoreEase (a new decision, see Q100)</td></tr>
-      <tr><td>Server-side cart, abandoned-cart recovery</td><td>Cross-device shopping or recovery becomes worth it</td></tr>
-      <tr><td>Invoice fonts (₹ sign, Hindi), store-to-customer invoices</td><td>An owner or accountant asks</td></tr>
-      <tr><td>Permanent erasure of deleted businesses</td><td>Before the first real deletion request</td></tr>
-      <tr><td>Asymmetric token signing</td><td>A second service must verify tokens</td></tr>
-    </tbody></table></div>
-</section>
-
-<nav class="pager" aria-label="Next and previous page"><a href="local.html">← Run it locally</a><a href="glossary.html">Glossary →</a></nav>
-<footer class="foot">Built from the docs in storeease-backend, storeease-frontend, storeease-infra and storeease-global (main, 25 Oct 2026). When a page and a repo doc disagree, the repo doc wins; fix this page in <code>storeease-infra/handbook/</code>.</footer>
+<nav class="pager"></nav>
+<footer class="foot">Built from the code and docs on main, 13 Dec 2026. When a page and a repo disagree, the repo wins; fix this page in storeease-handbook.</footer>
 </main>
 </div>
+<script src="assets/site.js"></script><script src="assets/shell.js"></script>
 </body>
 </html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Database diagram · StoreEase Handbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+</head>
+<body>
+<div class="frame">
+<aside class="side"></aside>
+<main>
+<header class="top">
+  <span class="eyebrow">Architecture</span>
+  <h1>Database diagram</h1>
+  <p class="lead">One PostgreSQL database for every shop. These diagrams and tables are generated from the database itself, so they match the code.</p>
+</header>
+<section>
+  <div class="sec-head"><h2>How to read it</h2></div>
+  <ul><li>Every table that holds one shop's data has a <code>tenant_id</code> column (a <b>tenant</b> is one business).</li><li><span class='chip c-ok'>row-level security</span> means the database itself refuses to show one shop's rows to another. See <a href='tenancy.html'>Keeping stores apart</a>.</li><li>In the diagrams a line means “this row points at that row”. Lines to <code>tenants</code> are left out: nearly everything has one.</li><li><b>PK</b> identifies a row; <b>FK</b> points at another table.</li></ul>
+</section>
+<section id="schema"></section>
+<section>
+  <div class="sec-head"><h2>After a database change</h2></div>
+  <p>Regenerate this page's data with <code>tools/update-reference.py</code>, see <a href='how-we-work.html'>Plan first</a>.</p>
+</section>
+
+<nav class="pager"></nav>
+<footer class="foot">Built from the code and docs on main, 13 Dec 2026. When a page and a repo disagree, the repo wins; fix this page in storeease-handbook.</footer>
+</main>
+</div>
+<script src="assets/schema.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js" integrity="sha384-rbtjAdnIQE/aQJGEgXrVUlMibdfTSa4PQju4HDhN3sR2PmaKFzhEafuePsl9H/9I" crossorigin="anonymous"></script>
+<script src="assets/schema-view.js"></script>
+<script src="assets/site.js"></script><script src="assets/shell.js"></script>
+</body>
+</html>

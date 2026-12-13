@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Catalog, orders and returns · StoreEase Handbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+</head>
+<body>
+<div class="frame">
+<aside class="side"></aside>
+<main>
+<header class="top">
+  <span class="eyebrow">Backend modules</span>
+  <h1>Catalog, orders and returns</h1>
+  <p class="lead">What a shop sells, how an order is placed and moved along, how the shop gets paid, and how returns work.</p>
+</header>
+<section>
+  <div class="sec-head"><h2>Catalog and stock</h2></div>
+  <div class="grid g3"><div class="card"><h3>Products</h3><p>Name, price in paise, photos, one category, stock count, a switch for “on sale” or hidden. The web address is made from the name. A CSV file imports or exports many at once.</p></div><div class="card"><h3>Stock</h3><p>Every change is recorded: website orders, sales entered by hand, corrections. Stock can never go below zero, even when two shoppers buy the last one together.</p></div><div class="card"><h3>Full inventory</h3><p>On Full Thali: sales channels (shop counter, Instagram…), sale approvals and the full stock history.</p></div></div>
+</section>
+<section>
+  <div class="sec-head"><h2>Placing an order</h2></div>
+  <div class="flow"><div class="step "><b>Cart</b><span>Kept in the shopper's browser</span></div><span class="arr">→</span><div class="step "><b>Code by email</b><span>No guest checkout</span></div><span class="arr">→</span><div class="step "><b>Checked</b><span>Prices and stock read again on the server</span></div><span class="arr">→</span><div class="step g"><b>Placed</b><span>Stock is taken and the order gets the shop's next number</span></div></div><p>A repeated tap or a retried request places one order, not two: the browser sends a one-time key with each attempt.</p>
+</section>
+<section>
+  <div class="sec-head"><h2>The order's life</h2></div>
+  <div class="flow"><div class="step "><b>Pending</b><span>Just placed. The shopper can still cancel</span></div><span class="arr">→</span><div class="step "><b>Confirmed</b><span>The shop accepted it</span></div><span class="arr">→</span><div class="step "><b>Shipped</b><span>On its way</span></div><span class="arr">→</span><div class="step g"><b>Delivered</b><span>Return windows start now</span></div></div><p>A pending or confirmed order can be cancelled by the shop; the stock comes back.</p>
+</section>
+<section>
+  <div class="sec-head"><h2>Getting paid</h2></div>
+  <p>Shoppers pay the shop directly; StoreEase never holds the money.</p><div class="grid g2"><div class="card"><h3>Cash on delivery</h3><p>Nothing to set up.</p></div><div class="card"><h3>Pay to my UPI</h3><p>The shopper gets a link and QR code with the exact amount and the order number. The order counts as paid only when the shop taps “Payment received”.</p></div></div>
+</section>
+<section>
+  <div class="sec-head"><h2>Returns and replacements</h2></div>
+  <ul><li>Set per product, both off by default, each with its own number of days after delivery (7 unless changed).</li><li>The shopper sends a reason and photos. Photos go to a private store and are seen through 5-minute links.</li><li>The shop approves or rejects, receives the goods, then refunds from its own UPI or bank and records it, or ships a replacement.</li><li>Bank details and photos are deleted 90 days after the request is closed.</li></ul>
+</section>
+<section>
+  <div class="sec-head"><h2>Tax and ratings</h2></div>
+  <p>A shop that has a GST number can switch GST on; each order then keeps its own tax figures and has a PDF invoice. Invoices are available with or without GST. See <a href='billing-next.html'>GST and invoices</a>. Shoppers can give a star rating only for something they actually bought.</p><p>Endpoints: <a href='api-dashboard.html'>Owner dashboard API</a> and <a href='api-storefront.html'>Storefront API</a>.</p>
+</section>
+
+<nav class="pager"></nav>
+<footer class="foot">Built from the code and docs on main, 13 Dec 2026. When a page and a repo disagree, the repo wins; fix this page in storeease-handbook.</footer>
+</main>
+</div>
+<script src="assets/site.js"></script><script src="assets/shell.js"></script>
+</body>
+</html>

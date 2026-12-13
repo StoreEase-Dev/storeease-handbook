@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Email, jobs and domains · StoreEase Handbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+</head>
+<body>
+<div class="frame">
+<aside class="side"></aside>
+<main>
+<header class="top">
+  <span class="eyebrow">Backend modules</span>
+  <h1>Email, jobs and domains</h1>
+  <p class="lead">The work StoreEase does on its own: sending email, moving billing along, tidying up, and checking shop owners' own web addresses.</p>
+</header>
+<section>
+  <div class="sec-head"><h2>Sending email</h2></div>
+  <div class="flow"><div class="step "><b>Something happens</b><span>An order, a payment, an invitation</span></div><span class="arr">→</span><div class="step "><b>Outbox</b><span>The email is saved in the same step as the change, so neither happens without the other</span></div><span class="arr">→</span><div class="step "><b>Sender</b><span>Looks every 5 seconds and retries failures</span></div><span class="arr">→</span><div class="step g"><b>Delivered</b><span>Mailpit on a laptop, Amazon SES live</span></div></div><p>Login codes, password resets and invitations are sent at once instead, because someone is waiting for them.</p>
+</section>
+<section>
+  <div class="sec-head"><h2>Loops inside the API</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Job</th><th>How often</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Email sender</td><td>Every 5 seconds</td><td>Sends what is waiting in the outbox</td></tr>
+      <tr><td>Billing sweep</td><td>Every 15 minutes</td><td>Reminders, overdue notices, grace days, pausing stores, choose-your-50 deadlines, template downgrades, the daily revenue snapshot</td></tr>
+      <tr><td>Domain re-check</td><td>Set to run hourly</td><td>Re-checks custom domains; one whose record vanished stops working and the owner is told</td></tr>
+      <tr><td>Returns sweep</td><td>Every hour</td><td>Reminds shops and deletes old refund details and photos</td></tr>
+    </tbody></table></div><p>They run inside the single API process. With more than one server, the billing and domain loops must be switched off on all but one.</p>
+</section>
+<section>
+  <div class="sec-head"><h2>Files</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Store</th><th>Holds</th><th>Who can read</th></tr></thead>
+    <tbody>
+      <tr><td>Uploads</td><td>Product photos, logos, template screenshots and templates</td><td>Anyone, through <code>cdn.storeease.in</code></td></tr>
+      <tr><td>Invoices (in the same bucket)</td><td>PDF invoices</td><td>Only through a 5-minute link</td></tr>
+      <tr><td>Private uploads</td><td>Return photos</td><td>Only through a 5-minute link</td></tr>
+    </tbody></table></div><p>The browser uploads straight to storage using a short-lived permission from the API, so photos never pass through the server.</p>
+</section>
+<section>
+  <div class="sec-head"><h2>A shop's own domain</h2></div>
+  <p>A shop can use <code>shop.priyasweets.com</code> as well as its StoreEase address.</p><div class="flow"><div class="step "><b>Owner enters it</b><span>StoreEase shows two DNS records</span></div><span class="arr">→</span><div class="step "><b>Owner adds them</b><span>At the company they bought the domain from</span></div><span class="arr">→</span><div class="step "><b>Verified</b><span>StoreEase finds its proof record</span></div><span class="arr">→</span><div class="step w"><b>Not finished</b><span>Automatic HTTPS for the domain is still to be built</span></div></div><p>See <a href='plan-custom-domains.html'>Custom domains with HTTPS</a>. Only subdomains such as <code>shop.</code> are supported, one per store.</p>
+</section>
+
+<nav class="pager"></nav>
+<footer class="foot">Built from the code and docs on main, 13 Dec 2026. When a page and a repo disagree, the repo wins; fix this page in storeease-handbook.</footer>
+</main>
+</div>
+<script src="assets/site.js"></script><script src="assets/shell.js"></script>
+</body>
+</html>
