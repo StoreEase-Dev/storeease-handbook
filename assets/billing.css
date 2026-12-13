@@ -64,3 +64,6 @@
 
 /* phones: stacked flow boxes take their own height */
 @media (max-width:560px){.flow .step{flex:0 0 auto}}
+.bill .l{flex-wrap:wrap;column-gap:12px}
+.bill .l>span{min-width:0;overflow-wrap:anywhere}
+.demo{overflow-wrap:anywhere}
