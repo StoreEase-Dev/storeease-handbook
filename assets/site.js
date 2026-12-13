@@ -257,13 +257,6 @@ window.HB_SITE = {
      "summary": "The board: every plan with its status, and ideas not yet planned.",
      "sub": [
       {
-       "file": "plan-online-payments.html",
-       "title": "Online payment and auto-pay",
-       "summary": "Owners pay StoreEase on the website with Razorpay; renewals charge themselves.",
-       "status": "approved",
-       "proposed": "2026-11-29"
-      },
-      {
        "file": "google-login.html",
        "title": "Google login",
        "summary": "Continue with Google for owners and staff.",
@@ -304,6 +297,36 @@ window.HB_SITE = {
        "summary": "SDK 2.0 roll-out, automatic screenshots, hard delete and smaller follow-ups.",
        "status": "idea",
        "proposed": "2026-12-10"
+      }
+     ]
+    },
+    {
+     "file": "plan-online-payments.html",
+     "title": "Online payment and auto-pay",
+     "summary": "Owners pay StoreEase on the website with Razorpay; renewals charge themselves. Overview.",
+     "status": "approved",
+     "proposed": "2026-11-29",
+     "sub": [
+      {
+       "file": "plan-autopay-amounts.html",
+       "title": "What auto-pay charges",
+       "summary": "The fixed amount, with coupons, credit, upgrades and price changes.",
+       "status": "proposed",
+       "proposed": "2026-12-13"
+      },
+      {
+       "file": "plan-razorpay.html",
+       "title": "Razorpay integration",
+       "summary": "Checkout, webhooks, settings, test mode checks and build order.",
+       "status": "proposed",
+       "proposed": "2026-12-13"
+      },
+      {
+       "file": "plan-free-months.html",
+       "title": "Free months from admin",
+       "summary": "An admin gives any shop free time.",
+       "status": "proposed",
+       "proposed": "2026-12-13"
       }
      ]
     }

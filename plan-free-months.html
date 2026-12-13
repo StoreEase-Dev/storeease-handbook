@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free months from admin · StoreEase Handbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+</head>
+<body>
+<div class="frame">
+<aside class="side"></aside>
+<main>
+<header class="top">
+  <span class="eyebrow">Plans · proposed 13 Dec 2026</span>
+  <h1>Free months from admin</h1>
+  <p class="lead">An admin gives any shop free time, for example its first 3 months, from the shop's page in the admin panel.</p>
+</header>
+
+<section>
+  <div class="sec-head"><h2>Why</h2></div>
+  <div class="prose"><p>We want to keep some shops free for a while. Credit is a sum of money, so GST, a price change or an upgrade can leave it short. Free months are time, so they cannot.</p></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>How it would work</h2><p>A button “Add free months” next to “Extend days”.</p></div>
+  <div class="flow">
+    <div class="step"><b>Open the shop</b><span>Admin → Businesses → the shop</span></div><span class="arr">→</span>
+    <div class="step"><b>Add free months</b><span>Choose 1 to 12 months and write a reason</span></div><span class="arr">→</span>
+    <div class="step"><b>Check</b><span>“Free until 13 Mar 2027, then ₹499 a month”</span></div><span class="arr">→</span>
+    <div class="step g"><b>Save</b><span>The shop is paid up to that date</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>What happens on save</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>The shop</th><th>What StoreEase does</th></tr></thead>
+    <tbody>
+      <tr><td>Has no plan yet</td><td>Starts the chosen plan today, monthly, at ₹0 for the free months. Its price afterwards is the normal list price</td></tr>
+      <tr><td>Has a running plan</td><td>Moves the paid-until date forward by that many months. Plan and price stay</td></tr>
+      <tr><td>Is in grace after missing a payment</td><td>Adds the months from the missed date, so the shop is back on</td></tr>
+      <tr><td>Has auto-pay on</td><td>Turns that auto-pay off and asks the owner to approve again, starting on the new date. The admin is warned before saving</td></tr>
+    </tbody></table></div>
+  <div class="prose"><ul>
+    <li>Nothing is charged for the free months, and no bill is made.</li>
+    <li><b>No Welcome Days</b>, neither with the free months nor on the first paid purchase afterwards. The free months are the welcome.</li>
+    <li>Credit is not touched.</li>
+    <li>The owner gets an email with the date the free time ends, then the usual reminders.</li>
+    <li>The admin history records who gave how many months, when and why.</li>
+    <li>At the end the shop pays as usual: by auto-pay if approved, otherwise by hand. If not, the usual 7 grace days, then the shop pauses.</li>
+    <li>Cancelling during free time refunds nothing for it, because nothing was paid.</li>
+  </ul></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Example</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Date</th><th>What happens</th></tr></thead>
+    <tbody>
+      <tr><td>13 Dec 2026</td><td>Asha's Bakes signs up. The admin adds 3 free months on Chai</td></tr>
+      <tr><td>13 Dec – 13 Mar</td><td>The shop runs; nothing is charged</td></tr>
+      <tr><td>Before 13 Mar</td><td>Reminder emails. Asha approves auto-pay: ₹0 today, ₹499 a month from 13 Mar</td></tr>
+      <tr><td>13 Mar 2027</td><td>First charge of ₹499</td></tr>
+    </tbody></table></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>What changes</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Part</th><th>Work</th><th>How we check it</th></tr></thead>
+    <tbody>
+      <tr><td>Backend</td><td>One new admin action with its checks, email and history entry</td><td>Automated tests for all four cases above</td></tr>
+      <tr><td>Admin</td><td>The button and a small form with the preview</td><td>Screen tests and new tester guide tests</td></tr>
+      <tr><td>Infrastructure and setup</td><td>Nothing</td><td></td></tr>
+    </tbody></table></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Questions to answer</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Question</th><th>Recommended answer</th></tr></thead>
+    <tbody>
+      <tr><td>The owner pays for a longer length during free time. Are the free days left lost?</td><td>No. The paid period starts when the free time ends</td></tr><tr><td>The owner upgrades during free time?</td><td>The new plan starts at once and the free days left move to it</td></tr><tr><td>Can the first paid purchase use a coupon?</td><td>Yes, including coupons for first purchases only</td></tr>
+      <tr><td>Can an admin take free months back?</td><td>Not in the first version</td></tr>
+    </tbody></table></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Not included</h2></div>
+  <div class="prose"><ul>
+    <li>Pausing the Razorpay auto-pay instead of asking again. It needs Razorpay to switch it on, and we have not confirmed how it moves the billing date.</li>
+  </ul></div>
+</section>
+
+<nav class="pager"></nav>
+<footer class="foot">A plan, not yet built. The team's working notes are in the private storeease-context repository.</footer>
+</main>
+</div>
+<script src="assets/site.js"></script><script src="assets/shell.js"></script>
+</body>
+</html>

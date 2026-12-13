@@ -15,7 +15,8 @@ const cat = data.site.categories.find((c) => c.id === catId);
 const parent = parentFile ? cat.pages.find((p) => p.file === parentFile) : null;
 if (parentFile && !parent) fail(`${parentFile} is not a top page in "${cat.title}".`);
 
-found.parent.sub = found.parent.sub.filter((p) => p.file !== file);
+const from = found.parent ? found.parent.sub : found.cat.pages;
+from.splice(from.indexOf(found.page), 1);
 const { status, proposed, ...page } = found.page;
 Object.assign(page, { fromPlan: proposed, built: today() });
 if (parent) (parent.sub ??= []).push(page); else cat.pages.push(page);

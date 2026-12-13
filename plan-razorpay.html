@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Razorpay integration · StoreEase Handbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+</head>
+<body>
+<div class="frame">
+<aside class="side"></aside>
+<main>
+<header class="top">
+  <span class="eyebrow">Plans · proposed 13 Dec 2026</span>
+  <h1>Razorpay integration</h1>
+  <p class="lead">How online payment connects to Razorpay: Razorpay Subscriptions for auto-pay, ordinary payments for everything paid once.</p>
+</header>
+
+<section>
+  <div class="sec-head"><h2>Why</h2></div>
+  <div class="prose"><ul>
+    <li>Today an admin records every payment by hand. Owners should pay on the website and renew without doing anything.</li>
+    <li>Recurring subscriptions are switched on for our Razorpay test keys, so this can be built and tried now.</li>
+    <li>An earlier Razorpay integration was taken out of the backend when billing was redesigned. Parts of it can be reused.</li>
+  </ul></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>First payment and approval</h2></div>
+  <div class="flow">
+    <div class="step"><b>Owner picks a plan</b><span>And types a coupon, if any</span></div><span class="arr">→</span>
+    <div class="step"><b>Server prepares</b><span>Works out both amounts, creates the Razorpay subscription</span></div><span class="arr">→</span>
+    <div class="step"><b>Razorpay checkout</b><span>Owner pays today's amount and approves auto-pay</span></div><span class="arr">→</span>
+    <div class="step"><b>Razorpay tells us</b><span>A signed message to our server</span></div><span class="arr">→</span>
+    <div class="step g"><b>Shop is paid</b><span>Period set, bill and receipt made</span></div>
+  </div>
+  <div class="prose"><ul>
+    <li>A Razorpay subscription is created with the fixed amount, a start date (the first auto-pay date) and an upfront amount (today's payment).</li>
+    <li>Razorpay needs a “plan” for every different amount and length. StoreEase creates it the first time and remembers it.</li>
+    <li>The shop counts as paid only when Razorpay's message arrives and its signature checks out, never because the browser says so.</li>
+  </ul></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>What Razorpay tells us</h2><p>The same message can arrive twice; the second one changes nothing. A daily comparison flags money that arrived when it should not have.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Message</th><th>Meaning</th><th>What StoreEase does</th></tr></thead>
+    <tbody>
+      <tr><td><code>subscription.authenticated</code></td><td>The owner approved</td><td>Turn on auto-pay; turn off the one it replaces</td></tr>
+      <tr><td><code>subscription.charged</code></td><td>A renewal was paid</td><td>Extend the period, make the bill, email the receipt</td></tr>
+      <tr><td><code>subscription.pending</code></td><td>A charge failed; Razorpay will retry</td><td>Email and banner: pay by hand or wait</td></tr>
+      <tr><td><code>subscription.halted</code></td><td>Retries are used up</td><td>Email and banner: pay by hand or approve again</td></tr>
+      <tr><td><code>subscription.paused</code> / <code>resumed</code></td><td>The owner paused or resumed it</td><td>Show auto-pay as off or on</td></tr>
+      <tr><td><code>subscription.cancelled</code></td><td>It was removed</td><td>Turn auto-pay off. No refund</td></tr>
+      <tr><td><code>payment.captured</code></td><td>A one-time payment arrived</td><td>Record it, as for a payment by hand</td></tr>
+    </tbody></table></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Paid once, not by auto-pay</h2></div>
+  <div class="prose"><ul>
+    <li>A renewal the owner pays by hand (the button in the banner).</li>
+    <li>Services such as store setup or a custom design. A service bought with a plan is added to today's amount; if the total is too big for UPI, it is paid separately.</li>
+  </ul></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>What changes</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Part</th><th>Work</th><th>How we check it</th></tr></thead>
+    <tbody>
+      <tr><td>Backend</td><td>Razorpay connection, checkout, the webhook, tables for approvals, messages and Razorpay plan ids</td><td>Automated tests with Razorpay faked; then test keys on dev</td></tr>
+      <tr><td>Dashboard</td><td>Checkout, auto-pay status, the banners and their buttons</td><td>Screen tests and new tester guide tests</td></tr>
+      <tr><td>Admin</td><td>Auto-pay status on each shop</td><td>Screen tests</td></tr>
+      <tr><td>Infrastructure and setup</td><td>Three settings and the webhook (below)</td><td>A test payment on dev</td></tr>
+    </tbody></table></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Settings</h2><p>Keys never go into git, this handbook or a chat. Razorpay cannot reach a laptop, so webhooks are tried on the dev server.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Setting</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td><code>RAZORPAY_KEY_ID</code>, <code>RAZORPAY_KEY_SECRET</code>, <code>RAZORPAY_WEBHOOK_SECRET</code></td><td>Server: AWS Parameter Store, <code>/storeease/dev/backend/</code>, as SecureString. Your computer: <code>storeease-backend/.env</code></td></tr>
+      <tr><td>Webhook in the Razorpay dashboard</td><td><code>https://dashboard.storeease.in/api/v1/webhooks/razorpay</code>, all <code>subscription.*</code> events and <code>payment.captured</code></td></tr>
+    </tbody></table></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Build order</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Step</th><th>What</th><th>Done when</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><a href="plan-free-months.html">Free months</a> in admin (needs no Razorpay)</td><td>An admin can give a shop 3 free months</td></tr>
+      <tr><td>2</td><td>First payment with coupon and credit, auto-pay, renewals</td><td>A test shop pays, and “Charge this now” in Razorpay renews it</td></tr>
+      <tr><td>3</td><td>Failed or removed auto-pay, paying by hand, emails and banners</td><td>A forced failure shows the banner and the button works</td></tr>
+      <tr><td>4</td><td>Upgrade, downgrade and price changes</td><td>Each row of <a href="plan-autopay-amounts.html#change">the changes table</a> is tried</td></tr>
+      <tr><td>5</td><td>Services paid online</td><td>A quoted service is paid on the website</td></tr>
+    </tbody></table></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Check first, in test mode</h2></div>
+  <div class="prose"><ul>
+    <li>A UPI approval with a later start date and an upfront amount, including a ₹0 one.</li>
+    <li>Which large purchases still offer UPI: Razorpay hides it when the amounts pass ₹15,000, which Full Thali for a year could.</li>
+    <li>That UPI charges and failures can be forced in test mode; if not, test with Razorpay's test card.</li>
+    <li>Which message arrives when the owner removes auto-pay in a UPI app.</li>
+  </ul></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Questions to answer</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Question</th><th>Recommended answer</th></tr></thead>
+    <tbody>
+      <tr><td>How long does one auto-pay approval last?</td><td>10 years, the owner can remove it any time</td></tr>
+      <tr><td>Going live</td><td>Needs company registration, a bank account, live keys, a live webhook and the <a href="plan-legal.html">legal pages</a></td></tr>
+    </tbody></table></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Not included</h2></div>
+  <div class="prose"><ul>
+    <li>One approval with a maximum amount (₹2,000 or ₹15,000) that covers changing amounts. We look at it if new approvals become a real problem.</li>
+    <li>Renewing a shop from its credit without any payment.</li>
+  </ul></div>
+</section>
+
+<nav class="pager"></nav>
+<footer class="foot">A plan, not yet built. The team's working notes are in the private storeease-context repository.</footer>
+</main>
+</div>
+<script src="assets/site.js"></script><script src="assets/shell.js"></script>
+</body>
+</html>

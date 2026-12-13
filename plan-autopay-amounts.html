@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What auto-pay charges · StoreEase Handbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+</head>
+<body>
+<div class="frame">
+<aside class="side"></aside>
+<main>
+<header class="top">
+  <span class="eyebrow">Plans · proposed 13 Dec 2026</span>
+  <h1>What auto-pay charges</h1>
+  <p class="lead">An auto-pay approval is for one fixed amount. This page says how that amount is worked out, and what happens with coupons, credit and changes.</p>
+</header>
+
+<section>
+  <div class="sec-head"><h2>Two amounts</h2><p>The owner sees both before approving: “Pay ₹399 today, then ₹499 every month from 20 Jan”.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Amount</th><th>What it is</th><th>When it is paid</th></tr></thead>
+    <tbody>
+      <tr><td><b>Today</b></td><td>The first period, after any coupon and credit</td><td>While the owner approves auto-pay</td></tr>
+      <tr><td><b>Auto-pay</b></td><td>The shop's normal price for one period, including GST if it is on</td><td>By itself, on each renewal date</td></tr>
+    </tbody></table></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>How it is worked out</h2></div>
+  <div class="flow">
+    <div class="step"><b>Plan price</b><span>For the chosen length, with its discount</span></div><span class="arr">→</span>
+    <div class="step"><b>Coupon</b><span>First payment only</span></div><span class="arr">→</span>
+    <div class="step"><b>GST</b><span>If it is switched on</span></div><span class="arr">→</span>
+    <div class="step"><b>Credit</b><span>Whatever the shop holds</span></div><span class="arr">→</span>
+    <div class="step g"><b>Pay today</b><span>₹0 or at least ₹1</span></div>
+  </div>
+  <p>The auto-pay amount skips the coupon and the credit: it is the plan price plus GST. The server works out both; the browser never sends an amount.</p>
+</section>
+
+<section id="coupon">
+  <div class="sec-head"><h2>With a discount coupon</h2><p>The coupon lowers today's payment. It never changes the auto-pay amount.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Buying</th><th>Coupon and credit</th><th>Today</th><th>Then auto-pay</th></tr></thead>
+    <tbody>
+      <tr><td>Chai, monthly (₹499)</td><td>none</td><td>₹499</td><td>₹499 a month</td></tr>
+      <tr><td>Chai, monthly</td><td>₹100 off</td><td>₹399</td><td>₹499 a month</td></tr>
+      <tr><td>Chai, 1 year (₹4,970)</td><td>20% off</td><td>₹3,976</td><td>₹4,970 a year</td></tr>
+      <tr><td>Chai, monthly</td><td>100% off</td><td>₹0</td><td>₹499 a month</td></tr>
+      <tr><td>Chai, monthly, GST 18% added on top</td><td>₹100 off</td><td>₹470.82</td><td>₹588.82 a month</td></tr>
+      <tr><td>Chai, monthly</td><td>₹100 off and ₹150 credit</td><td>₹249</td><td>₹499 a month</td></tr>
+    </tbody></table></div>
+  <div class="prose"><ul>
+    <li>The approval is always for the normal price, because a coupon works once. The discount only lowers what is paid today.</li>
+    <li>The first auto-pay date is one period after today, plus the Welcome Days on a first purchase (7, 15 or 30).</li>
+    <li>When nothing is due today, Razorpay may still take a very small amount to check the approval, and returns it.</li>
+    <li>The coupon is held for 20 minutes while the owner pays. It counts as used only when Razorpay confirms; otherwise it is free again.</li>
+  </ul></div>
+</section>
+
+<section id="credit">
+  <div class="sec-head"><h2>With credit</h2></div>
+  <div class="prose"><ul>
+    <li>Credit is spent on a payment the owner makes: the one while approving, or one made by hand.</li>
+    <li>Automatic renewals charge the full fixed amount. Credit left over stays on the account until the next payment by hand or the next approval.</li>
+    <li>So credit added to a shop that already has auto-pay does not lower its next charge. To give such a shop free time, use <a href="plan-free-months.html">free months</a>.</li>
+  </ul></div>
+</section>
+
+<section id="change">
+  <div class="sec-head"><h2>When the amount changes</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>What happens</th><th>What the owner does</th><th>Money</th></tr></thead>
+    <tbody>
+      <tr><td>Upgrade (starts at once)</td><td>Approves the new amount</td><td>Today: the new first period minus the unused value of the old plan</td></tr>
+      <tr><td>Downgrade or different length (next renewal)</td><td>Approves the new amount</td><td>Nothing today; charged from the renewal date</td></tr>
+      <tr><td>Price rise, admin keeps the old price</td><td>Nothing</td><td>Same as before</td></tr>
+      <tr><td>Price rise, admin moves the shop</td><td>Approves the new amount within the notice time</td><td>New price from the first renewal at least 30 days later</td></tr>
+      <tr><td>Price goes down</td><td>Approves the new amount</td><td>Lower price from the next renewal</td></tr>
+      <tr><td>GST switched on or changed, so the total changes</td><td>Approves the new amount</td><td>New total from the next renewal</td></tr>
+    </tbody></table></div>
+  <div class="callout warn"><b>Why a new approval each time</b><span>Razorpay cannot change a UPI auto-pay once it is approved. So StoreEase makes a new one.</span></div>
+  <div class="prose"><ul>
+    <li>The new auto-pay starts on the next renewal date, so no period is charged twice.</li>
+    <li>The old one is turned off as soon as the new one is approved, or just before that date, so an old amount is never charged.</li>
+    <li>If the owner has not approved in time, they can pay by hand. The usual 7 grace days apply.</li>
+    <li>Each request comes with an email and a dashboard banner with a button.</li>
+  </ul></div>
+</section>
+
+<section id="off">
+  <div class="sec-head"><h2>Turning auto-pay off</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>How</th><th>What happens</th></tr></thead>
+    <tbody>
+      <tr><td>Removed or paused in the UPI app or bank</td><td>Only auto-pay turns off. <b>No refund.</b> The paid period runs to its end; the owner is told and can approve again or pay by hand.</td></tr>
+      <tr><td>Cancel plan on the Billing page</td><td>Auto-pay is turned off and the existing cancel and refund rules apply.</td></tr>
+    </tbody></table></div>
+</section>
+
+<nav class="pager"></nav>
+<footer class="foot">A plan, not yet built. The team's working notes are in the private storeease-context repository.</footer>
+</main>
+</div>
+<script src="assets/site.js"></script><script src="assets/shell.js"></script>
+</body>
+</html>
