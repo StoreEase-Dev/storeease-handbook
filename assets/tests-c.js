@@ -363,6 +363,18 @@ t('TPL-14', 'Move the built-in designs onto templates', C_ADMIN, 'The three buil
   'A second run moves nobody who was already moved.'
 ]);
 
+t('TPL-15', 'Preview a template before publishing it', C_ADMIN, 'A template that has been set up (TPL-01).', [
+  'Open **Templates**, open the template and press **Preview 1.0.0** next to the version.',
+  'Inside the preview click **Shop**, then a product, then the cart.',
+  'Press **Phone**, then **Desktop**.',
+  'Press **Back to the template**.'
+], [
+  'A shop called Sample Store appears in the chosen design, with made-up products.',
+  'The pages open inside the preview; the admin menu stays where it is.',
+  'Phone shows a narrow screen, Desktop a wide one.',
+  'Nothing was published by looking.'
+], '2026-12-13');
+
 t('EML-01', 'Order emails', 'Shopper and shop owner', 'An order flow (SHP-05, ORD-02, ORD-03).', [
   'Tick off the emails as you go: shopper confirmation, confirmed, shipped, cancelled by the shop, and the owner’s new-order email.',
   'In **Settings** switch off order emails to customers and place another order.'
