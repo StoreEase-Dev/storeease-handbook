@@ -260,21 +260,21 @@ t('TPL-01', 'A new template reaches the admin (developer side)', 'Developer or t
 
 t('TPL-02', 'Screenshots are required before a template goes on sale', C_ADMIN, 'A template waiting to be set up (TPL-01) and four picture files (PNG, JPG or WebP, each under 5 MB): a desktop and a phone view of the home page, a product page and the cart.', [
   'In **Templates** press **Set up as a new template** (Regular, Public) and create it.',
-  'Open it. Without adding screenshots press **Publish** on its version and write release notes.',
+  'Open it. Press **Publish** on its version and write release notes. Then look at the **Sale** box.',
   'Under **Screenshots** read the line that says how many are needed. Add three pictures.',
-  'Try to publish again.',
+  'Look at the **Sale** box again.',
   'Add a fourth. Then try a PDF file instead of a picture.',
   'Move one picture earlier, remove one, and add it back.'
 ], [
-  'The page says “0 of 4 needed” and publishing is refused with a message about screenshots.',
-  'With three it is still refused; with four the line says enough and publishing works.',
+  'The page says “0 of 4 needed”; **Put on sale** is grey and the Sale box marks screenshots **To do**.',
+  'With three it is still grey; with four the line says enough and **Put on sale** can be pressed.',
   'A PDF is refused before it is sent. Order changes and removals show at once. The first picture is the one on the gallery card.'
 ]);
 
 t('TPL-03', 'Publish a version and put the template on sale', C_ADMIN, 'A template with four screenshots (TPL-02).', [
   'Check the owner’s Templates gallery first: the template should not be there yet.',
-  'Publish the version with release notes (try with the notes empty first).',
-  'Press **Put on sale** if it is not on sale already.',
+  'Publish the version with release notes, if not done already (try with the notes empty first).',
+  'Press **Put on sale** in the **Sale** box.',
   'Open the owner’s gallery again.'
 ], [
   'Empty notes are refused. After publishing, the status is **On sale**.',
@@ -390,6 +390,20 @@ t('TPL-15', 'Preview a template before publishing it', C_ADMIN, 'A template that
   'Phone shows a narrow screen, Desktop a wide one.',
   'Nothing was published by looking.'
 ], '2026-12-13');
+
+t('TPL-16', 'Try every setting before publishing', C_ADMIN, 'A template version that has been set up (TPL-01).', [
+  'Open the template and press **Preview 1.0.0**.',
+  'Under **Template settings** change each setting; try a very long headline.',
+  'Under **Sample shop** change the shop name, a colour and the font, and add a logo.',
+  'Press **Home**, **Shop**, **Product**, **Cart** and **Page not found**, each on **Desktop**, **Tablet** and **Phone**.',
+  'Press **Back to the defaults**.'
+], [
+  'The settings are the ones the designer put in that version, the same an owner gets.',
+  'The sample shop follows every change without saving anything.',
+  'Nothing overlaps or is cut off on any page or screen size.',
+  'The settings return to how they were.',
+  'When you are satisfied, **Publish** is on the same page.'
+], '2026-12-15');
 
 t('EML-01', 'Order emails', 'Shopper and shop owner', 'An order flow (SHP-05, ORD-02, ORD-03).', [
   'Tick off the emails as you go: shopper confirmation, confirmed, shipped, cancelled by the shop, and the owner’s new-order email.',
