@@ -8,7 +8,7 @@ Plain HTML, CSS and a little JavaScript: open `index.html` in a browser, no buil
 ## Plan first
 
 Ideas are written under **Plans** before any code, and move to **Architecture** or **Backend modules** only when they are
-built. The full rules are on the [Plan first](how-we-work.html) page. With Claude Code in `storeease-templates`:
+built. The full rules are on the [Plan first](how-we-work.html) page. With Claude Code in this folder:
 `/handbook-plan <your idea>`.
 
 ## Layout
