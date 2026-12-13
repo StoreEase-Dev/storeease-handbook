@@ -140,7 +140,7 @@ aws ssm start-session --target $id
 # on the server:
 sudo -i; cd /opt/storeease
 docker compose exec api python -m app.cli.admin create --email &lt;you&gt; --name "&lt;your name&gt;"</code></pre></li>
-    <li><h3>Set up the business side in <code>https://admin.&lt;domain&gt;</code></h3><p>Check <b>Plans</b> and prices (the starting plans come with the database). Set <b>Billing settings</b> (grace days), <b>Tax settings</b> (GST, off until a CA says otherwise), and recreate <b>Services</b>, <b>Coupons</b> and <b>Offers</b>.</p></li>
+    <li><h3>Set up the business side in <code>https://admin.&lt;domain&gt;</code></h3><p>Check <b>Plans</b> and prices (the starting plans come with the database). Set <b>Billing settings</b> (grace days, reminders, refund limit, two-halves amount, choice days), <b>Tax settings</b> (GST on StoreEase’s own charges: off until a CA says otherwise; each shop sets its own in its dashboard), and recreate <b>Services</b>, <b>Coupons</b> and <b>Offers</b>.</p></li>
   </ol>
   <div class="callout"><b>Razorpay</b><span>No keys are needed today. Payments are recorded by an admin. Online payment is not built yet; when it is, add its steps here.</span></div>
 </section>
