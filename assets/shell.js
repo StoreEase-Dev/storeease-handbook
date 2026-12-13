@@ -123,4 +123,5 @@
   }
 
   menu(); crumbs(); pager(); contents(); planBoard();
+  var s = document.createElement('script'); s.src = 'assets/search.js'; document.body.appendChild(s);
 })();

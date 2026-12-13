@@ -3,6 +3,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { readSite, root, walk } from './lib.mjs';
+import { buildIndex, indexFile } from './search-lib.mjs';
 
 // Architecture pages that described existing software when the rule started (13 Dec 2026). Do not add to this list:
 // a new page gets into Architecture with tools/promote-plan.mjs, after being a plan.
@@ -45,6 +46,10 @@ for (const [file, s] of html) {
     if (anchor && !DRAWN_BY_SCRIPT.has(to) && !html.get(to).includes(`id="${anchor}"`)) bad(`${file}: links to missing anchor ${to}#${anchor}`);
   }
 }
+
+// The search bar reads a generated file; it must say what the pages say.
+if (!problems.length && (!existsSync(indexFile) || readFileSync(indexFile, 'utf8').replace(/\r/g, '') !== buildIndex()))
+  bad('assets/search-index.js is out of date: run node tools/search-index.mjs');
 
 if (problems.length) { console.error(problems.join('\n')); console.error(`\n${problems.length} problem(s)`); process.exit(1); }
 console.log(`${seen.size} pages in ${site.categories.length} categories: all good`);
