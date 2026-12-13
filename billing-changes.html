@@ -26,7 +26,7 @@
   <div class="tbl"><table>
     <thead><tr><th>Change</th><th>Takes effect</th><th>Money</th></tr></thead>
     <tbody>
-      <tr><td><b>Upgrade</b> to Full Thali</td><td>At once</td><td>Unused value becomes credit and is used immediately</td></tr>
+      <tr><td><b>Upgrade</b> to Full Thali</td><td>At once</td><td>Unused value becomes credit, which can be spent on the same payment</td></tr>
       <tr><td><b>Downgrade</b> to Chai</td><td>End of the paid period</td><td>No refund; can be undone before then</td></tr>
       <tr><td><b>Longer billing length</b></td><td>Next renewal, or "switch now"</td><td>"Switch now" gives credit for the unused value</td></tr>
       <tr><td><b>Shorter billing length</b></td><td>Next renewal</td><td>Nothing now</td></tr>
@@ -99,7 +99,7 @@
       B.line('Full Thali, ' + B.CYCLE[n], B.rs(cost)) + B.line('Credit from Chai (' + B.rs(credit) + ' available)', '− ' + B.rs(used), 'minus') +
       B.line('Pay today', B.rs(cost - used), 'total');
     if (bonusLeft > 0) h += B.line('Welcome Days moved over', '+ ' + bonusLeft + ' days', 'minus');
-    h += '<p class="note">' + (left > 0 ? B.rs(left) + ' stays as credit and pays the coming renewals automatically.' : 'Renewals are ' + B.rs(cost) + '.') + '</p>';
+    h += '<p class="note">' + (left > 0 ? B.rs(left) + ' stays as credit for the coming renewals.' : 'Renewals are ' + B.rs(cost) + '.') + '</p>';
     el('uBill').innerHTML = h;
   }
   oldC = B.seg('uOld', v => { el('uDay').value = Math.min(+el('uDay').value, B.DAYS[+v]); upgrade(); });

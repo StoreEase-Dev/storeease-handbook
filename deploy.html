@@ -119,7 +119,7 @@ budget:  monthly_usd 15   → email at 80%</code></pre>
 </section>
 
 <section>
-  <div class="sec-head"><h2>Razorpay go-live (StoreEase's own subscriptions)</h2><p>The code is finished; it needs the owner's keys. Details: <code>storeease-backend/docs/billing-setup.md</code>. Shoppers' money never goes through Razorpay.</p></div>
+  <div class="sec-head"><h2>Razorpay go-live (StoreEase's own subscriptions)</h2><p>Not built yet: see the <a href="plan-razorpay.html">Razorpay integration plan</a>. These are the steps for when it is. Shoppers' money never goes through Razorpay.</p></div>
   <div class="grid g3">
     <div class="card"><span class="chip c-warn" style="justify-self:start">1 · Razorpay, test mode</span><h3>Keys and webhook</h3><p>Settings &rarr; API Keys &rarr; generate. Settings &rarr; Webhooks &rarr; add <code>https://dashboard.storeease.in/api/v1/webhooks/razorpay</code>, all <code>subscription.*</code> events, a long random secret.</p></div>
     <div class="card"><span class="chip c-warn" style="justify-self:start">2 · SSM</span><h3>Three values</h3><p><code>RAZORPAY_KEY_ID</code>, <code>RAZORPAY_KEY_SECRET</code>, <code>RAZORPAY_WEBHOOK_SECRET</code> under <code>/storeease/dev/backend/</code>, as SecureString. Never in git or chat.</p></div>
