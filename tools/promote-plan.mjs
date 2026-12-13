@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fail, nice, readSite, root, today, walk, writeSite } from './lib.mjs';
+import { buildIndex, indexFile } from './search-lib.mjs';
 
 const [file, catId, parentFile] = process.argv.slice(2);
 if (!file || !['architecture', 'modules'].includes(catId)) fail('Usage: node tools/promote-plan.mjs plan-name.html architecture|modules [parent-page.html]');
@@ -25,4 +26,5 @@ const html = readFileSync(path, 'utf8')
   .replace(/<span class="eyebrow">.*?<\/span>/, `<span class="eyebrow">${cat.title} · built ${nice(today())}</span>`)
   .replace(/<footer class="foot">.*?<\/footer>/s, `<footer class="foot">Built from a plan proposed ${nice(proposed)}. When this page and a repository disagree, the repository wins.</footer>`);
 writeFileSync(path, html);
+writeFileSync(indexFile, buildIndex());
 console.log(`Moved ${file} to ${cat.title}. Now rewrite it to say what EXISTS (drop questions and "would"), update any page it changes, then run: node tools/check.mjs`);

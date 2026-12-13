@@ -107,6 +107,7 @@
     return d;
   }
 
+  var wanted = null;
   function draw(q) {
     box.textContent = '';
     var words = q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -128,10 +129,15 @@
         d.appendChild(s);
         d.addEventListener('toggle', function () { if (d.open && d.children.length === 1) d.appendChild(body(o)); });
         box.appendChild(d);
+        if (o.method + ' ' + o.path === wanted) d.open = true;
       });
     });
   }
   var search = document.getElementById('api-search');
   if (search) search.addEventListener('input', function () { draw(search.value); });
-  draw('');
+  wanted = new URLSearchParams(location.search).get('op');
+  if (wanted && search) search.value = wanted.split(' ')[1];
+  draw(search ? search.value : '');
+  var hit = box.querySelector('.api-op[open]');
+  if (hit) window.addEventListener('load', function () { hit.scrollIntoView(); });
 })();

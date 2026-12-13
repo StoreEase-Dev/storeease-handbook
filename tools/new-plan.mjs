@@ -3,6 +3,7 @@
 import { existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { esc, fail, nice, readSite, root, today, writeSite } from './lib.mjs';
+import { buildIndex, indexFile } from './search-lib.mjs';
 
 const [name, title, summary] = process.argv.slice(2);
 if (!name || !title || !summary) fail('Usage: node tools/new-plan.mjs plan-short-name "Title" "One sentence: what it is."');
@@ -80,4 +81,5 @@ const data = readSite();
 const plans = data.site.categories.find((c) => c.id === 'plans').pages[0];
 plans.sub.push({ file, title, summary, status: 'proposed', proposed: date });
 writeSite(data);
+writeFileSync(indexFile, buildIndex());
 console.log(`Created ${file} and listed it under Plans as "proposed". Replace every TODO, then run: node tools/check.mjs`);

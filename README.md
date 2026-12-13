@@ -17,6 +17,7 @@ built. The full rules are on the [Plan first](how-we-work.html) page. With Claud
 |---|---|
 | `assets/site.js` | **The page tree.** The menu, Index, breadcrumbs, next/previous and plan board all come from it. Strict JSON after the `=` |
 | `assets/shell.js` | Draws them |
+| `assets/search.js`, `search-index.js` | The search bar. The index is generated from the written pages |
 | `*.html` | One file per page; each holds only its own content |
 | `assets/openapi.js`, `assets/schema.js` | Generated: the API reference and database diagram. Do not edit by hand |
 | `assets/tests-*.js`, `assets/tester.js` | The tester guide |
@@ -27,6 +28,7 @@ built. The full rules are on the [Plan first](how-we-work.html) page. With Claud
 | Command | Does |
 |---|---|
 | `node tools/check.mjs` | Every page listed, links and anchors work, nothing in Architecture that was not a plan. **Run before every pull request** |
+| `node tools/search-index.mjs` | Rebuilds the search index after changing words on any page (the check tells you) |
 | `node tools/new-plan.mjs plan-name "Title" "Sentence."` | New plan page, listed under Plans |
 | `node tools/promote-plan.mjs plan-name.html architecture\|modules [parent.html]` | Moves a built plan |
 | `python tools/update-reference.py ../storeease-backend` | Rebuilds the API and database pages (use the backend's `.venv` Python, local database migrated) |

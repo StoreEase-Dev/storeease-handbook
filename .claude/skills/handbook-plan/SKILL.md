@@ -37,7 +37,7 @@ Edit its page. To change its status, set `status` for that page in `assets/site.
 
 ## Finish
 
-1. `node tools/check.mjs` must pass.
+1. `node tools/search-index.mjs`, then `node tools/check.mjs` must pass.
 2. **The handbook is public.** Reread the change for passwords, keys, account numbers, names of customers or anything not meant for strangers.
 3. Show the person the page (give them the file path to open) and a short summary.
 4. When they are happy: commit, push the branch and open a pull request with `gh pr create`. Never push to `main` and never merge: the owner reviews and merges, and then the page is on https://storeease-dev.github.io/storeease-handbook/.

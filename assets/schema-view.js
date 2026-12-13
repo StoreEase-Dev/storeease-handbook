@@ -54,6 +54,7 @@
     area.appendChild(fig);
     g.tables.forEach(function (t) {
       var d = el('details', 'api-op'), s = el('summary');
+      d.id = 'table-' + t.name;
       s.appendChild(el('code', null, t.name));
       s.appendChild(el('span', 'muted', t.cols.length + ' columns'));
       if (t.rls) s.appendChild(el('span', 'chip c-ok', 'row-level security'));
