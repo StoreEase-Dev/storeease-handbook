@@ -1,62 +1,38 @@
-<!doctype html>
-<html lang="en-IN">
-<head>
-<meta name="robots" content="noindex, nofollow">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Build and release a template · StoreEase Handbook</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
-<link rel="stylesheet" href="assets/handbook.css">
+<!doctype html>
+
+<html lang="en-IN">
+
+<head>
+
+<meta name="robots" content="noindex, nofollow">
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>Build and release a template · StoreEase Handbook</title>
+
+<meta name="claude:viewport-fit-sides" content="cover">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+
+<link rel="stylesheet" href="assets/handbook.css">
+
 <style>.lanes{display:grid;gap:16px}.lanes .card.bold h3{font-size:1.15rem}.lanes ol{margin:0;padding-left:20px;display:grid;gap:4px;color:var(--muted)}</style>
 </head>
-<body>
-<div class="frame">
-<aside class="side">
-<a class="brand" href="index.html"><b>St<i></i>reEase</b><span>Handbook</span></a>
-<nav class="nav" aria-label="Handbook pages">
-<div class="grp">Start</div>
-<a href="index.html">Start here</a>
-<div class="grp">The business</div>
-<a href="product.html">The product</a>
-<a href="pricing.html">Plans & billing</a>
-<a href="template-platform.html">Template platform</a>
-<a href="template-developer.html" aria-current="page">Build &amp; release a template</a>
-<a href="brand-colours.html">Brand colours</a>
-<a href="google-login.html">Google login</a>
-<a href="whatsapp-catalogue.html">WhatsApp catalogue</a>
-<div class="grp">New billing (planned)</div>
-<a href="billing.html">Overview</a>
-<a href="billing-checkout.html">Plans &amp; checkout</a>
-<a href="billing-changes.html">Changing &amp; cancelling</a>
-<a href="billing-payments.html">Payments &amp; prices</a>
-<a href="billing-services.html">Services &amp; quotes</a>
-<a href="billing-credit.html">Coupons &amp; credit</a>
-<a href="billing-admin.html">Super admin</a>
-<a href="billing-next.html">Tax &amp; what's next</a>
-<div class="grp">How it is built</div>
-<a href="architecture.html">Architecture</a>
-<a href="tenancy.html">Keeping stores apart</a>
-<a href="apps.html">The apps</a>
-<a href="backend.html">API & data</a>
-<div class="grp">Running it</div>
-<a href="deploy.html">Deploy & operate</a><a href="setup.html">Set up from scratch</a>
-<a href="local.html">Run it locally</a>
-<div class="grp">Testing</div>
-<a href="testing-guide.html">Tester guide</a>
-<a href="device-setup.html">Tester device setup</a>
-<div class="grp">Reference</div>
-<a href="decisions.html">Decisions & open items</a>
-<a href="glossary.html">Glossary</a>
-</nav>
-</aside>
+<body>
+
+<div class="frame">
+
+<aside class="side"></aside>
+
 <main>
 
 <header class="top" id="top">
   <span class="eyebrow">For template developers · written 9 Dec 2026</span>
   <h1>Build and release <span class="hl">a template</span>.</h1>
   <p class="lead">Everything a developer needs, in order: set up, create a template, make its content editable, check it, release it, and what happens after. The tooling lives in the <code>storeease-templates</code> repo; the <a href="template-platform.html">Template platform</a> page explains the idea behind it.</p>
-  <div class="callout warn" style="margin-top:16px"><b>What works today, and what does not yet</b>Steps 1 to 7 work now: you can build, preview and fully check a template locally. The automatic upload on merge (step 9) is built but waits for the AWS setup (slice T8), so a release cannot run yet. Until then, a merged template is not published anywhere.</div>
+  <div class="callout ok" style="margin-top:16px"><b>The whole path works</b><span>Build, preview, check, and release on merge. A released version then waits in the admin portal to be set up and published.</span></div>
 </header>
 
 <section id="need">
@@ -229,13 +205,15 @@ git push -u origin add-bakery-template</code></pre>
 <section id="later">
   <div class="sec-head"><h2>Good to know</h2></div>
   <div class="grid g3">
-    <div class="card"><h3>SDK versions</h3><p>The SDK (now 1.1.0; a new minor version only adds things) is installed from a packaged file kept in the repo for now (the CDN address replaces it once the AWS setup exists). A template is built for one SDK <i>major</i>; a shop shows its template only if the shop page carries that major, otherwise it shows the built-in design. A new major is rare and planned: how it is rolled out has still to be designed, so ask before depending on one.</p></div>
+    <div class="card"><h3>SDK versions</h3><p>The SDK (now 1.1.0; a new minor version only adds things) is installed from its file on the CDN. A template is built for one SDK <i>major</i>; a shop shows its template only if the shop page carries that major, otherwise it shows the built-in design. A new major is rare and planned: how it is rolled out has still to be designed, so ask before depending on one.</p></div>
     <div class="card"><h3>Changing a released template</h3><p>Branch, change, bump the version, check, pull request. Only the admin publishing the new version makes it visible, and only owners moving to it change their shop. You can never alter a live shop by merging.</p></div>
     <div class="card"><h3>Private templates</h3><p>A template made for one shop is built exactly like any other. The admin marks it Private and picks the shop; no other shop can see or load it. Nothing in the code differs.</p></div>
   </div>
 </section>
 
+<nav class="pager"></nav>
 </main>
 </div>
+<script src="assets/site.js"></script><script src="assets/shell.js"></script>
 </body>
 </html>

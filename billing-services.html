@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>New billing: Services &amp; quotes · StoreEase Handbook</title>
+<title>Billing: Services &amp; quotes · StoreEase Handbook</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
 <link rel="stylesheet" href="assets/handbook.css">
@@ -12,50 +12,13 @@
 </head>
 <body>
 <div class="frame">
-<aside class="side">
-<a class="brand" href="index.html"><b>St<i></i>reEase</b><span>Handbook</span></a>
-<nav class="nav" aria-label="Handbook pages">
-<div class="grp">Start</div>
-<a href="index.html">Start here</a>
-<div class="grp">The business</div>
-<a href="product.html">The product</a>
-<a href="pricing.html">Plans & billing</a>
-<a href="template-platform.html">Template platform</a>
-<a href="template-developer.html">Build &amp; release a template</a>
-<a href="brand-colours.html">Brand colours</a>
-<a href="google-login.html">Google login</a>
-<a href="whatsapp-catalogue.html">WhatsApp catalogue</a>
-<div class="grp">New billing (planned)</div>
-<a href="billing.html">Overview</a>
-<a href="billing-checkout.html">Plans &amp; checkout</a>
-<a href="billing-changes.html">Changing &amp; cancelling</a>
-<a href="billing-payments.html">Payments &amp; prices</a>
-<a href="billing-services.html" aria-current="page">Services &amp; quotes</a>
-<a href="billing-credit.html">Coupons &amp; credit</a>
-<a href="billing-admin.html">Super admin</a>
-<a href="billing-next.html">Tax &amp; what's next</a>
-<div class="grp">How it is built</div>
-<a href="architecture.html">Architecture</a>
-<a href="tenancy.html">Keeping stores apart</a>
-<a href="apps.html">The apps</a>
-<a href="backend.html">API & data</a>
-<div class="grp">Running it</div>
-<a href="deploy.html">Deploy & operate</a>
-<a href="setup.html">Set up from scratch</a>
-<a href="local.html">Run it locally</a>
-<div class="grp">Testing</div>
-<a href="testing-guide.html">Tester guide</a>
-<a href="device-setup.html">Tester device setup</a>
-<div class="grp">Reference</div>
-<a href="decisions.html">Decisions & open items</a>
-<a href="glossary.html">Glossary</a>
-</nav>
-</aside>
+<aside class="side"></aside>
 <main>
 <header class="top">
-  <span class="eyebrow">Planned · billing</span>
+  <span class="eyebrow">Billing</span>
   <h1>Services &amp; <span class="hl">quotes</span></h1>
-  <p class="lead">Owners ask, we quote, they pay on the website, alone or together with a plan, and watch the work move.</p>
+  <p class="lead">Owners ask, we quote, they accept on the website, pay, and watch the work move.</p>
+  <div class="callout info" style="margin-top:16px"><b>How money moves today</b><span>Owners request, accept and follow work on the website; the payment itself is made outside it and recorded by an admin. See <a href="plan-online-payments.html">Online payment and auto-pay</a>.</span></div>
 </header>
 
 <section>
@@ -83,7 +46,7 @@
 </section>
 
 <section id="split">
-  <div class="sec-head"><h2>Paying a quote</h2><p>Under ₹10,000 is paid in full. ₹10,000 and above is half to start and half before going live. A plan can be paid in the same checkout; only the plan renews.</p></div>
+  <div class="sec-head"><h2>Paying a quote</h2><p>Under ₹10,000 is paid in full. ₹10,000 and above is half to start and half before going live. A plan can be paid at the same time; only the plan renews.</p></div>
   <div class="demo">
     <div>
       <div class="field"><label for="qAmt">Quoted price (₹)</label><input type="number" id="qAmt" min="1499" step="500" value="12000"></div>
@@ -96,7 +59,7 @@
 <section>
   <div class="sec-head"><h2>Rules</h2></div>
   <div class="grid g3">
-    <div class="card"><h3>Needs Full Thali</h3><p>A Chai shop can ask; the checkout adds the upgrade. Without Full Thali the shop uses a basic template, and the custom design is kept for later.</p></div>
+    <div class="card"><h3>Needs Full Thali</h3><p>A Chai shop can ask; the upgrade is added. Without Full Thali the shop uses a basic template, and the custom design is kept for later.</p></div>
     <div class="card"><h3>Refunds</h3><p>Full refund before work starts. After that, StoreEase decides case by case.</p></div>
     <div class="card"><h3>Plan ends mid-work</h3><p>Work pauses. Nothing goes live until Full Thali is active again.</p></div>
     <div class="card"><h3>Ownership</h3><p>StoreEase owns the code and may reuse general parts. The shop's brand and photos stay the shop's.</p></div>
@@ -113,8 +76,8 @@
   </div>
 </section>
 
-<nav class="pager" aria-label="Next and previous page"><a href="billing-payments.html">← Payments &amp; prices</a><a href="billing-credit.html">Coupons &amp; credit →</a></nav>
-<footer class="foot">A plan, not yet built. Source of truth: the private <code>storeease-context</code> repo, <code>plans/billing-v2.md</code>. When this page and that file disagree, the file wins.</footer>
+<nav class="pager"></nav>
+<footer class="foot">Built and in the code on main, 13 Dec 2026. Online payment is not part of it yet: see <a href="plan-online-payments.html">Online payment and auto-pay</a>.</footer>
 </main>
 </div>
 <script src="assets/billing.js"></script>
@@ -125,7 +88,7 @@
     ['Request', 'Request a quote', 'Picks the kind of work, describes it, adds reference links or photos and a phone number.', 'Requested', 'Sees the request in admin and may call to understand it.'],
     ['Quote', 'Your quote is ready', 'Email and dashboard badge: items, price, delivery date, number of revisions. Valid 15 days.', 'Quoted', 'Writes the quote and sends it.'],
     ['Decide', 'Accept, ask or decline', 'Accept and pay, ask a question (the messages stay on the quote), or decline.', 'Quoted', 'Answers questions; can replace the quote.'],
-    ['Pay', 'One checkout', 'Plan and service in one payment, shown as separate lines.', 'Paid', 'The work order opens once payment is confirmed.'],
+    ['Pay', 'Payment', 'Plan and service in one payment, shown as separate lines.', 'Paid', 'The work order opens once payment is confirmed.'],
     ['Material', 'Send your material', 'Uploads photos, text and price list.', 'Waiting for material', 'Checks it is complete. The delivery clock starts.'],
     ['Build', 'Work in progress', 'Watches the status and delivery date.', 'In progress', 'Builds the design.'],
     ['Review', 'Look before it goes live', 'Opens a preview and uses the included revision.', 'Ready for review', 'Applies the changes.'],
@@ -145,11 +108,12 @@
     let h = B.line(q >= 10000 ? 'Custom design: first half' : 'Custom design: in full', B.rs(first));
     if (up) h += B.line('Full Thali, 1 month', B.rs(plan));
     h += B.line('Pay today', B.rs(first + plan), 'total');
-    h += '<p class="note">' + (q > first ? B.rs(q - first) + ' is due before the design goes live. ' : '') + (up ? 'Auto-pay renews the plan only (' + B.rs(plan) + ' a month).' : 'This payment does not renew.') + (up ? ' Any unused Chai value is taken off as credit.' : '') + '</p>';
+    h += '<p class="note">' + (q > first ? B.rs(q - first) + ' is due before the design goes live. ' : '') + (up ? 'Only the plan renews (' + B.rs(plan) + ' a month).' : 'This payment does not renew.') + (up ? ' Any unused Chai value is taken off as credit.' : '') + '</p>';
     el('qBill').innerHTML = h;
   }
   el('qAmt').addEventListener('input', bill); el('qUp').addEventListener('change', bill); bill();
 })();
 </script>
+<script src="assets/site.js"></script><script src="assets/shell.js"></script>
 </body>
 </html>

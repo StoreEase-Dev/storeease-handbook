@@ -1,0 +1,359 @@
+// The page tree of the handbook: the menu, the Index, breadcrumbs and next/previous all come from here.
+// Strict JSON after the '=' (the tools in tools/ read and write it). Check with: node tools/check.mjs
+window.HB_SITE = {
+ "categories": [
+  {
+   "id": "start",
+   "title": "Start here",
+   "summary": "What StoreEase is, where everything is written down, and how we work.",
+   "pages": [
+    {
+     "file": "index.html",
+     "title": "Overview",
+     "summary": "What StoreEase is, who uses it, the code repositories and where things stand."
+    },
+    {
+     "file": "contents.html",
+     "title": "Index",
+     "summary": "Every page of this documentation, by category, with what each one covers."
+    },
+    {
+     "file": "how-we-work.html",
+     "title": "Plan first",
+     "summary": "How an idea becomes a plan, a build and then part of the architecture. Read before adding a page."
+    }
+   ]
+  },
+  {
+   "id": "business",
+   "title": "The business",
+   "summary": "What we sell and to whom.",
+   "pages": [
+    {
+     "file": "product.html",
+     "title": "The product",
+     "summary": "A store's life, order statuses, and the features for owners, shoppers and our team."
+    },
+    {
+     "file": "pricing.html",
+     "title": "Plans and prices",
+     "summary": "Chai and Full Thali, discounts, Welcome Days, grace days and money rules, on one page."
+    }
+   ]
+  },
+  {
+   "id": "setup",
+   "title": "Set up StoreEase",
+   "summary": "From a brand new computer to a running StoreEase, and then to production.",
+   "pages": [
+    {
+     "file": "get-started.html",
+     "title": "On a new computer",
+     "summary": "The whole path at a glance: tools, code, database, settings, run, check. Pick your operating system.",
+     "sub": [
+      {
+       "file": "setup-windows.html",
+       "title": "Windows",
+       "summary": "Every step on a new Windows 10 or 11 computer."
+      },
+      {
+       "file": "setup-mac.html",
+       "title": "macOS",
+       "summary": "Every step on a new Mac."
+      },
+      {
+       "file": "setup-linux.html",
+       "title": "Linux",
+       "summary": "Every step on a new Ubuntu or Debian computer."
+      },
+      {
+       "file": "local.html",
+       "title": "Run it day to day",
+       "summary": "The three terminals, the addresses, test data, checks and common problems."
+      }
+     ]
+    },
+    {
+     "file": "setup.html",
+     "title": "Set up production",
+     "summary": "Put StoreEase on a new AWS account: every step in order, plus test data.",
+     "sub": [
+      {
+       "file": "deploy.html",
+       "title": "Deploy and operate",
+       "summary": "The Deploy workflow, the server, everyday commands, costs and lessons learned."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "architecture",
+   "title": "Architecture",
+   "summary": "How the system that exists today fits together.",
+   "pages": [
+    {
+     "file": "architecture.html",
+     "title": "System overview",
+     "summary": "The five websites, the AWS diagram and why every app calls /api on its own address.",
+     "sub": [
+      {
+       "file": "tech-stack.html",
+       "title": "Tech stack",
+       "summary": "Languages, frameworks, services and tools, repository by repository."
+      },
+      {
+       "file": "tenancy.html",
+       "title": "Keeping stores apart",
+       "summary": "Row-level security, database roles, staff roles and the login hand-over."
+      },
+      {
+       "file": "apps.html",
+       "title": "The apps",
+       "summary": "Frontend apps and packages, built-in templates, brand and design rules."
+      },
+      {
+       "file": "database.html",
+       "title": "Database diagram",
+       "summary": "Every table and column, grouped by area, with diagrams of how they connect."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "modules",
+   "title": "Backend modules",
+   "summary": "How each part of the platform works.",
+   "pages": [
+    {
+     "file": "backend.html",
+     "title": "Backend overview",
+     "summary": "API areas, data groups, background loops, conventions, speed and tests."
+    },
+    {
+     "file": "auth.html",
+     "title": "Sign-in and accounts",
+     "summary": "How owners, staff, shoppers and our team are authenticated, and how sessions work."
+    },
+    {
+     "file": "orders.html",
+     "title": "Catalog, orders and returns",
+     "summary": "Products, stock, cart, checkout, payments to the shop, order statuses and returns."
+    },
+    {
+     "file": "notifications.html",
+     "title": "Email, jobs and domains",
+     "summary": "The email outbox, the background loops, file storage and custom domains."
+    },
+    {
+     "file": "billing.html",
+     "title": "Billing",
+     "summary": "How owners pay StoreEase. Overview of the billing pages.",
+     "sub": [
+      {
+       "file": "billing-checkout.html",
+       "title": "Plans and checkout",
+       "summary": "What each plan includes, a price calculator, Welcome Days and the Billing screen."
+      },
+      {
+       "file": "billing-changes.html",
+       "title": "Changing and cancelling",
+       "summary": "Upgrade, downgrade, choosing 50 products, cancelling and coming back."
+      },
+      {
+       "file": "billing-payments.html",
+       "title": "Renewals and grace",
+       "summary": "Renewals, reminders, the grace days and the dates that follow."
+      },
+      {
+       "file": "billing-services.html",
+       "title": "Services and quotes",
+       "summary": "Store setup and custom design: request, quote, pay, track."
+      },
+      {
+       "file": "billing-credit.html",
+       "title": "Coupons and credit",
+       "summary": "Who can use a coupon and how the StoreEase credit balance works."
+      },
+      {
+       "file": "billing-admin.html",
+       "title": "Super admin",
+       "summary": "Prices, coupons, quotes, refunds, extending days and the audit log."
+      },
+      {
+       "file": "billing-next.html",
+       "title": "GST and invoices",
+       "summary": "GST for StoreEase and for shops, and the PDF invoices."
+      }
+     ]
+    },
+    {
+     "file": "template-platform.html",
+     "title": "Template platform",
+     "summary": "Frozen versions, plans and visibility, the SDK and how a shop loads a template.",
+     "sub": [
+      {
+       "file": "template-developer.html",
+       "title": "Build and release a template",
+       "summary": "Create, check and release a template: steps, kinds of setting, rules and failing checks."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "api",
+   "title": "API reference",
+   "summary": "Every endpoint, generated from the backend, readable even though the live server hides its own docs.",
+   "pages": [
+    {
+     "file": "api.html",
+     "title": "Using the API",
+     "summary": "Addresses, signing in, errors, lists and money. Search every endpoint.",
+     "sub": [
+      {
+       "file": "api-auth.html",
+       "title": "Sign-in",
+       "summary": "Login, signup, tokens and password endpoints for every kind of user."
+      },
+      {
+       "file": "api-dashboard.html",
+       "title": "Owner dashboard",
+       "summary": "Store settings, catalog, orders, returns, customers, stock, staff and analytics."
+      },
+      {
+       "file": "api-storefront.html",
+       "title": "Storefront",
+       "summary": "What the public shop and its shoppers call."
+      },
+      {
+       "file": "api-billing.html",
+       "title": "Billing and services",
+       "summary": "The owner's side of plans, payments, invoices and services."
+      },
+      {
+       "file": "api-admin.html",
+       "title": "Platform admin",
+       "summary": "Endpoints for the StoreEase team."
+      },
+      {
+       "file": "api-templates.html",
+       "title": "Templates",
+       "summary": "The owner's template gallery and editor, and the release pipeline."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plans",
+   "title": "Plans",
+   "summary": "Ideas being planned or built. A plan moves to Architecture only when it is built.",
+   "pages": [
+    {
+     "file": "plans.html",
+     "title": "All plans",
+     "summary": "The board: every plan with its status, and ideas not yet planned.",
+     "sub": [
+      {
+       "file": "plan-online-payments.html",
+       "title": "Online payment and auto-pay",
+       "summary": "Owners pay StoreEase on the website with Razorpay; renewals charge themselves.",
+       "status": "approved",
+       "proposed": "2026-11-29"
+      },
+      {
+       "file": "google-login.html",
+       "title": "Google login",
+       "summary": "Continue with Google for owners and staff.",
+       "status": "proposed",
+       "proposed": "2026-11-22"
+      },
+      {
+       "file": "brand-colours.html",
+       "title": "Colour picker (brand colours)",
+       "summary": "Colour schemes suggested from the shop's logo, with readability checks.",
+       "status": "proposed",
+       "proposed": "2026-11-24"
+      },
+      {
+       "file": "whatsapp-catalogue.html",
+       "title": "WhatsApp catalogue",
+       "summary": "Add products by sending photos on WhatsApp.",
+       "status": "proposed",
+       "proposed": "2026-11-28"
+      },
+      {
+       "file": "plan-legal.html",
+       "title": "Legal pages and registrations",
+       "summary": "Terms, privacy and FAQs edited from admin; GST and company registration details.",
+       "status": "proposed",
+       "proposed": "2026-12-05"
+      },
+      {
+       "file": "plan-custom-domains.html",
+       "title": "Custom domains with HTTPS",
+       "summary": "Finish shop owners' own domains: certificates and routing.",
+       "status": "approved",
+       "proposed": "2026-12-13"
+      },
+      {
+       "file": "plan-template-later.html",
+       "title": "Template platform: later changes",
+       "summary": "SDK 2.0 roll-out, automatic screenshots, hard delete and smaller follow-ups.",
+       "status": "idea",
+       "proposed": "2026-12-10"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "testing",
+   "title": "Testing",
+   "summary": "For the people who try StoreEase before customers do.",
+   "pages": [
+    {
+     "file": "testing-guide.html",
+     "title": "Tester guide",
+     "summary": "Every scenario with steps and expected results, with a save file for progress."
+    },
+    {
+     "file": "device-setup.html",
+     "title": "Tester device setup",
+     "summary": "Prepare a computer and phone for testing. No technical knowledge needed."
+    }
+   ]
+  },
+  {
+   "id": "decisions",
+   "title": "Open items and decisions",
+   "summary": "What is still undecided, and why things are the way they are.",
+   "pages": [
+    {
+     "file": "open-items.html",
+     "title": "Open items",
+     "summary": "Things someone still has to decide or do, and work put off on purpose."
+    },
+    {
+     "file": "decisions.html",
+     "title": "Decisions made",
+     "summary": "Product, technical and infrastructure decisions, with their ids."
+    }
+   ]
+  },
+  {
+   "id": "reference",
+   "title": "Reference",
+   "summary": "Look things up.",
+   "pages": [
+    {
+     "file": "glossary.html",
+     "title": "Glossary",
+     "summary": "Business, technical and AWS terms in plain language."
+    }
+   ]
+  }
+ ]
+};

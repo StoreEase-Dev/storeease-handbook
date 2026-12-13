@@ -4,63 +4,25 @@
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Run It Locally · StoreEase Handbook</title>
+<title>Run it day to day · StoreEase Handbook</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
 <link rel="stylesheet" href="assets/handbook.css">
 </head>
 <body>
 <div class="frame">
-<aside class="side">
-<a class="brand" href="index.html"><b>St<i></i>reEase</b><span>Handbook</span></a>
-<nav class="nav" aria-label="Handbook pages">
-<div class="grp">Start</div>
-<a href="index.html">Start here</a>
-<div class="grp">The business</div>
-<a href="product.html">The product</a>
-<a href="pricing.html">Plans & billing</a>
-<a href="template-platform.html">Template platform</a>
-<a href="template-developer.html">Build &amp; release a template</a>
-<a href="brand-colours.html">Brand colours</a>
-<a href="google-login.html">Google login</a>
-<a href="whatsapp-catalogue.html">WhatsApp catalogue</a>
-<div class="grp">New billing (planned)</div>
-<a href="billing.html">Overview</a>
-<a href="billing-checkout.html">Plans &amp; checkout</a>
-<a href="billing-changes.html">Changing &amp; cancelling</a>
-<a href="billing-payments.html">Payments &amp; prices</a>
-<a href="billing-services.html">Services &amp; quotes</a>
-<a href="billing-credit.html">Coupons &amp; credit</a>
-<a href="billing-admin.html">Super admin</a>
-<a href="billing-next.html">Tax &amp; what's next</a>
-<div class="grp">How it is built</div>
-<a href="architecture.html">Architecture</a>
-<a href="tenancy.html">Keeping stores apart</a>
-<a href="apps.html">The apps</a>
-<a href="backend.html">API & data</a>
-<div class="grp">Running it</div>
-<a href="deploy.html">Deploy & operate</a>
-<a href="setup.html">Set up from scratch</a>
-<a href="local.html" aria-current="page">Run it locally</a>
-<div class="grp">Testing</div>
-<a href="testing-guide.html">Tester guide</a>
-<a href="device-setup.html">Tester device setup</a>
-<div class="grp">Reference</div>
-<a href="decisions.html">Decisions & open items</a>
-<a href="glossary.html">Glossary</a>
-</nav>
-</aside>
+<aside class="side"></aside>
 <main>
 <header class="top">
-  <span class="eyebrow">Running it</span>
-  <h1>Run it locally</h1>
-  <p class="lead">Everything runs on one Windows laptop: the API and database, a test inbox, and all five websites behind one "gateway" that plays CloudFront's part.</p>
+  <span class="eyebrow">Set up StoreEase</span>
+  <h1>Run it day to day</h1>
+  <p class="lead">Once your computer is <a href="get-started.html">set up</a>, everything runs on it: the API and database, a test inbox, and all five websites behind one "gateway" that plays CloudFront's part.</p>
 </header>
 
 <section>
   <div class="sec-head"><h2>Before the first run</h2></div>
   <div class="grid g3">
-    <div class="card"><h3>Tools</h3><ul><li>Node 22.12+ and npm</li><li>Python + the backend's <code>.venv</code></li><li>PostgreSQL 17 running</li><li>Mailpit (<code>winget install axllent.mailpit</code>)</li></ul></div>
+    <div class="card"><h3>Tools</h3><ul><li>Node 22.12+ and npm</li><li>Python 3.11+ and the backend's <code>.venv</code></li><li>PostgreSQL 17 running</li><li>Mailpit, the test inbox</li></ul></div>
     <div class="card"><h3>Backend once</h3><ul><li>Create the 3 database roles (<code>bootstrap/roles.sql</code>)</li><li>Copy <code>.env.example</code> → <code>.env</code></li><li><code>alembic upgrade head</code></li></ul></div>
     <div class="card"><h3>Frontend once</h3><ul><li><code>npm ci</code></li><li>Copy <code>.env.example</code> → <code>.env.local</code></li><li>Homepage: <code>npm install</code></li></ul></div>
   </div>
@@ -123,7 +85,7 @@ npm run dev:gateway</code></pre><p>Astro on 5104, shown through the gateway.</p>
   <div class="tbl"><table>
     <thead><tr><th>Repo</th><th>Run</th></tr></thead>
     <tbody>
-      <tr><td>backend</td><td><code>pytest</code> (expect 712 passing) · <code>alembic check</code></td></tr>
+      <tr><td>backend</td><td><code>pytest</code> (set <code>STOREFRONT_BASE_DOMAIN=storeease.in</code> and <code>DASHBOARD_HOST=dashboard.storeease.in</code> in that window first) · <code>alembic check</code></td></tr>
       <tr><td>frontend</td><td><code>npm run typecheck</code> · <code>lint</code> · <code>test</code> · <code>build</code> · <code>e2e</code> (with dev running)</td></tr>
       <tr><td>homepage</td><td><code>npm run build</code> · <code>npm test</code></td></tr>
       <tr><td>infra</td><td><code>terraform fmt -recursive -check</code> · <code>terraform validate</code> · <code>node --test "modules/**/*.test.js"</code></td></tr>
@@ -134,14 +96,16 @@ npm run dev:gateway</code></pre><p>Astro on 5104, shown through the gateway.</p>
   <div class="sec-head"><h2>When something's off</h2></div>
   <div class="grid g3">
     <div class="card"><h3>Every API call fails with 500</h3><p>Postgres is probably down: <code>/healthz</code> queries the database.</p></div>
+    <div class="card"><h3>Hundreds of tests fail</h3><p>Your settings say <code>localhost</code>. Tests need the <code>storeease.in</code> values above.</p></div>
     <div class="card"><h3>"Store not found" locally</h3><p>Set <code>STOREFRONT_BASE_DOMAIN=localhost</code> for the backend.</p></div>
     <div class="card"><h3>A staff member sees nothing</h3><p>They need a role. No role = no access, on purpose.</p></div>
   </div>
 </section>
 
-<nav class="pager" aria-label="Next and previous page"><a href="deploy.html">← Deploy & operate</a><a href="decisions.html">Decisions & open items →</a></nav>
-<footer class="foot">Built from the docs in storeease-backend, storeease-frontend, storeease-infra and storeease-global (main, 25 Oct 2026). When a page and a repo doc disagree, the repo doc wins; fix this page in <code>storeease-infra/handbook/</code>.</footer>
+<nav class="pager"></nav>
+<footer class="foot">Built from the code and docs on main, 13 Dec 2026. When a page and a repo disagree, the repo wins; fix this page in storeease-handbook.</footer>
 </main>
 </div>
+<script src="assets/site.js"></script><script src="assets/shell.js"></script>
 </body>
 </html>

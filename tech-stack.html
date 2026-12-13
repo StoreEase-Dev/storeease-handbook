@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tech stack · StoreEase Handbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+</head>
+<body>
+<div class="frame">
+<aside class="side"></aside>
+<main>
+<header class="top">
+  <span class="eyebrow">Architecture</span>
+  <h1>Tech stack</h1>
+  <p class="lead">What StoreEase is built with, repository by repository.</p>
+</header>
+<section>
+  <div class="sec-head"><h2>The repositories</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Repository</th><th>What it holds</th><th>Built with</th></tr></thead>
+    <tbody>
+      <tr><td><code>storeease-backend</code></td><td>The one API, the database and its safety rules, emails, billing</td><td>Python 3.14 in production, FastAPI, SQLAlchemy (async), Alembic, PostgreSQL 17</td></tr>
+      <tr><td><code>storeease-frontend</code></td><td>Account, dashboard, storefront and admin apps, the template SDK</td><td>React 19, TypeScript, Vite, React Router 7, TanStack Query 5, Tailwind 4, Radix UI, Recharts</td></tr>
+      <tr><td><code>storeease-templates</code></td><td>Storefront templates, their checks and release pipeline</td><td>React, TypeScript, the StoreEase template SDK, Vitest, Lighthouse</td></tr>
+      <tr><td><code>storeease-global</code></td><td>The marketing site at storeease.in</td><td>Astro (static), plain CSS, a little TypeScript</td></tr>
+      <tr><td><code>storeease-infra</code></td><td>AWS setup, deploys, the server</td><td>Terraform, GitHub Actions, Docker Compose, nginx</td></tr>
+      <tr><td><code>storeease-context</code></td><td>Plans, decisions, runbooks and session notes for the team (private)</td><td>Markdown</td></tr>
+      <tr><td><code>storeease-handbook</code></td><td>This documentation</td><td>Plain HTML, CSS and JavaScript on GitHub Pages</td></tr>
+    </tbody></table></div>
+</section>
+<section>
+  <div class="sec-head"><h2>Backend libraries</h2></div>
+  <div class="grid g3"><div class="card"><h3>Sign-in and safety</h3><ul><li>PyJWT: access tokens</li><li>bcrypt: password hashing</li><li>Pydantic: every request checked against a shape</li><li>PostgreSQL row-level security</li></ul></div><div class="card"><h3>Data and documents</h3><ul><li>asyncpg: database driver</li><li>Alembic: database changes</li><li>fpdf2: PDF invoices</li><li>boto3: photo and file storage</li></ul></div><div class="card"><h3>Talking outwards</h3><ul><li>Jinja2: email templates</li><li>SMTP: Mailpit locally, Amazon SES live</li><li>httpx: outgoing calls</li><li>dnspython: custom domain checks</li></ul></div></div>
+</section>
+<section>
+  <div class="sec-head"><h2>Where it runs</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Part</th><th>Service</th></tr></thead>
+    <tbody>
+      <tr><td>Websites</td><td>Amazon S3 behind CloudFront</td></tr>
+      <tr><td>API and database</td><td>One EC2 t3.micro running Docker: nginx, the API, PostgreSQL 17</td></tr>
+      <tr><td>Photos, logos, invoices, templates</td><td>S3 with its own CloudFront address; return photos in a second, private bucket</td></tr>
+      <tr><td>DNS and certificates</td><td>Route 53 (domain at GoDaddy), AWS Certificate Manager</td></tr>
+      <tr><td>Settings and secrets</td><td>AWS SSM Parameter Store</td></tr>
+      <tr><td>Email</td><td>Amazon SES for sending, a GoDaddy mailbox for receiving</td></tr>
+      <tr><td>Deploys</td><td>GitHub Actions signing in to AWS without stored keys</td></tr>
+      <tr><td>Payments</td><td>Planned: Razorpay, see <a href='plan-online-payments.html'>Online payment</a></td></tr>
+    </tbody></table></div>
+</section>
+<section>
+  <div class="sec-head"><h2>How the parts agree</h2></div>
+  <p>The backend publishes a machine-readable description of every endpoint (OpenAPI). The frontend generates its TypeScript types from that file, so a changed field fails the build instead of failing a shopper. The same file feeds the <a href='api.html'>API reference</a> here.</p>
+</section>
+
+<nav class="pager"></nav>
+<footer class="foot">Built from the code and docs on main, 13 Dec 2026. When a page and a repo disagree, the repo wins; fix this page in storeease-handbook.</footer>
+</main>
+</div>
+<script src="assets/site.js"></script><script src="assets/shell.js"></script>
+</body>
+</html>

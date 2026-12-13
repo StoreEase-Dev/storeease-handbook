@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Windows · StoreEase Handbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+</head>
+<body>
+<div class="frame">
+<aside class="side"></aside>
+<main>
+<header class="top">
+  <span class="eyebrow">Set up StoreEase</span>
+  <h1>Windows</h1>
+  <p class="lead">Every step on a new Windows 10 or 11 computer. Type the commands into PowerShell.</p>
+</header>
+<section id="tools">
+  <div class="sec-head"><h2>1. Install the tools</h2><p><code>winget</code> comes with Windows. Close PowerShell and open it again after installing.</p></div>
+  <pre><code>winget install --id Git.Git -e
+winget install --id GitHub.cli -e
+winget install --id Microsoft.PowerShell -e
+winget install --id OpenJS.NodeJS.LTS -e
+winget install --id Python.Python.3.14 -e
+winget install --id PostgreSQL.PostgreSQL.17 -e --interactive
+winget install --id axllent.mailpit -e</code></pre><p>The PostgreSQL installer asks for a password for its <code>postgres</code> user: remember it. Then add PostgreSQL to your PATH and reopen PowerShell:</p><pre><code>[Environment]::SetEnvironmentVariable('Path', "$([Environment]::GetEnvironmentVariable('Path','User'));C:\Program Files\PostgreSQL\17\bin", 'User')</code></pre><p>Check: <code>node --version</code> (22.12 or newer), <code>python --version</code> (3.11 or newer), <code>psql --version</code> (17).</p>
+</section>
+<section id="code">
+  <div class="sec-head"><h2>2. Sign in to GitHub and get the code</h2><p>Choose HTTPS and sign in through the browser when asked.</p></div>
+  <pre><code>gh auth login
+gh auth setup-git</code></pre><p>Then, in a new <b>PowerShell 7</b> window, clone every repository side by side:</p><pre><code>mkdir C:\work\StoreEase; cd C:\work\StoreEase
+gh repo clone StoreEase-Dev/storeease-context
+pwsh -File .\storeease-context\setup\clone-all.ps1 -Root C:\work\StoreEase</code></pre>
+</section>
+<section id="database">
+  <div class="sec-head"><h2>3. Create the database</h2><p>Make up three database passwords using letters and numbers only (they go inside a web address). The same three go in the settings file.</p></div>
+  <pre><code>cd C:\work\StoreEase\storeease-backend
+$env:PGPASSWORD = 'YOUR_POSTGRES_PASSWORD'
+createdb -h 127.0.0.1 -U postgres storeease
+psql -h 127.0.0.1 -U postgres -d storeease -v migrator_pw=MIGRATOR_PASSWORD -v app_pw=APP_PASSWORD -v admin_pw=ADMIN_PASSWORD -f bootstrap/roles.sql</code></pre>
+</section>
+<section id="backend">
+  <div class="sec-head"><h2>4. Set up the backend</h2></div>
+  <pre><code>python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+copy .env.example .env
+notepad .env</code></pre><p>Open <code>.env</code> in an editor and set these lines (leave the rest as they are). Never commit this file.</p><pre><code>ENVIRONMENT=development
+STOREEASE_APP_DATABASE_URL=postgresql+asyncpg://storeease_app:APP_PASSWORD@127.0.0.1:5432/storeease
+STOREEASE_ADMIN_DATABASE_URL=postgresql+asyncpg://storeease_admin:ADMIN_PASSWORD@127.0.0.1:5432/storeease
+STOREEASE_MIGRATOR_DATABASE_URL=postgresql+asyncpg://storeease_migrator:MIGRATOR_PASSWORD@127.0.0.1:5432/storeease
+JWT_SECRET=FIRST_RANDOM_VALUE
+OTP_PEPPER=SECOND_RANDOM_VALUE
+STOREFRONT_BASE_DOMAIN=localhost
+DASHBOARD_HOST=dashboard.localhost:8080</code></pre><p>For the two random values, run this twice and paste one result into each:</p><pre><code>python -c "import secrets; print(secrets.token_hex(32))"</code></pre><p>Then create all the tables:</p><pre><code>.\.venv\Scripts\alembic.exe upgrade head</code></pre>
+</section>
+<section id="data">
+  <div class="sec-head"><h2>5. Load test data</h2><p>A demo shop with products and orders, and your own login for the admin portal (password of 12 characters or more).</p></div>
+  <pre><code>psql "postgresql://storeease_admin:ADMIN_PASSWORD@127.0.0.1:5432/storeease" -f scripts/demo-data/seed_demo_store.sql
+psql "postgresql://storeease_migrator:MIGRATOR_PASSWORD@127.0.0.1:5432/storeease" -c "ANALYZE"
+.\.venv\Scripts\python.exe -m app.cli.admin create --email you@example.com --name "Your Name"</code></pre>
+</section>
+<section id="web">
+  <div class="sec-head"><h2>6. Set up the websites</h2></div>
+  <pre><code>cd C:\work\StoreEase\storeease-frontend
+npm ci
+copy .env.example .env.local
+cd ..\storeease-global
+npm ci</code></pre>
+</section>
+<section id="run">
+  <div class="sec-head"><h2>7. Run it</h2><p>Each in its own terminal window, from the StoreEase folder. Leave them running.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Terminal</th><th>Commands</th></tr></thead>
+    <tbody>
+      <tr><td>1 · Test inbox</td><td><pre><code>mailpit</code></pre></td></tr>
+      <tr><td>2 · Backend</td><td><pre><code>cd storeease-backend
+.\.venv\Scripts\uvicorn.exe app.main:app --port 8000</code></pre></td></tr>
+      <tr><td>3 · Dashboard, shop, admin</td><td><pre><code>cd storeease-frontend
+npm run dev</code></pre></td></tr>
+      <tr><td>4 · Homepage</td><td><pre><code>cd storeease-global
+$env:PUBLIC_APP_ORIGIN='http://dashboard.localhost:8080'
+npm run dev:gateway</code></pre></td></tr>
+    </tbody></table></div>
+</section>
+<section id="check">
+  <div class="sec-head"><h2>8. Check it works</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Open this</th><th>You should see</th></tr></thead>
+    <tbody>
+      <tr><td><code>http://localhost:8080/healthz</code></td><td>A short message with <code>ok</code>: the backend and database are talking</td></tr>
+      <tr><td><code>http://localhost:8080</code></td><td>The StoreEase homepage</td></tr>
+      <tr><td><code>http://dashboard.localhost:8080/login</code></td><td>Login and signup. Sign up a new business; the code arrives in the test inbox</td></tr>
+      <tr><td><code>http://demo-store.localhost:8080</code></td><td>The demo shop. Owner login: <code>owner.demo-store@example.com</code> / <code>demo-password-123</code></td></tr>
+      <tr><td><code>http://admin.localhost:8080</code></td><td>The admin portal, with the login you made in step 5</td></tr>
+      <tr><td><code>http://127.0.0.1:8025</code></td><td>Mailpit, the test inbox</td></tr>
+    </tbody></table></div><p>Use Chrome, Edge or Firefox: they send <code>*.localhost</code> addresses to your own computer by themselves.</p>
+</section>
+<section>
+  <div class="sec-head"><h2>Optional</h2></div>
+  <ul><li><b>Designing templates:</b> <code>cd storeease-templates; npm ci; npm run dev</code>.</li><li><b>Claude Code:</b> <code>irm https://claude.ai/install.ps1 | iex</code>.</li><li><b>A database viewer:</b> <code>winget install --id PostgreSQL.pgAdmin -e</code>.</li><li><b>Production work only:</b> <code>winget install --id Hashicorp.Terraform -e</code> and <code>winget install --id Amazon.AWSCLI -e</code>, see <a href='setup.html'>Set up production</a>.</li></ul>
+</section>
+
+<nav class="pager"></nav>
+<footer class="foot">Built from the code and docs on main, 13 Dec 2026. When a page and a repo disagree, the repo wins; fix this page in storeease-handbook.</footer>
+</main>
+</div>
+<script src="assets/site.js"></script><script src="assets/shell.js"></script>
+</body>
+</html>

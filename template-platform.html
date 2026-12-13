@@ -118,49 +118,11 @@
 </head>
 <body>
 <div class="frame">
-<aside class="side">
-<a class="brand" href="index.html"><b>St<i></i>reEase</b><span>Handbook</span></a>
-<nav class="nav" aria-label="Handbook pages">
-<div class="grp">Start</div>
-<a href="index.html">Start here</a>
-<div class="grp">The business</div>
-<a href="product.html">The product</a>
-<a href="pricing.html">Plans & billing</a>
-<a href="template-platform.html" aria-current="page">Template platform</a>
-<a href="template-developer.html">Build &amp; release a template</a>
-<a href="brand-colours.html">Brand colours</a>
-<a href="google-login.html">Google login</a>
-<a href="whatsapp-catalogue.html">WhatsApp catalogue</a>
-<div class="grp">New billing (planned)</div>
-<a href="billing.html">Overview</a>
-<a href="billing-checkout.html">Plans &amp; checkout</a>
-<a href="billing-changes.html">Changing &amp; cancelling</a>
-<a href="billing-payments.html">Payments &amp; prices</a>
-<a href="billing-services.html">Services &amp; quotes</a>
-<a href="billing-credit.html">Coupons &amp; credit</a>
-<a href="billing-admin.html">Super admin</a>
-<a href="billing-next.html">Tax &amp; what's next</a>
-<div class="grp">How it is built</div>
-<a href="architecture.html">Architecture</a>
-<a href="tenancy.html">Keeping stores apart</a>
-<a href="apps.html">The apps</a>
-<a href="backend.html">API & data</a>
-<div class="grp">Running it</div>
-<a href="deploy.html">Deploy & operate</a>
-<a href="setup.html">Set up from scratch</a>
-<a href="local.html">Run it locally</a>
-<div class="grp">Testing</div>
-<a href="testing-guide.html">Tester guide</a>
-<a href="device-setup.html">Tester device setup</a>
-<div class="grp">Reference</div>
-<a href="decisions.html">Decisions & open items</a>
-<a href="glossary.html">Glossary</a>
-</nav>
-</aside>
+<aside class="side"></aside>
 <main>
 
 <header class="top" id="top">
-  <span class="eyebrow">In build · decided 22 Nov 2026 · started 8 Dec 2026</span>
+  <span class="eyebrow">Built · decided 22 Nov 2026 · running since 12 Dec 2026</span>
   <h1>From three templates to <span class="hl">a template platform</span>.</h1>
   <p class="lead">Our developers ship templates from one repo. The admin publishes them as Regular, Premium or Private to one shop. Owners pick one from a gallery, choose its version, customise it with a live preview, and publish when they're happy. A shop never changes until its owner says so.</p>
   <p class="script" style="margin-top:14px">your shop, your look, your timing</p>
@@ -279,7 +241,7 @@
 </section>
 
 <section id="plans">
-  <div class="sec-head"><h2>Plans</h2><p>The existing plans become the two tiers.</p></div>
+  <div class="sec-head"><h2>Plans</h2><p>The two plans are the two tiers.</p></div>
   <div class="tbl"><table>
     <thead><tr><th></th><th>Regular (Chai)</th><th>Premium (Full Thali)</th></tr></thead>
     <tbody>
@@ -425,31 +387,15 @@ Wrote params.json, updated 6 files, report in SKILL-REPORT.md</div>
 </section>
 
 <section id="build">
-  <div class="sec-head"><h2>Build plan</h2><p>Built one small slice at a time, each reviewed on its own (the original plan was three waves of agents). Open a wave for what it delivers.</p><div class="callout info" style="margin-top:14px"><b>Where we are (10 Dec 2026)</b>Built and in review: the database and rules for templates, the admin and owner back end, the downgrade rule, the SDK, the shop-page loader with its fallback, the templates repo with its release pipeline, the CDN rules and upload roles (written, not applied yet), the admin Templates screens, and the owner's gallery and editor with live preview. The three templates we have today (Clean Store, Modern D2C, Dark Futuristic) are now also in the templates repo as version 1.0.0, with an admin action to move shops onto them and a before-and-after screenshot check on every live shop. The end-to-end test, the tester guide (<a href="testing-guide.html#area-TPL">tester guide</a>) and the flow diagrams below are written too. What remains is putting it on AWS and running the steps in the rollout runbook. The steps to merge and switch it all on are in the rollout runbook in the context repo.</div></div>
-  <div class="grid" style="gap:10px">
-    <details class="wave" open><summary><span class="chip">Before</span> Prepare</summary><div class="in"><ul>
-      <li>You create the empty private repo <code>storeease-templates</code>.</li>
-      <li>I write the round-4 agent kit, and create the issues and board cards. Backend #111 (plan tiers and template gating) becomes part of this work.</li>
-      <li>The partners answer the open questions below.</li>
-    </ul></div></details>
-    <details class="wave"><summary><span class="chip c-info">Wave 1</span> Backend, SDK and pipeline, infra</summary><div class="in"><ul>
-      <li><b>Backend:</b> tables <code>template_builds</code> (every uploaded version), <code>templates</code> (the catalogue: details, tier, Public or Private, shops for Private, status) and <code>store_designs</code> (per shop and template: chosen version, draft values, published values, history). Owner, admin and pipeline APIs; plan and Private checks; the downgrade rule in the billing sweep.</li>
-      <li><b>SDK and templates repo:</b> the SDK package (<code>useParam</code>, data hooks, engine links) published as one file per version, the parameter-file format, a starter template, the Claude Code skill, and the release pipeline (validate, build, render test, speed check, upload a frozen version, register it).</li>
-      <li><b>Infra:</b> a <code>templates/</code> path and an <code>sdk/</code> path on the CDN with permanent caching, the storefront's browser rules allowing that host, and upload roles that can write only those paths.</li>
-    </ul></div></details>
-    <details class="wave"><summary><span class="chip c-info">Wave 2</span> Owner screens, admin screens, converting today's templates</summary><div class="in"><ul>
-      <li><b>Dashboard, Templates:</b> gallery with tiers, "Made for you" and filters; version picker and "Update available"; the editor with the Desktop / Mobile switch; Review with what changed; Publish, discard and go back. Template choice leaves Store settings.</li>
-      <li><b>Admin portal, Templates:</b> new template from an unused build, defaults and preview, details, screenshots, Regular / Premium / Private with shop picker, publish and retire per version, usage counts.</li>
-      <li><b>Storefront:</b> loads the chosen version from the CDN; Clean Store, Modern D2C and Dark Futuristic move into the repo as version 1.0, and every live shop keeps its exact look.</li>
-    </ul></div></details>
-    <details class="wave"><summary><span class="chip c-ok">Wave 3</span> Wrap-up</summary><div class="in"><ul>
-      <li>Docs, the handbook, and a tester-guide chapter for templates and versions.</li>
-      <li>End-to-end tests: build to admin publish to owner publish to shopper; an update; a downgrade; a Private template.</li>
-    </ul></div></details>
+  <div class="sec-head"><h2>What is built</h2><p>All of this page is in the code and running. Templates are released from the <code>storeease-templates</code> repository.</p></div>
+  <div class="grid g3">
+    <div class="card"><h3>Behind the scenes</h3><ul><li>Template catalogue, versions and owners' designs</li><li>Plan and Private checks, and the downgrade rule</li><li>Release pipeline, CDN folders and upload roles</li></ul></div>
+    <div class="card"><h3>Screens</h3><ul><li>Owner's gallery and editor with live preview</li><li>Admin Templates: set up, try every setting, publish, put on sale</li><li>At least four screenshots before a template is sold</li></ul></div>
+    <div class="card"><h3>Still to do</h3><ul><li>See <a href="plan-template-later.html">later changes</a></li><li>Colour schemes from the logo: <a href="brand-colours.html">colour picker</a></li></ul></div>
   </div>
-  <nav class="pager" aria-label="Next and previous page"><a href="pricing.html">← Plans & billing</a><a href="brand-colours.html">Brand colours →</a></nav>
-  <footer class="foot">In build. Source of truth: the team's context repo (<code>plans/template-platform.md</code>).</footer>
 </section>
+<nav class="pager"></nav>
+<footer class="foot">Built from the code and docs on main, 13 Dec 2026. When a page and a repo disagree, the repo wins; fix this page in storeease-handbook.</footer>
 
 <!-- <section id="rollout">
   <div class="sec-head"><h2>Rollout</h2><p>Roughly six to eight weeks. Durations are planning estimates.</p></div>
@@ -476,7 +422,7 @@ Wrote params.json, updated 6 files, report in SKILL-REPORT.md</div>
       <li>The new Store settings layout: to be described before wave 2.</li>
     </ul></div>
   </div>
-  <nav class="pager" aria-label="Next and previous page"><a href="pricing.html">← Plans & billing</a><a href="brand-colours.html">Brand colours →</a></nav>
+  <nav class="pager"></nav>
   <footer class="foot">In build. Source of truth: the team's context repo (<code>plans/template-platform.md</code>).</footer>
 </section> -->
 
@@ -635,5 +581,6 @@ Wrote params.json, updated 6 files, report in SKILL-REPORT.md</div>
 
 })();
 </script>
+<script src="assets/site.js"></script><script src="assets/shell.js"></script>
 </body>
 </html>

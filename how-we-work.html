@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plan first · StoreEase Handbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+</head>
+<body>
+<div class="frame">
+<aside class="side"></aside>
+<main>
+<header class="top">
+  <span class="eyebrow">Start here</span>
+  <h1>Plan first</h1>
+  <p class="lead">This handbook is the official documentation of StoreEase. New ideas are written here as a plan before any code, and the plan is what we show each other to decide.</p>
+</header>
+<section>
+  <div class="sec-head"><h2>The life of an idea</h2></div>
+  <div class="flow"><div class="step "><b>Idea</b><span>Someone has one. Write it down: it costs ten minutes</span></div><span class="arr">→</span><div class="step "><b>Proposed</b><span>A plan page with the problem, the design, the steps and open questions</span></div><span class="arr">→</span><div class="step w"><b>Approved</b><span>The owner has read it and said yes. Questions are answered</span></div><span class="arr">→</span><div class="step "><b>Being built</b><span>Code and tests in pull requests. The plan is kept true</span></div><span class="arr">→</span><div class="step g"><b>Architecture</b><span>Built and merged: the page moves out of Plans</span></div></div>
+</section>
+<section>
+  <div class="sec-head"><h2>The rules</h2></div>
+  <ul><li><b>Plan before code.</b> Nothing new is built without a page under <a href='plans.html'>Plans</a>.</li><li><b>Nothing goes straight into Architecture.</b> Architecture describes what exists. A new page gets there only by moving from Plans when it is built. The check in <code>tools/check.mjs</code> enforces this.</li><li><b>Deploy the plan first.</b> Merge the plan page so it is on the public site, then discuss it from the link.</li><li><b>Update, don't duplicate.</b> When a built plan changes something already described, the architecture page is corrected in the same pull request.</li><li><b>The handbook is public.</b> No passwords, keys, account numbers, customer details or anything you would not show a stranger.</li><li><b>Testing and setup stay current.</b> A new feature adds its tests to the <a href='testing-guide.html'>tester guide</a>; a new setting or outside account goes into <a href='setup.html'>setup</a>.</li></ul>
+</section>
+<section>
+  <div class="sec-head"><h2>Add a plan with Claude</h2></div>
+  <p>In the <code>storeease-templates</code> repository (designers and developers), open Claude Code and type:</p><pre><code>/handbook-plan Let owners add a second photo to their top banner</code></pre><p>Claude asks what it needs to know, writes the page under Plans, lists it in the menu and Index, runs the check and opens a pull request here. You review and merge it. To move a built plan into Architecture, say:</p><pre><code>/handbook-plan The second banner photo is built, move it to the architecture</code></pre>
+</section>
+<section>
+  <div class="sec-head"><h2>Or by hand</h2></div>
+  <p>From the handbook folder (needs Node):</p><pre><code>node tools/new-plan.mjs plan-banner-photo "Second banner photo" "Owners add a second photo to the top banner."
+# write the page, then:
+node tools/check.mjs
+
+# later, when it is built (category: architecture or modules):
+node tools/promote-plan.mjs plan-banner-photo.html modules template-platform.html</code></pre><p>Open the pages by double-clicking them; there is no build step. After an API or database change, refresh the reference pages:</p><pre><code># Windows
+..\storeease-backend\.venv\Scripts\python.exe tools\update-reference.py ..\storeease-backend
+# macOS, Linux
+../storeease-backend/.venv/bin/python tools/update-reference.py ../storeease-backend</code></pre>
+</section>
+
+<nav class="pager"></nav>
+<footer class="foot">Built from the code and docs on main, 13 Dec 2026. When a page and a repo disagree, the repo wins; fix this page in storeease-handbook.</footer>
+</main>
+</div>
+<script src="assets/site.js"></script><script src="assets/shell.js"></script>
+</body>
+</html>

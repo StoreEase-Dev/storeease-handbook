@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Using the API · StoreEase Handbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+</head>
+<body>
+<div class="frame">
+<aside class="side"></aside>
+<main>
+<header class="top">
+  <span class="eyebrow">API reference</span>
+  <h1>Using the API</h1>
+  <p class="lead">Every endpoint of the StoreEase API, taken from the backend itself. The live server does not show its own documentation; this is the copy to read.</p>
+</header>
+<section>
+  <div class="sec-head"><h2>The basics</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th></th></tr></thead>
+    <tbody>
+      <tr><td>Address</td><td>Every path starts <code>/api/v1</code> and is called on the website's own address. The address decides which shop you are talking to</td></tr>
+      <tr><td>Signing in</td><td>Send <code>Authorization: Bearer &lt;access token&gt;</code>. See <a href='auth.html'>Sign-in and accounts</a></td></tr>
+      <tr><td>Format</td><td>JSON in and out. Unknown fields are refused</td></tr>
+      <tr><td>Money</td><td>Whole numbers of paise: ₹499 is <code>49900</code></td></tr>
+      <tr><td>Time</td><td>UTC, ISO 8601. Billing dates are worked out in India time</td></tr>
+      <tr><td>Long lists</td><td>Pass back <code>next_cursor</code> to get the next page</td></tr>
+      <tr><td>Errors</td><td>A status number and <code>detail</code>. Many carry a stable <code>code</code>, such as <code>email_not_verified</code>, that screens can react to</td></tr>
+    </tbody></table></div>
+</section>
+<section>
+  <div class="sec-head"><h2>Find an endpoint</h2></div>
+  <input id="api-search" type="search" placeholder="Search by path or words, for example: refund" aria-label="Search every endpoint" class="api-search">
+  <div id="api-list" data-group="all"></div>
+</section>
+<section>
+  <div class="sec-head"><h2>Run it yourself</h2></div>
+  <p>On a laptop the backend also shows a page where you can try each call: <code>http://127.0.0.1:8000/docs</code>.</p>
+</section>
+
+<nav class="pager"></nav>
+<footer class="foot">Generated from the backend's OpenAPI description by tools/update-reference.py. To change a description, change it in the backend code.</footer>
+</main>
+</div>
+<script src="assets/openapi.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/site.js"></script><script src="assets/shell.js"></script>
+</body>
+</html>

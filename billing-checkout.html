@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>New billing: Plans &amp; checkout · StoreEase Handbook</title>
+<title>Billing: Plans &amp; checkout · StoreEase Handbook</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
 <link rel="stylesheet" href="assets/handbook.css">
@@ -12,50 +12,13 @@
 </head>
 <body>
 <div class="frame">
-<aside class="side">
-<a class="brand" href="index.html"><b>St<i></i>reEase</b><span>Handbook</span></a>
-<nav class="nav" aria-label="Handbook pages">
-<div class="grp">Start</div>
-<a href="index.html">Start here</a>
-<div class="grp">The business</div>
-<a href="product.html">The product</a>
-<a href="pricing.html">Plans & billing</a>
-<a href="template-platform.html">Template platform</a>
-<a href="template-developer.html">Build &amp; release a template</a>
-<a href="brand-colours.html">Brand colours</a>
-<a href="google-login.html">Google login</a>
-<a href="whatsapp-catalogue.html">WhatsApp catalogue</a>
-<div class="grp">New billing (planned)</div>
-<a href="billing.html">Overview</a>
-<a href="billing-checkout.html" aria-current="page">Plans &amp; checkout</a>
-<a href="billing-changes.html">Changing &amp; cancelling</a>
-<a href="billing-payments.html">Payments &amp; prices</a>
-<a href="billing-services.html">Services &amp; quotes</a>
-<a href="billing-credit.html">Coupons &amp; credit</a>
-<a href="billing-admin.html">Super admin</a>
-<a href="billing-next.html">Tax &amp; what's next</a>
-<div class="grp">How it is built</div>
-<a href="architecture.html">Architecture</a>
-<a href="tenancy.html">Keeping stores apart</a>
-<a href="apps.html">The apps</a>
-<a href="backend.html">API & data</a>
-<div class="grp">Running it</div>
-<a href="deploy.html">Deploy & operate</a>
-<a href="setup.html">Set up from scratch</a>
-<a href="local.html">Run it locally</a>
-<div class="grp">Testing</div>
-<a href="testing-guide.html">Tester guide</a>
-<a href="device-setup.html">Tester device setup</a>
-<div class="grp">Reference</div>
-<a href="decisions.html">Decisions & open items</a>
-<a href="glossary.html">Glossary</a>
-</nav>
-</aside>
+<aside class="side"></aside>
 <main>
 <header class="top">
-  <span class="eyebrow">Planned · billing</span>
+  <span class="eyebrow">Billing</span>
   <h1>Plans &amp; <span class="hl">checkout</span></h1>
   <p class="lead">Pick a plan, pick a length, see exactly what you pay today and next time.</p>
+  <div class="callout info" style="margin-top:16px"><b>How money moves today</b><span>A StoreEase admin records each payment by hand. The calculator shows the sums; checkout and auto-pay on the website are not built. See <a href="plan-online-payments.html">Online payment and auto-pay</a>.</span></div>
 </header>
 
 <section>
@@ -102,16 +65,16 @@
 </section>
 
 <section id="screen">
-  <div class="sec-head"><h2>The new Billing screen</h2><p>One status card, one sentence, one main button. Phone first. Tap a situation.</p></div>
+  <div class="sec-head"><h2>The Billing screen</h2><p>One status card, one sentence, one main button. Phone first. Tap a situation.</p></div>
   <div class="seg" id="sState" role="group" aria-label="Situation">
     <button type="button" data-v="new" aria-pressed="true">Not paid yet</button><button type="button" data-v="ok" aria-pressed="false">All good</button><button type="button" data-v="fail" aria-pressed="false">Payment failed</button><button type="button" data-v="cancel" aria-pressed="false">Cancelled</button><button type="button" data-v="paused" aria-pressed="false">Paused</button>
   </div>
   <div class="phone" style="margin-top:18px" id="sPhone" aria-live="polite"></div>
-  <div class="callout ok" style="margin:18px auto 0"><b>Plain words only</b>"Auto-pay", "bill" and "paused". Never "mandate" or "past due". Cancel is easy to find, with no tricks.</div>
+  <div class="callout ok" style="margin:18px auto 0"><b>Plain words only</b>"Bill" and "paused". Never "mandate" or "past due". Cancel is easy to find, with no tricks.</div>
 </section>
 
-<nav class="pager" aria-label="Next and previous page"><a href="billing.html">← Overview</a><a href="billing-changes.html">Changing &amp; cancelling →</a></nav>
-<footer class="foot">A plan, not yet built. Source of truth: the private <code>storeease-context</code> repo, <code>plans/billing-v2.md</code>. When this page and that file disagree, the file wins.</footer>
+<nav class="pager"></nav>
+<footer class="foot">Built and in the code on main, 13 Dec 2026. Online payment is not part of it yet: see <a href="plan-online-payments.html">Online payment and auto-pay</a>.</footer>
 </main>
 </div>
 <script src="assets/billing.js"></script>
@@ -142,7 +105,7 @@
     if (used) h += B.line('StoreEase credit', '− ' + B.rs(used), 'minus');
     h += B.line('Pay today', B.rs(now), 'total');
     if (extra) h += B.line('Welcome Days', '+ ' + extra + ' days', 'minus');
-    h += '<p class="note">Next payment: <b>' + B.rs(after) + '</b> on <b>' + B.date(next) + '</b>' + (have > used ? ', less your remaining credit of ' + B.rs(have - used) : '') + '. Auto-pay is set up even when nothing is due today.</p>';
+    h += '<p class="note">Next payment: <b>' + B.rs(after) + '</b> on <b>' + B.date(next) + '</b>' + (have > used ? ', less your remaining credit of ' + B.rs(have - used) : '') + '.</p>';
     el('cBill').innerHTML = h;
   }
   plan = B.seg('cPlan', bill); cycle = B.seg('cCycle', bill);
@@ -151,7 +114,7 @@
 
   const S = {
     new: ['c-info', 'Not published', 'Your shop is ready when you are', 'Choose a plan to publish it. Your first purchase gets extra days.', 'Choose a plan'],
-    ok: ['c-ok', 'Live', 'Chai · paid until 12 Jan', 'Next payment ₹499 on 12 Jan, by auto-pay.', 'Change plan'],
+    ok: ['c-ok', 'Live', 'Chai · paid until 12 Jan', 'Next payment ₹499 on 12 Jan.', 'Change plan'],
     fail: ['c-warn', 'Live · action needed', "We couldn't take your payment", 'Your shop stays open until 19 Jan. Pay before then to keep it open.', 'Pay now'],
     cancel: ['c-warn', 'Live until 12 Jan', 'Your plan is cancelled', 'Your shop runs until 12 Jan. From 13 to 19 Jan you can finish orders, but no new ones come in.', 'Keep my plan'],
     paused: ['c-bad', 'Paused', 'Your shop is paused', 'Your products and orders are safe. Pay to open it again.', 'Open my shop again']
@@ -165,5 +128,6 @@
   B.seg('sState', screen); screen('new');
 })();
 </script>
+<script src="assets/site.js"></script><script src="assets/shell.js"></script>
 </body>
 </html>

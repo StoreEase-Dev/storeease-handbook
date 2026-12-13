@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Online payment and auto-pay · StoreEase Handbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+<link rel="stylesheet" href="assets/billing.css">
+</head>
+<body>
+<div class="frame">
+<aside class="side"></aside>
+<main>
+<header class="top">
+  <span class="eyebrow">Plans · approved 29 Nov 2026 · waiting on Razorpay</span>
+  <h1>Online payment and auto-pay</h1>
+  <p class="lead">Owners pay StoreEase on the website and renewals charge themselves. Today a StoreEase admin records each payment by hand.</p>
+</header>
+<section>
+  <div class="sec-head"><h2>Already built</h2></div>
+  <p>Everything around the money: plans and prices, discounts, coupons, credit, services and quotes, reminders, grace days, cancelling, GST and invoices. See <a href='billing.html'>Billing</a>. Only the online part below is missing.</p>
+</section>
+<section>
+  <div class="sec-head"><h2>One approval, any amount up to a limit</h2></div>
+  <p>The owner approves auto-pay once, with a maximum of ₹15,000. For each renewal StoreEase works out the amount (plan, discount, credit) and charges it, so a new discount, an upgrade or a credit needs no new approval.</p><div class="callout warn"><b>To confirm with Razorpay before building</b><span>If this kind of auto-pay is not available, the owner approves again whenever the amount changes.</span></div>
+</section>
+<section>
+  <div class="sec-head"><h2>What it adds</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Part</th><th>Behaviour</th></tr></thead>
+    <tbody>
+      <tr><td>Checkout</td><td>Pay for a plan, and a service with it, on the website</td></tr>
+      <tr><td>Renewals</td><td>Charged on the due date; a failed charge is retried during the 7 grace days</td></tr>
+      <tr><td>Auto-pay removed in the UPI app</td><td>Treated as a cancellation; the owner is told</td></tr>
+      <tr><td>Price rises</td><td>For current subscribers the admin keeps the old price, or moves them with at least 30 days' notice by email. A lower price applies at the next renewal</td></tr>
+      <tr><td>Safety nets</td><td>Repeated messages from Razorpay change nothing twice; a daily comparison flags money that arrived when it should not have</td></tr>
+    </tbody></table></div>
+</section>
+<section>
+  <div class="sec-head"><h2>Before it can start</h2></div>
+  <ul><li>Razorpay's answers to the questions below.</li><li>Company registration and a bank account, for live keys.</li><li>Terms, refund and privacy pages (<a href='plan-legal.html'>Legal pages</a>).</li><li>New keys and webhook added to <a href='setup.html'>setup</a>.</li></ul>
+</section>
+<section id="price">
+  <div class="sec-head"><h2>When the price changes</h2><p>A cheaper price or bigger discount applies at the next renewal. For a dearer one, the admin chooses to keep the old price for current subscribers, or move them with notice: an email and dashboard banner when saved, and the new price only at the first renewal at least 30 days later.</p></div>
+  <div class="demo">
+    <div>
+      <div class="field"><b>The change</b><div class="seg" id="rKind" role="group" aria-label="Kind of change"><button type="button" data-v="up" aria-pressed="true">₹499 → ₹549</button><button type="button" data-v="down" aria-pressed="false">₹499 → ₹449</button></div></div>
+      <div class="field" id="rChoiceBox"><b>Current subscribers</b><div class="seg" id="rChoice" role="group" aria-label="Existing subscribers"><button type="button" data-v="move" aria-pressed="true">Move with notice</button><button type="button" data-v="keep" aria-pressed="false">Keep old price</button></div></div>
+      <div class="field"><label for="rSaved">Admin saves the change on</label><input type="date" id="rSaved" value="2027-03-01"></div>
+      <div class="field"><label for="rRenew">This monthly shop renews next on</label><input type="date" id="rRenew" value="2027-03-10"></div>
+    </div>
+    <div><ol class="tl" id="rOut" aria-live="polite"></ol></div>
+  </div>
+  <div class="grid g3" style="margin-top:18px">
+    <div class="card"><h3>Never mid-period</h3><p>A period already paid keeps its price.</p></div>
+    <div class="card"><h3>Email must go out</h3><p>If the notice can't be sent, the old price stays and the admin is told.</p></div>
+    <div class="card"><h3>History kept</h3><p>Each price is stored with its start date; each subscription records its current and next terms.</p></div>
+  </div>
+</section>
+<section id="razorpay">
+  <div class="sec-head"><h2>Ask Razorpay: what to do</h2><p>The plan relies on one approval from the owner, with StoreEase charging the right amount each time. Only Razorpay can confirm that this is possible.</p></div>
+  <ol class="tl">
+    <li><b>Step 1</b><i></i><div><strong>Copy the email</strong>Use the button below, then fill in the parts in [square brackets].</div></li>
+    <li><b>Step 2</b><i></i><div><strong>Send it</strong>Raise a support request from the Razorpay Dashboard, signed in to the StoreEase account, or send it to your Razorpay contact.</div></li>
+    <li><b>Step 3</b><i></i><div><strong>Follow up</strong>Ask for a written answer to each number. A call is fine if it is confirmed by email.</div></li>
+    <li><b>Step 4</b><i></i><div><strong>Bring the answers back</strong>They go into <code>plans/billing-v2-razorpay-questions.md</code>, then the plan is finalised. Never paste keys or account ids.</div></li>
+  </ol>
+  <div class="tbl" style="margin-bottom:16px"><table>
+    <thead><tr><th>Questions</th><th>What the answer decides</th></tr></thead>
+    <tbody>
+      <tr><td><b>1 to 3</b></td><td>Whether one approval can cover changing amounts. If not, owners approve again when the amount changes, and price changes, upgrades and credit are revisited.</td></tr>
+      <tr><td><b>4 and 5</b></td><td>Whether a plan and a service can be paid together, and how an upgrade is charged.</td></tr>
+      <tr><td><b>6 to 8</b></td><td>Reminders, retries in the 7-day grace, and noticing a removed auto-pay.</td></tr>
+      <tr><td><b>9 to 12</b></td><td>Testing, fees, going live and refunds by hand.</td></tr>
+      <tr><td><b>13</b></td><td>The fallback, and a check on how one-time amounts work today.</td></tr>
+      <tr><td><b>14</b></td><td>In plain words: how Razorpay tells our server that an owner cancelled auto-pay or a payment failed. We use it to turn the owner's plan off after the 7 grace days, and to email them. Without the right events we would not know.</td></tr>
+      <tr><td><b>15</b></td><td>In plain words: services (store setup, custom design) are paid one time, not by auto-pay. We need to know they can be paid with an ordinary Razorpay payment, with no limit that stops a Rs 50,000 order, and that half of a payment can be given back if the work is cancelled.</td></tr>
+    </tbody></table></div>
+  <div class="row" style="margin-bottom:10px"><button type="button" class="btn go" id="mCopy">Copy email</button><span class="hint" id="mMsg" aria-live="polite"></span></div>
+<pre id="mail" style="white-space:pre-wrap;overflow-wrap:anywhere">Subject: Variable-amount recurring payments for our software subscription
+
+Hello Razorpay team,
+
+We run StoreEase (storeease.in), a software subscription for small businesses in India. Our plans are Rs 499 and Rs 999 a month, also sold for 6 and 12 months (up to about Rs 10,000). The amount can change between renewals because of discounts, account credit and plan changes.
+
+We would like a customer to approve auto-pay once, with a maximum of Rs 15,000, and have us charge the exact amount on each due date. Could you please answer the following?
+
+1. Which product supports this: Recurring Payments (a mandate with a maximum amount, charged by us) or Subscriptions? Is it enabled on our account, and if not, what is needed?
+2. Which methods are supported (UPI AutoPay, cards, e-mandate), and what is the per-debit limit for each?
+3. Can we debit every 1, 6 or 12 months, or on any date ("as presented"), with a different amount each time up to the maximum?
+4. Can the first payment, made while the customer is present and registering the mandate, be larger than a renewal (for example a plan plus a one-time service)? What happens if the first payment is Rs 0 because of a discount?
+5. Can we charge an extra amount on an existing mandate immediately, for example when a customer upgrades in the middle of a period?
+6. Who sends the 24-hour pre-debit notification? What must we call, and how long in advance?
+7. What are the retry rules after a failed debit? Can we retry within 7 days of the due date?
+8. How are we told when a customer pauses or revokes the mandate in their bank or UPI app?
+9. Can all of this be tested end to end in test mode?
+10. What are the fees per mandate and per debit?
+11. Which registration documents and bank account are needed to use this in live mode, for each type of business (individual, proprietorship, partnership, company)?
+12. Can we refund a mandate payment, fully or partly, from the Dashboard? How long does it take?
+13. If we use Subscriptions instead: can a UPI-authorised subscription be changed, and can one-time upfront amounts ("add-ons") be collected on it?
+14. When a customer cancels, pauses or fails to pay a mandate, which webhook events do we receive, and what does each one mean? Please list the event names we should handle.
+15. We also sell one-time services (a store setup, a custom design) from about Rs 1,000 up to Rs 50,000 or more, quoted per customer and sometimes paid in two halves. Can these be paid as ordinary one-time payments (Standard Checkout or a payment link) at the same time as the auto-pay, and are there any limits per payment? Can a customer pay a Rs 0 order, and can we refund half of a payment?
+
+Thank you. We are happy to join a call.
+
+Regards,
+[Your name]
+StoreEase
+[Registered email on the Razorpay account]
+[Phone]</pre>
+</section>
+
+<nav class="pager"></nav>
+<footer class="foot">A plan, not yet built. The team's working notes are in the private storeease-context repository.</footer>
+</main>
+</div>
+<script src="assets/billing.js"></script>
+<script>
+(function () {
+  const B = Billing, el = id => document.getElementById(id);
+  let kind, choice;
+  const read = id => { const v = el(id).value; return v ? new Date(v + 'T00:00:00Z') : null; };
+  function run() {
+    const up = kind() === 'up', saved = read('rSaved'), first = read('rRenew');
+    el('rChoiceBox').hidden = !up;
+    if (!saved || !first || first < saved) { el('rOut').innerHTML = B.timeline([['Check', 'Pick two dates', 'The next renewal must be on or after the day the change is saved.', 'w']]); return; }
+    const renewals = [first]; let n = 1;
+    const need = B.addDays(saved, 30);
+    while (renewals[renewals.length - 1] < need || renewals.length < 2) renewals.push(B.addMonths(first, n++));
+    const items = [];
+    if (!up) {
+      items.push([B.date(saved), 'Price lowered', 'No notice period needed.']);
+      items.push([B.date(first), 'Charged ₹449', 'The next renewal already uses the new price.']);
+    } else if (choice() === 'keep') {
+      items.push([B.date(saved), 'New price for new buyers', 'This shop is not affected.']);
+      items.push([B.date(first), 'Charged ₹499', 'It keeps paying the old price.']);
+    } else {
+      items.push([B.date(saved), 'Email and banner', '"From a later date your plan costs ₹549."', 'w']);
+      const target = renewals.find(d => d >= need);
+      renewals.filter(d => d < target).forEach(d => items.push([B.date(d), 'Charged ₹499', 'Less than 30 days after the email.']));
+      items.push([B.date(B.addDays(target, -7)), 'Reminder', '"Your next payment is ₹549."', 'w']);
+      items.push([B.date(target), 'Charged ₹549', 'The first renewal at least 30 days after the email.']);
+      items.sort((a, b) => new Date(a[0]) - new Date(b[0]));
+    }
+    el('rOut').innerHTML = B.timeline(items);
+  }
+  kind = B.seg('rKind', run); choice = B.seg('rChoice', run);
+  el('rSaved').addEventListener('input', run); el('rRenew').addEventListener('input', run); run();
+})();
+(function () {
+  const el = id => document.getElementById(id);
+  el('mCopy').addEventListener('click', () => {
+    const text = el('mail').textContent;
+    const manual = () => { const r = document.createRange(); r.selectNodeContents(el('mail')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); el('mMsg').textContent = 'Selected. Press Ctrl+C to copy.'; };
+    if (!navigator.clipboard) return manual();
+    navigator.clipboard.writeText(text).then(() => { el('mMsg').textContent = 'Copied.'; }, manual);
+  });
+})();
+</script>
+<script src="assets/site.js"></script><script src="assets/shell.js"></script>
+</body>
+</html>
