@@ -185,6 +185,13 @@ window.HB_SITE = {
        "file": "billing-next.html",
        "title": "GST and invoices",
        "summary": "GST for StoreEase and for shops, and the PDF invoices."
+      },
+      {
+       "file": "plan-free-months.html",
+       "title": "Free months from admin",
+       "summary": "An admin gives any shop free time.",
+       "fromPlan": "2026-12-13",
+       "built": "2026-12-14"
       }
      ]
     },
@@ -318,13 +325,6 @@ window.HB_SITE = {
        "file": "plan-razorpay.html",
        "title": "Razorpay integration",
        "summary": "Checkout, webhooks, settings, test mode checks and build order.",
-       "status": "proposed",
-       "proposed": "2026-12-13"
-      },
-      {
-       "file": "plan-free-months.html",
-       "title": "Free months from admin",
-       "summary": "An admin gives any shop free time.",
        "status": "proposed",
        "proposed": "2026-12-13"
       }
