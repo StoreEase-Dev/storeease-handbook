@@ -514,3 +514,43 @@ t('BIL-10', 'A shop owner sees free months', 'Shop owner', 'Your shop was given 
   'Cancelling during free time gives no refund.'
 ], '2026-12-16');
 
+t('BIL-11', 'Pay for a plan online', 'Shop owner', 'A test site with online payment set up (ask your team lead; test money only). A new verified shop with no plan, and a first-purchase coupon (ADM-10).', [
+  'Open **Billing**. Find the box **Pay online**.',
+  'Choose **Chai** for one month, type a wrong coupon and press **Continue**.',
+  'Type the right coupon and press **Continue**. Read the box, then press **Back**.',
+  'Press **Continue** again, then **Pay**. In Razorpay’s window, pay with the test details your team lead gives you.',
+  'Wait for the message, then look at the plan card, the invoices and your email.'
+], [
+  'The wrong coupon is refused with a message.',
+  'The box shows the price, the coupon, what you pay today, and what is taken automatically later and when.',
+  'After paying, the page says it is done (or that it is waiting for Razorpay; refresh after a few minutes).',
+  'The plan is active, an **Auto-pay** box appears, one invoice is listed and a receipt email arrives.'
+], '2026-12-17');
+
+t('BIL-12', 'Turn on auto-pay for a plan already paid', 'Shop owner', 'Online payment set up. A shop with a paid plan recorded by the admin, or with free months (ADM-17).', [
+  'Open **Billing**. Find the box **Turn on auto-pay**.',
+  'Press **Continue**, read the box, press **Approve auto-pay** and approve in Razorpay’s window.'
+], [
+  'The box says nothing is paid today, and the date of the first automatic payment is the date your plan is paid until.',
+  'An **Auto-pay** box appears. No new invoice is made. Razorpay may take a few rupees and return them.'
+], '2026-12-17');
+
+t('BIL-13', 'Turn auto-pay off', 'Shop owner', 'A shop with auto-pay on (BIL-11).', [
+  'In the **Auto-pay** box press **Turn off auto-pay**, then **Keep auto-pay**.',
+  'Press **Turn off auto-pay** again, then **Turn it off**.'
+], [
+  '**Keep auto-pay** changes nothing.',
+  'After turning it off the plan stays paid until the same date, nothing is refunded, and the box offers to turn it on again.'
+], '2026-12-17');
+
+t('ADM-20', 'Auto-pay seen from the admin', C_ADMIN, 'A TEST shop with auto-pay on (BIL-11), and access to the Razorpay test dashboard (ask your team lead).', [
+  'Open the shop’s page. Find the **Auto-pay** box and press **Check with Razorpay**.',
+  'In the Razorpay test dashboard, open the shop’s subscription and press **Charge this now**, choosing success. Press **Check with Razorpay** again.',
+  'Press **Record a payment**, choose the same plan and read the preview. Close without recording.',
+  'Press **Add free months**, give 1 month, and look at the **Auto-pay** box.'
+], [
+  'The box shows the amount, how often and the next date.',
+  'After the successful charge the paid-until date moves on by one period, and there is a new invoice and receipt.',
+  'The payment preview warns that recording it turns auto-pay off.',
+  'After free months the box says auto-pay is off, and the owner is asked to approve again.'
+], '2026-12-17');
