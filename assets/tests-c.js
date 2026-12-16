@@ -353,6 +353,16 @@ t('TPL-11', 'Plans: premium templates can be tried, published only on a plan tha
   'The other shop can publish it.'
 ]);
 
+t('TPL-19', 'Colours come from the template, not Store settings', 'Shop owner', 'A template whose designer added a colour setting (an accent, for example).', [
+  'Open **Settings** and look for any colour picker.',
+  'Open **Templates**, start the template and find its colour setting.',
+  'Change the colour and look at the preview, then save and publish.'
+], [
+  'Store settings has no colours.',
+  'The template’s own colour setting is there, with the name the designer gave it.',
+  'The preview and the published shop use the colour you picked for that template.'
+], '2026-12-20');
+
 t('TPL-17', 'A shop with no plan can edit but not publish', 'Shop owner', 'A new shop that has not paid, and a Regular template on sale.', [
   'Open **Templates**, choose a Regular template, change its settings and look at the preview.',
   'Press **Review and publish**.',

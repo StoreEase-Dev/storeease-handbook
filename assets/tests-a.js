@@ -127,16 +127,16 @@ t('SET-02', 'Upload a logo', A_OWNER, 'A small picture file (PNG, JPG or WebP) o
   'A file that is not a picture is refused with a message.'
 ]);
 
-t('SET-03', 'Choose the look: colours, font and design', A_OWNER, 'A verified shop.', [
-  'In **Settings** open the look section: pick one of the three base designs, change the main colour, and pick a font from the list.',
-  'Look at the preview next to the form.',
-  'Save and refresh.',
-  'Type an invalid colour such as `red123`.'
+t('SET-03', 'Store settings: details, font and Save settings', A_OWNER, 'A verified shop.', [
+  'Open **Settings** and look at the whole page.',
+  'Change the store name and pick a font from the list.',
+  'Press **Save settings**, then refresh.',
+  'Type an invalid contact email such as `abc`.'
 ], [
-  'The preview shows your shop’s name, logo, colours and font on sample products.',
-  'After saving, the choices are still there.',
-  'An invalid colour is refused. (For the newer template editor, see the TPL tests.)'
-]);
+  'The page has no template picker, no colour pickers and no preview: a note says the design is in **Templates** (colours are the template’s own settings, see TPL-19).',
+  'The **Save settings** button is off until something changes. After saving, the choices are still there.',
+  'The invalid email is refused with a message beside the field.'
+], '2026-12-20');
 
 t('SET-04', 'Payment methods: Cash on delivery and UPI', A_OWNER, 'A verified shop. Any UPI ID such as `testshop@upi` (it does not need to exist for this test).', [
   'In **Settings** open **Payments**.',
@@ -161,19 +161,19 @@ t('SET-05', 'Return and replacement windows', A_OWNER, 'A verified shop.', [
 
 t('SET-06', 'Go live: publishing needs a paid plan', A_OWNER, 'A verified shop with at least one product (CAT-02) and NO plan yet. An admin must be ready to record a payment (ADM-04).', [
   'Open the shop’s address (for example `https://testbakery1.storeease.in`) in a Private window.',
-  'In the dashboard press **Publish** in Settings.',
-  'Ask the admin to record a payment for your shop (ADM-04), then refresh the dashboard and press **Publish** again.',
+  'In **Settings** look at the **Your store is not live yet** box and press **Open my store to shoppers**.',
+  'Ask the admin to record a payment for your shop (ADM-04), then refresh the dashboard and press **Open my store to shoppers** again.',
   'Open the shop address again in the Private window.'
 ], [
   'Before publishing, the shop address shows a friendly “coming soon” page, not products.',
-  'Publishing with no plan is refused with a message that says a plan is needed.',
-  'After a payment is recorded, Publish works and the shop address shows your products.'
+  'With no plan the button is locked and the box says a plan is needed, with a link to Billing.',
+  'After a payment is recorded, the button works, the box says **Your store is live** and the shop address shows your products.'
 ]);
 
 t('SET-07', 'Take the shop offline again', A_OWNER, 'A published shop.', [
-  'In the dashboard choose to unpublish the shop.',
+  'In **Settings** press **Take store offline** and confirm.',
   'Reload the shop address in a Private window.',
-  'Publish again.'
+  'Press **Open my store to shoppers**.'
 ], [
   'While unpublished the public address shows the “coming soon” page again.',
   'Nothing is deleted: products and orders are all still in the dashboard.',
