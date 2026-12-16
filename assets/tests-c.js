@@ -519,13 +519,16 @@ t('BIL-11', 'Pay for a plan online', 'Shop owner', 'A test site with online paym
   'Type a wrong coupon and press **Apply**.',
   'Type the right coupon and press **Apply**. Read the box, then press **Back**.',
   'Press **Subscribe** again, then **Pay**. In Razorpay’s window, pay with the test details your team lead gives you.',
-  'Wait for the message, then look at the plan card, the invoices and your email.'
+  'Wait for the message, then look at the plan card, the invoices and your email.',
+  'Do it again on another new shop, but in Razorpay’s window use the test details for a failed payment (ask your team lead), then close the window without paying.'
 ], [
   'The wrong coupon is refused with a message.',
   'The box shows the price, the coupon, what you pay today, and what is taken automatically later and when.',
-  'After paying, the page says it is done (or that it is waiting for Razorpay; refresh after a few minutes).',
-  'The plan is active, an **Auto-pay** box appears, one invoice is listed and a receipt email arrives.'
-], '2026-12-17');
+  'When you press **Pay** the box stays on screen with a loader, and Razorpay’s window opens over it.',
+  'After paying, the same box says **Payment successful** and that your plan is active until a date (or that it is waiting for Razorpay; refresh after a few minutes).',
+  'The plan is active, an **Auto-pay** box appears, one invoice is listed and a receipt email arrives.',
+  'After the failed payment the box says **The payment failed**, with Razorpay’s reason, and that your plan was not changed. **Try again** takes you back to the amounts; with no failed attempt, closing Razorpay says **Payment not completed**.'
+], '2026-12-18');
 
 t('BIL-12', 'Turn on auto-pay for a plan already paid', 'Shop owner', 'Online payment set up. A shop with a paid plan recorded by the admin, or with free months (ADM-17).', [
   'Open **Billing**. On your own plan’s card, find the button **Turn on auto-pay**.',
