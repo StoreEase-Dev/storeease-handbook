@@ -247,8 +247,9 @@
     <tbody>
       <tr><td><b>Price</b></td><td>₹499/month</td><td>₹999/month</td></tr>
       <tr><td><b>Templates</b></td><td>Regular templates</td><td>Regular, Premium and Private templates</td></tr>
-      <tr><td><b>Premium in the gallery</b></td><td>Visible, locked: "Upgrade to use"</td><td>Selectable</td></tr>
-      <tr><td><b>Private made for this shop</b></td><td>Visible, locked: "Upgrade to use"</td><td>Selectable, "Made for you"</td></tr>
+      <tr><td><b>Premium in the gallery</b></td><td>Open to try: edit and preview, not publish ("Publishing needs a higher plan")</td><td>Open, can be published</td></tr>
+      <tr><td><b>Private made for this shop</b></td><td>Open to try, not publish</td><td>Open, can be published, "Made for you"</td></tr>
+      <tr><td><b>Publishing any template</b></td><td colspan="2">Needs a paid plan. With no plan the owner can still edit and preview; Publish sends them to Billing</td></tr>
       <tr><td><b>Customisation and versions</b></td><td colspan="2">Same editor, same version rules</td></tr>
     </tbody>
   </table></div>
@@ -367,7 +368,7 @@ Wrote params.json, updated 6 files, report in SKILL-REPORT.md</div>
     <div class="card"><h3>4. Plans and Private templates</h3>
       <div class="flow">
         <div class="step"><b>Premium or Private</b><span>needs the Premium plan</span></div><span class="arr">→</span>
-        <div class="step w"><b>Plan lapses</b><span>design kept, read-only, 7 days' grace</span></div><span class="arr">→</span>
+        <div class="step w"><b>Plan lapses</b><span>design kept, still editable, 7 days' grace</span></div><span class="arr">→</span>
         <div class="step w"><b>After the grace</b><span>the shop shows the default design; settings are kept</span></div><span class="arr">→</span>
         <div class="step g"><b>Upgrade again</b><span>the owner can publish the kept design</span></div>
       </div>
@@ -443,7 +444,7 @@ Wrote params.json, updated 6 files, report in SKILL-REPORT.md</div>
       { t: 'Tier and visibility', s: 'Regular, Premium, Private', d: ['Name, description, industry tags, screenshots.', 'Public Regular, Public Premium, or Private with the shop (or shops) it is for.', 'Release notes for each version.'] },
       { t: 'Publish', s: 'into the gallery', g: 1, d: ['Gate 2: the template, or the new version, becomes visible to the shops allowed to see it.', 'Unpublish hides it from new shops; retire a version without breaking shops on it.'] } ] },
     { name: 'Shop owner', steps: [
-      { t: 'Gallery', s: 'by plan and visibility', d: ['Cards for every template the shop may see; Premium ones show "Upgrade to use" on Regular; Private ones say "Made for you".', 'Filters by industry.'] },
+      { t: 'Gallery', s: 'by plan and visibility', d: ['Cards with the first screenshot for every template the shop may see: what is live first, then the shop\'s saved designs, then the rest. Premium ones are open to try on Regular but can only be published on Premium; Private ones say "Made for you".', 'Filters by industry.'] },
       { t: 'Choose a version', s: 'latest by default', d: ['Older published versions can be picked too.', 'Later, an "Update available" badge appears; the shop never moves on its own.'] },
       { t: 'Customise', s: 'draft + preview', d: ['Settings on the left start from the shop\'s brand; the preview shows the shop\'s own products.', 'Desktop / Mobile switch. Everything autosaves as a draft.'] },
       { t: 'Review', s: 'what changed', d: ['A list of every change against the live shop, and the plan check.', 'For a version update: new settings highlighted, dropped ones listed.'] },
@@ -569,13 +570,13 @@ Wrote params.json, updated 6 files, report in SKILL-REPORT.md</div>
       card.querySelector('i').style.background = t.c;
       card.querySelector('b').textContent = t.n;
       const tag = card.querySelector('span');
-      if (t.vis === 'private' && locked) { tag.className = 'lk'; tag.textContent = 'Made for you · needs Premium'; }
+      if (t.vis === 'private' && locked) { tag.className = 'lk'; tag.textContent = 'Made for you · publish needs Premium'; }
       else if (t.vis === 'private') { tag.className = 'pv'; tag.textContent = 'Made for you · Private'; }
-      else if (locked) { tag.className = 'lk'; tag.textContent = 'Premium · Upgrade to use'; }
+      else if (locked) { tag.className = 'lk'; tag.textContent = 'Premium · try it, publish needs Premium'; }
       else { tag.className = 'hint'; tag.textContent = t.vis === 'premium' ? 'Premium · included' : 'Regular'; }
       gal.appendChild(card);
     });
-    $('visNote').textContent = hidden ? hidden + ' Private template made for another shop is hidden from this one.' : (plan === 'regular' ? 'This shop sees its Private template, locked until it moves to Premium (₹999).' : 'This shop sees its Private template and can use it.');
+    $('visNote').textContent = hidden ? hidden + ' Private template made for another shop is hidden from this one.' : (plan === 'regular' ? 'This shop sees its Private template and can try it; publishing it needs Premium (₹999).' : 'This shop sees its Private template and can use it.');
   }
   $('visShop').addEventListener('change', visRender); $('visPlan').addEventListener('change', visRender); visRender();
 
