@@ -609,14 +609,36 @@ t('BIL-16', 'Plan cards without online payment', 'Shop owner', 'A site where onl
   'Your email program opens, addressed to the StoreEase support email.'
 ], '2026-12-18');
 
+t('BIL-17', 'A failed auto-pay payment: email, banner and Pay now', 'Shop owner', 'A TEST shop with auto-pay on (BIL-11) and access to the Razorpay test dashboard (ask your team lead). Email can be read in the test inbox.', [
+  'In the Razorpay test dashboard open the shop’s subscription and press **Charge this now**, choosing failure.',
+  'Wait a minute, then open any dashboard page and read the banner. Read the email.',
+  'Press **Pay now** in the banner and pay with the test method.',
+  'Look at the Billing page and the Auto-pay box.'
+], [
+  'One email says the payment did not go through and will be tried again (or, if Razorpay gave up, that you must pay by a date). Pressing the same button again does not send a second email.',
+  'A banner shows on every page: “Your last auto-pay payment didn’t go through” (or “Auto-pay stopped after a failed payment” with the date).',
+  'The payment box opens for your own plan. After paying, the plan is paid for one more period and the old auto-pay is cancelled.',
+  'The banner is gone. The plan card offers **Turn on auto-pay** so a new approval can start from the next renewal date.'
+], '2026-12-20');
+
+t('BIL-18', 'Auto-pay removed in a UPI app', 'Shop owner', 'A TEST shop with auto-pay on (BIL-11). Remove the auto-pay in the test UPI app or cancel the subscription in the Razorpay test dashboard.', [
+  'Wait a minute, then open any dashboard page and read the banner. Read the email.',
+  'Press **Turn on auto-pay** in the banner and approve it.'
+], [
+  'One email and a banner say auto-pay was removed, nothing was charged, and the plan stays active until the date shown.',
+  'The Auto-pay box shows it on again and the banner is gone.'
+], '2026-12-20');
+
 t('ADM-20', 'Auto-pay seen from the admin', C_ADMIN, 'A TEST shop with auto-pay on (BIL-11), and access to the Razorpay test dashboard (ask your team lead).', [
   'Open the shop’s page. Find the **Auto-pay** box and press **Check with Razorpay**.',
   'In the Razorpay test dashboard, open the shop’s subscription and press **Charge this now**, choosing success. Press **Check with Razorpay** again.',
   'Press **Record a payment**, choose the same plan and read the preview. Close without recording.',
-  'Press **Add free months**, give 1 month, and look at the **Auto-pay** box.'
+  'Press **Add free months**, give 1 month, and look at the **Auto-pay** box.',
+  'After a forced failed charge (BIL-17) look at the **Auto-pay** box.'
 ], [
   'The box shows the amount, how often and the next date.',
   'After the successful charge the paid-until date moves on by one period, and there is a new invoice and receipt.',
   'The payment preview warns that recording it turns auto-pay off.',
-  'After free months the box says auto-pay is off, and the owner is asked to approve again.'
+  'After free months the box says auto-pay is off, and the owner is asked to approve again.',
+  'After a failed charge the box says whether Razorpay will try again or has stopped (BIL-17).'
 ], '2026-12-17');

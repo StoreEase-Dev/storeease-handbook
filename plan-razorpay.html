@@ -51,7 +51,7 @@
     <tbody>
       <tr><td>The owner approved, and today’s amount was paid</td><td>Set the period, make the bill, email the receipt, turn on auto-pay</td><td>built</td></tr>
       <tr><td>A renewal was paid</td><td>Extend the period by one, make the bill, email the receipt</td><td>built</td></tr>
-      <tr><td>A charge failed, or retries are used up (<code>pending</code>, <code>halted</code>)</td><td>A note on the owner’s and the admin’s screens now; email and banner in step 3</td><td>partly</td></tr>
+      <tr><td>A charge failed, or retries are used up (<code>pending</code>, <code>halted</code>)</td><td>An email (once), a banner on every page with a <b>Pay now</b> button, and a note in the admin</td><td>built</td></tr>
       <tr><td>It was removed (<code>cancelled</code> and similar)</td><td>Turn auto-pay off. No refund</td><td>built</td></tr>
       <tr><td>Money that does not fit (the plan changed while paying, a wrong amount, a charge after auto-pay was off)</td><td>Not applied; listed on the shop’s page in the admin to refund or record</td><td>built</td></tr>
     </tbody></table></div>
@@ -59,7 +59,7 @@
 </section>
 
 <section id="failed">
-  <div class="sec-head"><h2>When a charge fails</h2><p>Agreed by the owner, 14 Dec 2026. The banner and emails are step 3; paying by hand already replaces the old auto-pay.</p></div>
+  <div class="sec-head"><h2>When a charge fails</h2><p>Agreed by the owner, 14 Dec 2026. The banner and emails are built (step 3); paying by hand replaces the old auto-pay.</p></div>
   <div class="tbl"><table>
     <thead><tr><th>Where Razorpay is</th><th>What the owner can do</th><th>The old auto-pay</th></tr></thead>
     <tbody>
@@ -106,7 +106,7 @@
     <tbody>
       <tr><td>1</td><td><a href="plan-free-months.html">Free months</a> in admin. <b>Built</b>, including turning auto-pay off with a warning</td><td>An admin can give a shop 3 free months</td></tr>
       <tr><td>2</td><td>First payment with coupon and credit, auto-pay, renewals. <b>Built, not yet live</b></td><td>A test shop pays, and “Charge this now” in Razorpay renews it</td></tr>
-      <tr><td>3</td><td>Failed or removed auto-pay: emails and banners</td><td>A forced failure shows the banner and the button works</td></tr>
+      <tr><td>3</td><td>Failed or removed auto-pay: emails and banners. <b>Built, not yet live</b></td><td>A forced failure shows the banner and the button works</td></tr>
       <tr><td>4</td><td>Upgrade and downgrade by the owner, from the plan cards on Billing. <b>Built, not yet live</b>. Price changes by the admin are not built</td><td>Each of the first two rows of <a href="plan-autopay-amounts.html#change">the changes table</a> is tried</td></tr>
       <tr><td>5</td><td>Services paid online</td><td>A quoted service is paid on the website</td></tr>
     </tbody></table></div>
@@ -123,7 +123,7 @@
       <tr><td>Typing a UPI ID</td><td>Not offered for new approvals: a computer shows a QR code, a phone opens the UPI app (<a href="https://razorpay.com/docs/announcements/upi-collect-migration/standard-integration">Razorpay’s notice</a>)</td></tr>
       <tr><td>Forcing a charge to fail, then to succeed</td><td>The approval stopped (<code>halted</code>) and the success did not recover it. Razorpay’s documents say it retries first; we could not explain the difference</td></tr>
     </tbody></table></div>
-  <div class="prose"><p><b>Still to check:</b> what arrives when an owner removes auto-pay in their UPI app (needs the dev server), and a whole payment through our own screens with a real webhook.</p></div>
+  <div class="prose"><p><b>Still to check:</b> what arrives when an owner removes auto-pay in their UPI app (we treat Razorpay’s <code>cancelled</code> as removed; needs the dev server), a forced failure through the real webhook, and a whole payment through our own screens with a real webhook.</p></div>
 </section>
 
 <section>
@@ -145,7 +145,7 @@
 </section>
 
 <nav class="pager"></nav>
-<footer class="foot">Steps 1, 2 and 4 (upgrade and downgrade) are built, not yet live; steps 3 and 5 are not built. The team's working notes are in the private storeease-context repository.</footer>
+<footer class="foot">Steps 1, 2, 3 and 4 are built, not yet live; step 5 is not built. The team's working notes are in the private storeease-context repository.</footer>
 </main>
 </div>
 <script src="assets/site.js"></script><script src="assets/shell.js"></script>
