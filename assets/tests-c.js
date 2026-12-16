@@ -81,7 +81,7 @@ t('BIL-08', 'Buy a service', 'Shop owner and admin', 'A shop and the admin’s s
   'Buy a fixed-price service. Then ask for a quote for a custom service.',
   'The admin sends a quote (ADM-12). Accept it as the owner.'
 ], [
-  'A fixed service makes an order at today’s price, to be paid by recording a payment on it.',
+  'A fixed service makes an order at today’s price, to be paid on the website (BIL-19) or by an admin recording a payment on it.',
   'A quote must be accepted by the owner before it can be paid.'
 ]);
 
@@ -628,6 +628,37 @@ t('BIL-18', 'Auto-pay removed in a UPI app', 'Shop owner', 'A TEST shop with aut
   'One email and a banner say auto-pay was removed, nothing was charged, and the plan stays active until the date shown.',
   'The Auto-pay box shows it on again and the banner is gone.'
 ], '2026-12-20');
+
+t('BIL-19', 'Pay for a service online', 'Shop owner', 'A TEST site with online payment set up (BIL-11) and a shop on Full Thali. A fixed service bought (BIL-08) and a quote of ₹12,000 accepted. A coupon for services that takes 50% off.', [
+  'Open the store setup order. Type the coupon, press **Apply**, then press **Pay** and pay with the test method.',
+  'Close the browser tab on the payment page right after paying, then open **Billing** again and open the order.',
+  'Open the ₹12,000 order. Press **Pay** and pay the first half with the test method. Look at the order.',
+  'Press **Pay** again on the same order and pay the rest. Open **Invoices**.',
+  'Press **Pay**, then close Razorpay’s window without paying.'
+], [
+  'The coupon line shows what it takes off, and the button shows the amount to pay (with GST if GST is on). The order becomes **Paid** and an invoice and receipt email arrive.',
+  'The order is **Paid** within a minute even though the page was closed (Razorpay told us). It is not paid twice.',
+  'The button says the first half (₹6,000). After paying, the order shows ₹6,000 paid and the second half as due.',
+  'The second payment is the rest. There are two invoices, “first half” and “second half”, and nothing is left to pay.',
+  'The page says nothing was charged and the order stays unpaid.'
+], '2026-12-21');
+
+t('BIL-20', 'A free service with a coupon', 'Shop owner', 'A TEST site with online payment set up. A coupon for services that takes 100% off. A fixed service just bought (BIL-08).', [
+  'Open the order, type the coupon, press **Apply**, then press **Use this coupon**.'
+], [
+  'No Razorpay window opens. The order is **Paid** at once, with an invoice for ₹0, and the coupon cannot be used again by this shop.'
+], '2026-12-21');
+
+t('ADM-21', 'Money paid online that does not fit the order', C_ADMIN, 'A TEST site with online payment set up, and a shop with an accepted service order not yet paid.', [
+  'As the owner press **Pay** on the order and, in Razorpay’s window, stop before paying (leave it open).',
+  'As the admin record the whole payment by hand on the same order.',
+  'As the owner finish paying in Razorpay’s window.',
+  'As the admin open the order (**Services**, then the order).'
+], [
+  'The order is already paid by hand.',
+  'The owner is told we could not match the payment and will contact them.',
+  'A red box, **Online payments that could not be applied**, lists the amount, the date, why and the Razorpay payment number. The order still shows only the one payment and one invoice. Refund the extra payment in the Razorpay dashboard.'
+], '2026-12-21');
 
 t('ADM-20', 'Auto-pay seen from the admin', C_ADMIN, 'A TEST shop with auto-pay on (BIL-11), and access to the Razorpay test dashboard (ask your team lead).', [
   'Open the shop’s page. Find the **Auto-pay** box and press **Check with Razorpay**.',

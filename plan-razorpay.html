@@ -73,7 +73,7 @@
   <div class="sec-head"><h2>Paid once, not by auto-pay</h2></div>
   <div class="prose"><ul>
     <li>A renewal the owner pays by hand (the button in the banner).</li>
-    <li>Services such as store setup or a custom design. A service bought with a plan is added to today's amount; if the total is too big for UPI, it is paid separately.</li>
+    <li>Services such as store setup or a custom design. The owner presses <b>Pay</b> on the order: under ₹10,000 the whole price, from ₹10,000 the first half and later the rest. A coupon is typed there; a coupon that makes it free needs no payment. <b>Built</b>. Buying a service together with a plan in one payment is not built (see Not included).</li>
   </ul></div>
 </section>
 
@@ -107,8 +107,8 @@
       <tr><td>1</td><td><a href="plan-free-months.html">Free months</a> in admin. <b>Built</b>, including turning auto-pay off with a warning</td><td>An admin can give a shop 3 free months</td></tr>
       <tr><td>2</td><td>First payment with coupon and credit, auto-pay, renewals. <b>Built, not yet live</b></td><td>A test shop pays, and “Charge this now” in Razorpay renews it</td></tr>
       <tr><td>3</td><td>Failed or removed auto-pay: emails and banners. <b>Built, not yet live</b></td><td>A forced failure shows the banner and the button works</td></tr>
-      <tr><td>4</td><td>Upgrade and downgrade by the owner, from the plan cards on Billing. <b>Built, not yet live</b>. Price changes by the admin are not built</td><td>Each of the first two rows of <a href="plan-autopay-amounts.html#change">the changes table</a> is tried</td></tr>
-      <tr><td>5</td><td>Services paid online</td><td>A quoted service is paid on the website</td></tr>
+      <tr><td>4</td><td>Upgrade and downgrade by the owner, from the plan cards on Billing. <b>Built, not yet live</b>. Moving shops already on auto-pay to a new price after the admin changes a price is a later phase (see Not included)</td><td>Each of the first two rows of <a href="plan-autopay-amounts.html#change">the changes table</a> is tried</td></tr>
+      <tr><td>5</td><td>Services paid online. <b>Built, not yet live</b></td><td>A quoted service is paid on the website, and a payment that does not fit is shown to the admin</td></tr>
     </tbody></table></div>
 </section>
 
@@ -123,7 +123,7 @@
       <tr><td>Typing a UPI ID</td><td>Not offered for new approvals: a computer shows a QR code, a phone opens the UPI app (<a href="https://razorpay.com/docs/announcements/upi-collect-migration/standard-integration">Razorpay’s notice</a>)</td></tr>
       <tr><td>Forcing a charge to fail, then to succeed</td><td>The approval stopped (<code>halted</code>) and the success did not recover it. Razorpay’s documents say it retries first; we could not explain the difference</td></tr>
     </tbody></table></div>
-  <div class="prose"><p><b>Still to check:</b> what arrives when an owner removes auto-pay in their UPI app (we treat Razorpay’s <code>cancelled</code> as removed; needs the dev server), a forced failure through the real webhook, and a whole payment through our own screens with a real webhook.</p></div>
+  <div class="prose"><p><b>Still to check:</b> what arrives when an owner removes auto-pay in their UPI app (we treat Razorpay’s <code>cancelled</code> as removed; needs the dev server), a forced failure through the real webhook, a whole payment through our own screens with a real webhook, and a service paid through Razorpay’s test window (the order, the signed check and the webhook; payment capture must be automatic in the Razorpay dashboard).</p></div>
 </section>
 
 <section>
@@ -141,11 +141,13 @@
   <div class="prose"><ul>
     <li>One approval with a maximum amount (₹2,000 or ₹15,000) that covers changing amounts. We look at it if new approvals become a real problem.</li>
     <li>Renewing a shop from its credit without any payment.</li>
+    <li><b>Later phase:</b> when an admin changes a plan's price, shops already on auto-pay keep the price they approved. Moving them to the new price would mean cancelling and asking the owner to approve again, with an email and a notice period. Not decided; to build only if it is needed.</li>
+    <li><b>Later:</b> buying a service together with a plan in one payment (today's amount plus the service, or a separate payment if the total is too big for UPI). A service is paid on its own order for now.</li>
   </ul></div>
 </section>
 
 <nav class="pager"></nav>
-<footer class="foot">Steps 1, 2, 3 and 4 are built, not yet live; step 5 is not built. The team's working notes are in the private storeease-context repository.</footer>
+<footer class="foot">Steps 1 to 5 are built, not yet live. The team's working notes are in the private storeease-context repository.</footer>
 </main>
 </div>
 <script src="assets/site.js"></script><script src="assets/shell.js"></script>
