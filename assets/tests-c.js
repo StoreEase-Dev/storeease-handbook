@@ -286,8 +286,9 @@ t('TPL-04', 'The owner’s gallery', 'Shop owner', 'A shop on the lowest plan an
   'Use the tag filter.',
   'Open a regular template and press **Start designing**.'
 ], [
-  'Cards show a screenshot, a plan badge and tags. A Premium card says it is part of a higher plan with a button to see plans, and no way in.',
-  'The owner’s live shop does not change by opening a template.'
+  'Cards show the first screenshot, a plan badge and tags. What is live is on top (“Live now”), then “Your saved designs”, then the rest.',
+  'A Premium card is open too: it says “Try it on any plan. Publishing needs a higher plan” with a link to see plans.',
+  'The owner’s live shop does not change by opening a template. Store settings has no template picker, only a note that points to Templates.'
 ]);
 
 t('TPL-05', 'Edit with live preview and autosave', 'Shop owner', 'A template started (TPL-04).', [
@@ -310,12 +311,12 @@ t('TPL-06', 'Photos and galleries in the editor', 'Shop owner', 'A template that
 ]);
 
 t('TPL-07', 'Review, publish, discard, go back', 'Shop owner', 'A design with unpublished changes.', [
-  'Press **Review and publish** and read the list of changes.',
-  'Publish. Open the shop address in a Private window.',
+  'Press **Review and publish** and read the warning and the list of changes.',
+  'Press **Publish now**. Open the shop address in a Private window.',
   'Make more changes, do not publish: look at the shop again.',
   'Throw the changes away (confirm). Then publish twice with different text and press **Go back to the earlier design**.'
 ], [
-  'The review lists exactly what changes. Publish makes it live; unpublished edits never show to shoppers.',
+  'The box warns that the shop changes for every shopper at once, and lists exactly what changes. Publish makes it live; unpublished edits never show to shoppers.',
   'Throwing away returns the editor to what is published. Going back asks first and restores the earlier published design.'
 ]);
 
@@ -343,20 +344,41 @@ t('TPL-10', 'Retire a version', C_ADMIN, 'A published version some shop uses and
   'Shops already on it keep working. The retired version cannot be newly chosen and going back to it is refused with a clear message.'
 ]);
 
-t('TPL-11', 'Plans: premium templates are locked', 'Shop owner and admin', 'A template set to Premium and two shops: one on a plan with premium templates, one without.', [
-  'As the lower shop try to open the Premium template.',
-  'As the other shop open it.'
+t('TPL-11', 'Plans: premium templates can be tried, published only on a plan that has them', 'Shop owner and admin', 'A template set to Premium and two shops, both paid: one on a plan with premium templates, one without.', [
+  'As the lower shop open the Premium template, start designing, change a setting and look at the preview.',
+  'Press **Review and publish**.',
+  'As the other shop open it, change a setting and publish.'
 ], [
-  'The lower shop sees it locked with a link to see plans; trying to choose it is refused by the server too.',
-  'The other shop can use it.'
+  'The lower shop can choose, edit and preview it, and sees a “Premium design” note. In the review box it is told its plan does not include the template and **Choose a plan** goes to Billing; there is no Publish button, and the server refuses a publish too.',
+  'The other shop can publish it.'
 ]);
+
+t('TPL-17', 'A shop with no plan can edit but not publish', 'Shop owner', 'A new shop that has not paid, and a Regular template on sale.', [
+  'Open **Templates**, choose a Regular template, change its settings and look at the preview.',
+  'Press **Review and publish**.',
+  'Press **Choose a plan**.'
+], [
+  'Everything can be edited and previewed and the changes are saved.',
+  'The box says “You are not on a plan yet”, with no Publish button.',
+  'Billing opens with the plans. After paying, publishing works.'
+], '2026-12-19');
+
+t('TPL-18', 'Switch the version from the editor', 'Shop owner', 'A template with two released versions and a design on the older one.', [
+  'In the editor open the **Version** list and pick the other version.',
+  'Confirm.',
+  'Check the settings, then publish.'
+], [
+  'A box says settings that still exist keep their values and shoppers see nothing until publish.',
+  'The editor opens the other version as a draft; the review lists any added or dropped settings.',
+  'Publishing makes that version live.'
+], '2026-12-19');
 
 t('TPL-12', 'A Private template', 'Admin and two shop owners', 'A Private template made for shop A only, A on a premium plan.', [
   'As shop A open the gallery. As shop B open the gallery.',
   'As shop A start designing it.'
 ], [
   'Only shop A sees it, marked “Made for you”. Shop B never sees that it exists.',
-  'Shop A can use it (and sees it locked with an upgrade offer if not on a premium plan).'
+  'Shop A can use it. If it is not on a premium plan it can try the design but publishing needs the higher plan.'
 ]);
 
 t('TPL-13', 'Dropping to a lower plan', 'Shop owner and admin', 'A shop using a Premium template on a premium plan.', [
@@ -364,7 +386,7 @@ t('TPL-13', 'Dropping to a lower plan', 'Shop owner and admin', 'A shop using a 
   'Open the owner’s Templates page and the shop.',
   'Wait 7 days (or ask a developer to run the plan sweep) and look again.'
 ], [
-  'The design stays, read-only, with the date the grace period ends. Shoppers see no change for 7 days.',
+  'The design stays and can still be edited, with a Premium note and the date the grace period ends; it can no longer be published. Shoppers see no change for 7 days.',
   'After the grace the shop shows the default design and the owner’s settings are kept. Upgrading lets the owner publish the kept design again.'
 ]);
 
