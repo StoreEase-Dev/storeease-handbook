@@ -469,3 +469,48 @@ t('MOB-03', 'Keyboard only', 'Anyone', 'A computer with a keyboard. Do not touch
 ], [
   'You can always see which item is selected, reach every control in a sensible order and press it with Enter or Space.'
 ]);
+
+t('ADM-17', 'Free months for a shop with no plan', C_ADMIN, 'A new TEST shop that has never paid. Keep it for ADM-19.', [
+  'On the business page choose **Add free months**. Press **Give free months** straight away.',
+  'Choose 2 months and the plan **Chai**. Read the line with the date.',
+  'Type a reason and press **Give free months**.',
+  'Look at the subscription, the billing log, the invoices and the email.',
+  'As the owner, open Billing, then publish the shop.'
+], [
+  'Without a plan and a reason it is refused. The line says “Free until” a date two months from today, then the monthly price.',
+  'The business shows an active Chai plan with “Free months until” that date. The billing log has your reason.',
+  'No invoice and no payment is made, and there are no Welcome Days.',
+  'The owner gets an email with the date, the price afterwards and a note about changing plans.',
+  'The owner can publish. Billing shows “Runs until” and “Free months”, and says a bigger plan ends the free days.'
+], '2026-12-16');
+
+t('ADM-18', 'Free months on a running plan', C_ADMIN, 'A TEST shop with a paid plan. Write down its paid-until date.', [
+  'Choose **Add free months**, 1 month, a reason. Give it.',
+  'Look at the paid-until date and the price.'
+], [
+  'No plan is asked for: it goes on the running one.',
+  'The date moves one month later than the old date. Plan and price do not change.'
+], '2026-12-16');
+
+t('ADM-19', 'Paying or changing plan during free months', C_ADMIN, 'The shop from ADM-17, still in its free time, and a first-purchase coupon (ADM-10).', [
+  'Choose **Record a payment**, plan **Full Thali**. Read the warning, then close without recording.',
+  'Now choose the plan **Chai** and **Yearly**. Read the preview.',
+  'Apply the coupon and record the payment.',
+  'Look at the dates on the subscription.'
+], [
+  'For Full Thali a warning says how many free days would be dropped, and a box must be ticked.',
+  'For Chai yearly there is no warning: the preview says the paid period starts when the free months end.',
+  'The coupon is accepted, because this is the first purchase.',
+  'The paid year starts on the free-until date, not today.'
+], '2026-12-16');
+
+t('BIL-10', 'A shop owner sees free months', 'Shop owner', 'Your shop was given free months (ADM-17).', [
+  'Open **Billing**.',
+  'Look at the plan card and the **Next period** card.',
+  'Press **Cancel subscription**, read the box, then close it without cancelling.'
+], [
+  'The plan card shows until when the free months run.',
+  'A note says that moving to a bigger plan ends the free days that are left.',
+  'Cancelling during free time gives no refund.'
+], '2026-12-16');
+
