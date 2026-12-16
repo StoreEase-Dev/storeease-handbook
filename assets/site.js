@@ -311,7 +311,7 @@ window.HB_SITE = {
      "file": "plan-online-payments.html",
      "title": "Online payment and auto-pay",
      "summary": "Owners pay StoreEase on the website with Razorpay; renewals charge themselves. Overview.",
-     "status": "approved",
+     "status": "building",
      "proposed": "2026-11-29",
      "sub": [
       {
@@ -325,7 +325,7 @@ window.HB_SITE = {
        "file": "plan-razorpay.html",
        "title": "Razorpay integration",
        "summary": "Checkout, webhooks, settings, test mode checks and build order.",
-       "status": "proposed",
+       "status": "building",
        "proposed": "2026-12-13"
       }
      ]

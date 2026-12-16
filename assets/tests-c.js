@@ -506,7 +506,7 @@ t('ADM-19', 'Paying or changing plan during free months', C_ADMIN, 'The shop fro
 
 t('BIL-10', 'A shop owner sees free months', 'Shop owner', 'Your shop was given free months (ADM-17).', [
   'Open **Billing**.',
-  'Look at the plan card and the **Next period** card.',
+  'Look at the plan card, and the note above the plan cards.',
   'Press **Cancel subscription**, read the box, then close it without cancelling.'
 ], [
   'The plan card shows until when the free months run.',
@@ -514,3 +514,77 @@ t('BIL-10', 'A shop owner sees free months', 'Shop owner', 'Your shop was given 
   'Cancelling during free time gives no refund.'
 ], '2026-12-16');
 
+t('BIL-11', 'Pay for a plan online', 'Shop owner', 'A test site with online payment set up (ask your team lead; test money only). A new verified shop with no plan, and a first-purchase coupon (ADM-10).', [
+  'Open **Billing**. Under **Plans**, choose **Monthly**, and press **Subscribe** on the **Chai** card.',
+  'Type a wrong coupon and press **Apply**.',
+  'Type the right coupon and press **Apply**. Read the box, then press **Back**.',
+  'Press **Subscribe** again, then **Pay**. In Razorpay’s window, pay with the test details your team lead gives you.',
+  'Wait for the message, then look at the plan card, the invoices and your email.',
+  'Do it again on another new shop, but in Razorpay’s window use the test details for a failed payment (ask your team lead), then close the window without paying.'
+], [
+  'The wrong coupon is refused with a message.',
+  'The box shows the price, the coupon, what you pay today, and what is taken automatically later and when.',
+  'When you press **Pay** the box stays on screen with a loader, and Razorpay’s window opens over it.',
+  'After paying, the same box says **Payment successful** and that your plan is active until a date (or that it is waiting for Razorpay; refresh after a few minutes).',
+  'The plan is active, an **Auto-pay** box appears, one invoice is listed and a receipt email arrives.',
+  'After the failed payment the box says **The payment failed**, with Razorpay’s reason, and that your plan was not changed. **Try again** takes you back to the amounts; with no failed attempt, closing Razorpay says **Payment not completed**.'
+], '2026-12-18');
+
+t('BIL-12', 'Turn on auto-pay for a plan already paid', 'Shop owner', 'Online payment set up. A shop with a paid plan recorded by the admin, or with free months (ADM-17).', [
+  'Open **Billing**. On your own plan’s card, find the button **Turn on auto-pay**.',
+  'Press it, read the box, press **Approve auto-pay** and approve in Razorpay’s window.'
+], [
+  'The box says nothing is paid today, and the date of the first automatic payment is the date your plan is paid until.',
+  'An **Auto-pay** box appears. No new invoice is made. Razorpay may take a few rupees and return them.'
+], '2026-12-17');
+
+t('BIL-13', 'Turn auto-pay off', 'Shop owner', 'A shop with auto-pay on (BIL-11).', [
+  'In the **Auto-pay** box press **Turn off auto-pay**, then **Keep auto-pay**.',
+  'Press **Turn off auto-pay** again, then **Turn it off**.'
+], [
+  '**Keep auto-pay** changes nothing.',
+  'After turning it off the plan stays paid until the same date, nothing is refunded, and your plan’s card offers **Turn on auto-pay** again.'
+], '2026-12-17');
+
+t('BIL-14', 'Upgrade your plan from the plan cards', 'Shop owner', 'A test site with online payment set up (ask your team lead; test money only). A shop that paid for Chai monthly online (BIL-11), with auto-pay on.', [
+  'Open **Billing**. Look at the **Plans** section: the Monthly / 6 months / Yearly switch, and the buttons on the cards.',
+  'Choose **Yearly**. Your own plan’s card should now say **Upgrade**. Press it.',
+  'Read the box: the price, the unused value of your current plan taken off, and what you pay today. Then press **Pay**, and pay in Razorpay’s window with the test details.',
+  'Wait for the message, then look at the plan card, the **Auto-pay** box and the invoices.'
+], [
+  'Your own plan and period shows **Your plan** (or **Turn on auto-pay**) and cannot be pressed as an upgrade; other periods show **Upgrade**.',
+  'The box shows an amount taken off for the unused days, and says the new plan starts today and the full amount is taken automatically every year.',
+  'The plan is active for one year from today, there are two invoices, and the Auto-pay box shows the yearly amount. Only one auto-pay exists in the Razorpay test dashboard (the old one is cancelled).'
+], '2026-12-18');
+
+t('BIL-15', 'Move to a cheaper plan at the end of the period', 'Shop owner', 'A test site with online payment set up. A shop on Full Thali (ask the admin to record it, ADM-10) with a paid period still running.', [
+  'Open **Billing**. Under **Plans**, choose **Monthly** and press **Downgrade** on the **Chai** card.',
+  'Read the box, then press **Choose and set up auto-pay**. Read the next screen and press **Approve auto-pay**; approve in Razorpay’s window.',
+  'Look at the **Next period** box and the plan card. Press **Undo** in the **Next period** box.',
+  'Do it again (press **Downgrade**, choose and approve). In the Razorpay test dashboard press **Charge this now** on the new subscription, choosing success, and in the admin press **Check with Razorpay** on the shop (ADM-20).'
+], [
+  'The first box says you keep your plan until the paid date and that nothing is charged or refunded now.',
+  'The second screen says nothing is due today and gives the first automatic payment at the cheaper price on the paid-until date.',
+  'The shop stays on Full Thali until the paid date. The **Next period** box says when you move to Chai. **Undo** removes it and turns auto-pay off.',
+  'After the charge the shop is on Chai, the paid-until date moves on by one month, and there is a new invoice. If the shop has more products or staff than Chai allows, the **Choose what stays** box appears.'
+], '2026-12-18');
+
+t('BIL-16', 'Plan cards without online payment', 'Shop owner', 'A site where online payment is NOT set up, and a shop with no plan.', [
+  'Open **Billing** and look at the buttons on the plan cards.',
+  'Press the **Email us to start** button.'
+], [
+  'The cards show **Email us to start** instead of Subscribe. The plan that is not on sale yet shows **Coming soon** and cannot be pressed.',
+  'Your email program opens, addressed to the StoreEase support email.'
+], '2026-12-18');
+
+t('ADM-20', 'Auto-pay seen from the admin', C_ADMIN, 'A TEST shop with auto-pay on (BIL-11), and access to the Razorpay test dashboard (ask your team lead).', [
+  'Open the shop’s page. Find the **Auto-pay** box and press **Check with Razorpay**.',
+  'In the Razorpay test dashboard, open the shop’s subscription and press **Charge this now**, choosing success. Press **Check with Razorpay** again.',
+  'Press **Record a payment**, choose the same plan and read the preview. Close without recording.',
+  'Press **Add free months**, give 1 month, and look at the **Auto-pay** box.'
+], [
+  'The box shows the amount, how often and the next date.',
+  'After the successful charge the paid-until date moves on by one period, and there is a new invoice and receipt.',
+  'The payment preview warns that recording it turns auto-pay off.',
+  'After free months the box says auto-pay is off, and the owner is asked to approve again.'
+], '2026-12-17');
