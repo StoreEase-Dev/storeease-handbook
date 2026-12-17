@@ -15,68 +15,45 @@
 <aside class="side"></aside>
 <main>
 <header class="top">
-  <span class="eyebrow">Plans · approved 29 Nov 2026 · details updated 13 Dec 2026</span>
+  <span class="eyebrow">Backend modules · built 17 Dec 2026</span>
   <h1>Online payment and auto-pay</h1>
-  <p class="lead">Owners pay StoreEase on the website and renewals charge themselves. Today a StoreEase admin records each payment by hand.</p>
+  <p class="lead">Owners pay StoreEase on the website and renewals charge themselves, through Razorpay. Built and tried in test mode; not live yet. An admin can still record a payment by hand.</p>
 </header>
 <section>
-  <div class="sec-head"><h2>Already built</h2></div>
-  <p>Everything around the money: plans and prices, discounts, coupons, credit, services and quotes, reminders, grace days, cancelling, GST and invoices. See <a href='billing.html'>Billing</a>. Only the online part below is missing.</p>
-</section>
-<section>
-  <div class="sec-head"><h2>How it works</h2><p>The owner approves auto-pay for the exact price of their plan. When that price changes, they approve the new amount. A single approval with a higher maximum may come later, if this proves a nuisance.</p></div>
-  <div class="grid g3">
-    <a class="card" href="plan-autopay-amounts.html"><h3>What auto-pay charges</h3><p>A fixed amount. Coupons, credit, upgrades and price changes.</p></a>
-    <a class="card" href="plan-razorpay.html"><h3>Razorpay integration</h3><p>Checkout, the messages from Razorpay, settings and build order.</p></a>
+  <div class="sec-head"><h2>What it does</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Part</th><th>Behaviour</th></tr></thead>
+    <tbody>
+      <tr><td>Checkout</td><td>The owner pays for a plan on the website and approves auto-pay for its exact price</td></tr>
+      <tr><td>Renewals</td><td>Charged on the due date; Razorpay retries a failed charge for a few days; the shop stays open for the 7 grace days</td></tr>
+      <tr><td>Plan changes</td><td>An upgrade starts today, a downgrade at the next renewal</td></tr>
+      <tr><td>Services</td><td>Paid on the website, on their own order</td></tr>
+      <tr><td>Auto-pay removed in the UPI app</td><td>Only auto-pay turns off, with no refund; the owner is told</td></tr>
+      <tr><td>Safety nets</td><td>A repeated message changes nothing twice; money that does not fit is shown to the admin, never applied</td></tr>
+    </tbody></table></div>
+  <div class="grid g3" style="margin-top:14px">
+    <a class="card" href="plan-autopay-amounts.html"><h3>What auto-pay charges</h3><p>A fixed amount, with coupons, credit and upgrades.</p></a>
+    <a class="card" href="plan-razorpay.html"><h3>Razorpay integration</h3><p>Checkout, the messages from Razorpay, settings and test mode checks.</p></a>
     <a class="card" href="plan-free-months.html"><h3>Free months</h3><p>An admin gives a shop free time.</p></a>
   </div>
 </section>
 <section id="manual">
-  <div class="sec-head"><h2>When the owner has to do something</h2><p>This should be rare. We start simple and add more only when real problems show up.</p></div>
+  <div class="sec-head"><h2>When the owner has to do something</h2><p>Rare. In each case StoreEase sends an email and shows a banner with a button. The usual 7 grace days apply.</p></div>
   <div class="tbl"><table>
     <thead><tr><th>What happened</th><th>What the owner can do</th></tr></thead>
     <tbody>
       <tr><td>Auto-pay removed or paused in the UPI app</td><td>Set up auto-pay again, or pay by hand</td></tr>
       <tr><td>The charge keeps failing</td><td>Pay by hand</td></tr>
-      <tr><td>The amount changed (upgrade, price, GST, free months)</td><td>Approve the new amount, or pay by hand</td></tr>
-    </tbody></table></div>
-  <p>In each case StoreEase sends an email and shows a banner in the dashboard with a button to do it. The usual 7 grace days apply.</p>
-</section>
-<section>
-  <div class="sec-head"><h2>What it adds</h2></div>
-  <div class="tbl"><table>
-    <thead><tr><th>Part</th><th>Behaviour</th></tr></thead>
-    <tbody>
-      <tr><td>Checkout</td><td>Pay for a plan, and a service with it, on the website</td></tr>
-      <tr><td>Renewals</td><td>Charged on the due date; Razorpay retries a failed charge for a few days; the shop stays open for the 7 grace days</td></tr>
-      <tr><td>Auto-pay removed in the UPI app</td><td>Only auto-pay turns off, with no refund; the owner is told</td></tr>
-      <tr><td>Price rises</td><td>For current subscribers the admin keeps the old price, or moves them with at least 30 days' notice by email. A lower price applies at the next renewal</td></tr>
-      <tr><td>Safety nets</td><td>Repeated messages from Razorpay change nothing twice; a daily comparison flags money that arrived when it should not have</td></tr>
+      <tr><td>The plan changed (upgrade or downgrade)</td><td>Approve the new amount, or pay by hand</td></tr>
     </tbody></table></div>
 </section>
 <section>
-  <div class="sec-head"><h2>Before it can start</h2></div>
-  <ul><li>Test keys with recurring subscriptions: ready.</li><li>The <a href='plan-razorpay.html'>test mode checks</a>.</li><li>For real money: company registration, a bank account, live keys and the <a href='plan-legal.html'>legal pages</a>.</li></ul>
+  <div class="sec-head"><h2>Not live yet</h2></div>
+  <div class="prose"><p>Real money needs a company registration, a bank account, live keys, a live webhook and the legal pages. The open checks and the parts not built yet (moving shops to a new price, one payment for a plan and a service) are in <a href="plan-phase-1.html">Phase 1: what is left</a>.</p></div>
 </section>
-<section id="price">
-  <div class="sec-head"><h2>When the price changes</h2><p>A cheaper price or bigger discount applies at the next renewal. For a dearer one, the admin chooses to keep the old price for current subscribers, or move them with notice: an email and dashboard banner when saved, the owner approves the new amount, and the new price applies only from the first renewal at least 30 days later.</p></div>
-  <div class="demo">
-    <div>
-      <div class="field"><b>The change</b><div class="seg" id="rKind" role="group" aria-label="Kind of change"><button type="button" data-v="up" aria-pressed="true">₹499 → ₹549</button><button type="button" data-v="down" aria-pressed="false">₹499 → ₹449</button></div></div>
-      <div class="field" id="rChoiceBox"><b>Current subscribers</b><div class="seg" id="rChoice" role="group" aria-label="Existing subscribers"><button type="button" data-v="move" aria-pressed="true">Move with notice</button><button type="button" data-v="keep" aria-pressed="false">Keep old price</button></div></div>
-      <div class="field"><label for="rSaved">Admin saves the change on</label><input type="date" id="rSaved" value="2027-03-01"></div>
-      <div class="field"><label for="rRenew">This monthly shop renews next on</label><input type="date" id="rRenew" value="2027-03-10"></div>
-    </div>
-    <div><ol class="tl" id="rOut" aria-live="polite"></ol></div>
-  </div>
-  <div class="grid g3" style="margin-top:18px">
-    <div class="card"><h3>Never mid-period</h3><p>A period already paid keeps its price.</p></div>
-    <div class="card"><h3>Email must go out</h3><p>If the notice can't be sent, the old price stays and the admin is told.</p></div>
-    <div class="card"><h3>History kept</h3><p>Each price is stored with its start date; each subscription records its current and next terms.</p></div>
-  </div>
-</section>
+
 <nav class="pager"></nav>
-<footer class="foot">A plan, not yet built. The team's working notes are in the private storeease-context repository.</footer>
+<footer class="foot">Built from a plan proposed 29 Nov 2026. When this page and a repository disagree, the repository wins.</footer>
 </main>
 </div>
 <script src="assets/billing.js"></script>

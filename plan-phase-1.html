@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phase 1: what is left · StoreEase Handbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+</head>
+<body>
+<div class="frame">
+<aside class="side"></aside>
+<main>
+<header class="top">
+  <span class="eyebrow">Plans · approved · 17 Dec 2026</span>
+  <h1>Phase 1: what is left</h1>
+  <p class="lead">Everything not yet built or not yet live, in one list.</p>
+</header>
+
+<section>
+  <div class="sec-head"><h2>Why</h2></div>
+  <div class="prose"><p>Billing, online payment, templates, custom domain checks and setup access are built. This page is the one list of what is still open. Everything here belongs to phase 1: nothing waits for a later phase except the parked ideas at the end. Checked against the code on 17 Dec 2026.</p></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>How it would work</h2><p>Left to right: finish and check what exists, then build what is missing, then go live.</p></div>
+  <div class="flow">
+    <div class="step"><b>Check</b><span>Test mode and the tester guide</span></div><span class="arr">→</span>
+    <div class="step"><b>Build</b><span>The parts below</span></div><span class="arr">→</span>
+    <div class="step g"><b>Go live</b><span>Registration, live keys, AWS</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>What changes</h2><p>Built means the code exists. Not built means nothing exists yet.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Area</th><th>What is left</th><th>State</th></tr></thead>
+    <tbody>
+      <tr><td><a href="plan-razorpay.html#tested">Online payment: checks</a></td><td>What arrives when an owner removes auto-pay in the UPI app; a forced failure through the real webhook; a whole payment through our own screens; a service paid in Razorpay's test window; a payment above ₹15,000; why a halted approval did not recover</td><td><span class="chip c-info">To check</span></td></tr>
+      <tr><td><a href="plan-autopay-amounts.html#change">Online payment: price moves</a></td><td>Move shops already on auto-pay to a new price or GST total, with an email, a banner and at least 30 days' notice</td><td><span class="chip c-warn">Not built</span></td></tr>
+      <tr><td>Online payment: plan and service together</td><td>One payment for a plan and a service (or two when the total is too big for UPI)</td><td><span class="chip c-warn">Not built</span></td></tr>
+      <tr><td><a href="plan-custom-domains.html">Custom domains with HTTPS</a></td><td>Verification, routing and the dashboard page are built. Left: the AWS setup (CloudFront for many domains, <code>stores.storeease.in</code>), a certificate per domain, each shop's API calls through CloudFront, and the plan rule (the ₹999 plan only; nothing stops Chai today)</td><td><span class="chip c-warn">Partly built</span></td></tr>
+      <tr><td><a href="google-login.html">Google login</a></td><td>Continue with Google for owners and staff. Needs the Terms and Privacy pages and a Google Cloud client</td><td><span class="chip c-warn">Not built</span></td></tr>
+      <tr><td><a href="plan-legal.html">Legal pages</a></td><td>Terms, privacy and FAQs edited from the admin, read on the marketing site; sign-up records the terms version. The shop's own policy pages on storefronts are separate and built</td><td><span class="chip c-warn">Not built</span></td></tr>
+      <tr><td><a href="brand-colours.html">Colour picker</a></td><td>Colour schemes suggested from the shop's logo, with readability checks. Starts after the template platform has been tested in full</td><td><span class="chip c-warn">Not built</span></td></tr>
+      <tr><td><a href="whatsapp-catalogue.html">WhatsApp catalogue and updates</a></td><td>Add products by sending photos; order updates to customers on WhatsApp. Spikes first</td><td><span class="chip c-warn">Not built</span></td></tr>
+      <tr><td><a href="template-platform.html">Template platform: using it for real</a></td><td>Run the tester guide on dev; release the three designs with four screenshots each; move shops to them; then remove the old built-in designs and <code>theme_name</code>; a browser test of the editor</td><td><span class="chip c-info">To do</span></td></tr>
+      <tr><td>Go live</td><td>Company registration, bank account, live Razorpay keys and webhook, SES production access, applying the AWS changes, the Terms read by a lawyer</td><td><span class="chip c-info">Owner</span></td></tr>
+    </tbody></table></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Questions to answer</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Question</th><th>Recommended answer</th></tr></thead>
+    <tbody>
+      <tr><td>What order?</td><td>Online payment checks, then the legal pages (Google login and going live both need them), then Google login, custom domains, the colour picker and WhatsApp</td></tr>
+      <tr><td>Custom domains: who gets them?</td><td>Decided: the ₹999 plan (Full Thali) only</td></tr>
+    </tbody></table></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Not included</h2></div>
+  <div class="prose"><p>Parked ideas, each with its trigger: <a href="plan-template-later.html">template platform: later changes</a>, one approval with a maximum amount, renewing from credit alone, and the ideas on <a href="plans.html">All plans</a>.</p></div>
+</section>
+
+<nav class="pager"></nav>
+<footer class="foot">A plan, not yet built. The team's working notes are in the private storeease-context repository.</footer>
+</main>
+</div>
+<script src="assets/site.js"></script><script src="assets/shell.js"></script>
+</body>
+</html>

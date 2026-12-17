@@ -192,6 +192,27 @@ window.HB_SITE = {
        "summary": "An admin gives any shop free time.",
        "fromPlan": "2026-12-13",
        "built": "2026-12-14"
+      },
+      {
+       "file": "plan-online-payments.html",
+       "title": "Online payment and auto-pay",
+       "summary": "Owners pay StoreEase on the website with Razorpay; renewals charge themselves.",
+       "fromPlan": "2026-11-29",
+       "built": "2026-12-17"
+      },
+      {
+       "file": "plan-autopay-amounts.html",
+       "title": "What auto-pay charges",
+       "summary": "The fixed amount, with coupons, credit and upgrades.",
+       "fromPlan": "2026-12-13",
+       "built": "2026-12-17"
+      },
+      {
+       "file": "plan-razorpay.html",
+       "title": "Razorpay integration",
+       "summary": "Checkout, webhooks, settings and what was checked in test mode.",
+       "fromPlan": "2026-12-13",
+       "built": "2026-12-17"
       }
      ]
     },
@@ -267,28 +288,28 @@ window.HB_SITE = {
        "file": "google-login.html",
        "title": "Google login",
        "summary": "Continue with Google for owners and staff.",
-       "status": "proposed",
+       "status": "approved",
        "proposed": "2026-11-22"
       },
       {
        "file": "brand-colours.html",
        "title": "Colour picker (brand colours)",
        "summary": "Colour schemes suggested from the shop's logo, with readability checks.",
-       "status": "proposed",
+       "status": "approved",
        "proposed": "2026-11-24"
       },
       {
        "file": "whatsapp-catalogue.html",
        "title": "WhatsApp catalogue",
        "summary": "Add products by sending photos on WhatsApp.",
-       "status": "proposed",
+       "status": "approved",
        "proposed": "2026-11-28"
       },
       {
        "file": "plan-legal.html",
        "title": "Legal pages and registrations",
        "summary": "Terms, privacy and FAQs edited from admin; GST and company registration details.",
-       "status": "proposed",
+       "status": "approved",
        "proposed": "2026-12-05"
       },
       {
@@ -304,29 +325,13 @@ window.HB_SITE = {
        "summary": "SDK 2.0 roll-out, automatic screenshots, hard delete and smaller follow-ups.",
        "status": "idea",
        "proposed": "2026-12-10"
-      }
-     ]
-    },
-    {
-     "file": "plan-online-payments.html",
-     "title": "Online payment and auto-pay",
-     "summary": "Owners pay StoreEase on the website with Razorpay; renewals charge themselves. Overview.",
-     "status": "building",
-     "proposed": "2026-11-29",
-     "sub": [
-      {
-       "file": "plan-autopay-amounts.html",
-       "title": "What auto-pay charges",
-       "summary": "The fixed amount, with coupons, credit, upgrades and price changes.",
-       "status": "proposed",
-       "proposed": "2026-12-13"
       },
       {
-       "file": "plan-razorpay.html",
-       "title": "Razorpay integration",
-       "summary": "Checkout, webhooks, settings, test mode checks and build order.",
-       "status": "building",
-       "proposed": "2026-12-13"
+       "file": "plan-phase-1.html",
+       "title": "Phase 1: what is left",
+       "summary": "Everything not yet built or not yet live, in one list.",
+       "status": "approved",
+       "proposed": "2026-12-17"
       }
      ]
     }

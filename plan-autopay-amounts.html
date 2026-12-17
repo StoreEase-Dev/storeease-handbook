@@ -14,9 +14,9 @@
 <aside class="side"></aside>
 <main>
 <header class="top">
-  <span class="eyebrow">Plans · proposed 13 Dec 2026</span>
+  <span class="eyebrow">Backend modules · built 17 Dec 2026</span>
   <h1>What auto-pay charges</h1>
-  <p class="lead">An auto-pay approval is for one fixed amount. This page says how that amount is worked out, and what happens with coupons, credit and changes.</p>
+  <p class="lead">An auto-pay approval is for one fixed amount. How it is worked out, and what happens with coupons, credit and plan changes.</p>
 </header>
 
 <section>
@@ -77,18 +77,10 @@
     <tbody>
       <tr><td>Upgrade (starts at once). <b>Built</b></td><td>Presses <b>Upgrade</b> on the plan card and approves the new amount</td><td>Today: the new first period minus the unused value of the old plan. The new period starts today and the full new amount is taken from its end</td></tr>
       <tr><td>Downgrade or shorter length (next renewal). <b>Built</b></td><td>Presses <b>Downgrade</b>, then approves the new amount</td><td>Nothing today; the cheaper amount is charged from the renewal date, and the shop moves to the cheaper plan then</td></tr>
-      <tr><td>Price rise, admin keeps the old price</td><td>Nothing</td><td>Same as before</td></tr>
-      <tr><td>Price rise, admin moves the shop</td><td>Approves the new amount within the notice time</td><td>New price from the first renewal at least 30 days later</td></tr>
-      <tr><td>Price goes down</td><td>Approves the new amount</td><td>Lower price from the next renewal</td></tr>
-      <tr><td>GST switched on or changed, so the total changes</td><td>Approves the new amount</td><td>New total from the next renewal</td></tr>
+      <tr><td>An admin changes a plan's price</td><td>Nothing</td><td>Shops already on auto-pay keep the price they approved</td></tr>
     </tbody></table></div>
-  <div class="callout warn"><b>Why a new approval each time</b><span>Razorpay cannot change a UPI auto-pay once it is approved. So StoreEase makes a new one.</span></div>
-  <div class="prose"><ul>
-    <li>The new auto-pay starts on the next renewal date, so no period is charged twice.</li>
-    <li>The old one is turned off as soon as the new one is approved, or just before that date, so an old amount is never charged.</li>
-    <li>If the owner has not approved in time, they can pay by hand. The usual 7 grace days apply.</li>
-    <li>Each request comes with an email and a dashboard banner with a button.</li>
-  </ul></div>
+  <div class="callout info"><b>Not built yet</b><span>Moving shops to a new price or a new GST total, with an email, a banner and at least 30 days' notice. It is in <a href="plan-phase-1.html">Phase 1: what is left</a>.</span></div>
+  <div class="callout warn"><b>Why a new approval each time</b><span>Razorpay cannot change a UPI auto-pay once it is approved. So StoreEase makes a new one that starts on the next renewal date, and turns the old one off, so no period is charged twice and an old amount is never charged.</span></div>
 </section>
 
 <section id="off">
@@ -102,7 +94,7 @@
 </section>
 
 <nav class="pager"></nav>
-<footer class="foot">A plan, not yet built. The team's working notes are in the private storeease-context repository.</footer>
+<footer class="foot">Built from a plan proposed 13 Dec 2026. When this page and a repository disagree, the repository wins.</footer>
 </main>
 </div>
 <script src="assets/site.js"></script><script src="assets/shell.js"></script>

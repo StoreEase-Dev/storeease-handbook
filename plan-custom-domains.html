@@ -20,7 +20,7 @@
 </header>
 <section>
   <div class="sec-head"><h2>Built today</h2></div>
-  <ul><li>The owner adds a domain and gets two DNS records.</li><li>StoreEase checks the proof record and links the domain to the store.</li><li>The backend answers shop requests on that domain, and a daily check notices if the record disappears.</li></ul>
+  <ul><li>The owner adds a domain on the dashboard's Custom domain page, copies the two DNS records and presses Check now.</li><li>StoreEase checks the proof record and links the domain to the store.</li><li>The backend answers shop requests on that domain, and a daily check notices if the record disappears.</li></ul>
 </section>
 <section>
   <div class="sec-head"><h2>Still to build</h2></div>
@@ -29,13 +29,14 @@
     <tbody>
       <tr><td>AWS (once)</td><td>A CloudFront setup that serves many domains, <code>stores.storeease.in</code>, and permission for the backend to manage it</td></tr>
       <tr><td>Backend</td><td>When a domain verifies, ask CloudFront for its certificate, wait until it works, email the owner; remove it when the domain goes</td></tr>
-      <tr><td>Dashboard</td><td>A “Custom domain” page: enter it, copy the records, press Check now</td></tr>
+            <tr><td>Plan</td><td>A plan feature, like Premium templates: on for Full Thali, off for Chai (a 403 <code>plan_required</code> and an upgrade message). The admin can switch it per plan. A shop that downgrades keeps its verified domain for the usual grace days, then falls back to its StoreEase address</td></tr>
+      <tr><td>Plan</td><td>A plan feature, like Premium templates: on for Full Thali, off for Chai (403 <code>plan_required</code> and an upgrade message), editable by the admin per plan</td></tr>
       <tr><td>API calls</td><td>Each shop's calls go through CloudFront with the shop's address. Recommended: a private load balancer reached over HTTP inside AWS</td></tr>
     </tbody></table></div>
 </section>
 <section>
   <div class="sec-head"><h2>Questions to answer</h2></div>
-  <ul><li>Free for every shop, or a paid extra? AWS charges per domain.</li><li>Leave bare domains (<code>priyasweets.com</code>) unsupported and ask owners to forward them?</li></ul>
+  <ul><li><b>Decided:</b> a shop that drops to Chai keeps its domain for the usual grace days, then falls back to its StoreEase address, as templates do.</li><li><b>Decided:</b> a custom domain comes with the ₹999 plan (Full Thali) only. Chai keeps its StoreEase address.</li><li>Leave bare domains (<code>priyasweets.com</code>) unsupported and ask owners to forward them?</li></ul>
 </section>
 
 <nav class="pager"></nav>
