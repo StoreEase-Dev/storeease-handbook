@@ -660,6 +660,46 @@ t('ADM-21', 'Money paid online that does not fit the order', C_ADMIN, 'A TEST si
   'A red box, **Online payments that could not be applied**, lists the amount, the date, why and the Razorpay payment number. The order still shows only the one payment and one invoice. Refund the extra payment in the Razorpay dashboard.'
 ], '2026-12-21');
 
+t('ADM-22', 'Set up the setup team', C_ADMIN, 'Logged in. An email address for a new team member that does not belong to any shop (you can read its inbox).', [
+  'Open **Setup access**. In **Who is told** type a team email and press **Save address**.',
+  'In **The “StoreEase setup” role** leave Orders, Customers and Returns at **No access**, set Catalog and Store settings to **View and change**, and press **Save role**.',
+  'Under **The setup team** add a person with the new email. Open the invite email and set a password.',
+  'Try to add the email of a shop owner, then the same new email again.',
+  'Press **Switch off** next to the new person, then **Switch on**.'
+], [
+  'It saves. The page keeps what you typed after a refresh.',
+  'It saves.',
+  'The person is listed as “Invite not accepted” until they set a password, then as “On”.',
+  'Both are refused with a clear reason (an email that owns or works for a shop cannot be on the team, and nobody is added twice).',
+  'They show “Off” then “On”.'
+], '2026-12-22');
+
+t('ADM-23', 'Let the team into a shop that bought the store setup', C_ADMIN, 'The setup team from ADM-22. A TEST shop that has bought the store setup (BIL-08) and an admin who can record its payment. The team address from ADM-22 can read its inbox.', [
+  'Open the shop’s page. Look for **Setup access**.',
+  'Record the store setup payment (ADM-12 or BIL-19). Read the team inbox, then open the shop’s page again.',
+  'Press **Let in** before adding the role. Then press **Add the setup role**, choose the team member and press **Let in**.',
+  'Sign in as the team member. Open the catalogue and the store settings, then try Orders and Customers and the Billing page.',
+  'Fill the shop’s staff seats (3 on Chai), remove the team member, then try **Let in** again.',
+  'Move the order to **In progress**, **Ready for review**, then **Live**. Sign in as the team member again.'
+], [
+  'There is no Setup access box while the setup is unpaid.',
+  'The team address gets an email saying the shop paid for the store setup. The Setup access box now shows.',
+  'The button is not available until the role is added. After that the team member is listed in the shop as in.',
+  'The catalogue and store settings work. Orders, Customers and Billing are refused.',
+  'It says the staff seats are full and asks you to have the owner remove someone. It does not remove the customer’s staff. Once the owner frees a seat it works.',
+  'The team member is taken out of the shop, the setup role disappears from the owner’s roles and their old session no longer works. The Setup access box is gone. The billing log lists each step.'
+], '2026-12-22');
+
+t('BIL-21', 'The owner sees and can remove the setup team', 'Shop owner', 'A TEST shop where the team has been let in (ADM-23, before going live).', [
+  'Open **Staff**.',
+  'Press **Remove** next to the StoreEase setup team member (or switch them off).',
+  'Open **Staff & roles**.'
+], [
+  'The team member is listed with “StoreEase setup team: here for your store setup, they leave when it is done” and the role “StoreEase setup”.',
+  'They are removed or switched off, and their seat is free again. They can no longer open the shop.',
+  'The role “StoreEase setup” is still there until the team removes it or the order ends. Billing and Staff &amp; roles were never open to the team member.'
+], '2026-12-22');
+
 t('ADM-20', 'Auto-pay seen from the admin', C_ADMIN, 'A TEST shop with auto-pay on (BIL-11), and access to the Razorpay test dashboard (ask your team lead).', [
   'Open the shop’s page. Find the **Auto-pay** box and press **Check with Razorpay**.',
   'In the Razorpay test dashboard, open the shop’s subscription and press **Charge this now**, choosing success. Press **Check with Razorpay** again.',
