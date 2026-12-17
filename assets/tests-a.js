@@ -108,17 +108,17 @@ t('ACC-10', 'Staying signed in', A_OWNER, 'Logged in to a shop in a normal (not 
 t('ACC-11', 'Accept the Terms when signing up', 'Shop owner', 'The admin has published the Terms and the Privacy Policy (ADM-24). Use a private window and an email address that has never signed up.', [
   'Open the sign-up page (the dashboard address, then /signup). Look below the password boxes.',
   'Fill in every box correctly but leave the tick box empty. Press **Create my store**.',
-  'Press **Terms of Service** and **Privacy Policy** in the tick line. Each opens in a new tab. Read the version number at the top of the Terms.',
+  'Press **Terms of Service** and **Privacy Policy** in the tick line. Each opens in a new tab on the StoreEase website (storeease.in/terms and storeease.in/privacy). Read the version number at the top of the Terms.',
   'Close those tabs, tick the box and press **Create my store**.',
   'Now the admin publishes a new version of the Terms (ADM-24). In a second private window open the sign-up page, fill it in and tick the box, but do not press the button yet. Let the admin publish another new version of the Terms, then press **Create my store**.',
-  'At the bottom of the login page look for the small links **Terms**, **Privacy** and **FAQs** and press each.'
+  'At the bottom of the login page look for the small links **Terms**, **Privacy** and **FAQs** and press each. Then scroll to the bottom of the StoreEase website (storeease.in) and look for the same three links.'
 ], [
   'A tick box says “I agree to the Terms of Service and the Privacy Policy”. (If the Terms are not published there is no tick box and signing up works without it: that is expected.)',
   'The shop is not created. A red message under the tick box says to accept the Terms and the Privacy Policy.',
-  'The pages open and show the published text and its version and date.',
+  'The pages open on storeease.in and show the published text and its version and date.',
   'The shop is created and you are taken to your dashboard.',
   'You are told the Terms were updated and asked to read them again. The tick box is empty again and no shop was created. After you tick it, signing up works.',
-  'Each link opens its public page.'
+  'Each link opens its page on storeease.in, from the login page and from the website footer.'
 ], '2026-12-24');
 
 t('SET-01', 'Shop name, about text and contact phone', A_OWNER, 'A verified shop.', [

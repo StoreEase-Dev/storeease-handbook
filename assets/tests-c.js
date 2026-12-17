@@ -686,7 +686,7 @@ t('BIL-23', 'A payment that works after a failed one', 'Shop owner', 'A TEST sho
   'Your comment holds the three things you saw, in words. This helps us decide if StoreEase should recover the auto-pay itself.'
 ], '2026-12-23');
 
-t('ADM-24', 'Edit and publish the Terms, the Privacy Policy and the FAQs', C_ADMIN, 'Logged in to the admin. Nothing in the Pages screen has been published yet (if something has, take it down first with **Take it down**). Have a second browser tab open on the public pages: the same address as the dashboard login, ending in /terms, /privacy and /faqs.', [
+t('ADM-24', 'Edit and publish the Terms, the Privacy Policy and the FAQs', C_ADMIN, 'Logged in to the admin. Nothing in the Pages screen has been published yet (if something has, take it down first with **Take it down**). Have a second browser tab open on the public pages of the StoreEase website: `https://storeease.in/terms`, `/privacy` and `/faqs`. A change you make in the admin shows there within about one minute: if a page still shows the old text after you refresh, wait a minute and refresh again before you report it.', [
   'Open **Pages**. On the **Terms of Service** tab read the text that is already there (a first draft; the parts in [square brackets] are not decided). Then open the public Terms page in your other tab.',
   'Change the title to “TEST Terms”, add the line **bold words** and a line that reads <b>not bold</b> at the end, and press **Save as a new version**. Look at the preview on the right while you type. Refresh the public Terms page.',
   'In **Saved versions** press **Publish** next to your new version and confirm. Refresh the public Terms page.',

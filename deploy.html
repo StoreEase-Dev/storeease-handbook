@@ -34,7 +34,7 @@
     <thead><tr><th>You changed…</th><th>Tick</th><th>What it does</th><th class="num">About</th></tr></thead>
     <tbody>
       <tr><td>Backend code</td><td><span class="chip c-ok">Backend</span></td><td>Builds the Docker image, pushes it to ECR, tells the server to pull it, runs migrations, health check. Rolls back by itself if unhealthy</td><td class="num">5-8 min</td></tr>
-      <tr><td>Homepage</td><td><span class="chip c-ok">Homepage</span></td><td>Builds the Astro site, uploads to S3, refreshes CloudFront</td><td class="num">2-3 min</td></tr>
+      <tr><td>Homepage</td><td><span class="chip c-ok">Homepage</span></td><td>Builds the Astro site (it also reads the published Terms, Privacy Policy and FAQs from the API), uploads to S3, refreshes CloudFront. Run it after the admin publishes or takes down a legal page</td><td class="num">2-3 min</td></tr>
       <tr><td>Login, dashboard, shop, admin</td><td><span class="chip c-ok">Frontend</span></td><td>Typecheck, lint, tests, builds the 4 apps, uploads, refreshes CloudFront</td><td class="num">5-10 min</td></tr>
       <tr><td>AWS setup (rare)</td><td><span class="chip c-warn">Terraform apply</span></td><td>Plans and applies <code>config/project.yaml</code> + Terraform. Other ticked jobs wait for it</td><td class="num">1-5 min</td></tr>
     </tbody></table></div>
