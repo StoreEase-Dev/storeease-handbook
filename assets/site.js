@@ -309,7 +309,7 @@ window.HB_SITE = {
        "file": "plan-legal.html",
        "title": "Legal pages and registrations",
        "summary": "Terms, privacy and FAQs edited from admin; GST and company registration details.",
-       "status": "approved",
+       "status": "building",
        "proposed": "2026-12-05"
       },
       {
