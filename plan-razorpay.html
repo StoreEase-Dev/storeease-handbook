@@ -14,19 +14,10 @@
 <aside class="side"></aside>
 <main>
 <header class="top">
-  <span class="eyebrow">Plans · building · proposed 13 Dec 2026</span>
+  <span class="eyebrow">Backend modules · built 17 Dec 2026</span>
   <h1>Razorpay integration</h1>
-  <p class="lead">How online payment connects to Razorpay: Razorpay Subscriptions for auto-pay, ordinary payments for everything paid once.</p>
+  <p class="lead">Razorpay Subscriptions for auto-pay, ordinary Razorpay payments for everything paid once. Built and tried in test mode; not live.</p>
 </header>
-
-<section>
-  <div class="sec-head"><h2>Why</h2></div>
-  <div class="prose"><ul>
-    <li>Today an admin records every payment by hand. Owners should pay on the website and renew without doing anything.</li>
-    <li>Recurring subscriptions are switched on for our Razorpay test keys, so this can be built and tried now.</li>
-    <li>An earlier Razorpay integration was taken out of the backend when billing was redesigned. Parts of it can be reused.</li>
-  </ul></div>
-</section>
 
 <section>
   <div class="sec-head"><h2>First payment and approval</h2></div>
@@ -78,14 +69,16 @@
 </section>
 
 <section>
-  <div class="sec-head"><h2>What changes</h2></div>
+  <div class="sec-head"><h2>Built</h2></div>
   <div class="tbl"><table>
-    <thead><tr><th>Part</th><th>Work</th><th>How we check it</th></tr></thead>
+    <thead><tr><th>Part</th><th>What it does</th></tr></thead>
     <tbody>
-      <tr><td>Backend</td><td>Razorpay connection, checkout, the webhook, tables for approvals, messages and Razorpay plan ids</td><td>Automated tests with Razorpay faked; then test keys on dev</td></tr>
-      <tr><td>Dashboard</td><td>Checkout, auto-pay status, the banners and their buttons</td><td>Screen tests and new tester guide tests</td></tr>
-      <tr><td>Admin</td><td>Auto-pay status on each shop</td><td>Screen tests</td></tr>
-      <tr><td>Infrastructure and setup</td><td>Three settings and the webhook (below)</td><td>A test payment on dev</td></tr>
+      <tr><td>First payment</td><td>Coupon and credit, then Razorpay checkout and auto-pay approval</td></tr>
+      <tr><td>Renewals</td><td>Charged on the due date; a lost message delays a renewal, never loses it</td></tr>
+      <tr><td>Failed or removed auto-pay</td><td>One email, a banner with <b>Pay now</b>, a note in the admin</td></tr>
+      <tr><td>Plan changes</td><td>Upgrade starts today; downgrade from the next renewal. See <a href="plan-autopay-amounts.html#change">what auto-pay charges</a></td></tr>
+      <tr><td>Services</td><td>Paid on their own order, in one or two halves</td></tr>
+      <tr><td>Free months</td><td>Set by an admin; <a href="plan-free-months.html">turns auto-pay off with a warning</a></td></tr>
     </tbody></table></div>
 </section>
 
@@ -96,19 +89,6 @@
     <tbody>
       <tr><td><code>RAZORPAY_KEY_ID</code>, <code>RAZORPAY_KEY_SECRET</code>, <code>RAZORPAY_WEBHOOK_SECRET</code></td><td>Server: AWS Parameter Store, <code>/storeease/dev/backend/</code>, as SecureString. Your computer: <code>storeease-backend/.env</code></td></tr>
       <tr><td>Webhook in the Razorpay dashboard</td><td><code>https://dashboard.storeease.in/api/v1/webhooks/razorpay</code>, all <code>subscription.*</code> events, <code>invoice.paid</code> and <code>payment.captured</code></td></tr>
-    </tbody></table></div>
-</section>
-
-<section>
-  <div class="sec-head"><h2>Build order</h2></div>
-  <div class="tbl"><table>
-    <thead><tr><th>Step</th><th>What</th><th>Done when</th></tr></thead>
-    <tbody>
-      <tr><td>1</td><td><a href="plan-free-months.html">Free months</a> in admin. <b>Built</b>, including turning auto-pay off with a warning</td><td>An admin can give a shop 3 free months</td></tr>
-      <tr><td>2</td><td>First payment with coupon and credit, auto-pay, renewals. <b>Built, not yet live</b></td><td>A test shop pays, and “Charge this now” in Razorpay renews it</td></tr>
-      <tr><td>3</td><td>Failed or removed auto-pay: emails and banners. <b>Built, not yet live</b></td><td>A forced failure shows the banner and the button works</td></tr>
-      <tr><td>4</td><td>Upgrade and downgrade by the owner, from the plan cards on Billing. <b>Built, not yet live</b>. Moving shops already on auto-pay to a new price after the admin changes a price is a later phase (see Not included)</td><td>Each of the first two rows of <a href="plan-autopay-amounts.html#change">the changes table</a> is tried</td></tr>
-      <tr><td>5</td><td>Services paid online. <b>Built, not yet live</b></td><td>A quoted service is paid on the website, and a payment that does not fit is shown to the admin</td></tr>
     </tbody></table></div>
 </section>
 
@@ -123,31 +103,11 @@
       <tr><td>Typing a UPI ID</td><td>Not offered for new approvals: a computer shows a QR code, a phone opens the UPI app (<a href="https://razorpay.com/docs/announcements/upi-collect-migration/standard-integration">Razorpay’s notice</a>)</td></tr>
       <tr><td>Forcing a charge to fail, then to succeed</td><td>The approval stopped (<code>halted</code>) and the success did not recover it. Razorpay’s documents say it retries first; we could not explain the difference</td></tr>
     </tbody></table></div>
-  <div class="prose"><p><b>Still to check:</b> what arrives when an owner removes auto-pay in their UPI app (we treat Razorpay’s <code>cancelled</code> as removed; needs the dev server), a forced failure through the real webhook, a whole payment through our own screens with a real webhook, and a service paid through Razorpay’s test window (the order, the signed check and the webhook; payment capture must be automatic in the Razorpay dashboard).</p></div>
-</section>
-
-<section>
-  <div class="sec-head"><h2>Questions to answer</h2></div>
-  <div class="tbl"><table>
-    <thead><tr><th>Question</th><th>Answer</th></tr></thead>
-    <tbody>
-      <tr><td>How long does one auto-pay approval last?</td><td>10 years, the owner can remove it any time (built this way)</td></tr>
-      <tr><td>Going live</td><td>Needs company registration, a bank account, live keys, a live webhook and the <a href="plan-legal.html">legal pages</a></td></tr>
-    </tbody></table></div>
-</section>
-
-<section>
-  <div class="sec-head"><h2>Not included</h2></div>
-  <div class="prose"><ul>
-    <li>One approval with a maximum amount (₹2,000 or ₹15,000) that covers changing amounts. We look at it if new approvals become a real problem.</li>
-    <li>Renewing a shop from its credit without any payment.</li>
-    <li><b>Later phase:</b> when an admin changes a plan's price, shops already on auto-pay keep the price they approved. Moving them to the new price would mean cancelling and asking the owner to approve again, with an email and a notice period. Not decided; to build only if it is needed.</li>
-    <li><b>Later:</b> buying a service together with a plan in one payment (today's amount plus the service, or a separate payment if the total is too big for UPI). A service is paid on its own order for now.</li>
-  </ul></div>
+  <div class="prose"><p><b>Still to check (listed in Phase 1):</b> what arrives when an owner removes auto-pay in their UPI app (we treat Razorpay’s <code>cancelled</code> as removed; needs the dev server), a forced failure through the real webhook, a whole payment through our own screens with a real webhook, and a service paid through Razorpay’s test window (the order, the signed check and the webhook; payment capture must be automatic in the Razorpay dashboard).</p></div>
 </section>
 
 <nav class="pager"></nav>
-<footer class="foot">Steps 1 to 5 are built, not yet live. The team's working notes are in the private storeease-context repository.</footer>
+<footer class="foot">Built from a plan proposed 13 Dec 2026. What is left before real money is in <a href="plan-phase-1.html">Phase 1: what is left</a>. When this page and a repository disagree, the repository wins.</footer>
 </main>
 </div>
 <script src="assets/site.js"></script><script src="assets/shell.js"></script>

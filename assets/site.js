@@ -192,6 +192,27 @@ window.HB_SITE = {
        "summary": "An admin gives any shop free time.",
        "fromPlan": "2026-12-13",
        "built": "2026-12-14"
+      },
+      {
+       "file": "plan-online-payments.html",
+       "title": "Online payment and auto-pay",
+       "summary": "Owners pay StoreEase on the website with Razorpay; renewals charge themselves.",
+       "fromPlan": "2026-11-29",
+       "built": "2026-12-17"
+      },
+      {
+       "file": "plan-autopay-amounts.html",
+       "title": "What auto-pay charges",
+       "summary": "The fixed amount, with coupons, credit and upgrades.",
+       "fromPlan": "2026-12-13",
+       "built": "2026-12-17"
+      },
+      {
+       "file": "plan-razorpay.html",
+       "title": "Razorpay integration",
+       "summary": "Checkout, webhooks, settings and what was checked in test mode.",
+       "fromPlan": "2026-12-13",
+       "built": "2026-12-17"
       }
      ]
     },
@@ -304,29 +325,13 @@ window.HB_SITE = {
        "summary": "SDK 2.0 roll-out, automatic screenshots, hard delete and smaller follow-ups.",
        "status": "idea",
        "proposed": "2026-12-10"
-      }
-     ]
-    },
-    {
-     "file": "plan-online-payments.html",
-     "title": "Online payment and auto-pay",
-     "summary": "Owners pay StoreEase on the website with Razorpay; renewals charge themselves. Overview.",
-     "status": "building",
-     "proposed": "2026-11-29",
-     "sub": [
-      {
-       "file": "plan-autopay-amounts.html",
-       "title": "What auto-pay charges",
-       "summary": "The fixed amount, with coupons, credit, upgrades and price changes.",
-       "status": "proposed",
-       "proposed": "2026-12-13"
       },
       {
-       "file": "plan-razorpay.html",
-       "title": "Razorpay integration",
-       "summary": "Checkout, webhooks, settings, test mode checks and build order.",
-       "status": "building",
-       "proposed": "2026-12-13"
+       "file": "plan-phase-1.html",
+       "title": "Phase 1: what is left",
+       "summary": "Everything not yet built or not yet live, in one list.",
+       "status": "proposed",
+       "proposed": "2026-12-17"
       }
      ]
     }
