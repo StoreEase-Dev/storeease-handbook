@@ -288,28 +288,28 @@ window.HB_SITE = {
        "file": "google-login.html",
        "title": "Google login",
        "summary": "Continue with Google for owners and staff.",
-       "status": "proposed",
+       "status": "approved",
        "proposed": "2026-11-22"
       },
       {
        "file": "brand-colours.html",
        "title": "Colour picker (brand colours)",
        "summary": "Colour schemes suggested from the shop's logo, with readability checks.",
-       "status": "proposed",
+       "status": "approved",
        "proposed": "2026-11-24"
       },
       {
        "file": "whatsapp-catalogue.html",
        "title": "WhatsApp catalogue",
        "summary": "Add products by sending photos on WhatsApp.",
-       "status": "proposed",
+       "status": "approved",
        "proposed": "2026-11-28"
       },
       {
        "file": "plan-legal.html",
        "title": "Legal pages and registrations",
        "summary": "Terms, privacy and FAQs edited from admin; GST and company registration details.",
-       "status": "proposed",
+       "status": "approved",
        "proposed": "2026-12-05"
       },
       {
@@ -330,7 +330,7 @@ window.HB_SITE = {
        "file": "plan-phase-1.html",
        "title": "Phase 1: what is left",
        "summary": "Everything not yet built or not yet live, in one list.",
-       "status": "proposed",
+       "status": "approved",
        "proposed": "2026-12-17"
       }
      ]
