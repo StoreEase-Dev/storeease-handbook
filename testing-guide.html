@@ -35,6 +35,33 @@
   </div>
 </section>
 
+<section id="payments">
+  <div class="sec-head"><h2>Testing payments (read before any BIL or ADM payment test)</h2><p>Tests about paying StoreEase use Razorpay, the payment company. On the test system it runs in <b>test mode</b>: no real money moves, ever.</p></div>
+  <div class="grid g3">
+    <div class="card"><h3>What you need first</h3><ul>
+      <li>A test shop whose name starts with <b>TEST</b>, made by you.</li>
+      <li>Access to the <b>Razorpay test dashboard</b>: ask your team lead for a login. Log in at <code>dashboard.razorpay.com</code> and make sure the <b>Test Mode</b> switch near the top is on. Menu names can change a little; ask if you cannot find something.</li>
+      <li>A mailbox that receives the shop’s emails (see the test inbox in the first test).</li>
+      <li>Your team lead should confirm the dev site has online payment switched on. If the buttons say <b>Email us to start</b> instead of <b>Subscribe</b>, it is off: mark the test <b>Blocked</b>.</li>
+    </ul></div>
+    <div class="card"><h3>Paying in Razorpay’s window</h3><ul>
+      <li>Card: number <code>4111 1111 1111 1111</code>, any future date, any 3-digit security code. If a bank page asks for a one-time password, type any digits and choose <b>Success</b>.</li>
+      <li>To make a payment fail on purpose, use the <b>Failure</b> choice Razorpay shows on that bank page, or use UPI id <code>failure@razorpay</code> where a UPI box is offered. UPI id <code>success@razorpay</code> makes it succeed.</li>
+      <li>For <b>auto-pay approvals</b> Razorpay may show a QR code or a UPI app button instead of a box for a UPI id. If you can only see a QR code and cannot go on, take a screenshot, mark the test <b>Blocked</b> and tell your team lead. Do not use a real UPI app or a real bank.</li>
+    </ul></div>
+    <div class="card"><h3>Finding a shop’s auto-pay in Razorpay</h3><ul>
+      <li>In the admin, open the shop’s page. The number at the end of the address is the <b>business number</b> (for example <code>/businesses/42</code> is 42).</li>
+      <li>In the Razorpay test dashboard open <b>Subscriptions</b>. Open the newest ones until the notes show <code>tenant_id</code> equal to the business number.</li>
+      <li><b>Charge this now</b> (or <b>Charge now</b>) on a subscription takes the next payment straight away; the same page has <b>Cancel</b>. A <b>Success</b> or <b>Failure</b> choice decides how it ends.</li>
+    </ul></div>
+  </div>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><h3>How long to wait</h3><ul><li>The system hears from Razorpay by a message called a <b>webhook</b>. On the dev site that is within seconds.</li><li>If nothing changed, wait <b>one minute</b>, then refresh. The system also asks Razorpay itself every minute.</li><li>Still nothing after five minutes is a real finding: write it down.</li></ul></div>
+    <div class="card"><h3>What to write for a payment Fail</h3><ul><li>The shop name and business number, and the time</li><li>What Razorpay’s window said, and the Razorpay payment or subscription number if shown</li><li>What the Billing page, the invoices and the <b>Auto-pay</b> box showed, and whether an email arrived</li><li>A screenshot of each</li></ul></div>
+    <div class="card"><h3>Never</h3><ul><li>Use a real card, a real UPI app or a real bank account.</li><li>Press <b>Refund</b> or <b>Capture</b> in Razorpay unless a test tells you to.</li><li>Test on a shop that is not yours.</li></ul></div>
+  </div>
+</section>
+
 <section id="tests">
   <div class="sec-head"><h2>The tests</h2><p>You can do them in any order within an area, but follow the order of the areas for your first pass: later tests need shops, products and orders made by earlier ones.</p></div>
   <div class="tg-bar" aria-label="Your progress">

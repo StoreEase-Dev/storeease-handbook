@@ -546,13 +546,13 @@ t('BIL-10', 'A shop owner sees free months', 'Shop owner', 'Your shop was given 
   'Cancelling during free time gives no refund.'
 ], '2026-12-16');
 
-t('BIL-11', 'Pay for a plan online', 'Shop owner', 'A test site with online payment set up (ask your team lead; test money only). A new verified shop with no plan, and a first-purchase coupon (ADM-10).', [
+t('BIL-11', 'Pay for a plan online', 'Shop owner', 'A test site with online payment set up (test money only). Read **Testing payments** near the top of this page first. A new verified shop with no plan, and a first-purchase coupon (made by the admin in ADM-10).', [
   'Open **Billing**. Under **Plans**, choose **Monthly**, and press **Subscribe** on the **Chai** card.',
   'Type a wrong coupon and press **Apply**.',
   'Type the right coupon and press **Apply**. Read the box, then press **Back**.',
-  'Press **Subscribe** again, then **Pay**. In Razorpay’s window, pay with the test details your team lead gives you.',
+  'Press **Subscribe** again, then **Pay**. In Razorpay’s window, pay with the test card from **Testing payments** and choose **Success**.',
   'Wait for the message, then look at the plan card, the invoices and your email.',
-  'Do it again on another new shop, but in Razorpay’s window use the test details for a failed payment (ask your team lead), then close the window without paying.'
+  'Do it again on another new shop, but in Razorpay’s window choose the **Failure** option (see **Testing payments**). Then, on a third new shop, press **Pay** and close the window without paying.'
 ], [
   'The wrong coupon is refused with a message.',
   'The box shows the price, the coupon, what you pay today, and what is taken automatically later and when.',
@@ -562,7 +562,7 @@ t('BIL-11', 'Pay for a plan online', 'Shop owner', 'A test site with online paym
   'After the failed payment the box says **The payment failed**, with Razorpay’s reason, and that your plan was not changed. **Try again** takes you back to the amounts; with no failed attempt, closing Razorpay says **Payment not completed**.'
 ], '2026-12-18');
 
-t('BIL-12', 'Turn on auto-pay for a plan already paid', 'Shop owner', 'Online payment set up. A shop with a paid plan recorded by the admin, or with free months (ADM-17).', [
+t('BIL-12', 'Turn on auto-pay for a plan already paid', 'Shop owner', 'Online payment set up. Read **Testing payments** near the top of this page first. A shop with a paid plan recorded by the admin, or with free months (ADM-17).', [
   'Open **Billing**. On your own plan’s card, find the button **Turn on auto-pay**.',
   'Press it, read the box, press **Approve auto-pay** and approve in Razorpay’s window.'
 ], [
@@ -578,7 +578,7 @@ t('BIL-13', 'Turn auto-pay off', 'Shop owner', 'A shop with auto-pay on (BIL-11)
   'After turning it off the plan stays paid until the same date, nothing is refunded, and your plan’s card offers **Turn on auto-pay** again.'
 ], '2026-12-17');
 
-t('BIL-14', 'Upgrade your plan from the plan cards', 'Shop owner', 'A test site with online payment set up (ask your team lead; test money only). A shop that paid for Chai monthly online (BIL-11), with auto-pay on.', [
+t('BIL-14', 'Upgrade your plan from the plan cards', 'Shop owner', 'A test site with online payment set up (test money only). Read **Testing payments** near the top of this page first. A shop that paid for Chai monthly online (BIL-11), with auto-pay on.', [
   'Open **Billing**. Look at the **Plans** section: the Monthly / 6 months / Yearly switch, and the buttons on the cards.',
   'Choose **Yearly**. Your own plan’s card should now say **Upgrade**. Press it.',
   'Read the box: the price, the unused value of your current plan taken off, and what you pay today. Then press **Pay**, and pay in Razorpay’s window with the test details.',
@@ -589,7 +589,7 @@ t('BIL-14', 'Upgrade your plan from the plan cards', 'Shop owner', 'A test site 
   'The plan is active for one year from today, there are two invoices, and the Auto-pay box shows the yearly amount. Only one auto-pay exists in the Razorpay test dashboard (the old one is cancelled).'
 ], '2026-12-18');
 
-t('BIL-15', 'Move to a cheaper plan at the end of the period', 'Shop owner', 'A test site with online payment set up. A shop on Full Thali (ask the admin to record it, ADM-10) with a paid period still running.', [
+t('BIL-15', 'Move to a cheaper plan at the end of the period', 'Shop owner', 'A test site with online payment set up. Read **Testing payments** near the top of this page first. A shop on Full Thali (ask the admin to record it, ADM-10) with a paid period still running.', [
   'Open **Billing**. Under **Plans**, choose **Monthly** and press **Downgrade** on the **Chai** card.',
   'Read the box, then press **Choose and set up auto-pay**. Read the next screen and press **Approve auto-pay**; approve in Razorpay’s window.',
   'Look at the **Next period** box and the plan card. Press **Undo** in the **Next period** box.',
@@ -609,8 +609,8 @@ t('BIL-16', 'Plan cards without online payment', 'Shop owner', 'A site where onl
   'Your email program opens, addressed to the StoreEase support email.'
 ], '2026-12-18');
 
-t('BIL-17', 'A failed auto-pay payment: email, banner and Pay now', 'Shop owner', 'A TEST shop with auto-pay on (BIL-11) and access to the Razorpay test dashboard (ask your team lead). Email can be read in the test inbox.', [
-  'In the Razorpay test dashboard open the shop’s subscription and press **Charge this now**, choosing failure.',
+t('BIL-17', 'A failed auto-pay payment: email, banner and Pay now', 'Shop owner', 'A TEST shop with auto-pay on (BIL-11) and a login to the Razorpay test dashboard. Read **Testing payments** near the top of this page first. The shop owner’s email can be read in the test inbox.', [
+  'In the Razorpay test dashboard open **Subscriptions**, find the shop’s subscription (the notes show the shop’s business number, see **Testing payments**), press **Charge this now** and choose **Failure**.',
   'Wait a minute, then open any dashboard page and read the banner. Read the email.',
   'Press **Pay now** in the banner and pay with the test method.',
   'Look at the Billing page and the Auto-pay box.'
@@ -621,15 +621,17 @@ t('BIL-17', 'A failed auto-pay payment: email, banner and Pay now', 'Shop owner'
   'The banner is gone. The plan card offers **Turn on auto-pay** so a new approval can start from the next renewal date.'
 ], '2026-12-20');
 
-t('BIL-18', 'Auto-pay removed in a UPI app', 'Shop owner', 'A TEST shop with auto-pay on (BIL-11). Remove the auto-pay in the test UPI app or cancel the subscription in the Razorpay test dashboard.', [
-  'Wait a minute, then open any dashboard page and read the banner. Read the email.',
+t('BIL-18', 'Auto-pay removed in a UPI app', 'Shop owner', 'A TEST shop with auto-pay on (BIL-11) and a login to the Razorpay test dashboard. Read **Testing payments** near the top of this page first.', [
+  'To act like an owner removing auto-pay in their UPI app: in the Razorpay test dashboard open **Subscriptions**, find the shop’s subscription (see **Testing payments**) and press **Cancel**.',
+  'Wait a minute, then open any dashboard page of the shop and read the banner. Read the email.',
   'Press **Turn on auto-pay** in the banner and approve it.'
 ], [
-  'One email and a banner say auto-pay was removed, nothing was charged, and the plan stays active until the date shown.',
+  'Razorpay shows the subscription as cancelled.',
+  'One email and a banner say auto-pay was removed, nothing was charged, and the plan stays active until the date shown. Refreshing the page does not send a second email.',
   'The Auto-pay box shows it on again and the banner is gone.'
 ], '2026-12-20');
 
-t('BIL-19', 'Pay for a service online', 'Shop owner', 'A TEST site with online payment set up (BIL-11) and a shop on Full Thali. A fixed service bought (BIL-08) and a quote of ₹12,000 accepted. A coupon for services that takes 50% off.', [
+t('BIL-19', 'Pay for a service online', 'Shop owner', 'A TEST site with online payment set up (BIL-11) and a shop on Full Thali. Read **Testing payments** near the top of this page first. A fixed service bought (BIL-08) and a quote of ₹12,000 accepted (ADM-12 sends it, the owner accepts it). A coupon for services that takes 50% off (the admin makes it in ADM-10 or ADM-12).', [
   'Open the store setup order. Type the coupon, press **Apply**, then press **Pay** and pay with the test method.',
   'Close the browser tab on the payment page right after paying, then open **Billing** again and open the order.',
   'Open the ₹12,000 order. Press **Pay** and pay the first half with the test method. Look at the order.',
@@ -637,19 +639,19 @@ t('BIL-19', 'Pay for a service online', 'Shop owner', 'A TEST site with online p
   'Press **Pay**, then close Razorpay’s window without paying.'
 ], [
   'The coupon line shows what it takes off, and the button shows the amount to pay (with GST if GST is on). The order becomes **Paid** and an invoice and receipt email arrive.',
-  'The order is **Paid** within a minute even though the page was closed (Razorpay told us). It is not paid twice.',
+  'The order is **Paid** even though the page was closed, because Razorpay told StoreEase: within seconds on the dev site, within a minute at most. It is not paid twice and one invoice exists.',
   'The button says the first half (₹6,000). After paying, the order shows ₹6,000 paid and the second half as due.',
   'The second payment is the rest. There are two invoices, “first half” and “second half”, and nothing is left to pay.',
   'The page says nothing was charged and the order stays unpaid.'
 ], '2026-12-21');
 
-t('BIL-20', 'A free service with a coupon', 'Shop owner', 'A TEST site with online payment set up. A coupon for services that takes 100% off. A fixed service just bought (BIL-08).', [
+t('BIL-20', 'A free service with a coupon', 'Shop owner', 'A TEST site with online payment set up. A coupon for services that takes 100% off (ADM-10 or ADM-12). A fixed service just bought (BIL-08).', [
   'Open the order, type the coupon, press **Apply**, then press **Use this coupon**.'
 ], [
   'No Razorpay window opens. The order is **Paid** at once, with an invoice for ₹0, and the coupon cannot be used again by this shop.'
 ], '2026-12-21');
 
-t('ADM-21', 'Money paid online that does not fit the order', C_ADMIN, 'A TEST site with online payment set up, and a shop with an accepted service order not yet paid.', [
+t('ADM-21', 'Money paid online that does not fit the order', C_ADMIN, 'A TEST site with online payment set up, and a shop with an accepted service order not yet paid. Two browsers or one normal and one private window: one logged in as the shop owner, one as the admin. Read **Testing payments** near the top of this page first.', [
   'As the owner press **Pay** on the order and, in Razorpay’s window, stop before paying (leave it open).',
   'As the admin record the whole payment by hand on the same order.',
   'As the owner finish paying in Razorpay’s window.',
@@ -659,6 +661,30 @@ t('ADM-21', 'Money paid online that does not fit the order', C_ADMIN, 'A TEST si
   'The owner is told we could not match the payment and will contact them.',
   'A red box, **Online payments that could not be applied**, lists the amount, the date, why and the Razorpay payment number. The order still shows only the one payment and one invoice. Refund the extra payment in the Razorpay dashboard.'
 ], '2026-12-21');
+
+t('BIL-22', 'A large payment: is UPI still offered above ₹15,000?', 'Shop owner', 'A TEST site with online payment set up. The admin has made a TEST plan, or a service, whose first payment is above ₹15,000 (for example a yearly price of ₹16,000 in the plan catalogue, ADM-09). A new shop to buy it with. '+'Read **Testing payments** near the top of this page first. This test only records what Razorpay shows; both outcomes are useful.', [
+  'As the owner open **Billing**, choose the big plan with **Yearly**, press **Subscribe** and read the amounts.',
+  'Press **Pay** and look at which payment methods Razorpay’s window offers. Take a screenshot.',
+  'Pay with the test card and choose **Success**. Then look at the Billing page and the invoices.',
+  'Write down: was UPI offered or not, and any message Razorpay showed.'
+], [
+  'The box shows an amount above ₹15,000 today and the automatic amount later.',
+  'The window opens. If UPI is missing, or Razorpay says the amount is too high for UPI, that is something we need to know: it is not a failure of this test.',
+  'The plan is active, one invoice is listed and a receipt email arrives.',
+  'Your comment says whether UPI was offered. Mark the test **Pass** if the payment worked; add the UPI answer as a comment either way.'
+], '2026-12-23');
+
+t('BIL-23', 'A payment that works after a failed one', 'Shop owner', 'A TEST shop with auto-pay on (BIL-11) and a login to the Razorpay test dashboard. Read **Testing payments** near the top of this page first. Do BIL-17 first: it leaves the shop with a failed auto-pay payment and the banner showing.', [
+  'In the Razorpay test dashboard open **Subscriptions**, find the shop’s subscription and press **Charge this now** again, choosing **Failure** until Razorpay says it has stopped (the shop’s admin page says “Razorpay has stopped trying” after **Check with Razorpay**).',
+  'Press **Charge this now** once more, choosing **Success**. Wait a minute, press **Check with Razorpay** in the admin, then look at the banner on the owner’s Billing page.',
+  'As the owner press **Pay now** in the banner and pay with the test card (**Success**).',
+  'Write down exactly what the Razorpay dashboard shows for the subscription after step 2 (for example “Halted”), the admin’s Auto-pay box and the banner.'
+], [
+  'After the last failure the admin’s Auto-pay box says Razorpay has stopped trying, and the owner’s banner says auto-pay stopped after a failed payment.',
+  'Known open question: a success after “stopped” may not bring the auto-pay back. Whatever happens (back on, or still stopped), the banner and the admin box must agree with what Razorpay shows. A banner that disagrees with Razorpay is a Fail.',
+  'The plan is paid for one more period, the banner goes away and no second email is sent.',
+  'Your comment holds the three things you saw, in words. This helps us decide if StoreEase should recover the auto-pay itself.'
+], '2026-12-23');
 
 t('ADM-22', 'Set up the setup team', C_ADMIN, 'Logged in. An email address for a new team member that does not belong to any shop (you can read its inbox).', [
   'Open **Setup access**. In **Who is told** type a team email and press **Save address**.',
@@ -700,9 +726,9 @@ t('BIL-21', 'The owner sees and can remove the setup team', 'Shop owner', 'A TES
   'The role “StoreEase setup” is still there until the team removes it or the order ends. Billing and Staff &amp; roles were never open to the team member.'
 ], '2026-12-22');
 
-t('ADM-20', 'Auto-pay seen from the admin', C_ADMIN, 'A TEST shop with auto-pay on (BIL-11), and access to the Razorpay test dashboard (ask your team lead).', [
+t('ADM-20', 'Auto-pay seen from the admin', C_ADMIN, 'A TEST shop with auto-pay on (BIL-11), and a login to the Razorpay test dashboard. Read **Testing payments** near the top of this page first.', [
   'Open the shop’s page. Find the **Auto-pay** box and press **Check with Razorpay**.',
-  'In the Razorpay test dashboard, open the shop’s subscription and press **Charge this now**, choosing success. Press **Check with Razorpay** again.',
+  'In the Razorpay test dashboard open **Subscriptions**, find the shop’s subscription (see **Testing payments**), press **Charge this now** and choose **Success**. Back in the admin press **Check with Razorpay** again.',
   'Press **Record a payment**, choose the same plan and read the preview. Close without recording.',
   'Press **Add free months**, give 1 month, and look at the **Auto-pay** box.',
   'After a forced failed charge (BIL-17) look at the **Auto-pay** box.'

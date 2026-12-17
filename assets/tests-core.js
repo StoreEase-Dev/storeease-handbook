@@ -5,7 +5,7 @@
    2. Raise LIST_VERSION below to today's date. Tests whose `added` date is later than a tester's save file are shown as NEW.
    3. A technical word a beginner may not know goes into GLOSSARY: it is explained automatically where it appears.
    Write for someone who has never worked in IT: say where to click, what to type, what appears. */
-window.LIST_VERSION = '2026-12-22';
+window.LIST_VERSION = '2026-12-23';
 window.TESTS = [];
 window.AREAS = [
   { k: 'ACC', n: 'Sign up and sign in (shop owner)', d: 'Making an account, verifying the email, logging in and out, passwords, profile.' },
@@ -61,6 +61,11 @@ window.GLOSSARY = [
   { t: 'Credit', d: 'Money value left over from an unused part of a plan when the owner moves to a different plan. It can be spent on the next payment.' },
   { t: 'Coupon', a: ['coupons'], d: 'A code that takes money off a first payment.' },
   { t: 'Invoice', a: ['invoices'], d: 'The bill a business receives from StoreEase for a payment. Can be downloaded as a PDF.' },
+  { t: 'Razorpay', d: 'The payment company StoreEase uses to take online payments from shop owners. On the test system it is in test mode: no real money moves. See “Testing payments” on this page.' },
+  { t: 'Razorpay test dashboard', a: ['test dashboard'], d: 'Razorpay’s own website where payments and auto-pays can be seen and triggered while testing. Log in at dashboard.razorpay.com with the login your team lead gives you, and keep the Test Mode switch on.' },
+  { t: 'Auto-pay', a: ['auto pay', 'automatic payment'], d: 'The owner approves once, and the plan is paid again by itself on every renewal date. The owner can turn it off at any time; the plan then stays paid until its date.' },
+  { t: 'Webhook', a: ['webhooks'], d: 'A message Razorpay sends to StoreEase to say a payment happened. Testers do not handle it; they only see its result a few seconds later.' },
+  { t: 'Business number', a: ['business id'], d: 'The number at the end of a business’s address in the admin portal (for example 42 in /businesses/42). It is how you find the shop’s auto-pay in the Razorpay test dashboard.' },
   { t: 'GSTIN', d: 'The 15-character number a business gets when it registers for GST. For testing use `27AABCU9603R1ZX`.' },
   { t: 'GST', d: 'Goods and Services Tax, the Indian sales tax. StoreEase and each shop can switch it on; prices then include it or have it added.' },
   { t: 'Quote', a: ['quotes'], d: 'A price offer from StoreEase for a custom service. The owner must accept it before any payment.' },
