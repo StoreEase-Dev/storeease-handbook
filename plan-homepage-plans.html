@@ -53,7 +53,7 @@
     <div class="step"><b>1. Admin saves</b><span>A plan, its points, its price, two switches</span></div><span class="arr">→</span>
     <div class="step"><b>2. Backend offers it publicly</b><span>Two new read-only addresses, no login</span></div><span class="arr">→</span>
     <div class="step"><b>3. Homepage shows it</b><span>Baked in at build, refreshed when a page opens</span></div><span class="arr">→</span>
-    <div class="step g"><b>4. Visitor clicks</b><span>Login (or sign up), then straight to Billing</span></div>
+    <div class="step g"><b>4. Visitor clicks</b><span>Chai: sign-up. Everything else: login, then straight to Billing</span></div>
   </div>
   <figure class="fig" style="margin-top:16px">
     <svg viewBox="0 0 760 250" role="img" aria-label="The admin saves plans in the backend. The homepage build and the visitor's browser both read them from the public plans address.">
@@ -110,12 +110,12 @@
   <div class="sec-head"><h2>What a visitor clicks</h2></div>
   <div class="flow">
     <div class="step"><b>Any plan or service button</b><span>On storeease.in</span></div><span class="arr">→</span>
-    <div class="step"><b>auth.storeease.in/login</b><span>The homepage cannot tell if you are signed in (the sign-in lives on the other address), so everyone lands here</span></div><span class="arr">→</span>
+    <div class="step"><b>auth.storeease.in/login</b><span>The homepage cannot tell if you are signed in (the sign-in lives on the other address), so every button except Chai lands here</span></div><span class="arr">→</span>
     <div class="step g"><b>Signed in</b><span>Straight to that shop's Billing page</span></div>
   </div>
   <div class="grid g2" style="margin-top:14px">
-    <div class="card"><h3>Never signed up</h3><p>The login page has "Create your store". They sign up, get the email code, and then sign in as usual. <b>Nothing is carried through sign-up</b>: it needs the email check, so we do not pretend to remember the click.</p></div>
-    <div class="card"><h3>What the link looks like</h3><p><code>https://auth.storeease.in/login?next=/billing?plan=chai</code>. The login page already understands <code>next</code>. Opening Billing with a plan name highlights that plan (a small new thing); it never buys anything by itself.</p></div>
+    <div class="card"><h3>The Chai button: sign-up</h3><p>Chai is where every shop starts (build free, pay to publish), so its button goes to <code>auth.storeease.in/signup</code>, as it does today. They sign up, get the email code, sign in, and build. <b>Nothing is carried through sign-up</b>: it needs the email check, so we do not pretend to remember the click. The login page still has "Create your store" for everyone else.</p></div>
+    <div class="card"><h3>What the link looks like</h3><p><code>https://auth.storeease.in/login?next=/billing?plan=chai</code>. This is for every button except Chai. The login page already understands <code>next</code>. Opening Billing with a plan name highlights that plan (a small new thing); it never buys anything by itself.</p></div>
   </div>
 </section>
 
@@ -145,7 +145,7 @@
       <tr><td>What if the plans address is down while the homepage is being built?</td><td>Stop the build (the Terms soft-fail, but a homepage without plans sells nothing). A developer runs it again. The visitor's browser keeps whatever was baked in if the address fails later.</td></tr>
       <tr><td>Show the savings on 6 months and 1 year on each card?</td><td>One small line ("pay yearly, ₹414/month"), taken from the prices in force.</td></tr>
       <tr><td>Show "includes GST"?</td><td>Only when the admin's GST setting is on (the backend already says so).</td></tr>
-      <tr><td>For a visitor who is not a customer yet, should the Chai button go to sign-up instead of login?</td><td>No: one rule for every button (login, which offers "Create your store"). Easier to explain and to test.</td></tr>
+      <tr><td>Where should the Chai button go for a visitor without an account?</td><td><b>Decided by the owner (19 Dec 2026): sign-up.</b> It converts better and suits "build free, pay to publish". All other buttons go to login, then Billing.</td></tr>
     </tbody></table></div>
 </section>
 
