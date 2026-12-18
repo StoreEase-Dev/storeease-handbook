@@ -39,7 +39,7 @@
   <div class="sec-head"><h2>Why</h2></div>
   <div class="prose">
     <p>Before the first customer pays, we should know three things in plain rupees: <b>what it costs to keep StoreEase running each month</b>, <b>what it earns</b>, and <b>how many shops it takes</b> to cover the bill and then to make a living. This page answers with what is really deployed on AWS today, an honest range for what comes next (the move to RDS), and a calculator you can play with.</p>
-    <p><b>Short answer on today's numbers:</b> AWS is the <i>small</i> cost. About ₹1,600 a month at the beta size is covered by <b>four Chai shops</b>. The big costs are your time, marketing and support, and the calculator has a box for them.</p>
+    <p><b>Short answer on today's numbers:</b> AWS is the <i>small</i> cost. About ₹1,550 a month at the beta size (the real November bill, with tax) is covered by <b>four Chai shops</b>. The big costs are your time, marketing and support, and the calculator has a box for them.</p>
   </div>
 </section>
 
@@ -50,44 +50,63 @@
       <defs><marker id="cp-a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--fg)"/></marker></defs>
       <rect class="bx" x="10" y="130" width="110" height="60" rx="12"/><text x="65" y="157" text-anchor="middle">Shoppers,</text><text x="65" y="175" text-anchor="middle">shop owners</text>
       <rect class="gr" x="190" y="20" width="190" height="62" rx="12"/><text x="285" y="46" text-anchor="middle">CloudFront ×3</text><text class="cost" x="285" y="66" text-anchor="middle">$0 (free up to 1 TB)</text>
-      <rect class="bx" x="460" y="20" width="160" height="62" rx="12"/><text x="540" y="46" text-anchor="middle">S3 buckets ×5</text><text class="cost" x="540" y="66" text-anchor="middle">≈ $0.5</text>
-      <rect class="gr" x="190" y="130" width="190" height="62" rx="12"/><text x="285" y="156" text-anchor="middle">The box (EC2 t3.micro)</text><text class="sub" x="285" y="172" text-anchor="middle">API · Postgres · web server</text><text class="cost" x="285" y="188" text-anchor="middle">$8.5 + disk $2.7 + IP $3.7</text>
+      <rect class="bx" x="460" y="20" width="160" height="62" rx="12"/><text x="540" y="46" text-anchor="middle">S3 buckets ×5</text><text class="cost" x="540" y="66" text-anchor="middle">≈ $0.02</text>
+      <rect class="gr" x="190" y="130" width="190" height="62" rx="12"/><text x="285" y="156" text-anchor="middle">The box (EC2 t3.micro)</text><text class="sub" x="285" y="172" text-anchor="middle">API · Postgres · web server</text><text class="cost" x="285" y="188" text-anchor="middle">$8.1 + disk $2.7 + IP $3.6</text>
       <rect class="bx" x="460" y="130" width="160" height="62" rx="12"/><text x="540" y="156" text-anchor="middle">Email (SES)</text><text class="cost" x="540" y="176" text-anchor="middle">$0.10 per 1,000</text>
-      <rect class="bx" x="190" y="240" width="130" height="62" rx="12"/><text x="255" y="266" text-anchor="middle">Route 53</text><text class="cost" x="255" y="286" text-anchor="middle">≈ $0.6</text>
-      <rect class="bx" x="340" y="240" width="130" height="62" rx="12"/><text x="405" y="266" text-anchor="middle">Logs + alarms</text><text class="cost" x="405" y="286" text-anchor="middle">≈ $1.5</text>
-      <rect class="bx" x="490" y="240" width="130" height="62" rx="12"/><text x="555" y="266" text-anchor="middle">ECR, settings</text><text class="cost" x="555" y="286" text-anchor="middle">≈ $0.2</text>
+      <rect class="bx" x="190" y="240" width="130" height="62" rx="12"/><text x="255" y="266" text-anchor="middle">Route 53</text><text class="cost" x="255" y="286" text-anchor="middle">≈ $0.5</text>
+      <rect class="bx" x="340" y="240" width="130" height="62" rx="12"/><text x="405" y="266" text-anchor="middle">Logs + alarms</text><text class="cost" x="405" y="286" text-anchor="middle">$0 (free tier)</text>
+      <rect class="bx" x="490" y="240" width="130" height="62" rx="12"/><text x="555" y="266" text-anchor="middle">ECR, settings</text><text class="cost" x="555" y="286" text-anchor="middle">≈ $0.03</text>
       <rect class="bx" x="670" y="130" width="120" height="62" rx="12" style="stroke-dasharray:5 4"/><text x="730" y="156" text-anchor="middle">Razorpay</text><text class="sub" x="730" y="172" text-anchor="middle">not AWS</text><text class="cost" x="730" y="188" text-anchor="middle">≈ 2.4% of sales</text>
       <path class="ar" d="M120 150 L188 55"/><path class="ar" d="M120 165 H188"/><path class="ar" d="M380 50 H458"/><path class="ar" d="M380 160 H458"/><path class="ar" d="M620 160 H668"/>
     </svg>
     <figcaption>Everything except the box scales almost for free. The box and its database are what we will upgrade as shops come.</figcaption>
   </figure>
   <div class="tbl" style="margin-top:14px"><table>
-    <thead><tr><th>Part (Mumbai region)</th><th>≈ US$ / month</th><th>Notes</th></tr></thead>
+    <thead><tr><th>Part (Mumbai region)</th><th>November, US$</th><th>Notes</th></tr></thead>
     <tbody>
-      <tr><td>EC2 t3.micro (API, Postgres, web server)</td><td>8.5</td><td>1 GB of memory: fine for beta, tight under load</td></tr>
-      <tr><td>Disk, 30 GB gp3</td><td>2.7</td><td>Holds the database</td></tr>
-      <tr><td>Fixed public address (Elastic IP)</td><td>3.7</td><td>AWS charges for every public IPv4 address now</td></tr>
-      <tr><td>Route 53 (DNS)</td><td>0.6</td><td>One zone, a few million lookups free-ish</td></tr>
-      <tr><td>CloudFront (3 sites)</td><td>0</td><td>The first 1 TB and 10 million requests each month are free; after that about $0.11 per GB in India</td></tr>
-      <tr><td>S3, ECR, parameter store, certificates</td><td>0.7</td><td>Certificates and standard parameters are free</td></tr>
-      <tr><td>Logs (30 days) and alarms</td><td>1.5</td><td>Grows with traffic</td></tr>
-      <tr><td>Email (SES)</td><td>0.1 per 1,000</td><td>5,000 emails ≈ $0.5</td></tr>
-      <tr><th>Total today</th><th>≈ 18</th><th>about ₹1,600 at ₹88 to the dollar</th></tr>
+      <tr><td>EC2 t3.micro (API, Postgres, web server)</td><td>8.06</td><td>1 GB of memory: fine for beta, tight under load</td></tr>
+      <tr><td>Fixed public address (shown under "VPC")</td><td>3.60</td><td>AWS charges $0.005 an hour for every public IPv4 address</td></tr>
+      <tr><td>Disk and snapshots (shown under "EC2-Other")</td><td>2.74</td><td>30 GB gp3 holding the database</td></tr>
+      <tr><td>Route 53 (DNS)</td><td>0.51</td><td>One zone</td></tr>
+      <tr><td>CloudFront (3 sites)</td><td>0.00</td><td>The first 1 TB and 10 million requests each month are free; after that about $0.11 per GB in India</td></tr>
+      <tr><td>S3, ECR, SES, Secrets Manager</td><td>0.04</td><td>SES is $0.10 per 1,000 emails</td></tr>
+      <tr><td>Logs and alarms (CloudWatch)</td><td>0.00</td><td>Inside the free tier for now</td></tr>
+      <tr><td>Tax (18% GST that AWS adds)</td><td>2.69</td><td>Can be claimed back as input credit once StoreEase is GST-registered</td></tr>
+      <tr><th>Total, November</th><th>17.64</th><th>about ₹1,550 at ₹88 to the dollar; $14.95 before tax</th></tr>
     </tbody></table></div>
-  <div class="callout warn" style="margin-top:14px"><b>The email budget alarm is set too low</b><span>The budget in <code>config/project.yaml</code> is <b>$15</b>, but the bill is already about $18, so the "forecast over budget" email will keep firing. Recommended: raise it to <b>$25</b> now (a one-line infra change) and to about $60 when RDS arrives.</span></div>
-  <div class="callout info" style="margin-top:12px"><b>How sure are these numbers?</b><span>They are list prices as I know them, and the RDS price is from a public price list ($0.021 per hour for the smallest Postgres database in Mumbai, <a href="https://sparecores.com/database/aws/db.t4g.micro">Spare Cores</a>). Treat every figure as ±20%. After the first full month, open <b>AWS Cost Explorer</b> and replace the table with the real bill; the <a href="https://calculator.aws/">AWS Pricing Calculator</a> checks any single line.</span></div>
+  <div class="callout warn" style="margin-top:14px"><b>The email budget alarm is set too low</b><span>The budget in <code>config/project.yaml</code> is <b>$15</b>, but the November bill was $17.64 with tax, so the "forecast over budget" email will keep firing. Recommended: raise it to <b>$25</b> now (a one-line infra change) and to about $60 when RDS arrives.</span></div>
+  <div class="callout info" style="margin-top:12px"><b>How sure are these numbers?</b><span>The beta-box figures above are the real bill (downloaded from AWS Cost Explorer). The later stages are estimates from list prices, and the RDS price is from a public price list ($0.021 per hour for the smallest Postgres database in Mumbai, <a href="https://sparecores.com/database/aws/db.t4g.micro">Spare Cores</a>). Treat the stage estimates as ±20%; after each change, compare with <b>AWS Cost Explorer</b>; the <a href="https://calculator.aws/">AWS Pricing Calculator</a> checks any single line.</span></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>The real bill so far</h2></div>
+  <p>From the AWS cost report downloaded on 19 Dec 2026 (the file runs to the end of November; December is not in it yet).</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Month</th><th>US$ with tax</th><th>What happened</th></tr></thead>
+    <tbody>
+      <tr><td>June to September</td><td>0.00</td><td>Nothing was running</td></tr>
+      <tr><td>October</td><td>5.24</td><td>The box came up around 22 Oct (a part month)</td></tr>
+      <tr><td>November</td><td>17.64</td><td>The first full month</td></tr>
+      <tr><th>Total so far</th><th>22.88</th><th>about ₹2,000, paid before a single customer</th></tr>
+    </tbody></table></div>
+  <div class="grid g3" style="margin-top:12px">
+    <div class="stat"><b>$8.06</b><span>the box (46% of the bill)</span></div>
+    <div class="stat"><b>$3.60</b><span>the fixed IP address, almost as much as the disk</span></div>
+    <div class="stat"><b>$0.04</b><span>everything else together, apart from DNS ($0.51)</span></div>
+  </div>
+  <p class="hint" style="margin-top:8px">An idle StoreEase costs about what three Chai shops pay in a month. The first real cost decisions are the RDS move and Multi-AZ, not these small items.</p>
 </section>
 
 <section>
   <div class="sec-head"><h2>How the bill grows</h2></div>
   <p>You plan to move to RDS just before the first customer, so the bill steps up in stages. The shop counts are <b>guesses</b> until we load-test; they only decide which stage the calculator picks on "Auto".</p>
   <div class="tbl"><table>
-    <thead><tr><th>Stage</th><th>What runs</th><th>Shops (guess)</th><th>≈ US$ / month</th></tr></thead>
+    <thead><tr><th>Stage</th><th>What runs</th><th>Shops (guess)</th><th>≈ US$ / month with GST</th></tr></thead>
     <tbody>
-      <tr><td><b>A. Beta</b> (today)</td><td>One t3.micro with the database on it</td><td>0 (nobody yet)</td><td>18</td></tr>
-      <tr><td><b>B. Launch</b></td><td>t3.small for the API + RDS Postgres (smallest, one zone) + backups</td><td>1 to 100</td><td>45</td></tr>
-      <tr><td><b>C. Growth</b></td><td>t3.medium + RDS small, <b>Multi-AZ</b> (a standby copy that takes over)</td><td>100 to 500</td><td>120</td></tr>
-      <tr><td><b>D. Scale</b></td><td>Two API servers behind a load balancer + RDS medium, Multi-AZ</td><td>500 and up</td><td>260</td></tr>
+      <tr><td><b>A. Beta</b> (today)</td><td>One t3.micro with the database on it</td><td>0 (nobody yet)</td><td>17.6</td></tr>
+      <tr><td><b>B. Launch</b></td><td>t3.small for the API + RDS Postgres (smallest, one zone) + backups</td><td>1 to 100</td><td>53</td></tr>
+      <tr><td><b>C. Growth</b></td><td>t3.medium + RDS small, <b>Multi-AZ</b> (a standby copy that takes over)</td><td>100 to 500</td><td>143</td></tr>
+      <tr><td><b>D. Scale</b></td><td>Two API servers behind a load balancer + RDS medium, Multi-AZ</td><td>500 and up</td><td>309</td></tr>
     </tbody></table></div>
   <p class="hint" style="margin-top:8px">Plus, in every stage: shoppers' traffic beyond the free 1 TB, a little storage and email for each shop (the calculator adds these).</p>
 </section>
@@ -179,7 +198,7 @@
 <script>
 (function () {
   const B = Billing, $ = id => document.getElementById(id), num = id => Math.max(+$(id).value || 0, 0);
-  const STAGES = { A: 17.7, B: 45, C: 121, D: 262 };
+  const STAGES = { A: 17.6, B: 53, C: 143, D: 309 };
   const auto = n => n <= 0 ? 'A' : n <= 100 ? 'B' : n <= 500 ? 'C' : 'D';
   const stageC = B.seg('cStage', calc);
   const rs = n => (n < 0 ? '− ' : '') + '₹' + Math.round(Math.abs(n)).toLocaleString('en-IN');
