@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Homepage plans from the admin · StoreEase Handbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+<link rel="stylesheet" href="assets/billing.css">
+<style>
+.pv{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.pcard{position:relative;border:2px solid var(--fg);border-radius:18px;padding:16px;background:var(--paper);box-shadow:4px 4px 0 var(--shadow);display:grid;gap:6px;align-content:start}
+.pcard h4{font-size:1.15rem}
+.pcard .price{font-family:var(--font-display);font-size:1.7rem;line-height:1}
+.pcard .price small{font:700 .8rem var(--font-body);color:var(--muted)}
+.pcard ul{margin:0;padding-left:18px;font-size:.88rem}
+.pcard .go{margin-top:6px;font-weight:800;font-size:.86rem;border:2px solid var(--fg);border-radius:999px;padding:6px 12px;text-align:center;background:var(--green);color:var(--ink)}
+.pcard.soon{background:repeating-linear-gradient(-45deg,var(--paper) 0 12px,var(--tint) 12px 24px)}
+.pcard.soon .price{color:var(--muted)}
+.pcard.soon .go{background:var(--paper);color:var(--fg)}
+.pcard .tag{position:absolute;top:-12px;right:12px;background:var(--fg);color:var(--paper);font-weight:800;font-size:.72rem;padding:3px 10px;border-radius:999px;rotate:4deg}
+.pcard.gone{opacity:.35;border-style:dashed;box-shadow:none}
+.sm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px}
+@media (max-width:820px){.sm{grid-template-columns:1fr}}
+.fig svg text{font:700 13px var(--font-body);fill:var(--fg)}
+.fig svg .bx{fill:var(--paper);stroke:var(--fg);stroke-width:2}
+.fig svg .gr{fill:var(--tint);stroke:var(--fg);stroke-width:2}
+.fig svg .ar{stroke:var(--fg);stroke-width:2;fill:none;marker-end:url(#hp-a)}
+.fig svg .sub{font-weight:600;font-size:11.5px;fill:var(--muted)}
+</style>
+</head>
+<body>
+<div class="frame">
+<aside class="side"></aside>
+<main>
+<header class="top">
+  <span class="eyebrow">Plans · proposed 19 Dec 2026</span>
+  <h1>Homepage plans from the admin</h1>
+  <p class="lead">The plans, Bun Maska and extra services on storeease.in come from what the admin saved, like the Terms and FAQs do.</p>
+</header>
+<section>
+  <div class="sec-head"><h2>Why</h2></div>
+  <div class="prose">
+    <p>The admin already lets us create plans, write their points, set prices, and switch a plan on or off. But the homepage shows plans that were <b>typed into the homepage's own file</b>: "Samosa ₹999 (coming soon)", "Chai + Bun Maska ₹499 + ₹1,299" and "Full Thali ₹1,499 (coming soon)". Nothing there matches what the admin saved, so every price change would mean editing two places, and one of them would be forgotten.</p>
+    <p>We already fixed this once for the Terms, Privacy Policy and FAQs: the homepage asks the backend. This plan does the same for <b>plans</b> and for the <b>one-time services</b> (Bun Maska and custom design).</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>How it would work</h2></div>
+  <div class="flow">
+    <div class="step"><b>1. Admin saves</b><span>A plan, its points, its price, two switches</span></div><span class="arr">→</span>
+    <div class="step"><b>2. Backend offers it publicly</b><span>Two new read-only addresses, no login</span></div><span class="arr">→</span>
+    <div class="step"><b>3. Homepage shows it</b><span>Baked in at build, refreshed when a page opens</span></div><span class="arr">→</span>
+    <div class="step g"><b>4. Visitor clicks</b><span>Login (or sign up), then straight to Billing</span></div>
+  </div>
+  <figure class="fig" style="margin-top:16px">
+    <svg viewBox="0 0 760 250" role="img" aria-label="The admin saves plans in the backend. The homepage build and the visitor's browser both read them from the public plans address.">
+      <defs><marker id="hp-a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="currentColor" style="color:var(--fg)"/></marker></defs>
+      <rect class="bx" x="10" y="95" width="130" height="60" rx="12"/><text x="75" y="122" text-anchor="middle">Admin screen</text><text class="sub" x="75" y="140" text-anchor="middle">Plans, Services</text>
+      <rect class="gr" x="200" y="95" width="150" height="60" rx="12"/><text x="275" y="122" text-anchor="middle">Backend</text><text class="sub" x="275" y="140" text-anchor="middle">/api/v1/public/plans</text>
+      <rect class="bx" x="440" y="20" width="150" height="60" rx="12"/><text x="515" y="47" text-anchor="middle">Homepage build</text><text class="sub" x="515" y="65" text-anchor="middle">text goes into the page</text>
+      <rect class="bx" x="440" y="170" width="150" height="60" rx="12"/><text x="515" y="197" text-anchor="middle">Visitor's browser</text><text class="sub" x="515" y="215" text-anchor="middle">refreshes when it opens</text>
+      <rect class="gr" x="640" y="95" width="110" height="60" rx="12"/><text x="695" y="122" text-anchor="middle">storeease.in</text><text class="sub" x="695" y="140" text-anchor="middle">what people see</text>
+      <path class="ar" d="M140 125 H198"/><path class="ar" d="M350 110 L438 60"/><path class="ar" d="M350 140 L438 190"/><path class="ar" d="M590 55 L640 105"/><path class="ar" d="M590 195 L640 145"/>
+      <text class="sub" x="395" y="78">once, when we publish</text><text class="sub" x="365" y="182">every visit (cached 1 min)</text>
+    </svg>
+    <figcaption>Same pattern as the Terms and FAQs, so crawlers (Google) see real text and visitors see fresh prices.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Try it: the two admin switches</h2></div>
+  <p>Each plan in the admin has <b>Visible to owners</b> and <b>On sale</b>. Flip them and watch what the homepage would do.</p>
+  <div class="demo">
+    <div>
+      <div class="field"><b>Samosa plan in the admin</b>
+        <label class="tick"><input type="checkbox" id="sVis" checked> Visible to owners</label>
+        <label class="tick"><input type="checkbox" id="sSale"> On sale</label>
+      </div>
+      <p class="hint" id="sWhy" aria-live="polite"></p>
+    </div>
+    <div><div class="pv" id="sPv"></div></div>
+  </div>
+  <div class="tbl" style="margin-top:16px"><table>
+    <thead><tr><th>Visible to owners</th><th>On sale</th><th>The homepage shows</th></tr></thead>
+    <tbody>
+      <tr><td>Off</td><td>(either)</td><td>Nothing. The backend does not even send it.</td></tr>
+      <tr><td>On</td><td>Off</td><td>A "coming soon" card (striped, "still frying…"). <b>No price is sent</b>, so nobody can read an unannounced price from the page. The button says "ping me" and opens WhatsApp, as today.</td></tr>
+      <tr><td>On</td><td>On</td><td>A normal card: name, the price now in force, the plan's points, a button.</td></tr>
+    </tbody></table></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>The new "side orders" section: Bun Maska and custom design</h2></div>
+  <div class="prose"><p>One-time services are not plans, so they get their own row under the plans instead of being added to a price (<i>₹499 + ₹1,299</i> goes away). Bun Maska is the renamed "Done-for-you store setup". The custom design card is one card, "starting from"; no list of quotes.</p></div>
+  <div class="pv" style="margin-top:14px">
+    <div class="pcard"><span class="tag">we do it all</span><h4>🍞 Bun Maska</h4><div class="price">₹1,299 <small>one time</small></div><p class="hint">you send photos + your price list. we build the whole shop. zero typing. zero stress.</p><div class="go">add the bun maska →</div></div>
+    <div class="pcard"><h4>🎨 Custom design</h4><div class="price"><small>starting from</small> ₹1,499</div><p class="hint">your shop, dressed like your brand. tell us the vibe, we'll quote the rest.</p><div class="go">ask for a quote →</div></div>
+  </div>
+  <p class="hint" style="margin-top:8px">A mock-up. The words shown are suggestions in the homepage's usual voice; the numbers and the service names come from the admin.</p>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Where each number comes from</h3><ul><li>Bun Maska: the fixed price of the service with code <code>store_setup</code> (₹1,299 today).</li><li>Custom design "starting from": the <b>lowest price among the quote services</b> (₹1,499 today). Change it in the admin, the homepage follows.</li></ul></div>
+    <div class="card"><h3>Where the jokes live</h3><p>Admin text (name, description, points) is shown as written. Everything around it stays in the homepage's file, per plan or service code: the emoji, stickers, the "still frying…" line, button words. A brand-new plan gets a funny default ("a new dish just landed, ask the chef") until someone adds its own lines.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>What a visitor clicks</h2></div>
+  <div class="flow">
+    <div class="step"><b>Any plan or service button</b><span>On storeease.in</span></div><span class="arr">→</span>
+    <div class="step"><b>auth.storeease.in/login</b><span>The homepage cannot tell if you are signed in (the sign-in lives on the other address), so everyone lands here</span></div><span class="arr">→</span>
+    <div class="step g"><b>Signed in</b><span>Straight to that shop's Billing page</span></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Never signed up</h3><p>The login page has "Create your store". They sign up, get the email code, and then sign in as usual. <b>Nothing is carried through sign-up</b>: it needs the email check, so we do not pretend to remember the click.</p></div>
+    <div class="card"><h3>What the link looks like</h3><p><code>https://auth.storeease.in/login?next=/billing?plan=chai</code>. The login page already understands <code>next</code>. Opening Billing with a plan name highlights that plan (a small new thing); it never buys anything by itself.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>What changes</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Part</th><th>Work</th><th>How we check it</th></tr></thead>
+    <tbody>
+      <tr><td>Backend</td><td>Two public, read-only addresses: <code>GET /api/v1/public/plans</code> (listed plans, state, the price in force for 1 month and the cheaper per-month prices for longer periods, points) and <code>GET /api/v1/public/services</code> (active services; a quote service sends only its "from" price). Same rules as the legal ones: no login, no shop, cached 1 minute, platform tables only. A coming-soon plan never sends its price.</td><td>Tests: hidden / coming soon / on sale, no price leak, price versions (only the one in force), cache header; the security suite's public-route list</td></tr>
+      <tr><td>Admin</td><td>Nothing new: rename the service to "Bun Maska" in the existing Services screen and set the plan points there.</td><td>Tester step: change a name, see it on the homepage within a minute</td></tr>
+      <tr><td>Frontend</td><td>Billing opens with <code>?plan=</code> highlighted. Regenerate the API types.</td><td>Billing page test</td></tr>
+      <tr><td>Homepage</td><td>Build reads both addresses (and stops if the plans address fails, see questions); a small script refreshes prices when the page opens; new "side orders" section; per-code jokes in <code>home.json</code>; the hand-typed prices are deleted.</td><td>Playwright tests with the API answered by the test; look at hidden / soon / on sale cards</td></tr>
+      <tr><td>Infrastructure</td><td>Nothing. The homepage already forwards <code>/api/v1/public/*</code> to the backend (contract C12), so the new addresses work without a Terraform change. C12 gains two lines.</td><td>After deploy: open the two addresses on storeease.in</td></tr>
+      <tr><td>Handbook, context, tester guide</td><td>The pages above, the four-places rule, tester steps for the switches and the buttons.</td><td>Handbook check</td></tr>
+    </tbody></table></div>
+  <div class="callout warn" style="margin-top:14px"><b>Four places on the public API that must stay</b><span>The homepage and its build now depend on these four things from the backend: <b>FAQs, Terms, Privacy and Plans</b> (with the services). They are written into the context repo, the templates repo, the homepage repo and the backend docs as <b>never remove unless the owner says so</b>. Removing the backend route would blank that part of the site.</span></div>
+  <div class="callout info" style="margin-top:12px"><b>When prices change</b><span>The page refreshes the numbers itself when it opens (within a minute). The baked-in text, which crawlers read, only changes when a developer runs Deploy with <b>Homepage</b> ticked, exactly as for the Terms. Nothing rebuilds by itself.</span></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Questions to answer</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Question</th><th>Recommended answer</th></tr></thead>
+    <tbody>
+      <tr><td>Rename the service to Bun Maska everywhere (admin, owner's Billing page, new invoices), or only on the homepage?</td><td>Everywhere, using the admin's Services screen. One name, no confusion. Old invoices keep the old wording.</td></tr>
+      <tr><td>Is "starting from ₹1,499" right? Today ₹1,499 is the price of <i>"Small change to a custom design"</i>; a custom look starts at ₹3,999 and a new custom design at ₹9,999.</td><td>Keep "lowest quote price", and rename that service in the admin if the wording misleads (for example "Custom design touch-up"). Or set the lowest to what you really want to advertise.</td></tr>
+      <tr><td>What if the plans address is down while the homepage is being built?</td><td>Stop the build (the Terms soft-fail, but a homepage without plans sells nothing). A developer runs it again. The visitor's browser keeps whatever was baked in if the address fails later.</td></tr>
+      <tr><td>Show the savings on 6 months and 1 year on each card?</td><td>One small line ("pay yearly, ₹414/month"), taken from the prices in force.</td></tr>
+      <tr><td>Show "includes GST"?</td><td>Only when the admin's GST setting is on (the backend already says so).</td></tr>
+      <tr><td>For a visitor who is not a customer yet, should the Chai button go to sign-up instead of login?</td><td>No: one rule for every button (login, which offers "Create your store"). Easier to explain and to test.</td></tr>
+    </tbody></table></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Not included</h2></div>
+  <div class="prose"><p>Automatic homepage rebuilds when a plan changes. Showing price history or the future price on the homepage. A comparison table. Coupons on the homepage. A quote form on the homepage (the quote request stays inside Billing). Remembering which plan a visitor clicked through the sign-up.</p></div>
+</section>
+
+<nav class="pager"></nav>
+<footer class="foot">A plan, not yet built. Built from the code on main, 19 Dec 2026.</footer>
+</main>
+</div>
+<script>
+(function () {
+  const vis = document.getElementById('sVis'), sale = document.getElementById('sSale');
+  function draw() {
+    const v = vis.checked, s = sale.checked;
+    sale.disabled = !v;
+    let h;
+    if (!v) h = '<div class="pcard gone"><h4>🥟 Samosa</h4><p class="hint">not on the page at all</p></div>';
+    else if (!s) h = '<div class="pcard soon"><span class="tag">coming soon</span><h4>🥟 Samosa</h4><div class="price">₹ ???<small> /month</small></div><p class="hint">still frying…</p><ul><li>everything in chai</li><li>+ something crispy</li></ul><div class="go">ping me</div></div>';
+    else h = '<div class="pcard"><h4>🥟 Samosa</h4><div class="price">₹999<small> /month</small></div><ul><li>everything in chai</li><li>+ something crispy</li></ul><div class="go">Get Samosa →</div></div>';
+    document.getElementById('sPv').innerHTML = h;
+    document.getElementById('sWhy').textContent = !v ? 'Hidden from owners, so hidden from the homepage too.' : (!s ? 'Visible but not on sale: "coming soon", and no price is sent.' : 'On sale: the card shows the price in force today.');
+  }
+  vis.addEventListener('change', draw); sale.addEventListener('change', draw); draw();
+})();
+</script>
+<script src="assets/site.js"></script><script src="assets/shell.js"></script>
+</body>
+</html>

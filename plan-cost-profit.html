@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monthly cost and profit · StoreEase Handbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+<link rel="stylesheet" href="assets/billing.css">
+<style>
+.fig svg text{font:700 13px var(--font-body);fill:var(--fg)}
+.fig svg .bx{fill:var(--paper);stroke:var(--fg);stroke-width:2}
+.fig svg .gr{fill:var(--tint);stroke:var(--fg);stroke-width:2}
+.fig svg .ar{stroke:var(--fg);stroke-width:2;fill:none;marker-end:url(#cp-a)}
+.fig svg .sub{font-weight:600;font-size:11.5px;fill:var(--muted)}
+.fig svg .cost{font-weight:800;font-size:12px;fill:var(--green-text)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px}
+@media (max-width:900px){.calc{grid-template-columns:1fr}}
+.calc .field output{font-weight:800;font-variant-numeric:tabular-nums}
+.calc .field .top{display:flex;justify-content:space-between;gap:10px}
+.calc .field input[type=number]{width:100%}
+.ln{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.chart svg{width:100%;height:auto;display:block}
+.chart text{font:600 11px var(--font-body);fill:var(--muted)}
+.big{font-family:var(--font-display);font-size:1.5rem;line-height:1.1}
+</style>
+</head>
+<body>
+<div class="frame">
+<aside class="side"></aside>
+<main>
+<header class="top">
+  <span class="eyebrow">Plans · proposed 19 Dec 2026</span>
+  <h1>Monthly cost and profit</h1>
+  <p class="lead">What StoreEase costs to run on AWS each month, what it earns, and how many shops it takes to make a profit.</p>
+</header>
+<section>
+  <div class="sec-head"><h2>Why</h2></div>
+  <div class="prose">
+    <p>Before the first customer pays, we should know three things in plain rupees: <b>what it costs to keep StoreEase running each month</b>, <b>what it earns</b>, and <b>how many shops it takes</b> to cover the bill and then to make a living. This page answers with what is really deployed on AWS today, an honest range for what comes next (the move to RDS), and a calculator you can play with.</p>
+    <p><b>Short answer on today's numbers:</b> AWS is the <i>small</i> cost. About ₹1,600 a month at the beta size is covered by <b>four Chai shops</b>. The big costs are your time, marketing and support, and the calculator has a box for them.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>What is running, and what each part costs</h2></div>
+  <figure class="fig">
+    <svg viewBox="0 0 800 330" role="img" aria-label="The production setup on AWS and a monthly cost next to each part.">
+      <defs><marker id="cp-a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--fg)"/></marker></defs>
+      <rect class="bx" x="10" y="130" width="110" height="60" rx="12"/><text x="65" y="157" text-anchor="middle">Shoppers,</text><text x="65" y="175" text-anchor="middle">shop owners</text>
+      <rect class="gr" x="190" y="20" width="190" height="62" rx="12"/><text x="285" y="46" text-anchor="middle">CloudFront ×3</text><text class="cost" x="285" y="66" text-anchor="middle">$0 (free up to 1 TB)</text>
+      <rect class="bx" x="460" y="20" width="160" height="62" rx="12"/><text x="540" y="46" text-anchor="middle">S3 buckets ×5</text><text class="cost" x="540" y="66" text-anchor="middle">≈ $0.5</text>
+      <rect class="gr" x="190" y="130" width="190" height="62" rx="12"/><text x="285" y="156" text-anchor="middle">The box (EC2 t3.micro)</text><text class="sub" x="285" y="172" text-anchor="middle">API · Postgres · web server</text><text class="cost" x="285" y="188" text-anchor="middle">$8.5 + disk $2.7 + IP $3.7</text>
+      <rect class="bx" x="460" y="130" width="160" height="62" rx="12"/><text x="540" y="156" text-anchor="middle">Email (SES)</text><text class="cost" x="540" y="176" text-anchor="middle">$0.10 per 1,000</text>
+      <rect class="bx" x="190" y="240" width="130" height="62" rx="12"/><text x="255" y="266" text-anchor="middle">Route 53</text><text class="cost" x="255" y="286" text-anchor="middle">≈ $0.6</text>
+      <rect class="bx" x="340" y="240" width="130" height="62" rx="12"/><text x="405" y="266" text-anchor="middle">Logs + alarms</text><text class="cost" x="405" y="286" text-anchor="middle">≈ $1.5</text>
+      <rect class="bx" x="490" y="240" width="130" height="62" rx="12"/><text x="555" y="266" text-anchor="middle">ECR, settings</text><text class="cost" x="555" y="286" text-anchor="middle">≈ $0.2</text>
+      <rect class="bx" x="670" y="130" width="120" height="62" rx="12" style="stroke-dasharray:5 4"/><text x="730" y="156" text-anchor="middle">Razorpay</text><text class="sub" x="730" y="172" text-anchor="middle">not AWS</text><text class="cost" x="730" y="188" text-anchor="middle">≈ 2.4% of sales</text>
+      <path class="ar" d="M120 150 L188 55"/><path class="ar" d="M120 165 H188"/><path class="ar" d="M380 50 H458"/><path class="ar" d="M380 160 H458"/><path class="ar" d="M620 160 H668"/>
+    </svg>
+    <figcaption>Everything except the box scales almost for free. The box and its database are what we will upgrade as shops come.</figcaption>
+  </figure>
+  <div class="tbl" style="margin-top:14px"><table>
+    <thead><tr><th>Part (Mumbai region)</th><th>≈ US$ / month</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>EC2 t3.micro (API, Postgres, web server)</td><td>8.5</td><td>1 GB of memory: fine for beta, tight under load</td></tr>
+      <tr><td>Disk, 30 GB gp3</td><td>2.7</td><td>Holds the database</td></tr>
+      <tr><td>Fixed public address (Elastic IP)</td><td>3.7</td><td>AWS charges for every public IPv4 address now</td></tr>
+      <tr><td>Route 53 (DNS)</td><td>0.6</td><td>One zone, a few million lookups free-ish</td></tr>
+      <tr><td>CloudFront (3 sites)</td><td>0</td><td>The first 1 TB and 10 million requests each month are free; after that about $0.11 per GB in India</td></tr>
+      <tr><td>S3, ECR, parameter store, certificates</td><td>0.7</td><td>Certificates and standard parameters are free</td></tr>
+      <tr><td>Logs (30 days) and alarms</td><td>1.5</td><td>Grows with traffic</td></tr>
+      <tr><td>Email (SES)</td><td>0.1 per 1,000</td><td>5,000 emails ≈ $0.5</td></tr>
+      <tr><th>Total today</th><th>≈ 18</th><th>about ₹1,600 at ₹88 to the dollar</th></tr>
+    </tbody></table></div>
+  <div class="callout warn" style="margin-top:14px"><b>The email budget alarm is set too low</b><span>The budget in <code>config/project.yaml</code> is <b>$15</b>, but the bill is already about $18, so the "forecast over budget" email will keep firing. Recommended: raise it to <b>$25</b> now (a one-line infra change) and to about $60 when RDS arrives.</span></div>
+  <div class="callout info" style="margin-top:12px"><b>How sure are these numbers?</b><span>They are list prices as I know them, and the RDS price is from a public price list ($0.021 per hour for the smallest Postgres database in Mumbai, <a href="https://sparecores.com/database/aws/db.t4g.micro">Spare Cores</a>). Treat every figure as ±20%. After the first full month, open <b>AWS Cost Explorer</b> and replace the table with the real bill; the <a href="https://calculator.aws/">AWS Pricing Calculator</a> checks any single line.</span></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>How the bill grows</h2></div>
+  <p>You plan to move to RDS just before the first customer, so the bill steps up in stages. The shop counts are <b>guesses</b> until we load-test; they only decide which stage the calculator picks on "Auto".</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Stage</th><th>What runs</th><th>Shops (guess)</th><th>≈ US$ / month</th></tr></thead>
+    <tbody>
+      <tr><td><b>A. Beta</b> (today)</td><td>One t3.micro with the database on it</td><td>0 (nobody yet)</td><td>18</td></tr>
+      <tr><td><b>B. Launch</b></td><td>t3.small for the API + RDS Postgres (smallest, one zone) + backups</td><td>1 to 100</td><td>45</td></tr>
+      <tr><td><b>C. Growth</b></td><td>t3.medium + RDS small, <b>Multi-AZ</b> (a standby copy that takes over)</td><td>100 to 500</td><td>120</td></tr>
+      <tr><td><b>D. Scale</b></td><td>Two API servers behind a load balancer + RDS medium, Multi-AZ</td><td>500 and up</td><td>260</td></tr>
+    </tbody></table></div>
+  <p class="hint" style="margin-top:8px">Plus, in every stage: shoppers' traffic beyond the free 1 TB, a little storage and email for each shop (the calculator adds these).</p>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Try it: income, cost and profit</h2></div>
+  <p>Move the sliders. Everything starts from what the handbook says today: Chai ₹499, Full Thali ₹999, GST switched off. <b>The boxes marked "your number" are placeholders; please replace them.</b></p>
+  <div class="calc">
+    <div class="demo" style="grid-template-columns:1fr">
+      <div>
+        <div class="field"><div class="top"><label for="cShops">Paying shops</label><output id="oShops"></output></div><input type="range" id="cShops" min="0" max="1000" step="1" value="50"></div>
+        <div class="field"><div class="top"><label for="cThali">Share on Full Thali (rest are on Chai)</label><output id="oThali"></output></div><input type="range" id="cThali" min="0" max="100" step="1" value="20"></div>
+        <div class="field"><div class="top"><label for="cDisc">Average discount from 6-month / yearly payers</label><output id="oDisc"></output></div><input type="range" id="cDisc" min="0" max="17" step="1" value="6"></div>
+        <div class="field"><div class="top"><label for="cTraffic">Shoppers' traffic per shop (GB a month)</label><output id="oTraffic"></output></div><input type="range" id="cTraffic" min="0" max="20" step="0.5" value="2"></div>
+        <div class="ln">
+          <div class="field"><label for="cChai">Chai ₹ / month</label><input type="number" id="cChai" value="499" min="0"></div>
+          <div class="field"><label for="cTh">Full Thali ₹ / month</label><input type="number" id="cTh" value="999" min="0"></div>
+          <div class="field"><label for="cFee">Razorpay fee % (with GST on it)</label><input type="number" id="cFee" value="2.36" step="0.01" min="0"></div>
+          <div class="field"><label for="cFx">₹ per US dollar</label><input type="number" id="cFx" value="88" min="1"></div>
+          <div class="field"><label for="cBun">Bun Maska sold per month (₹1,299 each)</label><input type="number" id="cBun" value="4" min="0"></div>
+          <div class="field"><label for="cDes">Custom designs per month (from ₹1,499)</label><input type="number" id="cDes" value="0" min="0"></div>
+          <div class="field"><label for="cJob">Your cost per extra job ₹ (your number)</label><input type="number" id="cJob" value="600" min="0"></div>
+          <div class="field"><label for="cOth">Other costs ₹ / month (your number)</label><input type="number" id="cOth" value="3000" min="0"></div>
+          <div class="field"><label for="cGoal">"Good profit" goal ₹ / month (your number)</label><input type="number" id="cGoal" value="50000" min="0"></div>
+        </div>
+        <label class="tick"><input type="checkbox" id="cGst"> GST is on (prices include 18%, which goes to the government)</label>
+        <div class="field"><b>AWS stage</b>
+          <div class="seg" id="cStage"><button type="button" data-v="auto" aria-pressed="true">Auto</button><button type="button" data-v="A" aria-pressed="false">A Beta</button><button type="button" data-v="B" aria-pressed="false">B Launch</button><button type="button" data-v="C" aria-pressed="false">C Growth</button><button type="button" data-v="D" aria-pressed="false">D Scale</button></div></div>
+      </div>
+    </div>
+    <div style="display:grid;gap:14px;align-content:start">
+      <div class="bill" id="cBill" aria-live="polite"></div>
+      <div class="grid g2">
+        <div class="stat"><b id="sBE">-</b><span>shops to cover the bill</span></div>
+        <div class="stat"><b id="sGood">-</b><span>shops for your goal</span></div>
+      </div>
+      <figure class="fig chart" style="padding:10px"><div id="cChart"></div><figcaption>Monthly profit by number of shops, with your inputs. The steps are the AWS stages.</figcaption></figure>
+    </div>
+  </div>
+  <h3 style="margin:18px 0 8px">What the same inputs give at a few sizes</h3>
+  <div class="tbl"><table id="cTab"><thead><tr><th>Shops</th><th>Income</th><th>AWS</th><th>Profit</th></tr></thead><tbody></tbody></table></div>
+  <p class="hint">Profit here is before income tax, before GST you owe, and before paying yourselves. Extras (Bun Maska, custom design) are a flat monthly amount, not tied to the shop count.</p>
+</section>
+
+<section>
+  <div class="sec-head"><h2>What is not in the AWS bill</h2></div>
+  <div class="grid g3">
+    <div class="card"><h3>Money going out</h3><ul><li>The domain and the GoDaddy mailbox</li><li>Razorpay's cut (in the calculator)</li><li>GST on what we earn, once registered</li><li>Tools and subscriptions, a company accountant</li><li>Marketing and WhatsApp</li></ul></div>
+    <div class="card"><h3>Time</h3><ul><li>Each Bun Maska is hours of someone's work</li><li>Support: the more shops, the more questions</li><li>Custom design quotes</li></ul></div>
+    <div class="card"><h3>Surprises</h3><ul><li>Prices and the rupee change</li><li>Shops with big photos use more traffic</li><li>Dropping Multi-AZ saves half but risks an outage</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>What changes</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Part</th><th>Work</th><th>How we check it</th></tr></thead>
+    <tbody>
+      <tr><td>Handbook</td><td>This page, listed under Plans (it becomes a normal page once the numbers are checked against a real bill)</td><td>Handbook check</td></tr>
+      <tr><td>Infrastructure</td><td>Raise the monthly budget in <code>config/project.yaml</code>; later, a second budget alarm per stage</td><td>The Terraform plan shows only the budget change</td></tr>
+      <tr><td>Context</td><td>A note with the stage table and the question list</td><td>-</td></tr>
+    </tbody></table></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Questions to answer</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Question</th><th>Recommended answer</th></tr></thead>
+    <tbody>
+      <tr><td>What is "good profit" for you: a monthly amount after all costs?</td><td>Put it in the goal box. ₹50,000 is only a placeholder.</td></tr>
+      <tr><td>Your real other costs (domain, mailbox, tools, marketing, accountant)?</td><td>Enter them; they matter more than AWS.</td></tr>
+      <tr><td>Raise the AWS budget alarm?</td><td>Yes: $25 now.</td></tr>
+      <tr><td>Multi-AZ database from day one?</td><td>No: start single-zone (stage B) with automatic backups, and add the standby at about 100 shops or when downtime would cost more than about $30 a month.</td></tr>
+      <tr><td>When does GST switch on?</td><td>When the company is registered (see the legal plan). The calculator has the switch; it lowers income by about 15%.</td></tr>
+      <tr><td>Check the stage sizes?</td><td>Yes: a load test before launch replaces the shop-count guesses.</td></tr>
+    </tbody></table></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Not included</h2></div>
+  <div class="prose"><p>Income tax and company costs. Payroll. A forecast of how fast shops will join. Reserved-instance or savings-plan discounts (they cut the box cost by about a third but need a 1-year promise; worth looking at once the stage is stable). Costs of other regions or a second environment.</p></div>
+</section>
+
+<nav class="pager"></nav>
+<footer class="foot">A plan, not yet built. Prices are estimates made on 19 Dec 2026; check them against a real AWS bill.</footer>
+</main>
+</div>
+<script src="assets/billing.js"></script>
+<script>
+(function () {
+  const B = Billing, $ = id => document.getElementById(id), num = id => Math.max(+$(id).value || 0, 0);
+  const STAGES = { A: 17.7, B: 45, C: 121, D: 262 };
+  const auto = n => n <= 0 ? 'A' : n <= 100 ? 'B' : n <= 500 ? 'C' : 'D';
+  const stageC = B.seg('cStage', calc);
+  const rs = n => (n < 0 ? '− ' : '') + '₹' + Math.round(Math.abs(n)).toLocaleString('en-IN');
+  function model(n, o) {
+    const stage = o.stage === 'auto' ? auto(n) : o.stage;
+    const gstDiv = o.gst ? 1.18 : 1;
+    const per = ((100 - o.thali) * o.chai + o.thali * o.th) / 100 * (1 - o.disc / 100) / gstDiv;
+    const subs = n * per, fee = (subs + 0) * o.fee / 100;
+    const extras = (o.bun * 1299 + o.des * 1499) / gstDiv;
+    const extraFee = extras * o.fee / 100, jobs = (o.bun + o.des) * o.job;
+    const gb = n * o.traffic, over = Math.max(gb - 1000, 0) * 0.109;
+    const usd = STAGES[stage] + over + n * (0.0075 + 0.03);
+    const aws = usd * o.fx;
+    const income = subs - fee + extras - extraFee;
+    return { stage, subs, fee, extras: extras - extraFee, jobs, aws, over: over * o.fx, income, profit: income - aws - o.oth - jobs, per };
+  }
+  function opts() { return { stage: stageC(), thali: num('cThali'), disc: num('cDisc'), traffic: num('cTraffic'), chai: num('cChai'), th: num('cTh'), fee: num('cFee'), fx: num('cFx') || 88, bun: num('cBun'), des: num('cDes'), job: num('cJob'), oth: num('cOth'), goal: num('cGoal'), gst: $('cGst').checked }; }
+  function calc() {
+    const o = opts(), n = num('cShops');
+    $('oShops').textContent = n; $('oThali').textContent = o.thali + '%'; $('oDisc').textContent = o.disc + '%'; $('oTraffic').textContent = o.traffic + ' GB';
+    const m = model(n, o);
+    $('cBill').innerHTML = B.line('Subscriptions (' + n + ' shops × ' + rs(m.per) + ')', rs(m.subs)) + B.line('Razorpay fee', '− ' + rs(m.fee), 'minus') +
+      B.line('Bun Maska and custom design, after fee', rs(m.extras)) + B.line('AWS, stage ' + m.stage + (m.over ? ' (incl. ' + rs(m.over) + ' extra traffic)' : ''), '− ' + rs(m.aws), 'minus') +
+      B.line('Your cost of extra jobs', '− ' + rs(m.jobs), 'minus') + B.line('Other costs', '− ' + rs(o.oth), 'minus') +
+      B.line('Profit a month', rs(m.profit), 'total') + '<p class="note">' + (m.profit >= 0 ? 'About ' + rs(m.profit * 12) + ' a year before income tax.' : 'Losing ' + rs(-m.profit) + ' a month at this size.') + '</p>';
+    let be = null, good = null;
+    for (let i = 0; i <= 5000; i++) { const p = model(i, o).profit; if (be === null && p >= 0) be = i; if (good === null && p >= o.goal) good = i; if (be !== null && good !== null) break; }
+    $('sBE').textContent = be === null ? 'never' : be; $('sGood').textContent = good === null ? 'never' : good;
+    chart(o, n, be, good);
+    $('cTab').tBodies[0].innerHTML = [10, 25, 50, 100, 250, 500, 1000].map(k => { const r = model(k, o); return '<tr><td>' + k + '</td><td>' + rs(r.income) + '</td><td>' + rs(r.aws) + '</td><td><b>' + rs(r.profit) + '</b></td></tr>'; }).join('');
+  }
+  function chart(o, n, be, good) {
+    const W = 760, H = 250, L = 56, R = 12, T = 12, Bt = 28, max = Math.max(500, Math.min(2000, Math.ceil(((good || 0) * 1.4 + 50) / 100) * 100), n);
+    const pts = []; for (let i = 0; i <= 200; i++) { const s = Math.round(i * max / 200); pts.push([s, model(s, o).profit]); }
+    const ys = pts.map(p => p[1]), lo = Math.min(...ys, 0), hi = Math.max(...ys, o.goal, 1);
+    const x = s => L + (W - L - R) * s / max, y = v => T + (H - T - Bt) * (hi - v) / (hi - lo || 1);
+    let g = '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(0) + '" y2="' + y(0) + '" stroke="currentColor" stroke-opacity=".5" stroke-dasharray="4 4"/>';
+    g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(o.goal) + '" y2="' + y(o.goal) + '" stroke="#28bc5e" stroke-dasharray="2 4"/><text x="' + (W - R) + '" y="' + (y(o.goal) - 4) + '" text-anchor="end">goal</text>';
+    g += '<polyline fill="none" stroke="#28bc5e" stroke-width="3" points="' + pts.map(p => x(p[0]).toFixed(1) + ',' + y(p[1]).toFixed(1)).join(' ') + '"/>';
+    if (be !== null && be <= max) g += '<circle cx="' + x(be) + '" cy="' + y(0) + '" r="5" fill="#28bc5e"/><text x="' + x(be) + '" y="' + (y(0) - 9) + '" text-anchor="middle">covers bill: ' + be + '</text>';
+    if (good !== null && good <= max) g += '<circle cx="' + x(good) + '" cy="' + y(o.goal) + '" r="5" fill="#28bc5e"/><text x="' + x(good) + '" y="' + (y(o.goal) - 9) + '" text-anchor="middle">goal: ' + good + '</text>';
+    g += '<line x1="' + x(n) + '" x2="' + x(n) + '" y1="' + T + '" y2="' + (H - Bt) + '" stroke="currentColor" stroke-opacity=".35"/>';
+    g += '<text x="' + L + '" y="' + (H - 8) + '">0 shops</text><text x="' + (W - R) + '" y="' + (H - 8) + '" text-anchor="end">' + max + ' shops</text>';
+    g += '<text x="' + (L - 6) + '" y="' + (T + 10) + '" text-anchor="end">' + rs(hi) + '</text><text x="' + (L - 6) + '" y="' + (H - Bt) + '" text-anchor="end">' + rs(lo) + '</text>';
+    $('cChart').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Profit against number of shops">' + g + '</svg>';
+  }
+  document.querySelectorAll('.calc input').forEach(i => i.addEventListener('input', calc));
+  $('cGst').addEventListener('change', calc);
+  calc();
+})();
+</script>
+<script src="assets/site.js"></script><script src="assets/shell.js"></script>
+</body>
+</html>

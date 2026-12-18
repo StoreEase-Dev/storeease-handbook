@@ -22,7 +22,7 @@ Which job is it? **Add a plan** (default), **change a plan**, or **move a built 
 2. **Ask only what you cannot work out**, a few questions at once, each with your recommendation: what problem and for whom; what the person would see and do; what is left out; anything about money, wording or personal data.
 3. **Check what exists** before describing changes: the code in the sibling repos. Never describe something as built from memory.
 4. **Create the page:** `node tools/new-plan.mjs plan-<short-name> "Title" "One sentence."` (run in the handbook folder).
-5. **Write it.** Replace every `TODO`, keeping the sections: Why, How it would work, What changes (with how each part is checked), Questions to answer, Not included. Short sentences; explain any technical word. Use only the handbook's existing blocks (`flow`, `grid`/`card`, `tbl`, `callout`); a simple mock-up as HTML or inline SVG is welcome for a design idea.
+5. **Write it.** Replace every `TODO`, keeping the sections: Why, How it would work, What changes (with how each part is checked), Questions to answer, Not included. Short sentences; explain any technical word. Use only the handbook's existing blocks (`flow`, `grid`/`card`, `tbl`, `callout`); a simple mock-up as HTML or inline SVG is welcome for a design idea. **Always make it interactive and add diagrams** (owner's standing rule): a `flow` or inline SVG of how it works, and at least one small demo (switch, slider, buttons) where it helps; copy `plan-homepage-plans.html` (demos use `assets/billing.css` and `assets/billing.js`).
 
 ## Change a plan
 
