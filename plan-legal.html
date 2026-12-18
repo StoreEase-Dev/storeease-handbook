@@ -14,7 +14,7 @@
 <aside class="side"></aside>
 <main>
 <header class="top">
-  <span class="eyebrow">Plans · proposed 5 Dec 2026</span>
+  <span class="eyebrow">Plans · approved · built, waiting to be merged · 17 Dec 2026</span>
   <h1>Legal pages and registrations</h1>
   <p class="lead">Terms, privacy and FAQs that the team can edit from the admin portal, and a home for StoreEase's GST and company registration details once they exist.</p>
 </header>
@@ -23,26 +23,28 @@
   <p>There are no published terms or privacy page yet. Google login needs both, and customers should be able to read the billing rules before paying.</p>
 </section>
 <section>
-  <div class="sec-head"><h2>What would be built</h2></div>
+  <div class="sec-head"><h2>What is built</h2><p>In the pull requests, not yet on the live site. It moves to Backend modules once they are merged.</p></div>
   <div class="tbl"><table>
-    <thead><tr><th>Part</th><th>Work</th></tr></thead>
+    <thead><tr><th>Part</th><th>What it does</th></tr></thead>
     <tbody>
-      <tr><td>Backend</td><td>Legal pages with version numbers (old versions kept) and FAQs; public reading, admin editing; sign-up records which terms version was accepted</td></tr>
-      <tr><td>Admin portal</td><td>A “Pages” screen with an editor and preview, and an ordered FAQ list</td></tr>
-      <tr><td>Marketing site</td><td>Terms, Privacy and FAQ pages that read the latest text when opened</td></tr>
+      <tr><td>Admin <b>Pages</b> screen</td><td>Write the Terms and the Privacy Policy with a live preview. Every save is a numbered version that never changes; nothing is public until you <b>Publish</b> a version, and <b>Take it down</b> withdraws it. FAQs have a group, an order and a Shown switch</td></tr>
+      <tr><td>Public pages</td><td><b>storeease.in/terms</b>, <b>/privacy</b> and <b>/faqs</b>, pages of the homepage in its own design, with a link in the homepage footer and on the sign-in pages. The text is built into each page when the homepage is built (so search engines and visitors without JavaScript see it) and the page asks the API again when it opens, so a publish shows within about a minute. Text is shown as plain formatted text, never as HTML</td></tr>
+      <tr><td>Sign-up</td><td>While Terms are published, a new owner must tick that the Terms and Privacy Policy are accepted, and the version is stored with them. If the Terms change while someone is signing up, they are asked to read them again</td></tr>
+      <tr><td>First drafts</td><td>The Terms, the Privacy Policy and 20 questions are already saved as <b>version 1</b>, not public and with FAQs hidden. They have [square-bracket] gaps for the owner and a lawyer</td></tr>
     </tbody></table></div>
+  <div class="callout info"><b>How the homepage reads the text</b><span>The AWS setup sends <code>storeease.in/api/v1/public/*</code> (read-only, public) to the backend, so the page can read the text from its own address and no cross-site permission is needed. That change is in the infrastructure repository and the owner applies it. Until then the pages show the text built in at the last homepage build.</span></div>
 </section>
 <section>
-  <div class="sec-head"><h2>To come later</h2></div>
-  <ul><li><b>GST registration:</b> StoreEase's GSTIN, legal name and address. The switch already exists in the admin's tax settings.</li><li><b>Company registration and bank account.</b></li><li><b>Terms, refund and privacy text,</b> read by a lawyer before publishing.</li><li><b>Other legal documents</b> will be listed here as they arrive. This site is public: publish only what anyone may read.</li></ul>
+  <div class="sec-head"><h2>Still to do</h2></div>
+  <ul><li><b>Apply the AWS change</b> (infrastructure pull request) and deploy the backend before the homepage.</li><li><b>After each publish or take-down,</b> a developer runs Actions → Deploy with only <b>Homepage</b> ticked, so search engines see the new text. Nothing does this automatically, on purpose.</li><li><b>Fill the gaps and publish:</b> the legal name and address, how long data is kept, the grievance officer, the court city, and the prices and refund wording. A lawyer should read the Terms and the Privacy Policy before you publish.</li><li><b>GST registration:</b> StoreEase's GSTIN, legal name and address. The switch already exists in the admin's tax settings.</li><li><b>Company registration and bank account.</b></li><li><b>Asking again after a change:</b> owners who signed up earlier are not asked to accept a new version. To build only if the lawyer says it is needed.</li></ul>
 </section>
 <section>
   <div class="sec-head"><h2>Questions to answer</h2></div>
-  <ul><li>Will a lawyer or accountant review the terms before they go live?</li><li>Show edits at once (the page needs JavaScript), or rebuild the marketing site on each save? Recommended: at once.</li><li>Which legal name and registered address go in the terms?</li></ul>
+  <ul><li>Will a lawyer or accountant review the terms before they go live? Recommended: yes, before the first publish.</li><li>Which legal name and registered address go in the Terms?</li></ul>
 </section>
 
 <nav class="pager"></nav>
-<footer class="foot">A plan, not yet built. The team's working notes are in the private storeease-context repository.</footer>
+<footer class="foot">Built, waiting to be merged. The team's working notes are in the private storeease-context repository.</footer>
 </main>
 </div>
 <script src="assets/site.js"></script><script src="assets/shell.js"></script>

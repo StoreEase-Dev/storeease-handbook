@@ -66,7 +66,7 @@
   <div class="tbl"><table>
     <thead><tr><th>Who</th><th>How they log in</th><th>Session lasts</th><th>Where</th></tr></thead>
     <tbody>
-      <tr><td><b>Owners &amp; staff</b></td><td>Email + password. One account across all their businesses. 5 wrong tries = 15-minute lock</td><td>15 min token, renewed for up to 30 days</td><td>dashboard.storeease.in</td></tr>
+      <tr><td><b>Owners &amp; staff</b></td><td>Email + password. One account across all their businesses. 5 wrong tries = 15-minute lock</td><td>15 min token, renewed for up to 30 days</td><td>auth.storeease.in</td></tr>
       <tr><td><b>Shoppers</b></td><td>6-digit code by email (valid 10 min). No passwords. One StoreEase-wide account, signed in separately at each shop</td><td>30 min token, renewed for up to 90 days</td><td>the store's own address</td></tr>
       <tr><td><b>StoreEase team</b></td><td>Email + password, created only from the server's command line</td><td>15 min token, renewed for up to 24 hours</td><td>admin.storeease.in</td></tr>
     </tbody></table></div>
@@ -79,7 +79,7 @@
 <section>
   <div class="sec-head"><h2>The hand-over from login to store</h2><p>Staff log in on one shared address but work on their store's address. Cookies can't cross addresses, so a one-time token does.</p></div>
   <div class="flow">
-    <div class="step"><b>Log in</b><span>dashboard.storeease.in checks the password</span></div><span class="arr">→</span>
+    <div class="step"><b>Log in</b><span>auth.storeease.in checks the password</span></div><span class="arr">→</span>
     <div class="step"><b>Several businesses?</b><span>Pick one from the list</span></div><span class="arr">→</span>
     <div class="step"><b>Redirect</b><span>to priya.storeease.in/dashboard/#rt=… (a fragment never reaches any server)</span></div><span class="arr">→</span>
     <div class="step g"><b>Swap at once</b><span>The dashboard trades it for a fresh cookie on its own address and erases it</span></div>

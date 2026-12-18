@@ -319,7 +319,7 @@ t('STF-01', 'Create a role', 'Shop owner', 'Logged in as the owner.', [
 t('STF-02', 'Invite a staff member', 'Shop owner and the new staff member', 'A role (STF-01) and a second email address.', [
   'Under **Staff** add a person with that email, a name and the role.',
   'Open the invitation email as that person and press the link. Set a password.',
-  'Log in at `https://dashboard.storeease.in/login`.'
+  'Log in at `https://auth.storeease.in/login`.'
 ], [
   'The invitation email arrives and the link lets them choose a password; it cannot be used twice.',
   'The staff member sees only the menu items their role allows.'

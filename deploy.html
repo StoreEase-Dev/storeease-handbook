@@ -34,7 +34,7 @@
     <thead><tr><th>You changed…</th><th>Tick</th><th>What it does</th><th class="num">About</th></tr></thead>
     <tbody>
       <tr><td>Backend code</td><td><span class="chip c-ok">Backend</span></td><td>Builds the Docker image, pushes it to ECR, tells the server to pull it, runs migrations, health check. Rolls back by itself if unhealthy</td><td class="num">5-8 min</td></tr>
-      <tr><td>Homepage</td><td><span class="chip c-ok">Homepage</span></td><td>Builds the Astro site, uploads to S3, refreshes CloudFront</td><td class="num">2-3 min</td></tr>
+      <tr><td>Homepage</td><td><span class="chip c-ok">Homepage</span></td><td>Builds the Astro site (it also reads the published Terms, Privacy Policy and FAQs from the API), uploads to S3, refreshes CloudFront. Run it after the admin publishes or takes down a legal page</td><td class="num">2-3 min</td></tr>
       <tr><td>Login, dashboard, shop, admin</td><td><span class="chip c-ok">Frontend</span></td><td>Typecheck, lint, tests, builds the 4 apps, uploads, refreshes CloudFront</td><td class="num">5-10 min</td></tr>
       <tr><td>AWS setup (rare)</td><td><span class="chip c-warn">Terraform apply</span></td><td>Plans and applies <code>config/project.yaml</code> + Terraform. Other ticked jobs wait for it</td><td class="num">1-5 min</td></tr>
     </tbody></table></div>
@@ -121,7 +121,7 @@ budget:  monthly_usd 15   → email at 80%</code></pre>
 <section>
   <div class="sec-head"><h2>Razorpay go-live (StoreEase's own subscriptions)</h2><p>Not built yet: see the <a href="plan-razorpay.html">Razorpay integration plan</a>. These are the steps for when it is. Shoppers' money never goes through Razorpay.</p></div>
   <div class="grid g3">
-    <div class="card"><span class="chip c-warn" style="justify-self:start">1 · Razorpay, test mode</span><h3>Keys and webhook</h3><p>Settings &rarr; API Keys &rarr; generate. Settings &rarr; Webhooks &rarr; add <code>https://dashboard.storeease.in/api/v1/webhooks/razorpay</code>, all <code>subscription.*</code> events, a long random secret.</p></div>
+    <div class="card"><span class="chip c-warn" style="justify-self:start">1 · Razorpay, test mode</span><h3>Keys and webhook</h3><p>Settings &rarr; API Keys &rarr; generate. Settings &rarr; Webhooks &rarr; add <code>https://auth.storeease.in/api/v1/webhooks/razorpay</code>, all <code>subscription.*</code> events, a long random secret.</p></div>
     <div class="card"><span class="chip c-warn" style="justify-self:start">2 · SSM</span><h3>Three values</h3><p><code>RAZORPAY_KEY_ID</code>, <code>RAZORPAY_KEY_SECRET</code>, <code>RAZORPAY_WEBHOOK_SECRET</code> under <code>/storeease/dev/backend/</code>, as SecureString. Never in git or chat.</p></div>
     <div class="card"><span class="chip c-warn" style="justify-self:start">3 · Deploy Backend</span><h3>Try it</h3><p>Dashboard &rarr; Billing &rarr; Subscribe with the test card <code>4718 6091 0820 4366</code>; in Razorpay choose "Charge this now". Billing must show <b>active</b> and an invoice.</p></div>
   </div>

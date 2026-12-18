@@ -5,7 +5,7 @@
    2. Raise LIST_VERSION below to today's date. Tests whose `added` date is later than a tester's save file are shown as NEW.
    3. A technical word a beginner may not know goes into GLOSSARY: it is explained automatically where it appears.
    Write for someone who has never worked in IT: say where to click, what to type, what appears. */
-window.LIST_VERSION = '2026-12-23';
+window.LIST_VERSION = '2026-12-25';
 window.TESTS = [];
 window.AREAS = [
   { k: 'ACC', n: 'Sign up and sign in (shop owner)', d: 'Making an account, verifying the email, logging in and out, passwords, profile.' },
@@ -37,7 +37,7 @@ window.GLOSSARY = [
   { t: 'Private window', a: ['incognito', 'incognito window'], d: 'A browser window that forgets who is logged in when you close it. Use one per person you are pretending to be, so logins do not mix. In Chrome: three dots menu, then New Incognito window (keyboard: Ctrl+Shift+N).' },
   { t: 'Refresh', a: ['reload'], d: 'Loading the page again to see its newest version. Press F5, or the circular arrow next to the address bar.' },
   { t: 'Log in', a: ['sign in', 'logged in', 'log out', 'sign out', 'logged out'], d: 'Proving who you are with your email and password. Logging out ends that. The system remembers you were logged in until you log out or close a private window.' },
-  { t: 'Dashboard', d: 'The shop owner’s control room: products, orders, customers, settings, billing. Reached after logging in at dashboard.storeease.in.' },
+  { t: 'Dashboard', d: 'The shop owner’s control room: products, orders, customers, settings, billing. Reached after logging in at auth.storeease.in.' },
   { t: 'Admin portal', a: ['admin'], d: 'The StoreEase team’s control room, at admin.storeease.in. It manages every business on the platform. Only the owner of StoreEase gives out its login.' },
   { t: 'Storefront', a: ['shop website'], d: 'The public website of one shop, the one shoppers see (for example priya.storeease.in).' },
   { t: 'Shop owner', a: ['owner'], d: 'The person who runs a business on StoreEase and uses the dashboard.' },

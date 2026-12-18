@@ -470,7 +470,7 @@ t('SEC-02', 'Pages need a login', 'Anyone', 'A Private window with nobody logged
 ]);
 
 t('SEC-03', 'A shopper cannot use the dashboard', 'Shopper', 'A shopper who has ordered.', [
-  'Try to log in to `https://dashboard.storeease.in` with the shopper’s email.'
+  'Try to log in to `https://auth.storeease.in` with the shopper’s email.'
 ], [
   'It does not work: shoppers have no dashboard account.'
 ]);
@@ -685,6 +685,24 @@ t('BIL-23', 'A payment that works after a failed one', 'Shop owner', 'A TEST sho
   'The plan is paid for one more period, the banner goes away and no second email is sent.',
   'Your comment holds the three things you saw, in words. This helps us decide if StoreEase should recover the auto-pay itself.'
 ], '2026-12-23');
+
+t('ADM-24', 'Edit and publish the Terms, the Privacy Policy and the FAQs', C_ADMIN, 'Logged in to the admin. Nothing in the Pages screen has been published yet (if something has, take it down first with **Take it down**). Have a second browser tab open on the public pages of the StoreEase website: `https://storeease.in/terms`, `/privacy` and `/faqs`. A change you make in the admin shows there within about one minute: if a page still shows the old text after you refresh, wait a minute and refresh again before you report it.', [
+  'Open **Pages**. On the **Terms of Service** tab read the text that is already there (a first draft; the parts in [square brackets] are not decided). Then open the public Terms page in your other tab.',
+  'Change the title to “TEST Terms”, add the line **bold words** and a line that reads <b>not bold</b> at the end, and press **Save as a new version**. Look at the preview on the right while you type. Refresh the public Terms page.',
+  'In **Saved versions** press **Publish** next to your new version and confirm. Refresh the public Terms page.',
+  'Press **Edit from this** on the old version, change one word, and **Save as a new version**. Refresh the public Terms page, then publish the old version (version 1) again and refresh once more.',
+  'Open the **Privacy Policy** tab and do the same: save and publish a version. Then press **Take it down** and confirm. Refresh the public Privacy page.',
+  'Open the **FAQs** tab. Add a question: group “TEST”, any question and answer, leave **Shown** off. Refresh the public FAQs page. Then tick **Shown** and refresh again.',
+  'Press **Up** or **Down** on a shown question and refresh the public FAQs page. Press **Edit**, change the answer, then press **Delete** on your TEST question and confirm.'
+], [
+  'The Terms are saved as version 1 and are not public: the public page says it is not available yet.',
+  'A new version appears in the list, the preview shows the bold words in bold and the `<b>not bold</b>` line exactly as typed (never as bold). The public page still says it is not available.',
+  'The version is marked **Public**. The public page now shows “TEST Terms” with the version number and today’s date, and the words are bold, with the `<b>` line shown as plain text.',
+  'Saving does not change the public page. After you publish version 1 the public page shows the original text again. Every saved version stays in the list.',
+  'The Privacy page appears on the public address after you publish and shows “not available yet” again after you take it down. The versions are still in the list.',
+  'The hidden question is not on the public page. After **Shown** is ticked it appears under its group name, and its answer opens when you press the question.',
+  'The order on the public page follows the order in the admin. The edited answer shows after a refresh. The deleted question is gone from both.'
+], '2026-12-24');
 
 t('ADM-22', 'Set up the setup team', C_ADMIN, 'Logged in. An email address for a new team member that does not belong to any shop (you can read its inbox).', [
   'Open **Setup access**. In **Who is told** type a team email and press **Save address**.',
