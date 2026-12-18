@@ -54,7 +54,7 @@ STOREEASE_MIGRATOR_DATABASE_URL=postgresql+asyncpg://storeease_migrator:MIGRATOR
 JWT_SECRET=FIRST_RANDOM_VALUE
 OTP_PEPPER=SECOND_RANDOM_VALUE
 STOREFRONT_BASE_DOMAIN=localhost
-DASHBOARD_HOST=dashboard.localhost:8080</code></pre><p>For the two random values, run this twice and paste one result into each:</p><pre><code>python -c "import secrets; print(secrets.token_hex(32))"</code></pre><p>Then create all the tables:</p><pre><code>.\.venv\Scripts\alembic.exe upgrade head</code></pre>
+AUTH_HOST=auth.localhost:8080</code></pre><p>For the two random values, run this twice and paste one result into each:</p><pre><code>python -c "import secrets; print(secrets.token_hex(32))"</code></pre><p>Then create all the tables:</p><pre><code>.\.venv\Scripts\alembic.exe upgrade head</code></pre>
 </section>
 <section id="data">
   <div class="sec-head"><h2>5. Load test data</h2><p>A demo shop with products and orders, and your own login for the admin portal (password of 12 characters or more).</p></div>
@@ -81,7 +81,7 @@ npm ci</code></pre>
       <tr><td>3 · Dashboard, shop, admin</td><td><pre><code>cd storeease-frontend
 npm run dev</code></pre></td></tr>
       <tr><td>4 · Homepage</td><td><pre><code>cd storeease-global
-$env:PUBLIC_APP_ORIGIN='http://dashboard.localhost:8080'
+$env:PUBLIC_APP_ORIGIN='http://auth.localhost:8080'
 npm run dev:gateway</code></pre></td></tr>
     </tbody></table></div>
 </section>
@@ -92,7 +92,7 @@ npm run dev:gateway</code></pre></td></tr>
     <tbody>
       <tr><td><code>http://localhost:8080/healthz</code></td><td>A short message with <code>ok</code>: the backend and database are talking</td></tr>
       <tr><td><code>http://localhost:8080</code></td><td>The StoreEase homepage</td></tr>
-      <tr><td><code>http://dashboard.localhost:8080/login</code></td><td>Login and signup. Sign up a new business; the code arrives in the test inbox</td></tr>
+      <tr><td><code>http://auth.localhost:8080/login</code></td><td>Login and signup. Sign up a new business; the code arrives in the test inbox</td></tr>
       <tr><td><code>http://demo-store.localhost:8080</code></td><td>The demo shop. Owner login: <code>owner.demo-store@example.com</code> / <code>demo-password-123</code></td></tr>
       <tr><td><code>http://admin.localhost:8080</code></td><td>The admin portal, with the login you made in step 5</td></tr>
       <tr><td><code>http://127.0.0.1:8025</code></td><td>Mailpit, the test inbox</td></tr>

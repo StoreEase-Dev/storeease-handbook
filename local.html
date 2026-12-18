@@ -33,7 +33,7 @@
   <div class="grid g3">
     <div class="card bold"><span class="n">1</span><h3>Backend</h3><pre><code>cd storeease-backend
 $env:STOREFRONT_BASE_DOMAIN='localhost'
-$env:DASHBOARD_HOST='dashboard.localhost:8080'
+$env:AUTH_HOST='auth.localhost:8080'
 .\.venv\Scripts\uvicorn.exe app.main:app --port 8000</code></pre><p>API docs: <code>http://127.0.0.1:8000/docs</code></p></div>
     <div class="card bold"><span class="n">2</span><h3>Frontend</h3><pre><code>cd storeease-frontend
 npm run dev</code></pre><p>All four apps + the gateway on 8080.</p></div>
@@ -52,7 +52,7 @@ npm run dev:gateway</code></pre><p>Astro on 5104, shown through the gateway.</p>
       <path d="M182 150H236" class="wire" marker-end="url(#e1)"/>
       <rect x="490" y="10" width="360" height="40" rx="10" class="box-w"/><text x="505" y="35" class="t-s"><tspan font-weight="800" style="fill:var(--fg)">/api/* any host</tspan> → backend :8000 (address kept)</text>
       <rect x="490" y="60" width="360" height="40" rx="10" class="box"/><text x="505" y="85" class="t-s"><tspan font-weight="800" style="fill:var(--fg)">localhost</tspan> → homepage :5104</text>
-      <rect x="490" y="110" width="360" height="40" rx="10" class="box"/><text x="505" y="135" class="t-s"><tspan font-weight="800" style="fill:var(--fg)">dashboard.localhost</tspan> → account app :5100</text>
+      <rect x="490" y="110" width="360" height="40" rx="10" class="box"/><text x="505" y="135" class="t-s"><tspan font-weight="800" style="fill:var(--fg)">auth.localhost</tspan> → account app :5100</text>
       <rect x="490" y="160" width="360" height="40" rx="10" class="box"/><text x="505" y="185" class="t-s"><tspan font-weight="800" style="fill:var(--fg)">admin.localhost</tspan> → admin app :5103</text>
       <rect x="490" y="210" width="360" height="40" rx="10" class="box"/><text x="505" y="235" class="t-s"><tspan font-weight="800" style="fill:var(--fg)">store.localhost/dashboard</tspan> → dashboard :5101</text>
       <rect x="490" y="260" width="360" height="36" rx="10" class="box"/><text x="505" y="283" class="t-s"><tspan font-weight="800" style="fill:var(--fg)">store.localhost/…</tspan> → storefront :5102</text>
@@ -63,7 +63,7 @@ npm run dev:gateway</code></pre><p>Astro on 5104, shown through the gateway.</p>
     <thead><tr><th>Open</th><th>You get</th></tr></thead>
     <tbody>
       <tr><td><code>http://localhost:8080</code></td><td>Homepage. Sign up / Login go to the account app</td></tr>
-      <tr><td><code>http://dashboard.localhost:8080/login</code></td><td>Login and signup</td></tr>
+      <tr><td><code>http://auth.localhost:8080/login</code></td><td>Login and signup</td></tr>
       <tr><td><code>http://demo-store.localhost:8080</code></td><td>The demo store's shop</td></tr>
       <tr><td><code>http://demo-store.localhost:8080/dashboard</code></td><td>Its dashboard</td></tr>
       <tr><td><code>http://admin.localhost:8080</code></td><td>Admin portal</td></tr>
@@ -85,7 +85,7 @@ npm run dev:gateway</code></pre><p>Astro on 5104, shown through the gateway.</p>
   <div class="tbl"><table>
     <thead><tr><th>Repo</th><th>Run</th></tr></thead>
     <tbody>
-      <tr><td>backend</td><td><code>pytest</code> (set <code>STOREFRONT_BASE_DOMAIN=storeease.in</code> and <code>DASHBOARD_HOST=dashboard.storeease.in</code> in that window first) · <code>alembic check</code></td></tr>
+      <tr><td>backend</td><td><code>pytest</code> (set <code>STOREFRONT_BASE_DOMAIN=storeease.in</code> and <code>AUTH_HOST=auth.storeease.in</code> in that window first) · <code>alembic check</code></td></tr>
       <tr><td>frontend</td><td><code>npm run typecheck</code> · <code>lint</code> · <code>test</code> · <code>build</code> · <code>e2e</code> (with dev running)</td></tr>
       <tr><td>homepage</td><td><code>npm run build</code> · <code>npm test</code></td></tr>
       <tr><td>infra</td><td><code>terraform fmt -recursive -check</code> · <code>terraform validate</code> · <code>node --test "modules/**/*.test.js"</code></td></tr>

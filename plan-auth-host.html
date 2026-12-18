@@ -13,7 +13,7 @@
 <aside class="side"></aside>
 <main>
 <header class="top">
-  <span class="eyebrow">Plans · proposed 18 Dec 2026</span>
+  <span class="eyebrow">Plans · approved · built, waiting to be merged · 18 Dec 2026</span>
   <h1>Sign-in pages on auth.storeease.in</h1>
   <p class="lead">Move the login, sign-up and password pages from dashboard.storeease.in to auth.storeease.in.</p>
 </header>
@@ -21,45 +21,43 @@
 <section>
   <div class="sec-head"><h2>Why</h2></div>
   <div class="prose">
-    <p>Today the login, sign-up, forgot-password, verify-email and business-picker pages are at <code>dashboard.storeease.in</code>. The name is misleading: a shop's dashboard is really at <code>&lt;shop&gt;.storeease.in/dashboard</code>, and the <code>dashboard.</code> address only holds the sign-in pages. Owners and Google's sign-in review will see that address, so it should say what it is: <code>auth.storeease.in</code>.</p>
+    <p>Until now the login, sign-up, forgot-password, verify-email and business-picker pages are at <code>dashboard.storeease.in</code>. The name is misleading: a shop's dashboard is really at <code>&lt;shop&gt;.storeease.in/dashboard</code>, and the <code>dashboard.</code> address only holds the sign-in pages. Owners and Google's sign-in review will see that address, so it should say what it is: <code>auth.storeease.in</code>.</p>
     <p>This is a rename of one address, not a new system. Nothing about how people sign in changes.</p>
   </div>
 </section>
 
 <section>
-  <div class="sec-head"><h2>How it would work</h2></div>
+  <div class="sec-head"><h2>How it works</h2><p>Nobody outside the team uses the old address yet, so there is no overlap period and no forward.</p></div>
   <div class="flow">
-    <div class="step"><b>1. Both work</b><span>The sign-in pages answer on auth. and on dashboard.</span></div><span class="arr">→</span>
-    <div class="step"><b>2. Everything says auth.</b><span>Emails, the website buttons and the apps use auth.</span></div><span class="arr">→</span>
-    <div class="step"><b>3. Old pages redirect</b><span>dashboard.… page addresses forward to auth.…</span></div><span class="arr">→</span>
-    <div class="step g"><b>4. dashboard. retired</b><span>After the agreed time</span></div>
+    <div class="step"><b>1. Apply and deploy</b><span>AWS change, then backend, frontend and homepage</span></div><span class="arr">→</span>
+    <div class="step"><b>2. Everything says auth.</b><span>Emails, website buttons, apps and checks</span></div><span class="arr">→</span>
+    <div class="step g"><b>3. Change the Razorpay webhook</b><span>One address, in Razorpay</span></div>
   </div>
-  <div class="callout info"><b>What stays on the old address for a while</b><span>Only the web pages are forwarded. The API paths on <code>dashboard.storeease.in/api/…</code> keep answering, because the payment provider's webhook is set to that address and a forward would lose the message. The owner changes the webhook address when convenient, and then the old API address can go.</span></div>
+  <div class="callout info"><b>The old address</b><span><code>dashboard.storeease.in</code> no longer shows any page. Its <code>/api/…</code> paths still reach the backend (the same wildcard address), so the payment webhook keeps working until you change it. After that nothing uses the old name. <code>dashboard</code> and <code>auth</code> can no longer be chosen as shop names.</span></div>
 </section>
 
 <section>
-  <div class="sec-head"><h2>What changes</h2></div>
+  <div class="sec-head"><h2>What changed</h2></div>
   <div class="tbl"><table>
-    <thead><tr><th>Part</th><th>Work</th><th>How we check it</th></tr></thead>
+    <thead><tr><th>Part</th><th>Work</th><th>How it is checked</th></tr></thead>
     <tbody>
-      <tr><td>Infrastructure</td><td>The shared address (<code>*.storeease.in</code>) and certificate already cover <code>auth.</code>. Route <code>auth.</code> to the sign-in app, add a forward from <code>dashboard.</code> for page addresses only, and change the health checks and the homepage build's app address in the Deploy workflow. Contract and runbook pages are updated</td><td>The existing address-routing tests, plus new cases for <code>auth.</code> and for the forward (pages forwarded, <code>/api</code> not)</td></tr>
-      <tr><td>Backend</td><td>One setting (the sign-in host) becomes <code>auth.</code>: it builds the links in emails (reset password, staff invite, confirm sign-in email, order links). The name <b>auth</b> (and <b>dashboard</b>) joins the reserved shop names so no shop can take it. Custom domains may not use it. Its stored value in the AWS parameters changes</td><td>Link and reserved-name tests; the security suite</td></tr>
-      <tr><td>Frontend</td><td>The one place that names the sign-in host, the local gateway (<code>auth.localhost:8080</code>), their tests and docs. The local gateway has to be restarted once</td><td>Host and gateway tests; a full run of the sign-in tests</td></tr>
-      <tr><td>Homepage</td><td>The Login and Sign up buttons and the build's app address point to <code>auth.</code></td><td>The existing button test</td></tr>
-      <tr><td>Handbook, tester guide, context</td><td>Every page, setup guide and tester step that names <code>dashboard.storeease.in</code> (about a dozen pages and a handful of tests); the Google login plan (its redirect address is the <code>auth.</code> one from the start)</td><td>The handbook check; the tester guide's version date is raised</td></tr>
+      <tr><td>Infrastructure</td><td>The shared address (<code>*.storeease.in</code>) and certificate already covered <code>auth.</code>. It now goes to the sign-in app; the backend's host setting, the Deploy workflow's health checks and the homepage build's app address use it</td><td>The address-routing tests (18 pass)</td></tr>
+      <tr><td>Backend</td><td>The setting is now <code>AUTH_HOST</code> (the old name <code>DASHBOARD_HOST</code> is still read, so nothing breaks during the change). It builds the links in emails. <b>auth</b> and <b>dashboard</b> are reserved shop names</td><td>Setting and reserved-name tests; password, staff and custom-domain tests</td></tr>
+      <tr><td>Frontend</td><td>The one place that names the sign-in host, the local gateway (<code>auth.localhost:8080</code>), their tests and docs</td><td>Host and gateway tests; the sign-in tests</td></tr>
+      <tr><td>Homepage</td><td>The Login and Sign up buttons and the build's app address</td><td>The button tests</td></tr>
+      <tr><td>Handbook, tester guide</td><td>Every page and tester step that named the old address. The tester list is dated again</td><td>The handbook check</td></tr>
     </tbody></table></div>
-  <div class="callout info"><b>What people notice</b><span>Anyone signed in on the old address is asked to sign in once more (the sign-in cookie belongs to one address). Shop dashboards and storefronts are not touched. Emails already sent keep working while the forward is on.</span></div>
+  <div class="callout info"><b>What people notice</b><span>Anyone signed in on the old address signs in once more. Shop dashboards and storefronts are not touched.</span></div>
 </section>
 
 <section>
-  <div class="sec-head"><h2>Questions to answer</h2></div>
-  <div class="tbl"><table>
-    <thead><tr><th>Question</th><th>Recommended answer</th></tr></thead>
-    <tbody>
-      <tr><td>How long do we keep forwarding the old <code>dashboard.</code> pages?</td><td>6 months, so old emails and bookmarks keep working; then retire the address</td></tr>
-      <tr><td>When do we do this?</td><td>Before the first real customers and before Google login, so the new address is the only one anyone sees</td></tr>
-      <tr><td>Who changes the payment provider's webhook address?</td><td>The owner, in the payment provider's dashboard, after the move. The new address is <code>https://auth.storeease.in/api/v1/webhooks/razorpay</code></td></tr>
-    </tbody></table></div>
+  <div class="sec-head"><h2 id="razorpay">What to change in Razorpay</h2></div>
+  <div class="prose"><p>Only the <b>webhook address</b>, and only after the AWS change is applied and the backend is deployed:</p>
+  <ol><li>In the Razorpay dashboard open <b>Account &amp; Settings → Webhooks</b> (do it in <b>Test mode</b> first, and again in <b>Live mode</b> when live keys exist).</li>
+  <li>Edit the existing webhook and change the <b>Webhook URL</b> to <code>https://auth.storeease.in/api/v1/webhooks/razorpay</code>.</li>
+  <li>Leave the <b>secret</b> and the ticked events as they are. The secret in AWS does not change, so nothing is redeployed.</li>
+  <li>Save. In Razorpay's webhook log, check that the next delivery shows a <b>200</b>.</li></ol>
+  <p>Nothing else in Razorpay depends on the sign-in address: the keys, the plans, auto-pay approvals and the payment window all work from the shop's own address as before.</p></div>
 </section>
 
 <section>
@@ -68,7 +66,7 @@
 </section>
 
 <nav class="pager"></nav>
-<footer class="foot">A plan, not yet built.</footer>
+<footer class="foot">Built, waiting to be merged.</footer>
 </main>
 </div>
 <script src="assets/site.js"></script><script src="assets/shell.js"></script>

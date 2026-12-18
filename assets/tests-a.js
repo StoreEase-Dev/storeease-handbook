@@ -2,7 +2,7 @@
 var A_OWNER = 'Shop owner', A_NEW = 'You need an email address you can open (see Device setup). Use a new address for each new shop.';
 
 t('ACC-01', 'Create a new shop (sign up)', A_OWNER, A_NEW, [
-  'Open a Private window and go to `https://dashboard.storeease.in/signup`.',
+  'Open a Private window and go to `https://auth.storeease.in/signup`.',
   'Type your **name**, a **10-digit mobile number** (Indian number), a **business name** (start it with TEST so nobody mistakes it for a real shop), and a **shop link** (small letters and numbers only, for example `testbakery1`). Watch the line under the shop link: it shows the final address, `testbakery1.storeease.in`.',
   'Type your **email**, a **password** (at least 8 characters, mix letters and numbers) and the same password again in **Confirm password**.',
   'Press the button that creates the shop.'
@@ -46,7 +46,7 @@ t('ACC-04', 'Things locked until the email is verified', A_OWNER, 'A brand-new s
 
 t('ACC-05', 'Log out and log in again', A_OWNER, 'A verified shop.', [
   'Open the profile menu in the dashboard and press **Log out**.',
-  'Go to `https://dashboard.storeease.in/login`. Type the right email and a **wrong** password. Press log in.',
+  'Go to `https://auth.storeease.in/login`. Type the right email and a **wrong** password. Press log in.',
   'Now type the right password.'
 ], [
   'After logging out you cannot open any dashboard page by going “Back”: you are sent to the login page.',
@@ -89,7 +89,7 @@ t('ACC-08', 'Change your sign-in email', A_OWNER, 'Logged in. A second email add
 ]);
 
 t('ACC-09', 'Own more than one shop', A_OWNER, 'Logged in with a verified shop.', [
-  'Open the account page `https://dashboard.storeease.in/businesses` (or the profile menu’s switch option).',
+  'Open the account page `https://auth.storeease.in/businesses` (or the profile menu’s switch option).',
   'Choose to add another business. Give it a different business name and shop link.',
   'Switch between the two shops.'
 ], [
@@ -99,7 +99,7 @@ t('ACC-09', 'Own more than one shop', A_OWNER, 'Logged in with a verified shop.'
 
 t('ACC-10', 'Staying signed in', A_OWNER, 'Logged in to a shop in a normal (not private) window.', [
   'Close the browser tab (not only the page: close the tab).',
-  'Open a new tab and go to `https://dashboard.storeease.in/login`.'
+  'Open a new tab and go to `https://auth.storeease.in/login`.'
 ], [
   'You are taken straight back to your shop’s dashboard without typing anything.',
   'After you log out, opening the login page shows the login form again.'

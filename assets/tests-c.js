@@ -470,7 +470,7 @@ t('SEC-02', 'Pages need a login', 'Anyone', 'A Private window with nobody logged
 ]);
 
 t('SEC-03', 'A shopper cannot use the dashboard', 'Shopper', 'A shopper who has ordered.', [
-  'Try to log in to `https://dashboard.storeease.in` with the shopper’s email.'
+  'Try to log in to `https://auth.storeease.in` with the shopper’s email.'
 ], [
   'It does not work: shoppers have no dashboard account.'
 ]);

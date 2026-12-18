@@ -337,7 +337,7 @@ window.HB_SITE = {
        "file": "plan-auth-host.html",
        "title": "Sign-in pages on auth.storeease.in",
        "summary": "Move the login, sign-up and password pages from dashboard.storeease.in to auth.storeease.in.",
-       "status": "proposed",
+       "status": "building",
        "proposed": "2026-12-18"
       }
      ]
