@@ -339,6 +339,27 @@ window.HB_SITE = {
        "summary": "The login, sign-up and password pages live at auth.storeease.in.",
        "status": "building",
        "proposed": "2026-12-18"
+      },
+      {
+       "file": "plan-homepage-plans.html",
+       "title": "Homepage plans from the admin",
+       "summary": "The plans, Bun Maska and extra services on storeease.in come from what the admin saved, like the Terms and FAQs do.",
+       "status": "proposed",
+       "proposed": "2026-12-19"
+      },
+      {
+       "file": "plan-versioned-deploys.html",
+       "title": "Versioned deploys and price versions",
+       "summary": "Every release of the backend, frontend and homepage gets a version number, so going back is one click.",
+       "status": "proposed",
+       "proposed": "2026-12-19"
+      },
+      {
+       "file": "plan-cost-profit.html",
+       "title": "Monthly cost and profit",
+       "summary": "What StoreEase costs to run on AWS each month, what it earns, and how many shops it takes to make a profit.",
+       "status": "proposed",
+       "proposed": "2026-12-19"
       }
      ]
     }
