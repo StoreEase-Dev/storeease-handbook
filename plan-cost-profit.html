@@ -152,6 +152,36 @@
 </section>
 
 <section>
+  <div class="sec-head"><h2>How to spend less</h2></div>
+  <p>Of the $17.64 November bill, only about $5 can realistically be cut. The one big decision is the database.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Lever</th><th>Saves a month</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td>Register for GST, then claim back the 18% AWS adds</td><td>about $2.70</td><td><b>Best saving.</b> Needs the company registration we need anyway</td></tr>
+      <tr><td>Keep Postgres on the box for now instead of RDS</td><td>about $35</td><td><b>The big one.</b> See below</td></tr>
+      <tr><td>ARM server (t4g.micro)</td><td>about $1.50</td><td>Needs a rebuilt image; low priority</td></tr>
+      <tr><td>One-year commitment (Savings Plan)</td><td>about $3</td><td>Not while the box is about to change</td></tr>
+      <tr><td>Drop the fixed IP by using an IPv6-only origin</td><td>$3.60</td><td>Possible, fiddly, not worth the risk now</td></tr>
+      <tr><td>DNS, disk, S3, ECR, email</td><td>about $1 in all</td><td>Nothing to gain; CloudFront and logs are already free</td></tr>
+    </tbody></table></div>
+  <div class="callout info" style="margin-top:14px"><b>RDS now or later?</b><span>RDS takes the bill from about $18 to about $53, which is 7 to 8 Chai shops' worth. A cheaper path: keep Postgres on the box, with the nightly dump, a disk snapshot and a <b>tested</b> restore, until about 10 to 20 paying shops. The catch is that the box stays a single point of failure. Recommended: the cheaper path, then RDS (single zone) at the first 10 to 20 paying shops. This is the owner's decision; the earlier plan was RDS before the first customer.</span></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>How to get more customers</h2></div>
+  <p>Not tested: these are experiments to try cheapest first. Four Chai shops already cover today's bill, so every shop after that is profit.</p>
+  <div class="grid g3">
+    <div class="card"><h3>Build shops for people</h3><p>Pick 10 home sellers (bakers, pickle makers) and build their shop with Bun Maska, free, in return for a testimonial and permission to show it. Real stores are the best homepage content.</p></div>
+    <div class="card"><h3>Offers that already exist</h3><p>Coupons and Welcome Days are built. A "founding 50 shops" offer or "give a friend a month" needs no new code.</p></div>
+    <div class="card"><h3>Every shop advertises us</h3><p>A small "Powered by StoreEase" link on Chai storefronts, removable on higher plans. To check: whether storefronts have one today.</p></div>
+    <div class="card"><h3>Go where they are</h3><p>Instagram, WhatsApp groups, Facebook groups for home businesses, women's self-help groups, local business associations. The planned WhatsApp catalogue fits here.</p></div>
+    <div class="card"><h3>Be findable</h3><p>Guides such as "how to sell pickles online", in Hindi and other regional languages. The homepage pages can now be crawled.</p></div>
+    <div class="card"><h3>Measure the funnel</h3><p>Count visits, sign-ups, published shops and paid shops, so we know where people drop off before spending on ads.</p></div>
+  </div>
+  <div class="callout warn" style="margin-top:14px"><b>One change to the homepage plan</b><span>For visitors without an account, the Chai button should go to <b>sign-up</b>, not login: it converts better, and suits "build free, pay to publish". Decided in the homepage plan once the owner agrees.</span></div>
+</section>
+
+<section>
   <div class="sec-head"><h2>What is not in the AWS bill</h2></div>
   <div class="grid g3">
     <div class="card"><h3>Money going out</h3><ul><li>The domain and the GoDaddy mailbox</li><li>Razorpay's cut (in the calculator)</li><li>GST on what we earn, once registered</li><li>Tools and subscriptions, a company accountant</li><li>Marketing and WhatsApp</li></ul></div>
