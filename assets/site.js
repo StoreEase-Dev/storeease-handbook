@@ -334,13 +334,6 @@ window.HB_SITE = {
        "proposed": "2026-12-17"
       },
       {
-       "file": "plan-auth-host.html",
-       "title": "Sign-in pages on auth.storeease.in",
-       "summary": "The login, sign-up and password pages live at auth.storeease.in.",
-       "status": "building",
-       "proposed": "2026-12-18"
-      },
-      {
        "file": "plan-homepage-plans.html",
        "title": "Homepage plans from the admin",
        "summary": "The plans, Bun Maska and extra services on storeease.in come from what the admin saved, like the Terms and FAQs do.",
