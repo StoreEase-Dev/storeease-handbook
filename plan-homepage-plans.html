@@ -35,7 +35,7 @@
 <aside class="side"></aside>
 <main>
 <header class="top">
-  <span class="eyebrow">Plans · proposed 19 Dec 2026</span>
+  <span class="eyebrow">Plans · building · built and waiting to be merged · 19 Dec 2026</span>
   <h1>Homepage plans from the admin</h1>
   <p class="lead">The plans, Bun Maska and extra services on storeease.in come from what the admin saved, like the Terms and FAQs do.</p>
 </header>
@@ -125,7 +125,7 @@
     <thead><tr><th>Part</th><th>Work</th><th>How we check it</th></tr></thead>
     <tbody>
       <tr><td>Backend</td><td>Two public, read-only addresses: <code>GET /api/v1/public/plans</code> (listed plans, state, the price in force for 1 month and the cheaper per-month prices for longer periods, points) and <code>GET /api/v1/public/services</code> (active services; a quote service sends only its "from" price). Same rules as the legal ones: no login, no shop, cached 1 minute, platform tables only. A coming-soon plan never sends its price.</td><td>Tests: hidden / coming soon / on sale, no price leak, price versions (only the one in force), cache header; the security suite's public-route list</td></tr>
-      <tr><td>Admin</td><td>Nothing new: rename the service to "Bun Maska" in the existing Services screen and set the plan points there.</td><td>Tester step: change a name, see it on the homepage within a minute</td></tr>
+      <tr><td>Admin</td><td>Nothing new. The service is renamed to <b>Bun Maska</b> by a data migration (only where nobody had changed the seeded text); plan points are edited in the existing Plans screen.</td><td>Tester step: change a name, see it on the homepage within a minute</td></tr>
       <tr><td>Frontend</td><td>Billing opens with <code>?plan=</code> highlighted. Regenerate the API types.</td><td>Billing page test</td></tr>
       <tr><td>Homepage</td><td>Build reads both addresses (and stops if the plans address fails, see questions); a small script refreshes prices when the page opens; new "side orders" section; per-code jokes in <code>home.json</code>; the hand-typed prices are deleted.</td><td>Playwright tests with the API answered by the test; look at hidden / soon / on sale cards</td></tr>
       <tr><td>Infrastructure</td><td>Nothing. The homepage already forwards <code>/api/v1/public/*</code> to the backend (contract C12), so the new addresses work without a Terraform change. C12 gains two lines.</td><td>After deploy: open the two addresses on storeease.in</td></tr>
@@ -136,11 +136,24 @@
 </section>
 
 <section>
+  <div class="sec-head"><h2>Built, waiting to be merged</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Part</th><th>Pull request</th></tr></thead>
+    <tbody>
+      <tr><td>Backend: the two public routes and the Bun Maska rename</td><td>backend #176</td></tr>
+      <tr><td>Homepage: cards, extras, refresh in the browser, tests, <code>docs/PLANS.md</code></td><td>storeease-global #11</td></tr>
+      <tr><td>Billing highlights <code>?plan=</code></td><td>frontend #159</td></tr>
+      <tr><td>Deploy runs Homepage after Backend; C12 and operations notes</td><td>infra #26</td></tr>
+    </tbody></table></div>
+  <div class="callout warn" style="margin-top:14px"><b>Deploy order</b><span>Merge all four, then run Deploy with <b>Backend</b>, <b>Frontend</b> and <b>Homepage</b> ticked (the workflow now puts Homepage last). The homepage build <b>stops</b> if the backend's plans address is not live yet: that is on purpose, so a page with wrong prices never goes out. The questions below were built with the recommended answers; tell us if you want any changed.</span></div>
+</section>
+
+<section>
   <div class="sec-head"><h2>Questions to answer</h2></div>
   <div class="tbl"><table>
     <thead><tr><th>Question</th><th>Recommended answer</th></tr></thead>
     <tbody>
-      <tr><td>Rename the service to Bun Maska everywhere (admin, owner's Billing page, new invoices), or only on the homepage?</td><td>Everywhere, using the admin's Services screen. One name, no confusion. Old invoices keep the old wording.</td></tr>
+      <tr><td>Rename the service to Bun Maska everywhere (admin, owner's Billing page, new invoices), or only on the homepage?</td><td><b>Done everywhere</b> (admin, Billing page, new invoices) by a migration. Old invoices keep the old wording.</td></tr>
       <tr><td>Is "starting from ₹1,499" right? Today ₹1,499 is the price of <i>"Small change to a custom design"</i>; a custom look starts at ₹3,999 and a new custom design at ₹9,999.</td><td>Keep "lowest quote price", and rename that service in the admin if the wording misleads (for example "Custom design touch-up"). Or set the lowest to what you really want to advertise.</td></tr>
       <tr><td>What if the plans address is down while the homepage is being built?</td><td>Stop the build (the Terms soft-fail, but a homepage without plans sells nothing). A developer runs it again. The visitor's browser keeps whatever was baked in if the address fails later.</td></tr>
       <tr><td>Show the savings on 6 months and 1 year on each card?</td><td>One small line ("pay yearly, ₹414/month"), taken from the prices in force.</td></tr>
@@ -155,7 +168,7 @@
 </section>
 
 <nav class="pager"></nav>
-<footer class="foot">A plan, not yet built. Built from the code on main, 19 Dec 2026.</footer>
+<footer class="foot">Built, waiting to be merged and deployed. Built from the code on main, 19 Dec 2026.</footer>
 </main>
 </div>
 <script>

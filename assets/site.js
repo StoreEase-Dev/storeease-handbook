@@ -337,7 +337,7 @@ window.HB_SITE = {
        "file": "plan-homepage-plans.html",
        "title": "Homepage plans from the admin",
        "summary": "The plans, Bun Maska and extra services on storeease.in come from what the admin saved, like the Terms and FAQs do.",
-       "status": "proposed",
+       "status": "building",
        "proposed": "2026-12-19"
       },
       {

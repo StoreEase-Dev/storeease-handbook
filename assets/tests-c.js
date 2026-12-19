@@ -704,6 +704,22 @@ t('ADM-24', 'Edit and publish the Terms, the Privacy Policy and the FAQs', C_ADM
   'The order on the public page follows the order in the admin. The edited answer shows after a refresh. The deleted question is gone from both.'
 ], '2026-12-24');
 
+t('ADM-25', 'Plans and extras on the public homepage follow the admin', C_ADMIN, 'Logged in to the admin. Two browser tabs: one on the admin, one on the homepage https://storeease.in (not logged in). The homepage must have been published after this feature went live; if the plan cards look old, wait a minute and refresh. Use a TEST plan so the real ones are not changed.', [
+  'In the admin open **Plans** and press **New plan**. Name it “TEST Dosa”, monthly price 799, leave **On sale** off, keep **Visible to owners** on, and save. Refresh the homepage and find the **Plans** section.',
+  'Back in the admin tick **On sale** for TEST Dosa. Wait a minute and refresh the homepage.',
+  'In the admin set a new price for TEST Dosa (for example 899) and save. Wait a minute, refresh the homepage.',
+  'Switch **Visible to owners** off for TEST Dosa. Wait a minute, refresh the homepage.',
+  'In the admin open **Services**. Check the service **Bun Maska** (₹1,299) and the cheapest “quote” service. Look at **Extras** on the homepage.',
+  'On the homepage press the **Chai** button, then go back and press the button on another plan that is on sale.'
+], [
+  'TEST Dosa appears as a striped **coming soon** card with the price shown as “₹ ???” and a button that opens WhatsApp. The real price 799 appears nowhere on the page.',
+  'The card becomes a normal one with **₹799 /month**, its points and a button.',
+  'The card shows the new price. The homepage never shows a price that is not yet in force.',
+  'The TEST Dosa card disappears completely.',
+  'The **Extras** row shows **Bun Maska — ₹1,299 one time** and **custom design — starting from** the lowest quote price (₹1,499 at the time of writing). It does not list each quote separately.',
+  'Chai opens the **sign-up** page at auth.storeease.in. The other plan opens the **login** page; after logging in as a shop owner you land on that shop’s **Billing** page with the plan highlighted.'
+], '2026-12-26');
+
 t('ADM-22', 'Set up the setup team', C_ADMIN, 'Logged in. An email address for a new team member that does not belong to any shop (you can read its inbox).', [
   'Open **Setup access**. In **Who is told** type a team email and press **Save address**.',
   'In **The “StoreEase setup” role** leave Orders, Customers and Returns at **No access**, set Catalog and Store settings to **View and change**, and press **Save role**.',
@@ -733,6 +749,17 @@ t('ADM-23', 'Let the team into a shop that bought the store setup', C_ADMIN, 'Th
   'It says the staff seats are full and asks you to have the owner remove someone. It does not remove the customer’s staff. Once the owner frees a seat it works.',
   'The team member is taken out of the shop, the setup role disappears from the owner’s roles and their old session no longer works. The Setup access box is gone. The billing log lists each step.'
 ], '2026-12-22');
+
+t('BIL-24', 'Arriving at Billing from the website highlights the plan', 'Shop owner (you have a shop and know its login)', 'A TEST shop and owner login. Not logged in. The homepage must be published with this feature.',
+  [
+    'Open the homepage https://storeease.in and scroll to **Plans**. Press the button on a plan that is on sale and is not Chai (for example **Full Thali** once it is on sale).',
+    'On the login page type the TEST owner’s email and password and log in.',
+    'Look at the Billing page. Then open the same address again by hand, but with **?plan=base** at the end of the Billing address in your browser.'
+  ], [
+    'The login page at auth.storeease.in opens.',
+    'You land straight on that shop’s **Billing** page (not the dashboard home).',
+    'The plan you pressed on the website has a green ring and the line “You looked at this plan on our website”. Nothing is bought or started by itself. With **?plan=base**, the Chai card is the highlighted one.'
+  ], '2026-12-26');
 
 t('BIL-21', 'The owner sees and can remove the setup team', 'Shop owner', 'A TEST shop where the team has been let in (ADM-23, before going live).', [
   'Open **Staff**.',
