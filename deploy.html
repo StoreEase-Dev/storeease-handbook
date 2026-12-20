@@ -33,13 +33,13 @@
   <div class="tbl"><table>
     <thead><tr><th>You changed…</th><th>Tick</th><th>What it does</th><th class="num">About</th></tr></thead>
     <tbody>
-      <tr><td>Backend code</td><td><span class="chip c-ok">Backend</span></td><td>Builds the Docker image, pushes it to ECR, tells the server to pull it, runs migrations, health check. Rolls back by itself if unhealthy</td><td class="num">5-8 min</td></tr>
+      <tr><td>Backend code</td><td><span class="chip c-ok">Backend</span></td><td>Takes a <b>version you built earlier</b> (type it in <code>backend_version</code>): checks the image and its release record exist, tells the server to pull that image, runs migrations, health check. Rolls back by itself if unhealthy. Build the version first with <b>Build release</b> in the backend repo (about 5 min)</td><td class="num">2-4 min</td></tr>
       <tr><td>Homepage</td><td><span class="chip c-ok">Homepage</span></td><td>Builds the Astro site (it also reads the published Terms, Privacy Policy and FAQs from the API), uploads to S3, refreshes CloudFront. Run it after the admin publishes or takes down a legal page</td><td class="num">2-3 min</td></tr>
       <tr><td>Login, dashboard, shop, admin</td><td><span class="chip c-ok">Frontend</span></td><td>Typecheck, lint, tests, builds the 4 apps, uploads, refreshes CloudFront</td><td class="num">5-10 min</td></tr>
       <tr><td>AWS setup (rare)</td><td><span class="chip c-warn">Terraform apply</span></td><td>Plans and applies <code>config/project.yaml</code> + Terraform. Other ticked jobs wait for it</td><td class="num">1-5 min</td></tr>
     </tbody></table></div>
   <div class="grid g2" style="margin-top:14px">
-    <div class="callout info"><b>Older version?</b>Set <code>refs</code>, e.g. <code>backend=a1b2c3d</code> or <code>frontend=my-branch</code>. Empty = everything from <code>main</code>. Migrations are never undone, so they must keep working with the previous version.</div>
+    <div class="callout info"><b>Older version?</b>Backend: type the older number in <code>backend_version</code>; nothing is rebuilt. Frontend and homepage: set <code>refs</code>, e.g. <code>frontend=my-branch</code> (empty = <code>main</code>). Migrations are never undone, so they must keep working with the previous version; a release marked <code>destructive</code> must not be rolled back without restoring a backup.</div>
     <div class="callout warn"><b>Never press Cancel during a Terraform apply</b>A cancelled apply can forget what it built: a stuck lock, duplicate resources. Let it finish or time out. Start a fresh run instead of "Re-run".</div>
   </div>
 </section>

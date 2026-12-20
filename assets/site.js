@@ -351,7 +351,7 @@ window.HB_SITE = {
        "file": "plan-versioned-deploys.html",
        "title": "Versioned deploys and price versions",
        "summary": "Every release of the backend, frontend and homepage gets a version number, so going back is one click.",
-       "status": "proposed",
+       "status": "building",
        "proposed": "2026-12-19"
       },
       {

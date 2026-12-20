@@ -187,9 +187,14 @@
 </section>
 
 <section>
+  <div class="sec-head"><h2>Built so far</h2></div>
+  <div class="callout ok"><b>Step 1, the backend, is built (waiting to be merged)</b><span>Backend repo pull request 177 adds <b>Build release</b>: it builds the number kept in a <code>VERSION</code> file in the repo, runs the fast tests, stores the image in ECR under that number, writes the release record and tags the commit, then opens a pull request that moves the file to the next number (it never pushes to main). Infra repo pull request 27 makes the Deploy take that number (it checks the image and record exist, builds nothing), makes ECR tags unchangeable (last 20 kept) and adds a separate AWS role for the build. Rolling back is deploying the older number. <b>Before the first use</b> the owner applies <code>bootstrap/</code>, sets two variables in the backend repo and builds <code>1.0.0</code> (steps in <code>storeease-infra/docs/operations.md</code>). Until step 3, the database is not backed up automatically before a deploy and the build runs only the fast tests (the full suite stays on a developer machine). Not tried on AWS yet.</span></div>
+</section>
+
+<section>
   <div class="sec-head"><h2>Order of work</h2></div>
   <div class="flow">
-    <div class="step"><b>1. Backend</b><span>Build release, ECR versions, Deploy by version</span></div><span class="arr">→</span>
+    <div class="step g"><b>1. Backend</b><span>Built: Build release, ECR versions, Deploy by version</span></div><span class="arr">→</span>
     <div class="step"><b>2. Frontend + homepage</b><span>Release store, Deploy by version, config file</span></div><span class="arr">→</span>
     <div class="step"><b>3. Database safety</b><span>Backup before, record fields, checks</span></div><span class="arr">→</span>
     <div class="step"><b>4. Price versions</b><span>Pointer, admin list, move-all</span></div><span class="arr">→</span>
