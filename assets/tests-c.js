@@ -745,12 +745,13 @@ t('BIL-21', 'The owner sees and can remove the setup team', 'Shop owner', 'A TES
 ], '2026-12-22');
 
 t('ADM-20', 'Auto-pay seen from the admin', C_ADMIN, 'A TEST shop with auto-pay on (BIL-11), and a login to the Razorpay test dashboard. Read **Testing payments** near the top of this page first.', [
-  'Open the shop’s page. Find the **Auto-pay** box and press **Check with Razorpay**.',
+  'Open the shop’s page. Find the **Auto-pay** box. Above the **Check with Razorpay** button read the short explanation (it says when to use the button and that it never charges anyone), then press the button.',
   'In the Razorpay test dashboard open **Subscriptions**, find the shop’s subscription (see **Testing payments**), press **Charge this now** and choose **Success**. Back in the admin press **Check with Razorpay** again.',
   'Press **Record a payment**, choose the same plan and read the preview. Close without recording.',
   'Press **Add free months**, give 1 month, and look at the **Auto-pay** box.',
   'After a forced failed charge (BIL-17) look at the **Auto-pay** box.'
 ], [
+  'Above the button a short note explains that Razorpay normally tells us by itself, when to press the button, and that it never charges anyone.',
   'The box shows the amount, how often and the next date.',
   'After the successful charge the paid-until date moves on by one period, and there is a new invoice and receipt.',
   'The payment preview warns that recording it turns auto-pay off.',
