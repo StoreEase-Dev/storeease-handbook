@@ -64,13 +64,13 @@
       <text class="lane" x="10" y="22">BUILD (each repo)</text><text class="lane" x="330" y="22">STORED, NEVER CHANGED</text><text class="lane" x="610" y="22">DEPLOY (infra repo) + LIVE</text>
       <rect class="bx" x="10" y="35" width="170" height="70" rx="12"/><text x="95" y="62" text-anchor="middle">backend repo</text><text class="sub" x="95" y="80" text-anchor="middle">Build release → 1.4.0</text>
       <rect class="bx" x="10" y="130" width="170" height="70" rx="12"/><text x="95" y="157" text-anchor="middle">frontend repo</text><text class="sub" x="95" y="175" text-anchor="middle">Build release → 2.7.0</text>
-      <rect class="bx" x="10" y="225" width="170" height="70" rx="12"/><text x="95" y="252" text-anchor="middle">homepage repo</text><text class="sub" x="95" y="270" text-anchor="middle">Build release → 1.4.0-b7</text>
+      <rect class="bx" x="10" y="225" width="170" height="70" rx="12"/><text x="95" y="252" text-anchor="middle">homepage repo</text><text class="sub" x="95" y="270" text-anchor="middle">Build release → 1.2.2</text>
       <rect class="gr" x="300" y="35" width="190" height="70" rx="12"/><text x="395" y="62" text-anchor="middle">ECR image</text><text class="sub" x="395" y="80" text-anchor="middle">tag 1.4.0 (cannot be re-used)</text>
       <rect class="gr" x="300" y="130" width="190" height="70" rx="12"/><text x="395" y="157" text-anchor="middle">Release store (S3)</text><text class="sub" x="395" y="175" text-anchor="middle">releases/frontend/2.7.0/</text>
-      <rect class="gr" x="300" y="225" width="190" height="70" rx="12"/><text x="395" y="252" text-anchor="middle">Release store (S3)</text><text class="sub" x="395" y="270" text-anchor="middle">releases/homepage/1.4.0-b7/</text>
+      <rect class="gr" x="300" y="225" width="190" height="70" rx="12"/><text x="395" y="252" text-anchor="middle">Release store (S3)</text><text class="sub" x="395" y="270" text-anchor="middle">releases/homepage/1.2.2/</text>
       <rect class="bx" x="610" y="35" width="180" height="70" rx="12"/><text x="700" y="62" text-anchor="middle">Deploy: version?</text><text class="sub" x="700" y="80" text-anchor="middle">the box runs 1.4.0</text>
       <rect class="bx" x="610" y="130" width="180" height="70" rx="12"/><text x="700" y="157" text-anchor="middle">Deploy: version?</text><text class="sub" x="700" y="175" text-anchor="middle">app bucket = 2.7.0</text>
-      <rect class="bx" x="610" y="225" width="180" height="70" rx="12"/><text x="700" y="252" text-anchor="middle">Deploy: version?</text><text class="sub" x="700" y="270" text-anchor="middle">homepage bucket = 1.4.0-b7</text>
+      <rect class="bx" x="610" y="225" width="180" height="70" rx="12"/><text x="700" y="252" text-anchor="middle">Deploy: version?</text><text class="sub" x="700" y="270" text-anchor="middle">homepage bucket = 1.2.2</text>
       <path class="ar" d="M180 70 H298"/><path class="ar" d="M180 165 H298"/><path class="ar" d="M180 260 H298"/>
       <path class="ar" d="M490 70 H608"/><path class="ar" d="M490 165 H608"/><path class="ar" d="M490 260 H608"/>
     </svg>
@@ -82,7 +82,7 @@
     <tbody>
       <tr><td>Backend</td><td>Run tests, build the image, push to ECR as <code>1.4.0</code> (tags become unchangeable), write a <b>release record</b>, tag the commit <code>v1.4.0</code></td><td>Input <code>backend_version</code>. Checks the image and record exist; takes a database backup; runs migrations; starts the new image; health check; the box falls back by itself if it fails</td><td>Deploy the older number (see the database section for the one catch)</td></tr>
       <tr><td>Frontend</td><td>Typecheck, lint, test, build all four apps, upload them as one release folder with a list of file fingerprints</td><td>Input <code>frontend_version</code>. Copies that folder to the app bucket (assets first, <code>index.html</code> last), then clears the cache for the HTML</td><td>Deploy the older number: seconds</td></tr>
-      <tr><td>Homepage</td><td>Build with the live Terms, FAQs and plans text. Version = code version + build number (<code>1.4.0-b7</code>), because the same code with new text is a different page</td><td>Input <code>homepage_version</code>. Same copy, same cache step</td><td>Deploy the older build</td></tr>
+      <tr><td>Homepage</td><td>Build with the live Terms, FAQs and plans text. The version is the number in the repo's <code>VERSION</code> file, moved on by every build (so new text is a new version too)</td><td>Input <code>homepage_version</code>. Same copy, same cache step</td><td>Deploy the older build</td></tr>
       <tr><td>Infrastructure</td><td>Nothing to build; the Terraform files in the repo are the version (tag them <code>infra-1.2.0</code>)</td><td>Existing checkbox "Terraform apply", plan then approve</td><td>Apply the older tag (the state file is already kept in a versioned bucket)</td></tr>
     </tbody></table></div>
   <div class="callout info" style="margin-top:14px"><b>Your ECR question</b><span>The backend <b>is</b> already an ECR image; that is how the box gets it. What changes is that the tag becomes the version number and can never be reused, and that the deploy takes an existing image instead of building one. Keep the last 20 versions plus whichever are live or previous. Storing 20 images costs about ₹50 a month.</span></div>
@@ -188,14 +188,15 @@
 
 <section>
   <div class="sec-head"><h2>Built so far</h2></div>
-  <div class="callout ok"><b>Step 1, the backend, is built (waiting to be merged)</b><span>Backend repo pull request 177 adds <b>Build release</b>: it builds the number kept in a <code>VERSION</code> file in the repo, runs the fast tests, stores the image in ECR under that number, writes the release record and tags the commit, then opens a pull request that moves the file to the next number (it never pushes to main). Infra repo pull request 27 makes the Deploy take that number (it checks the image and record exist, builds nothing), makes ECR tags unchangeable (last 20 kept) and adds a separate AWS role for the build. Rolling back is deploying the older number. <b>Before the first use</b> the owner applies <code>bootstrap/</code>, sets two variables in the backend repo and builds <code>1.0.0</code> (steps in <code>storeease-infra/docs/operations.md</code>). Until step 3, the database is not backed up automatically before a deploy and the build runs only the fast tests (the full suite stays on a developer machine). Not tried on AWS yet.</span></div>
+  <div class="callout ok"><b>Step 1, the backend, is built and working</b><span>The backend repo's <b>Build release</b> builds the number kept in its <code>VERSION</code> file, runs the fast tests, stores the image in ECR under that number, writes the release record, tags the commit, and opens a pull request that moves the file to the next number (it never pushes to main). The infra Deploy takes that number, checks the image and record exist, and builds nothing. ECR tags cannot be reused. Rolling back is deploying the older number. The build runs only the fast tests (the full suite stays on a developer machine), and the database is not backed up automatically before a deploy until step 3.</span></div>
+  <div class="callout ok" style="margin-top:14px"><b>Step 2, frontend and homepage, is built (waiting to be merged)</b><span>The frontend repo and the homepage repo each get a <code>VERSION</code> file and a <b>Build release</b> workflow like the backend's. The frontend release is the four finished apps; the homepage release is the site built with the live Terms, Privacy, FAQs and plans (so it needs the live backend and stops without it). Each is stored in the artifacts bucket under <code>releases/&lt;service&gt;/&lt;version&gt;/</code> with a write-once release record (commit, address it was built for, number of files, a fingerprint of all files, and for the frontend the oldest backend it works with). The infra Deploy takes <code>frontend_version</code> and <code>homepage_version</code>, downloads that folder and publishes it; nothing is rebuilt, so a rollback takes seconds, and the old checkout token and branch input are gone. The homepage's version is the plain number in its <code>VERSION</code> file (no <code>-b7</code> suffix), because every build moves the file on. <b>Not part of this step:</b> the runtime <code>config.json</code> for addresses: the address is built into each release, which is fine with one environment. <b>Not tried on AWS yet.</b></span></div>
 </section>
 
 <section>
   <div class="sec-head"><h2>Order of work</h2></div>
   <div class="flow">
     <div class="step g"><b>1. Backend</b><span>Built: Build release, ECR versions, Deploy by version</span></div><span class="arr">→</span>
-    <div class="step"><b>2. Frontend + homepage</b><span>Release store, Deploy by version, config file</span></div><span class="arr">→</span>
+    <div class="step g"><b>2. Frontend + homepage</b><span>Built: release store, Deploy by version (config file later)</span></div><span class="arr">→</span>
     <div class="step"><b>3. Database safety</b><span>Backup before, record fields, checks</span></div><span class="arr">→</span>
     <div class="step"><b>4. Price versions</b><span>Pointer, admin list, move-all</span></div><span class="arr">→</span>
     <div class="step g"><b>5. Deployment steps page</b><span>One page for everything</span></div>
@@ -240,7 +241,7 @@
   const svc = [
     { n: 'Backend', k: 'backend', v: ['1.2.0', '1.3.0', '1.4.0'], live: '1.3.0', prev: '1.2.0' },
     { n: 'Frontend', k: 'frontend', v: ['2.5.0', '2.6.0', '2.7.0'], live: '2.6.0', prev: '2.5.0' },
-    { n: 'Homepage', k: 'homepage', v: ['1.3.0-b4', '1.4.0-b6', '1.4.0-b7'], live: '1.4.0-b6', prev: '1.3.0-b4' }
+    { n: 'Homepage', k: 'homepage', v: ['1.2.0', '1.2.1', '1.2.2'], live: '1.2.1', prev: '1.2.0' }
   ];
   function rel() {
     $('rel').innerHTML = svc.map((s, i) => '<div class="r"><b>' + s.n + '</b><select data-i="' + i + '" aria-label="' + s.n + ' version">' +
