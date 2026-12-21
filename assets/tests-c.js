@@ -758,3 +758,17 @@ t('ADM-20', 'Auto-pay seen from the admin', C_ADMIN, 'A TEST shop with auto-pay 
   'After free months the box says auto-pay is off, and the owner is asked to approve again.',
   'After a failed charge the box says whether Razorpay will try again or has stopped (BIL-17).'
 ], '2026-12-17');
+
+t('ADM-25', 'See which shops are on which price', C_ADMIN, 'Logged in to the admin of a TEST site. A new test plan that is on sale (**Plans and prices** → **New plan**, price 299, switch **On sale** on). Two TEST shops with no paid plan.', [
+  'On the first shop’s page press **Record a payment**, choose your test plan, **Monthly**, and record it.',
+  'Go to **Plans and prices**, find your test plan and press **Who pays what**.',
+  'Press **Set a new price**, enter 399 and set it now.',
+  'Record a monthly payment for the first shop again (a renewal), then for the second shop.',
+  'Open **Who pays what** again.',
+  'Schedule a price of 499 for next month (**Set a new price** → **On a day**) and look again.'
+], [
+  'The first time there is one price (Price 1, ₹299) with 1 shop.',
+  'After the change, Price 2 (₹399, **Price now**) has 1 shop: the second one. Price 1 (₹299, **Older price**) still has 1 shop: the first one, which kept its price when it renewed.',
+  'Price 3 shows **Not started** with 0 shops.',
+  'Nothing anyone pays changed by looking at this screen.'
+], '2026-12-26');
