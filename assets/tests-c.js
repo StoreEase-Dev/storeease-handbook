@@ -772,3 +772,29 @@ t('ADM-25', 'See which shops are on which price', C_ADMIN, 'Logged in to the adm
   'Price 3 shows **Not started** with 0 shops.',
   'Nothing anyone pays changed by looking at this screen.'
 ], '2026-12-26');
+
+t('ADM-26', 'Move shops to a new price', C_ADMIN, 'Do ADM-25 first: your test plan then has one shop on the old price (₹299) and the current price ₹399. You can read the shop owner’s email in the test inbox, and log in to that shop.', [
+  'In the admin open **Plans and prices**, press **Who pays what** on your test plan, then **Move 1 shop to the price now**.',
+  'Try to pick a day less than 30 days away. Then keep the day offered and press **Email the owners**.',
+  'Read the email to the shop owner.',
+  'Log in to that shop and open **Billing**.',
+  'In the admin open the shop’s page and record a monthly payment (a renewal). Read the amount.',
+  'In the admin press **Take back the price change** and confirm. Read the new email and open the shop’s **Billing** again.'
+], [
+  'The button says how many shops will move. Shops on an amount set by hand are not counted.',
+  'An earlier day cannot be used.',
+  'The email gives the old amount (₹299), the new one (₹399) and the renewal date it starts from. That date is never inside the time already paid.',
+  'Billing shows a notice “Your plan price changes on …” with the same amounts and date.',
+  'A renewal that starts before that date still costs ₹299.',
+  'A second email says the price is not changing, the notice is gone, and renewals cost ₹299.'
+], '2026-12-27');
+
+t('BIL-22', 'Auto-pay when the price changes', 'Shop owner', 'A TEST site with online payment set up, a test plan on sale, and a TEST shop with auto-pay on for it (BIL-11). The admin then sets a higher price on the plan and presses **Move … to the price now** (ADM-26). The renewal is at least 30 days away, so for step 2 ask a developer to set the move date to today and the paid-until date to three days from now on the TEST site, or note the step as waiting.', [
+  'Read the email about the new price and open **Billing**.',
+  'After the developer has changed the dates, wait 15 minutes, then read your email and open **Billing**.',
+  'Press **Turn on auto-pay** and approve it.'
+], [
+  'The first email and the notice say auto-pay will be turned off a few days before the renewal.',
+  'A second email says auto-pay is off and asks you to approve the new amount by the renewal date. Nothing was charged.',
+  'The approval screen shows nothing to pay today and the new amount from the renewal date.'
+], '2026-12-27');
