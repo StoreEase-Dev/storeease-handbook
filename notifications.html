@@ -8,6 +8,25 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
 <link rel="stylesheet" href="assets/handbook.css">
+<style>
+.fig{overflow-x:auto;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:12px}
+.fig svg{min-width:760px;width:100%;height:auto}
+.fig text{font:700 13px var(--font-body);fill:var(--fg)}
+.fig .sub{font-weight:600;font-size:11.5px;fill:var(--muted)}
+.fig .bx{fill:var(--paper);stroke:var(--fg);stroke-width:2}
+.fig .gr{fill:var(--tint);stroke:var(--fg);stroke-width:2}
+.fig .ar{stroke:var(--fg);stroke-width:2;fill:none;marker-end:url(#a)}
+.tour{border:2px solid var(--fg);border-radius:16px;background:var(--paper);padding:14px 16px;display:grid;gap:12px}
+.tour .tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tour ol{margin:0;padding-left:22px;display:grid;gap:8px}
+.tour li.later{opacity:.3}
+.chk{display:grid;gap:6px;margin-bottom:12px}
+.pick .btn,.tour .btn{font:inherit;font-weight:750;font-size:.88rem;cursor:pointer;border:2px solid var(--fg);border-radius:999px;background:var(--paper);color:var(--fg);padding:6px 14px}
+.pick .btn:hover,.tour .btn:hover{background:var(--tint)}
+.tour .btn.go,.tour .btn[aria-pressed="true"]{background:var(--green);color:var(--ink)}
+main ol li{min-width:0;overflow-wrap:anywhere}
+main pre{max-width:100%}
+</style>
 </head>
 <body>
 <div class="frame">
@@ -16,42 +35,283 @@
 <header class="top">
   <span class="eyebrow">Backend modules</span>
   <h1>Email, jobs and domains</h1>
-  <p class="lead">The work StoreEase does on its own: sending email, moving billing along, tidying up, and checking shop owners' own web addresses.</p>
+  <p class="lead">How our AWS setup fits together, how an email travels from StoreEase to a customer, the work the server does on its own, and how web addresses work. No earlier knowledge needed.</p>
+  <p style="margin-top:12px">Jump to: <a href="#words">Words</a> · <a href="#aws">Our AWS setup</a> · <a href="#dns">Domain and DNS</a> · <a href="#mail">How an email travels</a> · <a href="#inbox">The inbox</a> · <a href="#send">What we send</a> · <a href="#help">Missing email</a> · <a href="#jobs">Jobs</a> · <a href="#files">Files</a> · <a href="#custom">Shop domains</a> · <a href="#zoho">Zoho Mail</a></p>
 </header>
-<section>
-  <div class="sec-head"><h2>Sending email</h2></div>
-  <div class="flow"><div class="step "><b>Something happens</b><span>An order, a payment, an invitation</span></div><span class="arr">→</span><div class="step "><b>Outbox</b><span>The email is saved in the same step as the change, so neither happens without the other</span></div><span class="arr">→</span><div class="step "><b>Sender</b><span>Looks every 5 seconds and retries failures</span></div><span class="arr">→</span><div class="step g"><b>Delivered</b><span>Mailpit on a laptop, Amazon SES live</span></div></div><p>Login codes, password resets and invitations are sent at once instead, because someone is waiting for them.</p>
-</section>
-<section>
-  <div class="sec-head"><h2>Loops inside the API</h2></div>
+
+<section id="words">
+  <div class="sec-head"><h2>Words first</h2></div>
   <div class="tbl"><table>
-    <thead><tr><th>Job</th><th>How often</th><th>What it does</th></tr></thead>
+    <thead><tr><th>Word</th><th>Think of it as</th></tr></thead>
     <tbody>
-      <tr><td>Email sender</td><td>Every 5 seconds</td><td>Sends what is waiting in the outbox</td></tr>
-      <tr><td>Billing sweep</td><td>Every 15 minutes</td><td>Reminders, overdue notices, grace days, pausing stores, choose-your-50 deadlines, template downgrades, the daily revenue snapshot</td></tr>
-      <tr><td>Domain re-check</td><td>Set to run hourly</td><td>Re-checks custom domains; one whose record vanished stops working and the owner is told</td></tr>
-      <tr><td>Returns sweep</td><td>Every hour</td><td>Reminds shops and deletes old refund details and photos</td></tr>
-    </tbody></table></div><p>They run inside the single API process. With more than one server, the billing and domain loops must be switched off on all but one.</p>
+      <tr><td><b>Domain</b> (<code>storeease.in</code>)</td><td>Our name on the internet. We rent it, yearly, from a <b>registrar</b>: GoDaddy.</td></tr>
+      <tr><td><b>DNS</b></td><td>The internet's phone book: "where is <code>admin.storeease.in</code>?", "who takes mail for <code>storeease.in</code>?"</td></tr>
+      <tr><td><b>DNS record</b></td><td>One line in that phone book. <code>A</code> = a number address, <code>CNAME</code> = "same as this other name", <code>MX</code> = "send mail here", <code>TXT</code> = a note others can read.</td></tr>
+      <tr><td><b>SES</b> (Amazon Simple Email Service)</td><td>A post office that sends our program's emails for a small fee. It does not hold anyone's inbox.</td></tr>
+      <tr><td><b>SMTP</b></td><td>The language computers use to hand an email to each other.</td></tr>
+      <tr><td><b>Mailbox</b></td><td>Where mail arrives and a person reads it. Ours is at GoDaddy.</td></tr>
+      <tr><td><b>Job</b></td><td>Work the server does by itself on a timer, with nobody clicking anything.</td></tr>
+      <tr><td><b>Outbox</b></td><td>A list in our database of emails still waiting to be sent.</td></tr>
+    </tbody></table></div>
 </section>
-<section>
+
+<section id="aws">
+  <div class="sec-head"><h2>Our AWS setup</h2><p>AWS is Amazon's rented computers and services. Almost everything is in Mumbai (<code>ap-south-1</code>), and all of it is written down in <code>storeease-infra</code> as Terraform.</p></div>
+  <div class="fig">
+    <svg viewBox="0 0 900 430" role="img" aria-label="Browsers ask Route 53 for the address, then go to CloudFront. CloudFront serves files from S3 buckets and passes API calls to one EC2 server running nginx, the API and PostgreSQL. The API sends email through SES.">
+      <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <rect class="bx" x="10" y="170" width="130" height="64" rx="12"/><text x="24" y="198">Browser</text><text class="sub" x="24" y="218">customer or owner</text>
+      <rect class="bx" x="200" y="20" width="160" height="64" rx="12"/><text x="214" y="48">Route 53</text><text class="sub" x="214" y="68">DNS: the addresses</text>
+      <rect class="gr" x="200" y="170" width="160" height="64" rx="12"/><text x="214" y="198">CloudFront</text><text class="sub" x="214" y="218">front door, 3 of them</text>
+      <rect class="bx" x="440" y="90" width="170" height="64" rx="12"/><text x="454" y="118">S3 buckets</text><text class="sub" x="454" y="138">websites and photos</text>
+      <rect class="gr" x="440" y="190" width="200" height="190" rx="12"/><text x="454" y="214">EC2 server</text>
+      <rect class="bx" x="460" y="228" width="160" height="38" rx="8"/><text x="474" y="252">nginx</text>
+      <rect class="bx" x="460" y="276" width="160" height="38" rx="8"/><text x="474" y="300">API + jobs</text>
+      <rect class="bx" x="460" y="324" width="160" height="38" rx="8"/><text x="474" y="348">PostgreSQL</text>
+      <rect class="bx" x="720" y="260" width="160" height="64" rx="12"/><text x="734" y="288">SES</text><text class="sub" x="734" y="308">sends email</text>
+      <rect class="bx" x="720" y="350" width="160" height="64" rx="12"/><text x="734" y="378">S3 backups</text><text class="sub" x="734" y="398">and releases</text>
+      <path class="ar" d="M80 170C80 80 130 52 200 52"/>
+      <path class="ar" d="M140 202H200"/>
+      <path class="ar" d="M360 190C400 160 400 122 440 122"/>
+      <path class="ar" d="M360 215C400 225 420 247 458 247"/>
+      <path class="ar" d="M540 266V274"/><path class="ar" d="M540 314V322"/>
+      <path class="ar" d="M620 295H720"/>
+      <path class="ar" d="M620 345C660 360 680 382 720 382"/>
+    </svg>
+  </div>
+  <div class="tbl" style="margin-top:14px"><table>
+    <thead><tr><th>Piece</th><th>What it is</th><th>What we use it for</th></tr></thead>
+    <tbody>
+      <tr><td>Route 53</td><td>DNS service</td><td>Holds every record for <code>storeease.in</code></td></tr>
+      <tr><td>ACM</td><td>Certificates</td><td>The padlock (HTTPS) for <code>storeease.in</code> and every <code>*.storeease.in</code></td></tr>
+      <tr><td>CloudFront</td><td>Copies of our pages near the visitor</td><td>One for the homepage, one for the apps and API, one for <code>cdn.</code> files</td></tr>
+      <tr><td>S3</td><td>File storage ("buckets")</td><td>Homepage, apps, uploads, private return photos, releases and backups</td></tr>
+      <tr><td>EC2</td><td>A rented computer</td><td>The API, the database and nginx</td></tr>
+      <tr><td>ECR</td><td>Shelf for packaged programs</td><td>Each backend version</td></tr>
+      <tr><td>SSM</td><td>Settings store and remote command line</td><td>Secrets and settings; deploys; opening the server</td></tr>
+      <tr><td>SES + SNS</td><td>Email sending, and notices</td><td>Our emails; bounce and complaint warnings</td></tr>
+      <tr><td>CloudWatch</td><td>Logs and alarms</td><td>30 days of logs; an email on API errors</td></tr>
+      <tr><td>IAM</td><td>Who may do what</td><td>GitHub gets a short-lived key per run; no AWS password is stored in GitHub</td></tr>
+    </tbody></table></div>
+
+  <h3 style="margin:20px 0 10px">Follow a request</h3>
+  <div class="tour" data-tour>
+    <div class="tabs"></div><ol></ol>
+    <div><button class="btn go" type="button" data-next>Next step</button> <button class="btn" type="button" data-all>Show all</button></div>
+    <script type="application/json">{
+      "Shopper opens a shop": ["The browser asks DNS where <code>priya.storeease.in</code> is. Route 53 answers for any shop name with one wildcard record <code>*</code>.", "The browser connects to CloudFront.", "A small function on CloudFront looks at the name and picks the storefront app.", "The app's files come from the S3 bucket.", "The app then asks <code>/api/…</code> for products."],
+      "An API call": ["The app calls <code>/api/…</code> on its own address.", "CloudFront sees <code>/api/</code> and passes it to <code>origin.storeease.in</code>, adding a secret header.", "nginx on the server refuses anything without that header, so nobody can go around CloudFront.", "The API reads the address to know which shop this is, then reads the database.", "The answer goes back the same way."],
+      "Owner uploads a photo": ["The dashboard asks the API for permission to upload.", "The API returns a link that works for a short time.", "The browser sends the photo straight to S3, not through our server.", "Shoppers see it from <code>cdn.storeease.in</code>."],
+      "We release new code": ["A workflow in GitHub builds a numbered release and stores it in ECR or S3.", "The Deploy workflow gets a one-hour key from AWS.", "For the apps it copies the files to the live bucket and tells CloudFront to forget old copies.", "For the backend it asks the server, through SSM, to fetch and start that version."]
+    }</script>
+  </div>
+</section>
+
+<section id="dns">
+  <div class="sec-head"><h2>Our domain: GoDaddy and Route 53</h2><p>A common confusion, cleared up: <b>GoDaddy does not forward our mail to AWS.</b> They do different jobs.</p></div>
+  <div class="grid g3">
+    <div class="card"><h3>GoDaddy, as registrar</h3><p>We rent the name there. In its settings we wrote: "for DNS, ask Amazon's four nameservers".</p></div>
+    <div class="card"><h3>Route 53, as phone book</h3><p>Answers every question about <code>storeease.in</code>. Records added at GoDaddy's DNS screen are <b>ignored</b>.</p></div>
+    <div class="card"><h3>GoDaddy, as mailbox</h3><p>Holds the inbox people write to. Route 53 tells senders to deliver there.</p></div>
+  </div>
+  <div class="tbl" style="margin-top:14px"><table>
+    <thead><tr><th>Name</th><th>Type</th><th>Says</th><th>Belongs to</th></tr></thead>
+    <tbody>
+      <tr><td><code>@</code> (the bare domain), <code>www</code></td><td>A, AAAA</td><td>Homepage CloudFront</td><td>Website</td></tr>
+      <tr><td><code>auth</code>, <code>admin</code>, <code>*</code></td><td>A, AAAA</td><td>Apps CloudFront</td><td>Website</td></tr>
+      <tr><td><code>cdn</code></td><td>A, AAAA</td><td>Files CloudFront</td><td>Website</td></tr>
+      <tr><td><code>origin</code></td><td>A</td><td>The server's fixed number</td><td>API</td></tr>
+      <tr><td><code>@</code></td><td>MX</td><td>"Deliver our mail to GoDaddy's mail servers"</td><td>GoDaddy inbox</td></tr>
+      <tr><td><code>@</code></td><td>TXT (SPF)</td><td>"GoDaddy may send as us"</td><td>GoDaddy inbox</td></tr>
+      <tr><td><code>secureserver1/2._domainkey</code></td><td>CNAME</td><td>GoDaddy's signature keys</td><td>GoDaddy inbox</td></tr>
+      <tr><td><code>email</code>, <code>_autodiscover._tcp</code></td><td>CNAME, SRV</td><td>Helps mail apps set themselves up</td><td>GoDaddy inbox</td></tr>
+      <tr><td>three <code>…._domainkey</code></td><td>CNAME</td><td>SES's signature keys</td><td>App mail</td></tr>
+      <tr><td><code>mail</code></td><td>MX, TXT (SPF)</td><td>"SES's bounces come here; SES may send"</td><td>App mail</td></tr>
+      <tr><td><code>_dmarc</code></td><td>TXT</td><td>"If a mail fails the checks, reject it, and send reports"</td><td>Both</td></tr>
+    </tbody></table></div>
+  <p style="margin-top:12px">The GoDaddy mailbox records are listed in <code>config/project.yaml</code> under <code>domain.extra_records</code>. Terraform creates them in Route 53. When the nameservers first moved they were missing, and incoming mail had nowhere to go: anything that must survive belongs in that list.</p>
+<pre style="margin-top:10px"><code>nslookup -type=NS storeease.in      # should list four awsdns names
+nslookup -type=MX storeease.in      # where incoming mail goes
+nslookup -type=TXT storeease.in     # SPF</code></pre>
+</section>
+
+<section id="mail">
+  <div class="sec-head"><h2>How an email reaches a customer</h2><p>Example: a shopper asks for a login code. GoDaddy is not part of this journey.</p></div>
+  <div class="tour" data-tour>
+    <div class="tabs"></div><ol></ol>
+    <div><button class="btn go" type="button" data-next>Next step</button> <button class="btn" type="button" data-all>Show all</button></div>
+    <script type="application/json">{
+      "Our app's email": ["The shopper types their email on a shop and presses the button.", "The API writes the message: from <code>no-reply@storeease.in</code>, shown as “Shop name via StoreEase”, replies going to the shop's contact email.", "The API connects to SES in Mumbai (port 587, encrypted) and logs in with a send-only key. Its permission allows only that From address.", "SES adds a digital signature (DKIM) made with a key only SES holds.", "SES looks up who takes mail for the shopper, for example Gmail, and hands the message over.", "Gmail asks Route 53 for our records and checks the signature and sender.", "Checks pass, so the mail lands in the shopper's inbox. If the address doesn't exist, it bounces back to SES, which warns us and stops mailing it."]
+    }</script>
+  </div>
+  <h3 style="margin:20px 0 10px">The three checks, and why they matter</h3>
+  <div class="grid g3">
+    <div class="card"><h3>SPF</h3><p>"Is this server on the list of allowed senders?" SES uses <code>mail.storeease.in</code> for this, so the main domain's list stays GoDaddy's alone (a name may have only one).</p></div>
+    <div class="card"><h3>DKIM</h3><p>"Is the signature real, and was the mail unchanged?" The public half of the key is in DNS.</p></div>
+    <div class="card"><h3>DMARC</h3><p>"Does at least one of those pass <i>for our domain</i>? If not, what should happen?" Ours says <code>p=reject</code>: throw it away.</p></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Try it</h3>
+    <div class="chk">
+      <label><input type="checkbox" id="spf" checked> SPF passes for our domain</label>
+      <label><input type="checkbox" id="dkim" checked> DKIM passes for our domain</label>
+    </div>
+    <div class="callout ok" id="verdict" aria-live="polite">DMARC passes: the mail is accepted.</div>
+  </div>
+</section>
+
+<section id="inbox">
+  <div class="sec-head"><h2>Mail coming in to us</h2><p>A separate journey that AWS only helps with by answering "where?".</p></div>
+  <div class="flow">
+    <div class="step"><b>Someone writes</b><span>to our info@ address</span></div><span class="arr">→</span>
+    <div class="step"><b>Their provider asks DNS</b><span>Route 53: "the MX is GoDaddy"</span></div><span class="arr">→</span>
+    <div class="step"><b>Delivered to GoDaddy</b><span>the message never touches AWS</span></div><span class="arr">→</span>
+    <div class="step g"><b>We read it</b><span>in GoDaddy webmail or a mail app</span></div>
+  </div>
+  <p style="margin-top:12px">Our app <b>sends</b> and never reads mail. Customers' replies to a shop email go to the shop's contact address.</p>
+</section>
+
+<section id="send">
+  <div class="sec-head"><h2>What we send, and how</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Kind</th><th>Examples</th><th>How</th></tr></thead>
+    <tbody>
+      <tr><td><b>Someone is waiting</b></td><td>Login code, password reset, invitations, email verification or change</td><td>Sent at once. Not retried: the person asks again</td></tr>
+      <tr><td><b>Can wait a few seconds</b></td><td>Orders, returns, billing reminders and receipts, store notices</td><td>Saved in the outbox together with the change, then sent by a job</td></tr>
+    </tbody></table></div>
+  <div class="flow" style="margin-top:14px">
+    <div class="step"><b>queued</b><span>saved with the order: both or neither</span></div><span class="arr">→</span>
+    <div class="step"><b>sending</b><span>the job picks it up (every 5 seconds)</span></div><span class="arr">→</span>
+    <div class="step g"><b>sent</b><span>SES accepted it (not yet proof of delivery)</span></div>
+    <div class="step w"><b>try again</b><span>after 1 min, 5 min, 30 min, 2 h, 6 h</span></div>
+    <div class="step r"><b>failed</b><span>after 6 tries, or at once if permanently refused</span></div>
+  </div>
+  <p style="margin-top:12px">Code: <code>app/core/email.py</code> (sending), <code>app/services/outbox.py</code> (the outbox), <code>app/emails/templates/</code> (the wording). On a laptop, mail goes to Mailpit, a pretend inbox at <code>http://localhost:8025</code>.</p>
+</section>
+
+<section id="help">
+  <div class="sec-head"><h2>"The customer didn't get the email"</h2></div>
+  <ol>
+    <li>Ask them to check spam, and check the address for typos.</li>
+    <li>On the server, look at the outbox (login codes and other instant mails are not in it):
+<pre><code>cd /opt/storeease
+sudo docker compose exec postgres psql -U postgres -d storeease -c \
+ "SELECT created_at, template, status, attempts, error FROM email_log WHERE to_email='person@example.com' ORDER BY created_at DESC LIMIT 10;"</code></pre></li>
+    <li>Look for errors from the sender: <code>aws logs tail /storeease/dev/api --since 1h</code></li>
+    <li>Check SES itself:
+<pre><code>aws sesv2 get-account                                           # ProductionAccessEnabled, SendingEnabled
+aws sesv2 get-email-identity --email-identity storeease.in      # verified? DKIM working?
+aws sesv2 get-suppressed-destination --email-address person@example.com   # blocked after a bounce?</code></pre></li>
+  </ol>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>The sandbox</h3><p>A new SES account may only send to addresses you have verified. AWS lifts this after a request: console → Mumbai → SES → Account dashboard. If <code>ProductionAccessEnabled</code> is false, ask the owner.</p></div>
+    <div class="card"><h3>Bounces and complaints</h3><p>AWS emails them to the operations address (confirm the subscription email once). Too many complaints and AWS reviews the account. The app does not read these yet.</p></div>
+    <div class="card"><h3>Check a real mail</h3><p>In Gmail: ⋮ → Show original. SPF, DKIM (domain storeease.in) and DMARC should all say PASS.</p></div>
+    <div class="card"><h3>Setting SES up again (new account)</h3><p>Owner: <code>terraform apply</code> in <code>bootstrap/</code>, then Deploy with Terraform apply, then Deploy Backend. Click the link in the "Subscription Confirmation" email, and ask AWS for production access. Full steps: <a href="setup.html">Set up production</a>.</p></div>
+    <div class="card"><h3>Changing the sending key</h3><p>Owner only: <code>terraform apply -replace='module.ses[0].aws_iam_access_key.smtp'</code>, then Deploy Backend. Mail fails in between.</p></div>
+  </div>
+</section>
+
+<section id="jobs">
+  <div class="sec-head"><h2>Jobs: what the server does by itself</h2><p>They are loops inside the API program, not separate machines. If the API is stopped, they stop; when it returns, they catch up.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Job</th><th>Wakes</th><th>What it does</th><th>Switch</th></tr></thead>
+    <tbody>
+      <tr><td>Email sender</td><td>5 seconds</td><td>Sends what is waiting in the outbox</td><td><code>EMAIL_SENDER_ENABLED</code></td></tr>
+      <tr><td>Auto-pay check</td><td>1 minute</td><td>Asks Razorpay about approvals and charges that are due, and turns off what must be turned off. Does nothing without keys</td><td><code>AUTOPAY_SYNC_ENABLED</code></td></tr>
+      <tr><td>Billing sweep</td><td>15 minutes</td><td>Reminders, grace days, pausing stores, choose-your-50 deadlines, quote expiry, template downgrades, daily revenue figure</td><td><code>BILLING_SWEEP_ENABLED</code></td></tr>
+      <tr><td>Domain re-check</td><td>1 hour</td><td>Re-checks each shop domain about daily; unverified ones expire after 14 days</td><td><code>DOMAIN_SWEEP_ENABLED</code></td></tr>
+      <tr><td>Returns sweep</td><td>1 hour</td><td>Reminds shops (3 days undecided, 7 days unrefunded); deletes refund details and photos 90 days after a request closes</td><td><code>RETURNS_SWEEP_ENABLED</code></td></tr>
+    </tbody></table></div>
+  <p style="margin-top:12px">To see them working: <code>aws logs tail /storeease/dev/api --since 1h</code>. We run one API. Before ever running two, decide which one runs the sweeps and switch them off on the other.</p>
+</section>
+
+<section id="files">
   <div class="sec-head"><h2>Files</h2></div>
   <div class="tbl"><table>
     <thead><tr><th>Store</th><th>Holds</th><th>Who can read</th></tr></thead>
     <tbody>
       <tr><td>Uploads</td><td>Product photos, logos, template screenshots and templates</td><td>Anyone, through <code>cdn.storeease.in</code></td></tr>
       <tr><td>Invoices (in the same bucket)</td><td>PDF invoices</td><td>Only through a 5-minute link</td></tr>
-      <tr><td>Private uploads</td><td>Return photos</td><td>Only through a 5-minute link</td></tr>
-    </tbody></table></div><p>The browser uploads straight to storage using a short-lived permission from the API, so photos never pass through the server.</p>
+      <tr><td>Private uploads</td><td>Return photos (personal data: never copy them out)</td><td>Only through a 5-minute link</td></tr>
+    </tbody></table></div>
 </section>
-<section>
-  <div class="sec-head"><h2>A shop's own domain</h2></div>
-  <p>A shop can use <code>shop.priyasweets.com</code> as well as its StoreEase address.</p><div class="flow"><div class="step "><b>Owner enters it</b><span>StoreEase shows two DNS records</span></div><span class="arr">→</span><div class="step "><b>Owner adds them</b><span>At the company they bought the domain from</span></div><span class="arr">→</span><div class="step "><b>Verified</b><span>StoreEase finds its proof record</span></div><span class="arr">→</span><div class="step w"><b>Not finished</b><span>Automatic HTTPS for the domain is still to be built</span></div></div><p>See <a href='plan-custom-domains.html'>Custom domains with HTTPS</a>. Only subdomains such as <code>shop.</code> are supported, one per store.</p>
+
+<section id="custom">
+  <div class="sec-head"><h2>A shop's own domain</h2><p>A shop can ask to use <code>shop.priyasweets.com</code>. That domain belongs to the shop, at whichever company they bought it from.</p></div>
+  <div class="flow">
+    <div class="step"><b>Owner enters it</b><span>StoreEase shows two records</span></div><span class="arr">→</span>
+    <div class="step"><b>TXT</b><span><code>_storeease.shop…</code> with a secret code: proves it is theirs</span></div><span class="arr">→</span>
+    <div class="step"><b>CNAME</b><span>points the name at our apps CloudFront</span></div><span class="arr">→</span>
+    <div class="step g"><b>Verified</b><span>StoreEase finds the TXT</span></div><span class="arr">→</span>
+    <div class="step w"><b>Not finished</b><span>automatic HTTPS is still to be built</span></div>
+  </div>
+  <p style="margin-top:12px">See <a href="plan-custom-domains.html">Custom domains with HTTPS</a>. Only subdomains such as <code>shop.</code> are supported, one per store.</p>
+</section>
+
+<section id="zoho">
+  <div class="sec-head"><h2>Adding another mail provider, such as Zoho Mail</h2><p>Not set up today. This is how it would be done.</p></div>
+  <div class="callout info"><b>Zoho's free plan, as reported in December 2026</b>Up to 5 users on one domain, 5 GB each, <b>webmail only</b>: no IMAP or POP, so no Outlook or phone mail app. It is offered only in some regions. These points come from third-party write-ups, so check <a href="https://www.zoho.com/mail/">zoho.com/mail</a> before deciding.</div>
+  <div class="tbl" style="margin-top:14px"><table>
+    <thead><tr><th>Choice</th><th>What it means</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td><b>A. Zoho replaces the GoDaddy inbox</b></td><td><code>someone@storeease.in</code> arrives at Zoho</td><td>Good for saving the mailbox fee</td></tr>
+      <tr><td><b>B. Both</b>: Zoho on <code>team.storeease.in</code></td><td>GoDaddy stays; Zoho addresses end <code>@team.storeease.in</code></td><td>Good for trying it safely</td></tr>
+      <tr><td><b>C. Zoho sends the app's mail</b></td><td>Replace SES</td><td>Not recommended: the free plan is for people reading mail, not for programs; SES costs very little</td></tr>
+    </tbody></table></div>
+  <p style="margin-top:12px">One name can point its MX at only one provider, so GoDaddy and Zoho cannot both receive <code>@storeease.in</code>. SES is unaffected by A or B.</p>
+  <h3 style="margin:18px 0 8px">Steps for A</h3>
+  <ol>
+    <li>Save the mail you want to keep from GoDaddy. It does not move by itself.</li>
+    <li>Sign up at Zoho, add <code>storeease.in</code>, and create the <b>same addresses</b> you use today.</li>
+    <li>Zoho shows a proof (TXT), MX, SPF and DKIM values. Copy them exactly from its console: they differ by region.</li>
+    <li>In <code>config/project.yaml</code>, replace the GoDaddy entries in <code>domain.extra_records</code> (this is the shape, the values are examples):
+<pre><code>extra_records:
+  - { name: "@", type: MX, values: ["10 mx.zoho.in", "20 mx2.zoho.in", "50 mx3.zoho.in"] }
+  - { name: "@", type: TXT, values: ["zoho-verification=PASTE", "v=spf1 include:zoho.in ~all"] }
+  - { name: "PASTE-SELECTOR._domainkey", type: TXT, values: ["PASTE"] }
+  - { name: "_dmarc", type: TXT, values: ["KEEP THE PRESENT VALUE"] }</code></pre>
+Keep <b>one</b> SPF and <b>one</b> DMARC. A DKIM value longer than 255 characters must be split; ask for help with that line. Entries you remove are deleted from Route 53.</li>
+    <li>PR, merge, then <b>Deploy with Terraform apply</b>. Read the plan: only mail records should change. Changes can take an hour to be seen.</li>
+    <li>Press Verify in Zoho. Send a mail each way, and check SPF, DKIM and DMARC say PASS. Because our DMARC rejects failures, don't send real mail from Zoho before this.</li>
+    <li>Cancel the GoDaddy mailbox only after a week of mail arriving. Keep the domain registration.</li>
+  </ol>
+  <p style="margin-top:10px"><b>Steps for B:</b> the same, but add <code>team.storeease.in</code> in Zoho and add new lines with <code>name: "team"</code> (and <code>selector._domainkey.team</code>). Leave the GoDaddy lines alone.</p>
 </section>
 
 <nav class="pager"></nav>
-<footer class="foot">Built from the code and docs on main, 13 Dec 2026. When a page and a repo disagree, the repo wins; fix this page in storeease-handbook.</footer>
+<footer class="foot">Built from the code and docs on main, 21 Dec 2026. When a page and a repo disagree, the repo wins; fix this page in storeease-handbook.</footer>
 </main>
 </div>
 <script src="assets/site.js"></script><script src="assets/shell.js"></script>
+<script>
+document.querySelectorAll('[data-tour]').forEach(function (tour) {
+  var data = JSON.parse(tour.querySelector('script[type="application/json"]').textContent);
+  var names = Object.keys(data), list = tour.querySelector('ol'), tabs = tour.querySelector('.tabs'), shown = 1, at = names[0];
+  function draw() {
+    list.innerHTML = data[at].map(function (s, i) { return '<li' + (i < shown ? '' : ' class="later"') + '>' + s + '</li>'; }).join('');
+    Array.prototype.forEach.call(tabs.children, function (b) { b.setAttribute('aria-pressed', String(b.textContent === at)); });
+  }
+  names.forEach(function (n) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn'; b.textContent = n;
+    b.addEventListener('click', function () { at = n; shown = 1; draw(); });
+    tabs.appendChild(b);
+  });
+  tour.querySelector('[data-next]').addEventListener('click', function () { shown = shown >= data[at].length ? 1 : shown + 1; draw(); });
+  tour.querySelector('[data-all]').addEventListener('click', function () { shown = data[at].length; draw(); });
+  draw();
+});
+(function () {
+  var spf = document.getElementById('spf'), dkim = document.getElementById('dkim'), out = document.getElementById('verdict');
+  function judge() {
+    var ok = spf.checked || dkim.checked;
+    out.className = 'callout ' + (ok ? 'ok' : 'bad');
+    out.textContent = ok ? 'DMARC passes: the mail is accepted.' : 'DMARC fails: our policy asks the receiver to reject it.';
+  }
+  spf.addEventListener('change', judge);
+  dkim.addEventListener('change', judge);
+})();
+</script>
 </body>
 </html>
