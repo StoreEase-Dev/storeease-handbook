@@ -39,7 +39,7 @@
       <tr><td>AWS setup (rare)</td><td><span class="chip c-warn">Terraform apply</span></td><td>Plans and applies <code>config/project.yaml</code> + Terraform. Other ticked jobs wait for it</td><td class="num">1-5 min</td></tr>
     </tbody></table></div>
   <div class="grid g2" style="margin-top:14px">
-    <div class="callout info"><b>Older version?</b>Type the older number in <code>backend_version</code>, <code>frontend_version</code> or <code>homepage_version</code>; nothing is rebuilt, so it takes seconds. Each repo keeps a <code>VERSION</code> file: <b>Build release</b> builds that number and then opens a pull request that moves it on (merge it before the next build). Migrations are never undone, so they must keep working with the previous version. The Deploy refuses to go back past a release marked <code>destructive</code> (it names the backup to restore); the extra box <code>allow_destructive_rollback</code> overrides that. Before every migration the server saves a backup named <code>pre-&lt;version&gt;</code>.</div>
+    <div class="callout info"><b>Older version?</b>Type the older number in <code>backend_version</code>, <code>frontend_version</code> or <code>homepage_version</code>; nothing is rebuilt, so it takes seconds. Each repo keeps a <code>VERSION</code> file: <b>Build release</b> builds that number and then opens a pull request that moves it on (merge it before the next build). Migrations are never undone, so they must keep working with the previous version. The Deploy refuses to go back past a release marked <code>destructive</code> (it names the backup to restore); the extra box <code>allow_destructive_rollback</code> overrides that. Before every migration the server saves a backup named <code>pre-&lt;version&gt;</code>. How to use it: <a href="#restore">Restore the database</a>.</div>
     <div class="callout warn"><b>Never press Cancel during a Terraform apply</b>A cancelled apply can forget what it built: a stuck lock, duplicate resources. Let it finish or time out. Start a fresh run instead of "Re-run".</div>
   </div>
 </section>
@@ -68,7 +68,7 @@ sudo docker compose ps</code></pre></div>
 psql -h 127.0.0.1 -p 15432 -U postgres -d storeease</code></pre><p>Password: SSM <code>/storeease/dev/backend/POSTGRES_PASSWORD</code>.</p></div>
     <div class="card"><h3>Create a platform admin</h3><pre><code>sudo docker compose exec api python -m app.cli.admin create --email you@example.com --name "Your Name"</code></pre></div>
     <div class="card"><h3>Backups</h3><pre><code>sudo /opt/storeease/bin/backup-db.sh            # one now
-sudo bin/restore-db.sh backups/db/storeease-&lt;time&gt;.sql.gz   # replaces live DB</code></pre></div>
+</code></pre><p>Restoring replaces the live database: follow <a href="#restore">Restore the database</a>.</p></div>
   </div>
   <div class="tbl" style="margin-top:16px"><table>
     <thead><tr><th>Task</th><th>How</th></tr></thead>
@@ -78,6 +78,48 @@ sudo bin/restore-db.sh backups/db/storeease-&lt;time&gt;.sql.gz   # replaces liv
       <tr><td>Bigger server</td><td>Change <code>backend.instance_type</code> in <code>config/project.yaml</code>, deploy with Terraform apply (about a minute of downtime, same IP)</td></tr>
       <tr><td>Email settings</td><td>The <code>SMTP_*</code> parameters are written by Terraform (SES). See "Email (Amazon SES)" below before changing anything</td></tr>
     </tbody></table></div>
+</section>
+
+<section id="restore">
+  <div class="sec-head"><h2>Restore the database</h2><p>Only the owner does this. It <b>replaces the live database</b>: everything written after the backup (orders, signups, payments recorded) is lost, and the shop is down while it runs.</p></div>
+  <div class="flow" style="margin-bottom:14px">
+    <div class="step"><b>1. Pick</b><span>which backup</span></div><span class="arr">→</span>
+    <div class="step"><b>2. Save</b><span>what is there now</span></div><span class="arr">→</span>
+    <div class="step"><b>3. Restore</b><span>on the server</span></div><span class="arr">→</span>
+    <div class="step"><b>4. Deploy</b><span>the matching version</span></div><span class="arr">→</span>
+    <div class="step"><b>5. Check</b><span>and tell people</span></div>
+  </div>
+  <div class="callout warn" style="margin-bottom:14px"><b>Do you need to?</b>If only a small thing is broken, releasing a fixed version loses no data: prefer that. Going back to an older backend needs a restore only if a release in between was marked <code>destructive</code>. If they were all <code>additive</code>, just Deploy the older number.</div>
+  <div class="tbl"><table>
+    <thead><tr><th>Backup</th><th>Taken</th><th>Kept</th><th>Use it when</th></tr></thead>
+    <tbody>
+      <tr><td><code>backups/pre-deploy/pre-&lt;version&gt;-&lt;time&gt;</code></td><td>Just before the deploy of that version changed the database</td><td>90 days</td><td>A release broke or removed data</td></tr>
+      <tr><td><code>backups/db/storeease-&lt;time&gt;</code></td><td>Every night at 02:00 IST</td><td>14 days</td><td>Anything else, or the disk is lost</td></tr>
+    </tbody></table></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>1. Pick the backup (on your computer)</h3><pre><code>aws ssm get-parameter --name /storeease/dev/infra/artifacts_bucket --query Parameter.Value --output text
+aws s3 ls s3://&lt;artifacts-bucket&gt;/backups/pre-deploy/
+aws s3 ls s3://&lt;artifacts-bucket&gt;/deployments/backend/
+aws s3 ls s3://&lt;artifacts-bucket&gt;/backups/db/</code></pre><p>The <code>pre-</code> name is the version that was <b>being deployed</b>. If you went from 1.2.0 straight to 1.5.0, the file is <code>pre-1.5.0</code>, even if 1.3.0 made the destructive change (the Deploy's message may name <code>pre-1.3.0</code>). The <code>deployments/backend/</code> list shows what went live when. Times are UTC.</p></div>
+    <div class="card"><h3>2. Open the server and save today's data</h3><pre><code>aws ssm get-parameter --name /storeease/dev/infra/backend_instance_id --query Parameter.Value --output text
+aws ssm start-session --target &lt;instance-id&gt;
+cd /opt/storeease
+sudo bin/backup-db.sh pre-restore</code></pre><p>This is your way back if you picked the wrong file, and where you can look up what was lost.</p></div>
+    <div class="card"><h3>3. Restore (on the server)</h3><pre><code>sudo bin/restore-db.sh backups/pre-deploy/&lt;file&gt;.sql.gz</code></pre><p>Type <code>restore</code> when asked. It stops the API, rebuilds the database from the file and starts the API. If it stops with an error, the API stays off: run it again, with the same file or the <code>pre-restore</code> one.</p></div>
+    <div class="card"><h3>4. Deploy the matching version, straight away</h3><p><b>Going back:</b> Actions → Deploy → Backend, the older number in <code>backend_version</code>, tick <code>allow_destructive_rollback</code>. Until this finishes, newer code is running on older data.</p><p><b>Only repairing data, not going back:</b> Deploy the version that is already live, so any database changes missing from the backup are applied again.</p></div>
+  </div>
+  <div class="tbl" style="margin-top:14px"><table>
+    <thead><tr><th>5. Check</th><th>How</th></tr></thead>
+    <tbody>
+      <tr><td>The server answers</td><td><code>https://auth.storeease.in/healthz</code>, then sign in to the admin and open a shop</td></tr>
+      <tr><td>Money</td><td>Compare Razorpay's payments since the backup with the admin: ones made after it are no longer recorded</td></tr>
+      <tr><td>People affected</td><td>Tell shop owners what was lost (orders, signups, changes since the backup time)</td></tr>
+    </tbody></table></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="callout warn"><b>A destructive release that failed to start</b>The server falls back to the old code by itself, but the database <b>stays changed</b>. If the shop misbehaves, restore the <code>pre-&lt;version&gt;</code> backup of the version that failed, then Deploy the old version.</div>
+    <div class="callout info"><b>The whole disk is gone</b>Deploy Backend first (it recreates the database and its users), then restore the newest nightly backup.</div>
+  </div>
+  <p>These steps have not yet been rehearsed on the real server. Try them once before you need them, at a quiet hour with no real orders.</p>
 </section>
 
 <section>
