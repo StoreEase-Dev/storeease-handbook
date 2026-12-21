@@ -150,15 +150,15 @@
 <section>
   <div class="sec-head"><h2>Price versions</h2></div>
   <div class="prose">
-    <p>Most of this is already built, which is worth knowing: <b>a price is never edited</b>. Every change in the admin adds a new dated version for that plan and period, and a shop that bought on version 1 keeps its terms when it renews the same plan and period. What is missing is a visible link.</p>
+    <p>Each plan has versions: <b>v1, v2, v3…</b>. Saving a different <b>price</b> or <b>description</b> makes the next one, after a warning. A version is never edited. New shops always get the newest; a shop already on the plan stays on its version until an admin upgrades it on its business page. Switches, limits, the name and the card points belong to the plan and have no versions.</p>
   </div>
   <div class="grid g2">
-    <div class="card"><h3>To add</h3><ul><li>Each subscription and each auto-pay stores <b>which price version</b> it was bought on (a pointer, not only a copy of the numbers). Existing rows are filled in by matching their numbers.</li><li>In the admin, each plan lists its versions: price, start date, <b>how many shops are on it</b>.</li><li>A button to move all shops from an old version to the newest one, with an email notice and a date (never silent).</li></ul></div>
-    <div class="card"><h3>The rule (already how it works)</h3><ul><li>Same plan, same period, renewing: <b>stays on its version</b>.</li><li>Changes plan or period, or lets it lapse and returns: takes the newest version in force.</li><li>A scheduled future version applies to <b>new</b> purchases from its date.</li></ul></div>
+    <div class="card"><h3>In the admin</h3><ul><li>Each plan card shows its version; <b>Edit plan</b> lists the earlier ones with their shop counts.</li><li>Each business page shows the plan and version, with an <b>Upgrade</b> button that works only when there is a newer one.</li></ul></div>
+    <div class="card"><h3>What an upgrade does</h3><ul><li><b>Same amount:</b> at once, no email.</li><li><b>Different amount:</b> 30 days’ notice by email, then from the first renewal. Auto-pay is turned off shortly before, to be approved again.</li><li>It can be taken back until it applies.</li></ul></div>
   </div>
   <h3 style="margin:18px 0 8px">Try it: raise the Chai price</h3>
   <div class="demo" style="grid-template-columns:1fr">
-    <div class="row"><button class="btn go" type="button" id="pvRaise">Admin sets a new Chai price</button><button class="btn" type="button" id="pvNew">A new shop joins</button><button class="btn" type="button" id="pvLapse">Asha lets it lapse, then returns</button><button class="btn" type="button" id="pvReset">Start again</button></div>
+    <div class="row"><button class="btn go" type="button" id="pvRaise">Admin sets a new Chai price</button><button class="btn" type="button" id="pvNew">A new shop joins</button><button class="btn" type="button" id="pvUp">Admin upgrades Ravi</button><button class="btn" type="button" id="pvLapse">Asha lets it lapse, then returns</button><button class="btn" type="button" id="pvReset">Start again</button></div>
     <div class="ver" id="pvV"></div>
     <div class="bill" id="pvS"></div>
   </div>
@@ -191,7 +191,7 @@
   <div class="callout ok"><b>Step 1, the backend, is built and working</b><span>The backend repo's <b>Build release</b> builds the number kept in its <code>VERSION</code> file, runs the fast tests, stores the image in ECR under that number, writes the release record, tags the commit, and opens a pull request that moves the file to the next number (it never pushes to main). The infra Deploy takes that number, checks the image and record exist, and builds nothing. ECR tags cannot be reused. Rolling back is deploying the older number. The build runs only the fast tests (the full suite stays on a developer machine), and the database is not backed up automatically before a deploy until step 3.</span></div>
   <div class="callout ok" style="margin-top:14px"><b>Step 2, frontend and homepage, is built (waiting to be merged)</b><span>The frontend repo and the homepage repo each get a <code>VERSION</code> file and a <b>Build release</b> workflow like the backend's. The frontend release is the four finished apps; the homepage release is the site built with the live Terms, Privacy, FAQs and plans (so it needs the live backend and stops without it). Each is stored in the artifacts bucket under <code>releases/&lt;service&gt;/&lt;version&gt;/</code> with a write-once release record (commit, address it was built for, number of files, a fingerprint of all files, and for the frontend the oldest backend it works with). The infra Deploy takes <code>frontend_version</code> and <code>homepage_version</code>, downloads that folder and publishes it; nothing is rebuilt, so a rollback takes seconds, and the old checkout token and branch input are gone. The homepage's version is the plain number in its <code>VERSION</code> file (no <code>-b7</code> suffix), because every build moves the file on. <b>Not part of this step:</b> the runtime <code>config.json</code> for addresses: the address is built into each release, which is fine with one environment. <b>Not tried on AWS yet.</b></span></div>
   <div class="callout ok" style="margin-top:14px"><b>Step 3, database safety, is built (waiting to be merged)</b><span>Three things, in the infra repo. <b>1. A named backup before every migration:</b> when a backend deploy has database changes, the box first saves <code>pre-&lt;version&gt;</code> (kept 90 days) and stops before touching anything if it cannot; a deploy with no database change takes none. <b>2. Rolling back now works across a migration:</b> an older image cannot find a database that is ahead of it, so it used to stop; the box now skips the migrations in that case (the older code runs on the newer database, which is safe when the release only added things). <b>3. A going-back check:</b> the Deploy remembers what is live and, when you type an older version, reads the release records in between; going back past a release marked <i>destructive</i> is refused (it names the backup to restore) unless you tick <code>allow_destructive_rollback</code>. Step by step restore: <code>storeease-infra/docs/operations.md</code>. Tested: the check (8 tests) and the migration decision (5 tests); <b>not tried on AWS yet</b>. On RDS later, the backup becomes a named snapshot. Still open: a one-click restore, and the database "min revision" field (the destructive tick covers it for now).</span></div>
-  <div class="callout ok" style="margin-top:14px"><b>Step 4, price versions, is built (waiting to be merged)</b><span><b>Who pays what:</b> each subscription remembers its price version, and the admin lists every version with its shop count. <b>Moving shops:</b> the owner's rules are <b>30 days' notice</b> by email, the new price from the <b>first renewal after that</b> (never inside a paid period), and <b>auto-pay is turned off shortly before that renewal</b> with a request to approve the new amount. The admin can take the change back before it applies. Shops on a price of their own are never moved.</span></div>
+  <div class="callout ok" style="margin-top:14px"><b>Step 4, plan versions, is built (waiting to be merged)</b><span>Each plan is at v1, v2, v3…; a new price or description makes the next. Each business shows its version, and an admin upgrades it by hand: at once if the amount is the same, otherwise with <b>30 days’ notice</b>, from the first renewal after it, with <b>auto-pay turned off shortly before</b> to be approved again. Scheduled future prices and the plan-wide move were removed. Shops on a hand-set amount have no version.</span></div>
 </section>
 
 <section>
@@ -200,7 +200,7 @@
     <div class="step g"><b>1. Backend</b><span>Built: Build release, ECR versions, Deploy by version</span></div><span class="arr">→</span>
     <div class="step g"><b>2. Frontend + homepage</b><span>Built: release store, Deploy by version (config file later)</span></div><span class="arr">→</span>
     <div class="step g"><b>3. Database safety</b><span>Built: backup before, safe rollback, going-back check</span></div><span class="arr">→</span>
-    <div class="step g"><b>4. Price versions</b><span>Built: who pays what, and moving shops with 30 days’ notice</span></div><span class="arr">→</span>
+    <div class="step g"><b>4. Price versions</b><span>Built: v1, v2… and a manual upgrade per business</span></div><span class="arr">→</span>
     <div class="step g"><b>5. Deployment steps page</b><span>One page for everything</span></div>
   </div>
   <div class="tbl" style="margin-top:14px"><table>
@@ -282,11 +282,12 @@
   function reset() { st = { v: [{ n: 1, p: 499, on: 'Oct' }], shops: [{ n: 'Asha', v: 1 }, { n: 'Ravi', v: 1 }], extra: 0 }; pv(); }
   function pv() {
     $('pvV').innerHTML = st.v.map((x, i) => '<div class="v' + (i === st.v.length - 1 ? ' now' : '') + '"><b>v' + x.n + '</b><span>₹' + x.p + ' / month</span><span>from ' + x.on + ' · ' + (k => k + (k === 1 ? ' shop' : ' shops'))(st.shops.filter(s => s.v === x.n).length) + ' on it' + (i === st.v.length - 1 ? ' · newest' : '') + '</span></div>').join('');
-    $('pvS').innerHTML = st.shops.map(s => B.line(s.n, 'pays ₹' + st.v.find(x => x.n === s.v).p + ' (v' + s.v + ')')).join('') + '<p class="note">Everyone keeps their own version until they change plan or lapse. A shop joining now gets the newest.</p>';
+    $('pvS').innerHTML = st.shops.map(s => B.line(s.n, 'pays ₹' + st.v.find(x => x.n === s.v).p + ' (v' + s.v + ')')).join('') + '<p class="note">Everyone keeps their own version until an admin upgrades them, or they change plan or lapse. A shop joining now gets the newest. (A real upgrade to a higher price waits for the notice.)</p>';
   }
   const last = () => st.v[st.v.length - 1];
   $('pvRaise').addEventListener('click', () => { if (st.v.length >= 4) return; st.v.push({ n: last().n + 1, p: last().p + 50, on: 'Jan' }); pv(); });
   $('pvNew').addEventListener('click', () => { st.extra++; st.shops.push({ n: 'New shop ' + st.extra, v: last().n }); pv(); });
+  $('pvUp').addEventListener('click', () => { st.shops[1].v = last().n; pv(); });
   $('pvLapse').addEventListener('click', () => { st.shops[0].v = last().n; pv(); });
   $('pvReset').addEventListener('click', reset);
   reset();
