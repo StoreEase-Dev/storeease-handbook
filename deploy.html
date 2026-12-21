@@ -8,6 +8,18 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
 <link rel="stylesheet" href="assets/handbook.css">
+<style>
+details.svc{background:var(--paper);border:2px solid var(--line);border-radius:16px;margin-top:12px;padding:0 18px}
+details.svc[open]{border-color:var(--fg);padding-bottom:16px}
+details.svc>summary{cursor:pointer;font-weight:800;padding:14px 0;font-size:1.05rem}
+details.svc ol,ol.steps{margin:0 0 12px;padding-left:22px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+details.svc pre,ol.steps pre{margin-top:6px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick .btn,.tour .btn{font:inherit;font-weight:750;font-size:.88rem;cursor:pointer;border:2px solid var(--fg);border-radius:999px;background:var(--paper);color:var(--fg);padding:6px 14px}
+.pick .btn:hover,.tour .btn:hover{background:var(--tint)}
+.tour .btn.go,.tour .btn[aria-pressed="true"]{background:var(--green);color:var(--ink)}
+.steps li,details.svc li{min-width:0;overflow-wrap:anywhere}
+</style>
 </head>
 <body>
 <div class="frame">
@@ -16,171 +28,251 @@
 <header class="top">
   <span class="eyebrow">Running it</span>
   <h1>Deploy &amp; operate</h1>
-  <p class="lead">Deploys are one button in GitHub with a checkbox per service. Day-to-day work on the server goes through AWS Session Manager. There is no SSH.</p>
+  <p class="lead">Written for someone in their first week: how code reaches the live site, the rules, how to go back, and how to restore the database.</p>
+  <p style="margin-top:12px">Jump to: <a href="#words">Words</a> · <a href="#access">Access you need</a> · <a href="#rules">Rules</a> · <a href="#deploy">Deploy each service</a> · <a href="#verify">Check it worked</a> · <a href="#back">Go back</a> · <a href="#restore">Restore the database</a> · <a href="#server">The server</a> · <a href="#trouble">When it goes wrong</a></p>
 </header>
 
-<section>
-  <div class="sec-head"><h2>The deploy robot (GitHub Actions)</h2><p>Not an AI: a robot that follows a fixed recipe, <code>storeease-infra/.github/workflows/deploy.yml</code>.</p></div>
-  <div class="grid g3">
-    <div class="card"><span class="ic">🖥️</span><h3>Borrows a fresh computer</h3><p>Each run gets a clean machine from GitHub for a few minutes. Nothing runs on anyone's laptop.</p></div>
-    <div class="card"><span class="ic">📜</span><h3>Follows the recipe</h3><p>Download the code, build, test, upload. The same steps every time.</p></div>
-    <div class="card"><span class="ic">🪪</span><h3>Shows an ID to AWS</h3><p>No AWS password in GitHub. AWS checks a signed ID from GitHub and hands out a key that expires in an hour (OIDC).</p></div>
-  </div>
-</section>
-
-<section>
-  <div class="sec-head"><h2>Actions → Deploy → Run workflow</h2></div>
+<section id="words">
+  <div class="sec-head"><h2>Words you will meet</h2></div>
   <div class="tbl"><table>
-    <thead><tr><th>You changed…</th><th>Tick</th><th>What it does</th><th class="num">About</th></tr></thead>
+    <thead><tr><th>Word</th><th>Plain meaning</th></tr></thead>
     <tbody>
-      <tr><td>Backend code</td><td><span class="chip c-ok">Backend</span></td><td>Takes a <b>version you built earlier</b> (type it in <code>backend_version</code>): checks the image and its release record exist, tells the server to pull that image, runs migrations, health check. Rolls back by itself if unhealthy. Build the version first with <b>Build release</b> in the backend repo (about 5 min)</td><td class="num">2-4 min</td></tr>
-      <tr><td>Homepage</td><td><span class="chip c-ok">Homepage</span></td><td>Takes a <b>version built earlier</b> (type it in <code>homepage_version</code>): downloads that release, uploads it to S3, refreshes CloudFront. The release is made by <b>Build release</b> in the homepage repo, which bakes in the published Terms, Privacy Policy, FAQs and plans, so build a new one after the admin changes them and the backend is live</td><td class="num">1-2 min</td></tr>
-      <tr><td>Login, dashboard, shop, admin</td><td><span class="chip c-ok">Frontend</span></td><td>Takes a <b>version built earlier</b> (type it in <code>frontend_version</code>): downloads that release of the 4 apps, uploads it, refreshes CloudFront. Build it first with <b>Build release</b> in the frontend repo (typecheck, lint, tests, build; about 8 min)</td><td class="num">1-2 min</td></tr>
-      <tr><td>AWS setup (rare)</td><td><span class="chip c-warn">Terraform apply</span></td><td>Plans and applies <code>config/project.yaml</code> + Terraform. Other ticked jobs wait for it</td><td class="num">1-5 min</td></tr>
+      <tr><td><b>Repository (repo)</b></td><td>A folder of code with its history, on GitHub. StoreEase has several.</td></tr>
+      <tr><td><b>Pull request (PR)</b></td><td>"Please add my change." Someone reads it, then merges it into <code>main</code>.</td></tr>
+      <tr><td><b>Actions / workflow</b></td><td>A recipe GitHub runs on a fresh computer when you press a button (the <b>Actions</b> tab). AWS gives it a key that expires in an hour, so no AWS password is stored in GitHub.</td></tr>
+      <tr><td><b>Build release</b></td><td>Turn the code on <code>main</code> into a numbered, frozen package. <b>Nothing goes live.</b></td></tr>
+      <tr><td><b>Deploy</b></td><td>Put one numbered package on the live site.</td></tr>
+      <tr><td><b>Roll back</b></td><td>Deploy an older number.</td></tr>
+      <tr><td><b>Migration</b></td><td>A change to the shape of the database: a new table or column, a rename, a removal.</td></tr>
+      <tr><td><b>Terraform</b></td><td>Files that describe our AWS machines and services. "Apply" makes AWS match the files.</td></tr>
+      <tr><td><b>Session Manager (SSM)</b></td><td>AWS's way of opening a command line on our server without any open SSH door. SSM also stores our settings and secrets ("parameters").</td></tr>
     </tbody></table></div>
-  <div class="grid g2" style="margin-top:14px">
-    <div class="callout info"><b>Older version?</b>Type the older number in <code>backend_version</code>, <code>frontend_version</code> or <code>homepage_version</code>; nothing is rebuilt, so it takes seconds. Each repo keeps a <code>VERSION</code> file: <b>Build release</b> builds that number and then opens a pull request that moves it on (merge it before the next build). Migrations are never undone, so they must keep working with the previous version. The Deploy refuses to go back past a release marked <code>destructive</code> (it names the backup to restore); the extra box <code>allow_destructive_rollback</code> overrides that. Before every migration the server saves a backup named <code>pre-&lt;version&gt;</code>. How to use it: <a href="#restore">Restore the database</a>.</div>
-    <div class="callout warn"><b>Never press Cancel during a Terraform apply</b>A cancelled apply can forget what it built: a stuck lock, duplicate resources. Let it finish or time out. Start a fresh run instead of "Re-run".</div>
-  </div>
 </section>
 
-<section>
-  <div class="sec-head"><h2>What's on the server</h2><p>EC2 t3.micro (1 GB RAM + 2 GB swap), Amazon Linux 2023, everything in <code>/opt/storeease</code> under Docker Compose.</p></div>
-  <div class="grid g4">
-    <div class="card"><h3>nginx</h3><p>HTTPS for <code>origin.storeease.in</code> (Let's Encrypt, renews itself). Refuses anything without CloudFront's secret.</p></div>
-    <div class="card"><h3>api</h3><p>The backend image, settings written from SSM into <code>api.env</code> at each deploy.</p></div>
-    <div class="card"><h3>postgres</h3><p>PostgreSQL 17 on the server's disk. Nightly backup to S3 at 02:00 IST, kept 14 days.</p></div>
-    <div class="card"><h3>mailpit</h3><p>Only a safety net now: the API sends through Amazon SES, so nothing arrives here unless <code>mail.mode</code> is set to <code>mailpit</code>.</p></div>
-  </div>
+<section id="access">
+  <div class="sec-head"><h2>Before your first deploy</h2><p>Ask the owner for the first two. Never ask anyone to paste a password or key into chat.</p></div>
+<ol class="steps">
+<li><b>GitHub:</b> membership of the <code>StoreEase-Dev</code> organisation, with permission to run Actions.</li>
+<li><b>AWS:</b> your own sign-in. You need it for server commands, logs and restores, not for a normal deploy.</li>
+<li><b>AWS CLI and the Session Manager plugin</b> on your computer. Then check:
+<pre><code>aws --version
+session-manager-plugin --version
+aws configure set region ap-south-1        # Mumbai, where everything lives
+aws sts get-caller-identity                # shows who you are signed in as</code></pre></li>
+<li><b>Find the two names you will use again and again</b> (written below as &lt;instance-id&gt; and &lt;artifacts-bucket&gt;):
+<pre><code>aws ssm get-parameter --name /storeease/dev/infra/backend_instance_id --query Parameter.Value --output text
+aws ssm get-parameter --name /storeease/dev/infra/artifacts_bucket    --query Parameter.Value --output text</code></pre></li>
+</ol>
 </section>
 
-<section>
-  <div class="sec-head"><h2>Everyday tasks</h2><p>Install the AWS CLI and the Session Manager plugin first. Server commands need <code>sudo</code>.</p></div>
-  <div class="grid g2">
-    <div class="card"><h3>Open a shell on the server</h3><pre><code>aws ssm get-parameter --name /storeease/dev/infra/backend_instance_id --query Parameter.Value --output text
-aws ssm start-session --target &lt;instance-id&gt;
-cd /opt/storeease</code></pre></div>
-    <div class="card"><h3>Logs</h3><pre><code>sudo docker compose logs --tail=200 -f api
-sudo docker compose logs --tail=100 nginx postgres mailpit
-sudo docker compose ps</code></pre></div>
-    <div class="card"><h3>Read the emails (Mailpit)</h3><pre><code>aws ssm start-session --target &lt;instance-id&gt; --document-name AWS-StartPortForwardingSession --parameters '{"portNumber":["8025"],"localPortNumber":["8025"]}'</code></pre><p>Keep the window open, then visit <code>http://localhost:8025</code>.</p></div>
-    <div class="card"><h3>Database (psql)</h3><pre><code>aws ssm start-session --target &lt;instance-id&gt; --document-name AWS-StartPortForwardingSession --parameters '{"portNumber":["5432"],"localPortNumber":["15432"]}'
-psql -h 127.0.0.1 -p 15432 -U postgres -d storeease</code></pre><p>Password: SSM <code>/storeease/dev/backend/POSTGRES_PASSWORD</code>.</p></div>
-    <div class="card"><h3>Create a platform admin</h3><pre><code>sudo docker compose exec api python -m app.cli.admin create --email you@example.com --name "Your Name"</code></pre></div>
-    <div class="card"><h3>Backups</h3><pre><code>sudo /opt/storeease/bin/backup-db.sh            # one now
-</code></pre><p>Restoring replaces the live database: follow <a href="#restore">Restore the database</a>.</p></div>
+<section id="rules">
+  <div class="sec-head"><h2>The rules</h2></div>
+  <div class="grid g3">
+    <div class="card"><h3>Code</h3><ul><li>Never push to <code>main</code>: open a PR</li><li>Never commit a password, key or token</li><li>Update this handbook and the tester guide with every change</li></ul></div>
+    <div class="card"><h3>Releases</h3><ul><li>Only build from <code>main</code></li><li>Merge the "Next … version" PR before the next build</li><li>A version number is never reused</li><li>Mark a release <code>destructive</code> if it removes or renames anything in the database</li></ul></div>
+    <div class="card"><h3>Live site</h3><ul><li>Deploy one change at a time, at a quiet hour</li><li>Never press Cancel during a Terraform apply</li><li>Start a new run; don't press "Re-run" on an old one</li><li>Never edit files on the server by hand: the next deploy overwrites them</li></ul></div>
   </div>
-  <div class="tbl" style="margin-top:16px"><table>
-    <thead><tr><th>Task</th><th>How</th></tr></thead>
+  <div class="callout warn" style="margin-top:14px"><b>Ask first</b>Before anything that costs money, deletes data or can't be undone (a restore, a destructive release, a bigger server), tell the owner.</div>
+</section>
+
+<section id="deploy">
+  <div class="sec-head"><h2>Deploy each service</h2><p>Two steps for code: <b>build</b> a numbered release in that code's repo, then <b>deploy</b> that number from the infra repo.</p></div>
+  <div class="flow" style="margin-bottom:14px"><div class="step"><b>Your change</b><span>PR</span></div><span class="arr">→</span><div class="step"><b>main</b><span>merged</span></div><span class="arr">→</span><div class="step"><b>Build release</b><span>in the code's repo</span></div><span class="arr">→</span><div class="step"><b>Stored as 1.4.0</b><span>frozen</span></div><span class="arr">→</span><div class="step g"><b>Deploy</b><span>in storeease-infra</span></div></div>
+  <p style="margin:18px 0 8px"><b>What did you change?</b> Pick one to open its steps.</p>
+  <div class="pick">
+    <button class="btn" type="button" data-open="s-backend">API or database</button>
+    <button class="btn" type="button" data-open="s-frontend">Dashboard, shop, admin, login</button>
+    <button class="btn" type="button" data-open="s-home">Homepage or legal text</button>
+    <button class="btn" type="button" data-open="s-infra">AWS setup</button>
+    <button class="btn" type="button" data-open="s-config">A setting or secret</button>
+    <button class="btn" type="button" data-open="s-templates">Store templates</button>
+    <button class="btn" type="button" data-open="s-handbook">This handbook</button>
+  </div>
+
+  <details class="svc" id="s-backend">
+    <summary>Backend (API and database) · repo storeease-backend</summary>
+<ol class="steps">
+<li>Merge your PR. The file <code>VERSION</code> holds the number about to be built.</li>
+<li><b>storeease-backend → Actions → Build release → Run workflow</b>, branch <code>main</code>. Choose:<ul><li><code>next_bump</code>: how the number moves afterwards. <code>patch</code> (a fix, 1.4.0 → 1.4.1), <code>minor</code> (a feature, 1.5.0), <code>major</code> (2.0.0).</li><li><code>migration_kind</code>: <code>additive</code> if you only added things; <code>destructive</code> if anything was removed or renamed. The rollback safety check trusts this answer.</li><li><code>notes</code>: one line about the release.</li></ul></li>
+<li>Wait for the green tick (about 5 minutes), then <b>merge the "Next backend version" PR</b> it opened.</li>
+<li><b>storeease-infra → Actions → Deploy → Run workflow</b>: tick <b>Backend</b>, type the number in <code>backend_version</code>.</li>
+<li>What happens: the server pulls that version, takes a backup if the database will change, runs the migrations, starts the new API and checks its health. If it is unhealthy, the old API is started again (the database stays changed).</li>
+</ol>
+  </details>
+  <details class="svc" id="s-frontend">
+    <summary>Frontend (login, dashboard, shop, admin) · repo storeease-frontend</summary>
+<ol class="steps">
+<li>Merge your PR. If it needs a new API, <b>deploy the backend first</b>.</li>
+<li><b>storeease-frontend → Actions → Build release</b> (<code>main</code>). Choose <code>next_bump</code>, optionally <code>needs_backend</code> (the oldest backend version it works with) and <code>notes</code>. About 8 minutes.</li>
+<li>Merge the "Next frontend version" PR.</li>
+<li><b>storeease-infra → Deploy</b>: tick <b>Account, dashboard, admin, storefront</b>, type <code>frontend_version</code>. All four apps move together.</li>
+</ol>
+  </details>
+  <details class="svc" id="s-home">
+    <summary>Homepage · repo storeease-global</summary>
+<p>The homepage copies the Terms, Privacy Policy, FAQs and plans into its pages while it is built, so <b>the live backend must be up</b>.</p>
+<ol class="steps">
+<li>Merge your PR (if the admin only published new legal text or plans, there is no PR).</li>
+<li><b>storeease-global → Actions → Build release</b> (<code>main</code>). Choose <code>next_bump</code> and <code>notes</code>.</li>
+<li>Merge the "Next homepage version" PR.</li>
+<li><b>storeease-infra → Deploy</b>: tick <b>Homepage</b>, type <code>homepage_version</code>.</li>
+</ol>
+<div class="callout info"><b>Admin changes</b>Visitors see new legal text and plans within about a minute without any deploy. Rebuild the homepage so that search engines see them too.</div>
+  </details>
+  <details class="svc" id="s-infra">
+    <summary>AWS setup (Terraform) · repo storeease-infra</summary>
+<ol class="steps">
+<li>Change the Terraform files or <code>config/project.yaml</code>, open a PR, merge it.</li>
+<li><b>Deploy</b> with <b>Terraform apply</b> ticked. The run summary shows the plan: <code>+</code> add, <code>~</code> change, <code>-</code> destroy. Our GitHub plan has no approval pause, so the apply follows straight away. If unsure what it will do, ask before running.</li>
+<li>If a service also needs the change (a new setting, new server scripts), tick that service in the same run.</li>
+</ol>
+<p><b><code>bootstrap/</code> is separate.</b> It creates the permissions GitHub uses. Only the owner runs it, from their own computer, when a PR says so:</p>
+<pre><code>cd storeease-infra/bootstrap
+terraform init
+terraform apply        # read the list, then type yes</code></pre>
+  </details>
+  <details class="svc" id="s-config">
+    <summary>A setting or a secret</summary>
+<p>Settings live in AWS Parameter Store, not in the code. The name of the parameter is the name of the setting.</p>
+<pre><code>aws ssm put-parameter --name /storeease/dev/backend/NAME --type SecureString --value "new value" --overwrite</code></pre>
+<ol class="steps">
+<li>Then <b>Deploy → Backend</b> with the version already live: this rewrites the settings file and restarts the API.</li>
+<li>Some settings are written by Terraform (database addresses, mail settings, sign-in secrets). Change those in Terraform, or the next apply puts the old value back.</li>
+<li>Changing <code>JWT_SECRET</code> signs everyone out. Don't change database passwords without reading <code>docs/operations.md</code> in the infra repo.</li>
+</ol>
+<p><b>Razorpay</b> (shop owners paying StoreEase): <code>RAZORPAY_KEY_ID</code>, <code>RAZORPAY_KEY_SECRET</code> and <code>RAZORPAY_WEBHOOK_SECRET</code> are set by hand this way. The webhook address in Razorpay is <code>https://auth.storeease.in/api/v1/webhooks/razorpay</code>, with all <code>subscription.*</code> events. Keys starting <code>rzp_test_</code> charge nothing (test card <code>4718 6091 0820 4366</code>); live keys (<code>rzp_live_</code>) take real money, so only the owner switches them. Test and live never share a database.</p>
+  </details>
+  <details class="svc" id="s-templates">
+    <summary>Store templates and the template SDK</summary>
+<ol class="steps">
+<li><b>Templates</b> (repo storeease-templates): merging to <code>main</code> runs <b>Release</b> by itself. It checks, builds and uploads each new version, which then waits in the admin portal's uploaded builds. A version already uploaded is never overwritten: raise the version number.</li>
+<li><b>SDK</b> (repo storeease-frontend): after merging an SDK change with a new version, run <b>Publish template SDK</b> by hand.</li>
+</ol>
+<p>Both need one-time GitHub variables: see <code>docs/operations.md</code> in the infra repo.</p>
+  </details>
+  <details class="svc" id="s-handbook">
+    <summary>This handbook · repo storeease-handbook</summary>
+<ol class="steps">
+<li>Edit the page, then run:
+<pre><code>node tools/search-index.mjs
+node tools/check.mjs</code></pre></li>
+<li>Open a PR. It is published after merging. The handbook is public: no secrets or customer data.</li>
+</ol>
+  </details>
+  <div class="callout info" style="margin-top:14px"><b>Several at once?</b>Order: Terraform apply, then Backend, then Frontend, then build and deploy the Homepage.</div>
+</section>
+
+<section id="verify">
+  <div class="sec-head"><h2>Check it worked</h2><p>A green tick means the run finished. Look at the site too.</p></div>
+<pre><code>curl https://auth.storeease.in/healthz        # the API answers</code></pre>
+  <div class="tbl"><table>
+    <thead><tr><th>You deployed</th><th>Try</th></tr></thead>
     <tbody>
-      <tr><td>Change a setting or secret</td><td><code>aws ssm put-parameter --name /storeease/dev/backend/&lt;NAME&gt; --type SecureString --value … --overwrite</code>, then deploy Backend. Rotating <code>JWT_SECRET</code> signs everyone out</td></tr>
-      <tr><td>Razorpay keys</td><td>The three <code>RAZORPAY_*</code> parameters, set by hand (Terraform never creates them). Not read today: online payment is not built</td></tr>
-      <tr><td>Bigger server</td><td>Change <code>backend.instance_type</code> in <code>config/project.yaml</code>, deploy with Terraform apply (about a minute of downtime, same IP)</td></tr>
-      <tr><td>Email settings</td><td>The <code>SMTP_*</code> parameters are written by Terraform (SES). See "Email (Amazon SES)" below before changing anything</td></tr>
+      <tr><td>Backend</td><td>The health address above, sign in to the admin, open a shop, do the thing you changed</td></tr>
+      <tr><td>Frontend</td><td>Reload <code>auth.</code>, <code>admin.</code>, a shop and its <code>/dashboard</code></td></tr>
+      <tr><td>Homepage</td><td><code>storeease.in</code>, plus Terms, Privacy, FAQs and plans</td></tr>
+      <tr><td>Anything</td><td>The run summary shows which version went out</td></tr>
     </tbody></table></div>
+</section>
+
+<section id="back">
+  <div class="sec-head"><h2>Go back to an older version</h2><p>Run <b>Deploy</b> and type the older number. Nothing is rebuilt.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Service</th><th>Careful about</th></tr></thead>
+    <tbody>
+      <tr><td>Homepage, frontend</td><td>Nothing: they hold no data</td></tr>
+      <tr><td>Backend, releases in between were <code>additive</code></td><td>Just deploy. The database stays as it is and the older code ignores what was added</td></tr>
+      <tr><td>Backend, one was <code>destructive</code></td><td>The Deploy refuses. <a href="#restore">Restore the database</a> first, or release a fix instead. The box <code>allow_destructive_rollback</code> overrides the refusal</td></tr>
+      <tr><td>Terraform</td><td>Revert the PR, then apply. Read the plan closely</td></tr>
+    </tbody></table></div>
+  <p style="margin-top:12px">The Deploy knows what is live from a note it writes after each backend deploy (<code>deployments/backend-live.txt</code> in the artifacts bucket, plus one file per deploy under <code>deployments/backend/</code>).</p>
 </section>
 
 <section id="restore">
-  <div class="sec-head"><h2>Restore the database</h2><p>Only the owner does this. It <b>replaces the live database</b>: everything written after the backup (orders, signups, payments recorded) is lost, and the shop is down while it runs.</p></div>
-  <div class="flow" style="margin-bottom:14px">
-    <div class="step"><b>1. Pick</b><span>which backup</span></div><span class="arr">→</span>
-    <div class="step"><b>2. Save</b><span>what is there now</span></div><span class="arr">→</span>
-    <div class="step"><b>3. Restore</b><span>on the server</span></div><span class="arr">→</span>
-    <div class="step"><b>4. Deploy</b><span>the matching version</span></div><span class="arr">→</span>
-    <div class="step"><b>5. Check</b><span>and tell people</span></div>
-  </div>
-  <div class="callout warn" style="margin-bottom:14px"><b>Do you need to?</b>If only a small thing is broken, releasing a fixed version loses no data: prefer that. Going back to an older backend needs a restore only if a release in between was marked <code>destructive</code>. If they were all <code>additive</code>, just Deploy the older number.</div>
+  <div class="sec-head"><h2>Restore the database</h2><p>This <b>replaces the live database</b>: everything written after the backup (orders, signups, payments recorded) is lost, and the shop is down while it runs. Tell the owner first.</p></div>
+  <div class="flow" style="margin-bottom:14px"><div class="step"><b>1. Pick</b><span>which backup</span></div><span class="arr">→</span><div class="step"><b>2. Save</b><span>what is there now</span></div><span class="arr">→</span><div class="step"><b>3. Restore</b><span>on the server</span></div><span class="arr">→</span><div class="step"><b>4. Deploy</b><span>the matching version</span></div><span class="arr">→</span><div class="step"><b>5. Check</b><span>and tell people</span></div></div>
+  <div class="callout warn" style="margin-bottom:14px"><b>Do you need to?</b>If only a small thing is broken, releasing a fixed version loses no data: prefer that.</div>
   <div class="tbl"><table>
     <thead><tr><th>Backup</th><th>Taken</th><th>Kept</th><th>Use it when</th></tr></thead>
     <tbody>
       <tr><td><code>backups/pre-deploy/pre-&lt;version&gt;-&lt;time&gt;</code></td><td>Just before the deploy of that version changed the database</td><td>90 days</td><td>A release broke or removed data</td></tr>
       <tr><td><code>backups/db/storeease-&lt;time&gt;</code></td><td>Every night at 02:00 IST</td><td>14 days</td><td>Anything else, or the disk is lost</td></tr>
     </tbody></table></div>
-  <div class="grid g2" style="margin-top:14px">
-    <div class="card"><h3>1. Pick the backup (on your computer)</h3><pre><code>aws ssm get-parameter --name /storeease/dev/infra/artifacts_bucket --query Parameter.Value --output text
-aws s3 ls s3://&lt;artifacts-bucket&gt;/backups/pre-deploy/
-aws s3 ls s3://&lt;artifacts-bucket&gt;/deployments/backend/
-aws s3 ls s3://&lt;artifacts-bucket&gt;/backups/db/</code></pre><p>The <code>pre-</code> name is the version that was <b>being deployed</b>. If you went from 1.2.0 straight to 1.5.0, the file is <code>pre-1.5.0</code>, even if 1.3.0 made the destructive change (the Deploy's message may name <code>pre-1.3.0</code>). The <code>deployments/backend/</code> list shows what went live when. Times are UTC.</p></div>
-    <div class="card"><h3>2. Open the server and save today's data</h3><pre><code>aws ssm get-parameter --name /storeease/dev/infra/backend_instance_id --query Parameter.Value --output text
-aws ssm start-session --target &lt;instance-id&gt;
+<ol class="steps">
+<li><b>Pick the backup</b> (on your computer). Times are in UTC.
+<pre><code>aws s3 ls s3://&lt;artifacts-bucket&gt;/backups/pre-deploy/
+aws s3 ls s3://&lt;artifacts-bucket&gt;/deployments/backend/     # what went live, when
+aws s3 ls s3://&lt;artifacts-bucket&gt;/backups/db/</code></pre>
+The <code>pre-</code> name is the version that was <b>being deployed</b>. If you went from 1.2.0 straight to 1.5.0, the file is <code>pre-1.5.0</code>, even if 1.3.0 made the destructive change (the Deploy's message may name <code>pre-1.3.0</code>).</li>
+<li><b>Open the server and save today's data</b>, your way back if you pick the wrong file.
+<pre><code>aws ssm start-session --target &lt;instance-id&gt;
 cd /opt/storeease
-sudo bin/backup-db.sh pre-restore</code></pre><p>This is your way back if you picked the wrong file, and where you can look up what was lost.</p></div>
-    <div class="card"><h3>3. Restore (on the server)</h3><pre><code>sudo bin/restore-db.sh backups/pre-deploy/&lt;file&gt;.sql.gz</code></pre><p>Type <code>restore</code> when asked. It stops the API, rebuilds the database from the file and starts the API. If it stops with an error, the API stays off: run it again, with the same file or the <code>pre-restore</code> one.</p></div>
-    <div class="card"><h3>4. Deploy the matching version, straight away</h3><p><b>Going back:</b> Actions → Deploy → Backend, the older number in <code>backend_version</code>, tick <code>allow_destructive_rollback</code>. Until this finishes, newer code is running on older data.</p><p><b>Only repairing data, not going back:</b> Deploy the version that is already live, so any database changes missing from the backup are applied again.</p></div>
-  </div>
-  <div class="tbl" style="margin-top:14px"><table>
-    <thead><tr><th>5. Check</th><th>How</th></tr></thead>
-    <tbody>
-      <tr><td>The server answers</td><td><code>https://auth.storeease.in/healthz</code>, then sign in to the admin and open a shop</td></tr>
-      <tr><td>Money</td><td>Compare Razorpay's payments since the backup with the admin: ones made after it are no longer recorded</td></tr>
-      <tr><td>People affected</td><td>Tell shop owners what was lost (orders, signups, changes since the backup time)</td></tr>
-    </tbody></table></div>
-  <div class="grid g2" style="margin-top:14px">
-    <div class="callout warn"><b>A destructive release that failed to start</b>The server falls back to the old code by itself, but the database <b>stays changed</b>. If the shop misbehaves, restore the <code>pre-&lt;version&gt;</code> backup of the version that failed, then Deploy the old version.</div>
+sudo bin/backup-db.sh pre-restore</code></pre></li>
+<li><b>Restore.</b> Type <code>restore</code> when asked. It stops the API, rebuilds the database from the file and starts the API.
+<pre><code>sudo bin/restore-db.sh backups/pre-deploy/&lt;file&gt;.sql.gz</code></pre>
+If it stops with an error, the API stays off: run it again, with the same file or the <code>pre-restore</code> one.</li>
+<li><b>Deploy the matching version straight away.</b> Going back: <b>Deploy → Backend</b>, the older number, tick <code>allow_destructive_rollback</code>. Only repairing data: deploy the version already live, so database changes missing from the backup are applied again.</li>
+<li><b>Check:</b> the health address, the admin and a shop. Compare Razorpay's payments since the backup with the admin, and tell the shop owners affected what was lost.</li>
+</ol>
+  <div class="grid g2">
+    <div class="callout warn"><b>A destructive release that failed to start</b>The server falls back to the old code by itself, but the database <b>stays changed</b>. If the shop misbehaves, restore the <code>pre-</code> backup of the version that failed, then deploy the old version.</div>
     <div class="callout info"><b>The whole disk is gone</b>Deploy Backend first (it recreates the database and its users), then restore the newest nightly backup.</div>
   </div>
-  <p>These steps have not yet been rehearsed on the real server. Try them once before you need them, at a quiet hour with no real orders.</p>
+  <p style="margin-top:12px">These steps have not yet been rehearsed on the real server. Try them once, at a quiet time with no real orders, before you need them.</p>
 </section>
 
-<section>
-  <div class="sec-head"><h2>One file to edit: <code>config/project.yaml</code></h2><p>Terraform and the deploy robot both read it.</p></div>
-  <pre><code>aws:     account_id "&lt;your 12-digit AWS account id&gt;", region ap-south-1
-domain:  root storeease.in, ops_email &lt;ops mailbox&gt;
-github:  org StoreEase-Dev (+ numeric ids the AWS roles trust)
-backend: instance_type t3.micro, volume_gb 30, swap_gb 2
-budget:  monthly_usd 15   → email at 80%</code></pre>
+<section id="server">
+  <div class="sec-head"><h2>The server</h2><p>One small machine (EC2 t3.micro, 1 GB memory plus 2 GB swap). Everything is in <code>/opt/storeease</code> and runs as Docker containers: separate boxes that each do one job.</p></div>
+  <div class="grid g3">
+    <div class="card"><h3>nginx</h3><p>The front door. Takes requests from CloudFront only and passes them to the API.</p></div>
+    <div class="card"><h3>api</h3><p>Our backend program. It also runs the <a href="notifications.html#jobs">background jobs</a>.</p></div>
+    <div class="card"><h3>postgres</h3><p>The database, stored on the server's disk.</p></div>
+    <div class="card"><h3>certbot</h3><p>Renews the server's HTTPS certificate.</p></div>
+    <div class="card"><h3>mailpit</h3><p>A test inbox. Unused while real email is on.</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Open a command line</h3><pre><code>aws ssm start-session --target &lt;instance-id&gt;
+cd /opt/storeease</code></pre></div>
+    <div class="card"><h3>Is everything running?</h3><pre><code>sudo docker compose ps
+df -h /          # disk space
+free -h          # memory</code></pre></div>
+    <div class="card"><h3>Logs (on the server)</h3><pre><code>sudo docker compose logs --tail=200 -f api
+sudo docker compose logs --tail=100 nginx postgres</code></pre></div>
+    <div class="card"><h3>Logs (from your computer)</h3><pre><code>aws logs tail /storeease/dev/api --follow --since 30m</code></pre><p>Kept 30 days. An API error also emails the operations address.</p></div>
+    <div class="card"><h3>Look in the database</h3><p>Run on the server. Only read; never change data by hand.</p><pre><code>sudo docker compose exec postgres psql -U postgres -d storeease
+\dt        -- list tables
+\q         -- leave</code></pre></div>
+    <div class="card"><h3>Create a platform admin</h3><pre><code>sudo docker compose exec api python -m app.cli.admin create --email you@example.com --name "Your Name"</code></pre></div>
+  </div>
 </section>
 
-<section>
-  <div class="sec-head"><h2>What it costs</h2><p>US dollars per month, from the infra docs. Free tier depends on when the AWS account was created.</p></div>
-  <div class="bars" role="list">
+<section id="trouble">
+  <div class="sec-head"><h2>When it goes wrong</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>You see</th><th>Likely cause</th><th>Do</th></tr></thead>
+    <tbody>
+      <tr><td>Build release says the version exists</td><td>The "Next version" PR was not merged</td><td>Merge it and run again</td></tr>
+      <tr><td>No "Next version" PR</td><td>The repo setting that lets Actions open PRs is off</td><td>The run's warning names the pushed branch: open the PR from it</td></tr>
+      <tr><td>Deploy: there is no release with that number</td><td>Typed wrong, or never built</td><td>Check the number; build it</td></tr>
+      <tr><td>Homepage build fails</td><td>The backend is down or older than the page needs</td><td>Fix or deploy the backend first</td></tr>
+      <tr><td>Deploy red, site still works</td><td>The new API was unhealthy and the old one was restarted</td><td>Read the "Output from the box" in the run, then the API log</td></tr>
+      <tr><td>Site down</td><td>Server or container stopped</td><td><code>sudo docker compose ps</code>, then the logs; deploy the live version again</td></tr>
+      <tr><td>Terraform "state lock"</td><td>Another run, or a cancelled one</td><td>Wait; if stuck, ask the owner</td></tr>
+    </tbody></table></div>
+</section>
+
+<section id="facts">
+  <div class="sec-head"><h2>Good to know</h2></div>
+  <p><b>One settings file:</b> <code>storeease-infra/config/project.yaml</code>. Terraform and the Deploy both read it (region, domain, server size, mail mode, how long logs are kept, budget warning).</p>
+  <div class="bars" role="list" style="margin-top:14px">
     <div class="bar" role="listitem"><span>EC2 t3.micro + disk</span><div class="t"><i style="width:100%"></i></div><b>≤12</b></div>
     <div class="bar" role="listitem"><span>Public IP (always billed)</span><div class="t"><i style="width:30%"></i></div><b>3.6</b></div>
     <div class="bar" role="listitem"><span>Route 53 zone</span><div class="t"><i style="width:4.2%"></i></div><b>0.5</b></div>
     <div class="bar" role="listitem"><span>CloudFront, S3, ECR, SSM</span><div class="t"><i style="width:2%"></i></div><b>~0</b></div>
   </div>
-</section>
-
-<section>
-  <div class="sec-head"><h2>Email (Amazon SES)</h2><p>Outgoing mail (login codes, orders, billing) goes through SES. Incoming mail to <code>info@storeease.in</code> stays in the GoDaddy mailbox. Decision D-SES1.</p></div>
-  <div class="tbl"><table>
-    <thead><tr><th>Record</th><th>Where</th><th>Why</th></tr></thead>
-    <tbody>
-      <tr><td><b>DKIM</b>: 3 CNAMEs <code>&lt;token&gt;._domainkey</code></td><td>root</td><td>SES signs each mail; receivers check the signature. Terraform creates and validates them</td></tr>
-      <tr><td><b>SPF</b>: one TXT</td><td>root</td><td>GoDaddy's only. <b>Never add SES here</b>: two SPF records break both</td></tr>
-      <tr><td><b>MAIL FROM</b>: MX + SPF TXT</td><td><code>mail.storeease.in</code></td><td>SES's own bounce address. This is where SES's SPF lives, so the root keeps one</td></tr>
-      <tr><td><b>DMARC</b>: one TXT <code>_dmarc</code></td><td>root</td><td>GoDaddy's record, kept as it is (<code>p=reject</code>). SES mail passes through DKIM alignment. Edit it in <code>project.yaml</code>, never add a second</td></tr>
-      <tr><td><b>Mailbox</b>: MX, DKIM CNAMEs, autodiscover</td><td>root</td><td>Needed for <code>info@</code> to receive. They vanished when the nameservers moved and are now <code>domain.extra_records</code> in <code>project.yaml</code></td></tr>
-    </tbody></table></div>
-  <div class="grid g3" style="margin-top:14px">
-    <div class="card"><span class="chip c-warn" style="justify-self:start">1 · once</span><h3>Re-run <code>bootstrap/</code></h3><p>Lets the Terraform role manage SES. Without it the apply fails with AccessDenied.</p></div>
-    <div class="card"><span class="chip c-warn" style="justify-self:start">2 · you ask AWS</span><h3>Production access</h3><p>Console, Mumbai region, SES &rarr; Account dashboard. Until AWS agrees (about a day), SES mails only verified addresses.</p></div>
-    <div class="card"><span class="chip c-warn" style="justify-self:start">3 · deploy twice</span><h3>Apply, then Backend</h3><p>Terraform apply first, then Deploy Backend (rewrites <code>api.env</code>). Click the confirmation link in the "Subscription Confirmation" email, or bounce notices never arrive.</p></div>
-  </div>
-  <div class="callout info" style="margin-top:14px"><b>Test it</b>Sign up with a real Gmail address. In the code mail choose &#8942; &rarr; Show original: SPF, DKIM (domain storeease.in) and DMARC must all say PASS. Bounces and complaints go to an SNS topic that emails the ops address; nothing in the app reads it yet.</div>
-</section>
-
-<section>
-  <div class="sec-head"><h2>Razorpay go-live (StoreEase's own subscriptions)</h2><p>Not built yet: see the <a href="plan-razorpay.html">Razorpay integration plan</a>. These are the steps for when it is. Shoppers' money never goes through Razorpay.</p></div>
-  <div class="grid g3">
-    <div class="card"><span class="chip c-warn" style="justify-self:start">1 · Razorpay, test mode</span><h3>Keys and webhook</h3><p>Settings &rarr; API Keys &rarr; generate. Settings &rarr; Webhooks &rarr; add <code>https://auth.storeease.in/api/v1/webhooks/razorpay</code>, all <code>subscription.*</code> events, a long random secret.</p></div>
-    <div class="card"><span class="chip c-warn" style="justify-self:start">2 · SSM</span><h3>Three values</h3><p><code>RAZORPAY_KEY_ID</code>, <code>RAZORPAY_KEY_SECRET</code>, <code>RAZORPAY_WEBHOOK_SECRET</code> under <code>/storeease/dev/backend/</code>, as SecureString. Never in git or chat.</p></div>
-    <div class="card"><span class="chip c-warn" style="justify-self:start">3 · Deploy Backend</span><h3>Try it</h3><p>Dashboard &rarr; Billing &rarr; Subscribe with the test card <code>4718 6091 0820 4366</code>; in Razorpay choose "Charge this now". Billing must show <b>active</b> and an invoice.</p></div>
-  </div>
-  <div class="callout warn" style="margin-top:14px"><b>Going live</b>Repeat with live keys and a live webhook that has its own secret. Test and live never share a database: Razorpay plan ids belong to one key mode (Q94). Until online payment is built, an admin records payments and these keys are not read.</div>
-</section>
-
-<section>
-  <div class="sec-head"><h2>The private photo bucket</h2></div>
-  <div class="grid g2">
-    <div class="card"><h3>Where</h3><p><code>&lt;prefix&gt;-private-uploads-&lt;account&gt;</code>, created by Terraform apply; its name reaches the API as the SSM value <code>PRIVATE_UPLOADS_BUCKET</code>. Photos sit under <code>returns/&lt;store&gt;/&lt;customer&gt;/</code>. Deploy order for a change like this: Terraform apply, then Backend.</p></div>
-    <div class="card"><h3>Rules</h3><ul><li>Don't copy photos out or make the bucket public</li><li>No S3 lifecycle rule: the backend sweep deletes photos 90 days after a request is final</li><li>If the SSM value is missing, photo upload answers 503 <code>uploads_not_configured</code></li></ul></div>
-  </div>
-</section>
-
-<section>
-  <div class="sec-head"><h2>Security headers and framing</h2></div>
-  <div class="callout info"><b>Who may frame whom</b>The dashboard shows the shop in a preview frame on the same address, so only the <b>app</b> distribution sends <code>frame-ancestors 'self'</code> and <code>X-Frame-Options: SAMEORIGIN</code>. The homepage and the uploads site stay at "nobody may frame". Every shop is its own address, so one shop still cannot frame another, and outside sites cannot frame anything. The same policy lists the uploads bucket's own S3 address, because browsers upload photos straight to it. Decision D-AWS7.</div>
+  <p style="margin-top:8px">US dollars a month, roughly. AWS emails a warning at 80% of the $15 budget.</p>
+  <div class="callout info" style="margin-top:12px"><b>Who may frame whom</b>The dashboard shows the shop in a preview frame on the same address, so only the apps site allows framing by itself. The homepage and uploads sites allow none, and outside sites cannot frame anything (decision D-AWS7).</div>
+  <p style="margin-top:12px">How the AWS pieces fit together, email and web addresses: <a href="notifications.html">Email, jobs and domains</a>.</p>
 </section>
 
 <section>
@@ -201,9 +293,17 @@ budget:  monthly_usd 15   → email at 80%</code></pre>
 </section>
 
 <nav class="pager"></nav>
-<footer class="foot">Built from the code and docs on main, 13 Dec 2026. When a page and a repo disagree, the repo wins; fix this page in storeease-handbook.</footer>
+<footer class="foot">Built from the code and docs on main, 21 Dec 2026. When a page and a repo disagree, the repo wins; fix this page in storeease-handbook.</footer>
 </main>
 </div>
 <script src="assets/site.js"></script><script src="assets/shell.js"></script>
+<script>
+document.querySelectorAll('[data-open]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('details.svc').forEach(function (d) { d.open = d.id === b.dataset.open; });
+    document.getElementById(b.dataset.open).scrollIntoView({ block: 'start', behavior: 'smooth' });
+  });
+});
+</script>
 </body>
 </html>
