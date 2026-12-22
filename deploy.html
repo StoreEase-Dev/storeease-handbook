@@ -180,7 +180,7 @@ node tools/check.mjs</code></pre></li>
     <tbody>
       <tr><td>Homepage, frontend</td><td>Nothing: they hold no data</td></tr>
       <tr><td>Backend, releases in between were <code>additive</code></td><td>Just deploy. The database stays as it is and the older code ignores what was added</td></tr>
-      <tr><td>Backend, one was <code>destructive</code></td><td>The Deploy refuses. <a href="#restore">Restore the database</a> first, or release a fix instead. The box <code>allow_destructive_rollback</code> overrides the refusal</td></tr>
+      <tr><td>Backend, one was <code>destructive</code></td><td>The Deploy refuses. <a href="#restore">Restore the database</a> first, or release a fix instead. The box <b>Override the safety checks</b> overrides the refusal</td></tr>
       <tr><td>Terraform</td><td>Revert the PR, then apply. Read the plan closely</td></tr>
     </tbody></table></div>
   <p style="margin-top:12px">The Deploy knows what is live from the <b>release register</b> (a small DynamoDB table): it marks each release deployed and keeps the time of every deploy. The files themselves stay in ECR and the artifacts bucket.</p>
@@ -209,7 +209,7 @@ sudo bin/backup-db.sh pre-restore</code></pre></li>
 <li><b>Restore.</b> Type <code>restore</code> when asked. It stops the API, rebuilds the database from the file and starts the API.
 <pre><code>sudo bin/restore-db.sh backups/pre-deploy/&lt;file&gt;.sql.gz</code></pre>
 If it stops with an error, the API stays off: run it again, with the same file or the <code>pre-restore</code> one.</li>
-<li><b>Deploy the matching version straight away.</b> Going back: <b>Deploy → Backend</b>, the older number, tick <code>allow_destructive_rollback</code>. Only repairing data: deploy the version already live, so database changes missing from the backup are applied again.</li>
+<li><b>Deploy the matching version straight away.</b> Going back: <b>Deploy → Backend</b>, the older number, tick <b>Override the safety checks</b>. Only repairing data: deploy the version already live, so database changes missing from the backup are applied again.</li>
 <li><b>Check:</b> the health address, the admin and a shop. Compare Razorpay's payments since the backup with the admin, and tell the shop owners affected what was lost.</li>
 </ol>
   <div class="grid g2">
