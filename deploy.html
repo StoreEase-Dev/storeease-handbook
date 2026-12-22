@@ -183,7 +183,7 @@ node tools/check.mjs</code></pre></li>
       <tr><td>Backend, one was <code>destructive</code></td><td>The Deploy refuses. <a href="#restore">Restore the database</a> first, or release a fix instead. The box <b>Override the safety checks</b> overrides the refusal</td></tr>
       <tr><td>Terraform</td><td>Revert the PR, then apply. Read the plan closely</td></tr>
     </tbody></table></div>
-  <p style="margin-top:12px">The Deploy knows what is live from the <b>release register</b> (a small DynamoDB table): it marks each release deployed and keeps the time of every deploy. The files themselves stay in ECR and the artifacts bucket.</p>
+  <p style="margin-top:12px">The Deploy knows what is live from the <b>release register</b> (a small DynamoDB table): it marks each release deployed and keeps the time of every deploy. The files themselves stay in ECR and the artifacts bucket. Every deploy attempt (who, which version, success or failure, a link to the run) is also written there: run <code>RELEASES_TABLE=storeease-dev-releases bash scripts/release-register.sh history</code> in the infra repo to read the latest.</p>
 </section>
 
 <section id="restore">
