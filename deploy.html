@@ -92,9 +92,9 @@ aws ssm get-parameter --name /storeease/dev/infra/artifacts_bucket    --query Pa
   <details class="svc" id="s-backend">
     <summary>Backend (API and database) · repo storeease-backend</summary>
 <ol class="steps">
-<li>Merge your PR. The file <code>VERSION</code> holds the number about to be built.</li>
-<li><b>storeease-backend → Actions → Build release → Run workflow</b>, branch <code>main</code>. Choose:<ul><li><code>next_bump</code>: how the number moves afterwards. <code>patch</code> (a fix, 1.4.0 → 1.4.1), <code>minor</code> (a feature, 1.5.0), <code>major</code> (2.0.0).</li><li><code>migration_kind</code>: <code>additive</code> if you only added things; <code>destructive</code> if anything was removed or renamed. The rollback safety check trusts this answer.</li><li><code>notes</code>: one line about the release.</li></ul></li>
-<li>Wait for the green tick (about 5 minutes), then <b>merge the "Next backend version" PR</b> it opened.</li>
+<li>Merge your PR. You do not type a version: the release register hands out the next number.</li>
+<li><b>storeease-backend → Actions → Build release → Run workflow</b>, branch <code>main</code>. Choose:<ul><li><code>bump</code>: what kind of release this is, counted from the last one. <code>patch</code> (a fix, 1.4.0 → 1.4.1), <code>minor</code> (a feature, 1.5.0), <code>major</code> (2.0.0). The first release is 1.0.0.</li><li><code>migration_kind</code>: <code>additive</code> if you only added things; <code>destructive</code> if anything was removed or renamed. The rollback safety check trusts this answer.</li><li><code>notes</code>: one line about the release.</li></ul></li>
+<li>Wait for the green tick (about 5 minutes). The run summary shows the number it was given. There is no PR to merge.</li>
 <li><b>storeease-infra → Actions → Deploy → Run workflow</b>: tick <b>Backend</b>, type the number in <code>backend_version</code>.</li>
 <li>What happens: the server pulls that version, takes a backup if the database will change, runs the migrations, starts the new API and checks its health. If it is unhealthy, the old API is started again (the database stays changed).</li>
 </ol>
@@ -103,8 +103,7 @@ aws ssm get-parameter --name /storeease/dev/infra/artifacts_bucket    --query Pa
     <summary>Frontend (login, dashboard, shop, admin) · repo storeease-frontend</summary>
 <ol class="steps">
 <li>Merge your PR. If it needs a new API, <b>deploy the backend first</b>.</li>
-<li><b>storeease-frontend → Actions → Build release</b> (<code>main</code>). Choose <code>next_bump</code>, optionally <code>needs_backend</code> (the oldest backend version it works with) and <code>notes</code>. About 8 minutes.</li>
-<li>Merge the "Next frontend version" PR.</li>
+<li><b>storeease-frontend → Actions → Build release</b> (<code>main</code>). Choose <code>bump</code>, optionally <code>needs_backend</code> (the oldest backend version it works with) and <code>notes</code>. About 8 minutes.</li>
 <li><b>storeease-infra → Deploy</b>: tick <b>Account, dashboard, admin, storefront</b>, type <code>frontend_version</code>. All four apps move together.</li>
 </ol>
   </details>
@@ -113,8 +112,7 @@ aws ssm get-parameter --name /storeease/dev/infra/artifacts_bucket    --query Pa
 <p>The homepage copies the Terms, Privacy Policy, FAQs and plans into its pages while it is built, so <b>the live backend must be up</b>.</p>
 <ol class="steps">
 <li>Merge your PR (if the admin only published new legal text or plans, there is no PR).</li>
-<li><b>storeease-global → Actions → Build release</b> (<code>main</code>). Choose <code>next_bump</code> and <code>notes</code>.</li>
-<li>Merge the "Next homepage version" PR.</li>
+<li><b>storeease-global → Actions → Build release</b> (<code>main</code>). Choose <code>bump</code> and <code>notes</code>.</li>
 <li><b>storeease-infra → Deploy</b>: tick <b>Homepage</b>, type <code>homepage_version</code>.</li>
 </ol>
 <div class="callout info"><b>Admin changes</b>Visitors see new legal text and plans within about a minute without any deploy. Rebuild the homepage so that search engines see them too.</div>
@@ -182,10 +180,10 @@ node tools/check.mjs</code></pre></li>
     <tbody>
       <tr><td>Homepage, frontend</td><td>Nothing: they hold no data</td></tr>
       <tr><td>Backend, releases in between were <code>additive</code></td><td>Just deploy. The database stays as it is and the older code ignores what was added</td></tr>
-      <tr><td>Backend, one was <code>destructive</code></td><td>The Deploy refuses. <a href="#restore">Restore the database</a> first, or release a fix instead. The box <code>allow_destructive_rollback</code> overrides the refusal</td></tr>
+      <tr><td>Backend, one was <code>destructive</code></td><td>The Deploy refuses. <a href="#restore">Restore the database</a> first, or release a fix instead. The box <b>Override the safety checks</b> overrides the refusal</td></tr>
       <tr><td>Terraform</td><td>Revert the PR, then apply. Read the plan closely</td></tr>
     </tbody></table></div>
-  <p style="margin-top:12px">The Deploy knows what is live from a note it writes after each backend deploy (<code>deployments/backend-live.txt</code> in the artifacts bucket, plus one file per deploy under <code>deployments/backend/</code>).</p>
+  <p style="margin-top:12px">The Deploy knows what is live from the <b>release register</b> (a small DynamoDB table): it marks each release deployed and keeps the time of every deploy. The files themselves stay in ECR and the artifacts bucket. Every deploy attempt (who, which version, success or failure, a link to the run) is also written there: run <code>RELEASES_TABLE=storeease-dev-releases bash scripts/release-register.sh history</code> in the infra repo to read the latest.</p>
 </section>
 
 <section id="restore">
@@ -211,7 +209,7 @@ sudo bin/backup-db.sh pre-restore</code></pre></li>
 <li><b>Restore.</b> Type <code>restore</code> when asked. It stops the API, rebuilds the database from the file and starts the API.
 <pre><code>sudo bin/restore-db.sh backups/pre-deploy/&lt;file&gt;.sql.gz</code></pre>
 If it stops with an error, the API stays off: run it again, with the same file or the <code>pre-restore</code> one.</li>
-<li><b>Deploy the matching version straight away.</b> Going back: <b>Deploy → Backend</b>, the older number, tick <code>allow_destructive_rollback</code>. Only repairing data: deploy the version already live, so database changes missing from the backup are applied again.</li>
+<li><b>Deploy the matching version straight away.</b> Going back: <b>Deploy → Backend</b>, the older number, tick <b>Override the safety checks</b>. Only repairing data: deploy the version already live, so database changes missing from the backup are applied again.</li>
 <li><b>Check:</b> the health address, the admin and a shop. Compare Razorpay's payments since the backup with the admin, and tell the shop owners affected what was lost.</li>
 </ol>
   <div class="grid g2">
