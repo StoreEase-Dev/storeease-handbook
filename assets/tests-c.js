@@ -165,13 +165,16 @@ t('ADM-08', 'Delete and restore a business', C_ADMIN, 'A TEST business you do no
 ]);
 
 t('ADM-09', 'Plans and prices', C_ADMIN, 'Logged in to the admin portal. Change nothing on a plan real customers use; edit only a test plan, or put values back after the test.', [
-  'Open **Plans**. Open a plan to edit: change the description and a limit.',
-  'Switch the “premium templates” option on or off.',
-  'Add a new price that starts on a future date.'
+  'Open **Plans**. On a test plan press **Edit plan**: change a limit and switch “premium templates” on or off, then **Save**.',
+  'Press **Edit plan** again, change the description and press **Save**. Read the warning, then confirm.',
+  'Press **Set a new price**, enter a different monthly price, press **Save price** and confirm.',
+  'Press **Set a new price** again and press **Save price** without changing anything.'
 ], [
   'The changes show on the owners’ Billing page.',
-  'A scheduled price leaves current subscribers on the price they bought at.'
-]);
+  'Changing only limits or switches asks nothing and the version number stays the same.',
+  'A new description or price first warns that it creates a new version; after you confirm, the number on the plan card goes up by one.',
+  'Saving the same price is refused with “That is already the price.”'
+], '2026-12-28');
 
 t('ADM-10', 'Coupons', C_ADMIN, 'A shop with no plan.', [
   'Open **Coupons** and make a coupon: a code, a percentage with a cap, a number of uses.',
@@ -759,16 +762,40 @@ t('ADM-20', 'Auto-pay seen from the admin', C_ADMIN, 'A TEST shop with auto-pay 
   'After a failed charge the box says whether Razorpay will try again or has stopped (BIL-17).'
 ], '2026-12-17');
 
-t('ADM-25', 'See which shops are on which price', C_ADMIN, 'Logged in to the admin of a TEST site. A new test plan that is on sale (**Plans and prices** → **New plan**, price 299, switch **On sale** on). Two TEST shops with no paid plan.', [
+t('ADM-25', 'Plan versions and which shops are on them', C_ADMIN, 'Logged in to the admin of a TEST site. A new test plan that is on sale (**Plans and prices** → **New plan**, price 299, switch **On sale** on). Two TEST shops with no paid plan.', [
   'On the first shop’s page press **Record a payment**, choose your test plan, **Monthly**, and record it.',
-  'Go to **Plans and prices**, find your test plan and press **Who pays what**.',
-  'Press **Set a new price**, enter 399 and set it now.',
+  'Read the plan line on that shop’s page.',
+  'In **Plans and prices** press **Set a new price** on your test plan, enter 399, press **Save price** and confirm.',
   'Record a monthly payment for the first shop again (a renewal), then for the second shop.',
-  'Open **Who pays what** again.',
-  'Schedule a price of 499 for next month (**Set a new price** → **On a day**) and look again.'
+  'Press **Edit plan** on your test plan and scroll to **Versions**.'
 ], [
-  'The first time there is one price (Price 1, ₹299) with 1 shop.',
-  'After the change, Price 2 (₹399, **Price now**) has 1 shop: the second one. Price 1 (₹299, **Older price**) still has 1 shop: the first one, which kept its price when it renewed.',
-  'Price 3 shows **Not started** with 0 shops.',
-  'Nothing anyone pays changed by looking at this screen.'
-], '2026-12-26');
+  'The shop’s plan line shows your plan with **v1**, and the **Upgrade plan** button is greyed out.',
+  'The plan card now says **Version v2**.',
+  'The first shop kept ₹299 and is still v1; the second pays ₹399 and is v2.',
+  'The list shows v2 (newest, ₹399) with 1 shop and v1 (₹299) with 1 shop. Older versions can be scrolled to when there are many.',
+  'On the first shop’s page the button now says **Upgrade to v2**.'
+], '2026-12-28');
+
+t('ADM-26', 'Upgrade one shop to the newest version', C_ADMIN, 'Do ADM-25 first: your first test shop is on v1 (₹299) and the plan is on v2 (₹399). You can read the shop owner’s email in the test inbox, and log in to that shop.', [
+  'On the first shop’s page press **Upgrade to v2**. Try to pick a day less than 30 days away. Then keep the day offered and press **Email the owner**.',
+  'Read the email to the shop owner, then log in to that shop and open **Billing**.',
+  'In the admin record a monthly payment (a renewal) for the shop. Read the amount.',
+  'Press **Take back the upgrade** and confirm. Read the new email and open the shop’s **Billing** again.',
+  'In **Plans and prices** change only the description of your test plan (confirm the new version). On the second shop’s page press the upgrade button.'
+], [
+  'An earlier day cannot be used.',
+  'The email gives the old amount (₹299), the new one (₹399) and the renewal date it starts from, which is never inside the time already paid. Billing shows the same in a notice.',
+  'A renewal that starts before that date still costs ₹299.',
+  'A second email says the price is not changing, the notice is gone, and the button says **Upgrade to …** again.',
+  'For the second shop the box says the amount stays the same; it moves to the newest version at once and no email is sent.'
+], '2026-12-28');
+
+t('BIL-22', 'Auto-pay when a shop is upgraded to a new price', 'Shop owner', 'A TEST site with online payment set up, a test plan on sale, and a TEST shop with auto-pay on for it (BIL-11). The admin then sets a higher price on the plan and presses **Upgrade to …** on your shop’s page (ADM-26). The renewal is at least 30 days away, so for step 2 ask a developer to set the move date to today and the paid-until date to three days from now on the TEST site, or note the step as waiting.', [
+  'Read the email about the new price and open **Billing**.',
+  'After the developer has changed the dates, wait 15 minutes, then read your email and open **Billing**.',
+  'Press **Turn on auto-pay** and approve it.'
+], [
+  'The first email and the notice say auto-pay will be turned off a few days before the renewal.',
+  'A second email says auto-pay is off and asks you to approve the new amount by the renewal date. Nothing was charged.',
+  'The approval screen shows nothing to pay today and the new amount from the renewal date.'
+], '2026-12-28');
