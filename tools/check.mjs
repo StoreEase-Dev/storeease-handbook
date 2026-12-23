@@ -47,6 +47,15 @@ for (const [file, s] of html) {
   }
 }
 
+// Tester test numbers must be unique: the tester guide saves progress by number, so two tests with one number overwrite each other.
+const ids = new Map();
+for (const f of readdirSync(join(root, 'assets')).filter((n) => /^tests-.*\.js$/.test(n))) {
+  for (const [, id] of readFileSync(join(root, 'assets', f), 'utf8').matchAll(/^t\('([A-Z]+-\d+)'/gm)) {
+    if (ids.has(id)) bad(`assets/${f}: test ${id} is already used in assets/${ids.get(id)}`);
+    else ids.set(id, f);
+  }
+}
+
 // The search bar reads a generated file; it must say what the pages say.
 if (!problems.length && (!existsSync(indexFile) || readFileSync(indexFile, 'utf8').replace(/\r/g, '') !== buildIndex()))
   bad('assets/search-index.js is out of date: run node tools/search-index.mjs');

@@ -8,6 +8,16 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
 <link rel="stylesheet" href="assets/handbook.css">
+<link rel="stylesheet" href="assets/billing.css">
+<style>
+.chk{display:grid;gap:8px}
+.chk label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg);cursor:pointer}
+.chk label.done{background:var(--tint)}
+.chk input{width:18px;height:18px;margin-top:3px}
+.chk .id{font-family:var(--mono);font-size:.8rem;background:var(--chip);border-radius:8px;padding:0 6px}
+.bar{height:12px;border-radius:999px;background:var(--chip);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);width:0;transition:width .2s}
+</style>
 </head>
 <body>
 <div class="frame">
@@ -103,13 +113,50 @@
       <tr><td>Typing a UPI ID</td><td>Not offered for new approvals: a computer shows a QR code, a phone opens the UPI app (<a href="https://razorpay.com/docs/announcements/upi-collect-migration/standard-integration">Razorpay’s notice</a>)</td></tr>
       <tr><td>Forcing a charge to fail, then to succeed</td><td>The approval stopped (<code>halted</code>) and the success did not recover it. Razorpay’s documents say it retries first; we could not explain the difference</td></tr>
     </tbody></table></div>
-  <div class="prose"><p><b>Still to check (listed in Phase 1):</b> what arrives when an owner removes auto-pay in their UPI app (we treat Razorpay’s <code>cancelled</code> as removed; needs the dev server), a forced failure through the real webhook, a whole payment through our own screens with a real webhook, and a service paid through Razorpay’s test window (the order, the signed check and the webhook; payment capture must be automatic in the Razorpay dashboard).</p></div>
+  <div class="prose"><p><b>Still to check.</b> Every open check already has a step-by-step test in the <a href="testing-guide.html">tester guide</a>. Run them in this order on the dev site (test mode, test money only). Tick as you go; nothing is saved here, the tester guide keeps the results.</p></div>
+  <div class="callout info" style="margin-bottom:12px"><b>Before the first test</b><span>Online payment is on at the dev site (the plan buttons say <b>Subscribe</b>); the Razorpay test dashboard has the webhook <code>https://auth.storeease.in/api/v1/webhooks/razorpay</code> with the events <code>subscription.*</code>, <code>invoice.paid</code>, <code>payment.captured</code>, <code>order.paid</code>, the same secret as in AWS, and payment capture on <b>automatic</b>; a test shop whose name starts with <b>TEST</b>.</span></div>
+  <div class="demo" style="grid-template-columns:1fr">
+    <div class="bar" aria-hidden="true"><i id="rzBar"></i></div>
+    <div class="chk" id="rz"></div>
+    <div class="row"><span id="rzN" class="live"></span><button class="btn" type="button" id="rzReset">Untick everything</button></div>
+  </div>
+  <div class="callout warn" style="margin-top:12px"><b>One thing a test cannot do</b><span>Removing auto-pay inside a real UPI app cannot be done in test mode. <b>BIL-18</b> presses <b>Cancel</b> on the subscription in the Razorpay dashboard instead, which sends the same <code>cancelled</code> message. The real app is tried once with live keys.</span></div>
 </section>
 
 <nav class="pager"></nav>
 <footer class="foot">Built from a plan proposed 13 Dec 2026. What is left before real money is in <a href="plan-phase-1.html">Phase 1: what is left</a>. When this page and a repository disagree, the repository wins.</footer>
 </main>
 </div>
+<script src="assets/billing.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const items = [
+    ['BIL-11', 'Pay for a plan online: a whole payment through our own screens, with the real webhook arriving.'],
+    ['ADM-20', 'Auto-pay seen from the admin, and the <b>Check with Razorpay</b> button.'],
+    ['BIL-17', 'A failed auto-pay payment: one email, the banner, <b>Pay now</b> (a forced failure through the real webhook).'],
+    ['BIL-23', 'A payment that works after a failed one. Write down what Razorpay shows for the subscription (<code>halted</code> or retrying) and whether <b>Check with Razorpay</b> brings it back. This is the "why a halted approval did not recover" question.'],
+    ['BIL-18', 'Auto-pay removed (the Cancel button stands in for the UPI app).'],
+    ['BIL-19', 'A service paid through Razorpay\u2019s test window: the order, the signed check and the webhook.'],
+    ['BIL-20', 'A free service with a 100% coupon (no payment needed).'],
+    ['ADM-21', 'Money paid online that does not fit the order shows in the admin to refund or record.'],
+    ['BIL-22', 'A payment above \u20b915,000: is UPI still offered? (Live mode may be stricter: try once more with live keys.)'],
+    ['ADM-25', 'Plan versions and which shops are on them.'],
+    ['ADM-26', 'Upgrade one shop to the newest version.'],
+    ['BIL-24', 'Auto-pay when a shop is upgraded to a new price: the first time real test auto-pay meets a price move.']
+  ];
+  $('rz').innerHTML = items.map((t, i) => '<label><input type="checkbox" data-i="' + i + '"><span><span class="id">' + t[0] + '</span> ' + t[1] + '</span></label>').join('');
+  function ck() {
+    let n = 0;
+    $('rz').querySelectorAll('input').forEach(b => { b.parentNode.classList.toggle('done', b.checked); if (b.checked) n++; });
+    $('rzBar').style.width = Math.round(100 * n / items.length) + '%';
+    $('rzN').innerHTML = '<b>' + n + '</b> of ' + items.length + ' done';
+  }
+  $('rz').addEventListener('change', ck);
+  $('rzReset').addEventListener('click', () => { $('rz').querySelectorAll('input').forEach(b => { b.checked = false; }); ck(); });
+  ck();
+})();
+</script>
 <script src="assets/site.js"></script><script src="assets/shell.js"></script>
 </body>
 </html>
