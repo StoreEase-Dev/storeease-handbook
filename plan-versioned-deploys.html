@@ -54,7 +54,7 @@
       <tr><td>Backend</td><td>The backend repo's <b>Build release</b> tests the code once, pushes the image to ECR under a version number (tags cannot be overwritten) and writes the release in the register. <b>Deploy</b> takes that number and builds nothing. The box still falls back to the previous image by itself if the new one fails its health check. ECR keeps the last 20.</td></tr>
       <tr><td>Frontend and homepage</td><td>Each repo's <b>Build release</b> stores the finished files under <code>releases/&lt;service&gt;/&lt;version&gt;/</code> in the artifacts bucket and writes the release in the register. <b>Deploy</b> copies exactly that folder live. Nothing is rebuilt, so a roll back takes seconds.</td></tr>
       <tr><td>Version numbers</td><td>Nobody types or edits a number. You pick <code>bump</code> (patch, minor or major) and the <b>release register</b> hands out the next one, safely even if two builds start together. No <code>VERSION</code> file, no "next version" pull request.</td></tr>
-      <tr><td>Database</td><td>A named backup is taken right before any deploy that changes the database. Going back past a release that removed or renamed something is refused until you have restored that backup. See <a href="#db">The database</a> below.</td></tr>
+      <tr><td>Database</td><td>A named backup is taken right before any deploy that changes the database. Going back past a release that removed or renamed something is refused until you have restored that backup. See <a href="#plain">In plain words</a> and <a href="#db">The database</a> below.</td></tr>
       <tr><td>Frontend and backend pairing</td><td>A frontend release records the oldest backend it works with. Deploy refuses to put it on an older backend.</td></tr>
       <tr><td>Prices</td><td>Each plan has versions v1, v2, v3… and each shop sits on one (see <a href="#prices">Price versions</a>).</td></tr>
     </tbody></table></div>
@@ -116,6 +116,28 @@
     <div class="rel" id="rel"></div>
     <div class="log" id="relLog" aria-live="polite">Pick a version and press Deploy.</div>
   </div>
+</section>
+
+<section id="plain">
+  <div class="sec-head"><h2>In plain words: why going back is tricky</h2></div>
+  <div class="prose">
+    <p>Think of the database as the shop's <b>notebook</b>: every order, customer and payment is written in it. The code is the <b>staff</b> who read and write that notebook. A release is a new set of staff with a new way of working.</p>
+    <p>Sometimes a new release also changes how the notebook is laid out. That is a <b>migration</b>. Going back is easy for the staff (bring the old ones back in seconds) but not for the notebook, because customers keep writing in it. So what matters is <b>what the release did to the notebook</b>.</p>
+  </div>
+  <div class="grid g3">
+    <div class="card"><h3>It added a page</h3><p>A new column or table. The old staff simply ignore it. <b>Going back is safe.</b> We call this <b>additive</b>.</p></div>
+    <div class="card"><h3>It removed or renamed a page</h3><p>The old staff look for something that is gone and get confused. <b>Going back can break the shop.</b> We call this <b>destructive</b>.</p></div>
+    <div class="card"><h3>The photocopy</h3><p>Just before a release changes the notebook, the box <b>photocopies it</b> (the backup, <code>pre-&lt;version&gt;</code>). Putting the photocopy back fixes a destructive change, but <b>throws away every order written since the copy</b>. So a person always decides.</p></div>
+  </div>
+
+  <h3 style="margin:22px 0 8px">The two problems we had, and what we changed</h3>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>The problem</th><th>What it does now</th></tr></thead>
+    <tbody>
+      <tr><td><b>1. Going back, and which photocopy?</b></td><td>You ask Deploy to go back to an older version, but a release in between was destructive. Deploy refused, which is right, and told you to restore "the" backup. It listed one for every destructive release, but you only need <b>one</b>: the copy taken before the <b>oldest</b> destructive release (it still has the data from before any of them). And a copy only exists if that deploy really changed the notebook, and for 90 days. So the advice could name a copy that was never made.</td><td>The message names <b>the right one</b> (the oldest destructive release). Deploy then <b>looks in the storage</b> and writes in the run summary either "the backup exists: this file" or "no backup found, use the nightly one from before it went live".</td></tr>
+      <tr><td><b>2. A release that breaks after changing the notebook</b></td><td>A deploy changes the notebook first and starts the new staff second. If the new staff then fail their health check, the box brings the old staff back by itself. That works when the release only added things. But if it removed something, the old staff cannot work either, and the log just said "failed", with nothing about the notebook.</td><td>The box now <b>remembers the photocopy it took</b> and says clearly which case you are in: "the older version is healthy again" (nothing more to do), or "the older version cannot run on the changed notebook" with the <b>exact command</b> that puts the photocopy back, with the file name filled in.</td></tr>
+    </tbody></table></div>
+  <div class="callout info" style="margin-top:14px"><b>What did not change</b><span>The system never puts the photocopy back on its own. It only tells you that you need to, which copy, and the command. You decide, because it erases recent orders.</span></div>
 </section>
 
 <section id="db">

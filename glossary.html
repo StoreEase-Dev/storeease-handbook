@@ -54,6 +54,12 @@
     <tr><td><b>API</b></td><td>The backend service the websites talk to, under <code>/api/v1</code>.</td></tr>
     <tr><td><b>RLS (Row-Level Security)</b></td><td>A PostgreSQL feature that hides other stores' rows on every query, automatically.</td></tr>
     <tr><td><b>Migration</b></td><td>A versioned change to the database's structure (Alembic).</td></tr>
+    <tr><td><b>Additive / destructive release</b></td><td>Additive: the release only <i>adds</i> to the database (a new column or table), so the older version still works on it. Destructive: it removes or renames something the older version needs.</td></tr>
+    <tr><td><b>Roll back</b></td><td>Put an older version of the code live again by deploying its number. The database is not rolled back with it.</td></tr>
+    <tr><td><b>Health check</b></td><td>The box asks the new version "are you working?" right after starting it. If it does not answer, the deploy treats it as failed.</td></tr>
+    <tr><td><b>Backup before (pre-deploy backup)</b></td><td>A copy of the whole database saved just before a release changes it. Named <code>pre-&lt;version&gt;</code>. Kept 90 days.</td></tr>
+    <tr><td><b>Restore</b></td><td>Replace the live database with a backup. Everything written after the backup is lost, so a person always decides this.</td></tr>
+    <tr><td><b>Release register</b></td><td>The small table that lists every release: its number, whether it is destructive, and whether it went live.</td></tr>
     <tr><td><b>Host header</b></td><td>The address the browser asked for. The API picks the store from it.</td></tr>
     <tr><td><b>OTP</b></td><td>One-time password: the 6-digit code shoppers get by email.</td></tr>
     <tr><td><b>JWT / access token</b></td><td>A short-lived signed pass (15-30 min) that proves who you are.</td></tr>

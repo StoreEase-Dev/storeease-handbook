@@ -175,6 +175,7 @@ node tools/check.mjs</code></pre></li>
 
 <section id="back">
   <div class="sec-head"><h2>Go back to an older version</h2><p>Run <b>Deploy</b> and type the older number. Nothing is rebuilt.</p></div>
+  <div class="callout info" style="margin-bottom:12px"><b>Why the database is the tricky part</b><span>Code goes back in seconds; the database keeps what customers wrote meanwhile. If the release only <b>added</b> things, the older code just ignores them. If it <b>removed or renamed</b> something, the older code can break, so Deploy refuses and names the backup to restore (and says if it exists). Restoring loses everything written since, so you decide. Plain-words version with pictures: <a href="plan-versioned-deploys.html#plain">Versioned deploys</a>.</span></div>
   <div class="tbl"><table>
     <thead><tr><th>Service</th><th>Careful about</th></tr></thead>
     <tbody>
