@@ -7,68 +7,105 @@
 <title>Sign-in pages on auth.storeease.in · StoreEase Handbook</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
 <link rel="stylesheet" href="assets/handbook.css">
+<link rel="stylesheet" href="assets/billing.css">
+<style>
+.fig svg text{font:700 13px var(--font-body);fill:var(--fg)}
+.fig svg .bx{fill:var(--paper);stroke:var(--fg);stroke-width:2;cursor:pointer}
+.fig svg .bx.on{fill:var(--tint)}
+.fig svg .sub{font-weight:600;font-size:11.5px;fill:var(--muted);pointer-events:none}
+.fig svg text{pointer-events:none}
+.fig svg .ar{stroke:var(--fg);stroke-width:2;fill:none;marker-end:url(#ah-a)}
+.ans{border:2px solid var(--fg);border-radius:16px;padding:14px 16px;background:var(--paper);box-shadow:4px 4px 0 var(--shadow)}
+.ans.ok{background:var(--tint)}
+</style>
 </head>
 <body>
 <div class="frame">
 <aside class="side"></aside>
 <main>
 <header class="top">
-  <span class="eyebrow">Plans · approved · built, waiting to be merged · 18 Dec 2026</span>
+  <span class="eyebrow">Backend modules · built</span>
   <h1>Sign-in pages on auth.storeease.in</h1>
-  <p class="lead">The login, sign-up and password pages live at auth.storeease.in.</p>
+  <p class="lead">The login, sign-up, forgot-password, verify-email and business-picker pages live at <b>auth.storeease.in</b>. A shop's own dashboard stays at <code>&lt;shop&gt;.storeease.in/dashboard</code>.</p>
 </header>
 
 <section>
-  <div class="sec-head"><h2>Why</h2></div>
-  <div class="prose">
-    <p>The login, sign-up, forgot-password, verify-email and business-picker pages need an address that says what they are: <code>auth.storeease.in</code>. A shop's own dashboard is at <code>&lt;shop&gt;.storeease.in/dashboard</code>. Owners and Google's sign-in review see this address, so it is short and plain.</p>
-    <p>Nobody outside the team uses the product yet, so there is nothing to carry over: no old address is kept and nothing is forwarded.</p>
-  </div>
+  <div class="sec-head"><h2>Why it exists</h2></div>
+  <div class="prose"><p>The sign-in pages need an address that says what they are. Owners, and Google's sign-in review, see this address, so it is short and plain. Nobody outside the team used the product when this was built, so no old address is kept and nothing is forwarded.</p></div>
 </section>
 
 <section>
-  <div class="sec-head"><h2>How it works</h2></div>
-  <div class="flow">
-    <div class="step"><b>1. Apply and deploy</b><span>AWS change, then backend, frontend and homepage</span></div><span class="arr">→</span>
-    <div class="step"><b>2. Everything says auth.</b><span>Emails, website buttons, apps and checks</span></div><span class="arr">→</span>
-    <div class="step g"><b>3. Change the Razorpay webhook</b><span>One address, in Razorpay</span></div>
-  </div>
-  <div class="callout info"><b>Shop names</b><span><code>auth</code> cannot be chosen as a shop name.</span></div>
+  <div class="sec-head"><h2>The addresses</h2><p>Click a box to see what lives there.</p></div>
+  <figure class="fig">
+    <svg viewBox="0 0 800 210" role="img" aria-label="The four kinds of address: the homepage, the sign-in host, the admin host and each shop.">
+      <defs><marker id="ah-a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--fg)"/></marker></defs>
+      <g data-a="home"><rect class="bx" x="10" y="20" width="180" height="70" rx="12"/><text x="100" y="50" text-anchor="middle">storeease.in</text><text class="sub" x="100" y="70" text-anchor="middle">the homepage</text></g>
+      <g data-a="auth"><rect class="bx on" x="210" y="20" width="180" height="70" rx="12"/><text x="300" y="50" text-anchor="middle">auth.storeease.in</text><text class="sub" x="300" y="70" text-anchor="middle">sign in and sign up</text></g>
+      <g data-a="admin"><rect class="bx" x="410" y="20" width="180" height="70" rx="12"/><text x="500" y="50" text-anchor="middle">admin.storeease.in</text><text class="sub" x="500" y="70" text-anchor="middle">StoreEase team portal</text></g>
+      <g data-a="shop"><rect class="bx" x="610" y="20" width="180" height="70" rx="12"/><text x="700" y="50" text-anchor="middle">&lt;shop&gt;.storeease.in</text><text class="sub" x="700" y="70" text-anchor="middle">storefront + /dashboard</text></g>
+      <path class="ar" d="M100 90 V130 H280"/><path class="ar" d="M300 130 V92"/><path class="ar" d="M500 90 V130 H320"/>
+      <text class="sub" x="10" y="160">Login and Sign up buttons on the homepage open auth. After signing in, an owner is sent to their shop's dashboard.</text>
+      <text class="sub" x="10" y="180">One wildcard address and certificate (*.storeease.in) cover all of them.</text>
+    </svg>
+  </figure>
+  <div class="ans ok" id="ahA" aria-live="polite" style="margin-top:12px"></div>
 </section>
 
 <section>
-  <div class="sec-head"><h2>What changed</h2></div>
+  <div class="sec-head"><h2>What is built</h2></div>
   <div class="tbl"><table>
-    <thead><tr><th>Part</th><th>Work</th><th>How it is checked</th></tr></thead>
+    <thead><tr><th>Part</th><th>What exists</th><th>How it is checked</th></tr></thead>
     <tbody>
-      <tr><td>Infrastructure</td><td>The shared address (<code>*.storeease.in</code>) and certificate cover <code>auth.</code>. It goes to the sign-in app, with its own DNS record; the backend's host setting, the Deploy workflow's health checks and the homepage build's app address use it</td><td>The address-routing tests (18 pass)</td></tr>
-      <tr><td>Backend</td><td>The setting is <code>AUTH_HOST</code>. It builds the links in emails. <b>auth</b> is a reserved shop name</td><td>Setting and reserved-name tests; password, staff and custom-domain tests</td></tr>
-      <tr><td>Frontend</td><td>The one place that names the sign-in host, the local gateway (<code>auth.localhost:8080</code>), their tests and docs</td><td>Host and gateway tests; the sign-in tests</td></tr>
-      <tr><td>Homepage</td><td>The Login and Sign up buttons and the build's app address</td><td>The button tests</td></tr>
-      <tr><td>Handbook, tester guide</td><td>Every page and tester step names the new address. The tester list is dated again</td><td>The handbook check</td></tr>
+      <tr><td>Infrastructure</td><td>The shared address (<code>*.storeease.in</code>) and certificate cover <code>auth.</code>. It goes to the sign-in app, with its own DNS record. The Deploy workflow's health checks and the homepage build's app address use it.</td><td>The address-routing tests</td></tr>
+      <tr><td>Backend</td><td>The setting is <code>AUTH_HOST</code>. It builds the links in emails (reset password, staff invite, confirm email, dashboard login). <code>auth</code> is a reserved shop name, so nobody can pick it.</td><td>Setting and reserved-name tests; password, staff and custom-domain tests</td></tr>
+      <tr><td>Frontend</td><td>One place names the sign-in host, and the local gateway answers <code>auth.localhost:8080</code>.</td><td>Host and gateway tests; the sign-in tests</td></tr>
+      <tr><td>Homepage</td><td>The Login and Sign up buttons and the build's app address.</td><td>The button tests</td></tr>
     </tbody></table></div>
-  <div class="callout info"><b>What people notice</b><span>Shop dashboards and storefronts are not touched.</span></div>
+  <div class="callout info" style="margin-top:14px"><b>What people notice</b><span>Only the address of the sign-in pages. Shop dashboards and storefronts are not touched, and sign-in works exactly as before.</span></div>
 </section>
 
 <section>
-  <div class="sec-head"><h2 id="razorpay">What to change in Razorpay</h2></div>
-  <div class="prose"><p>Only the <b>webhook address</b>, after the AWS change is applied and the backend is deployed:</p>
-  <ol><li>In the Razorpay dashboard open <b>Account &amp; Settings → Webhooks</b> (do it in <b>Test mode</b> first, and again in <b>Live mode</b> when live keys exist).</li>
-  <li>Edit the existing webhook and change the <b>Webhook URL</b> to <code>https://auth.storeease.in/api/v1/webhooks/razorpay</code>.</li>
-  <li>Leave the <b>secret</b> and the ticked events as they are. The secret in AWS does not change, so nothing is redeployed.</li>
-  <li>Save. In Razorpay's webhook log, check that the next delivery shows a <b>200</b>.</li></ol>
-  <p>Nothing else in Razorpay depends on the sign-in address: the keys, the plans, auto-pay approvals and the payment window all work from the shop's own address as before.</p></div>
+  <div class="sec-head"><h2>One thing the owner sets in Razorpay</h2></div>
+  <div class="prose"><p>Only the <b>webhook address</b> (Razorpay calls it to tell us a payment happened). It lives on the backend, which is reached through this host.</p></div>
+  <ol>
+    <li>In the Razorpay dashboard open <b>Account &amp; Settings → Webhooks</b> (Test mode first, and again in Live mode when live keys exist).</li>
+    <li>Edit the existing webhook and set the URL to <code>https://auth.storeease.in/api/v1/webhooks/razorpay</code>.</li>
+    <li>Leave the secret and the ticked events as they are. The secret in AWS does not change.</li>
+    <li>Save. In Razorpay's webhook log, check that the next delivery shows a <b>200</b>.</li>
+  </ol>
+  <p class="hint">Nothing else in Razorpay depends on the sign-in address: keys, plans, auto-pay approvals and the payment window use the shop's own address as before.</p>
 </section>
 
 <section>
   <div class="sec-head"><h2>Not included</h2></div>
-  <div class="prose"><p>No change to how sign-in works, no change to shop addresses or custom domains, and no new login features. The Terms, Privacy Policy and FAQs are not here: they are pages of the website (<a href="plan-legal.html">Legal pages</a>).</p></div>
+  <div class="prose"><p>No change to how sign-in works, to shop addresses or to custom domains, and no new login features (Google login is a separate plan). The Terms, Privacy Policy and FAQs are pages of the homepage: see <a href="plan-legal.html">Legal pages</a>.</p></div>
 </section>
 
 <nav class="pager"></nav>
-<footer class="foot">Built, waiting to be merged.</footer>
+<footer class="foot">Built from a plan proposed 18 Dec 2026. When this page and a repository disagree, the repository wins.</footer>
 </main>
 </div>
+<script>
+(function () {
+  const info = {
+    home: '<b>storeease.in</b>: the marketing homepage, the plans and the Terms, Privacy and FAQs pages. Its Login and Sign up buttons go to <code>auth.storeease.in</code>.',
+    auth: '<b>auth.storeease.in</b>: login, sign-up, forgot password, verify email, the business picker. It also receives the backend API calls (<code>/api/v1</code>), including the Razorpay webhook. Links in emails point here.',
+    admin: '<b>admin.storeease.in</b>: the StoreEase team portal: plans, prices, pages, businesses, services and coupons.',
+    shop: '<b>&lt;shop&gt;.storeease.in</b>: the shop shoppers see, and the owner\'s <code>/dashboard</code>. A shop can also have its own domain (a plan feature). A shop can never be named <code>auth</code> or <code>admin</code>.'
+  };
+  const el = document.getElementById('ahA');
+  function show(k) {
+    el.innerHTML = info[k];
+    document.querySelectorAll('.fig svg [data-a]').forEach(g => g.querySelector('rect').classList.toggle('on', g.dataset.a === k));
+  }
+  document.querySelectorAll('.fig svg [data-a]').forEach(g => {
+    g.style.cursor = 'pointer'; g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
+    g.addEventListener('click', () => show(g.dataset.a));
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(g.dataset.a); } });
+  });
+  show('auth');
+})();
+</script>
 <script src="assets/site.js"></script><script src="assets/shell.js"></script>
 </body>
 </html>

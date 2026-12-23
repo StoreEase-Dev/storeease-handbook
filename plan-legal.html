@@ -8,45 +8,148 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
 <link rel="stylesheet" href="assets/handbook.css">
+<link rel="stylesheet" href="assets/billing.css">
+<style>
+.ver{display:grid;gap:8px}
+.ver .v{display:grid;grid-template-columns:70px 120px minmax(0,1fr);gap:10px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg);font-size:.9rem}
+.ver .v.now{border-color:var(--green);background:var(--tint)}
+.ans{border:2px solid var(--fg);border-radius:16px;padding:14px 16px;background:var(--paper);box-shadow:4px 4px 0 var(--shadow)}
+.ans.ok{background:var(--tint)}.ans.warn{background:var(--warn-tint)}
+.pub{display:grid;gap:8px}
+.pub .p{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.pub .p.live{border-color:var(--green);background:var(--tint)}
+.fig svg text{font:700 13px var(--font-body);fill:var(--fg)}
+.fig svg .bx{fill:var(--paper);stroke:var(--fg);stroke-width:2}
+.fig svg .gr{fill:var(--tint);stroke:var(--fg);stroke-width:2}
+.fig svg .ar{stroke:var(--fg);stroke-width:2;fill:none;marker-end:url(#lg-a)}
+.fig svg .sub{font-weight:600;font-size:11.5px;fill:var(--muted)}
+</style>
 </head>
 <body>
 <div class="frame">
 <aside class="side"></aside>
 <main>
 <header class="top">
-  <span class="eyebrow">Plans · approved · built, waiting to be merged · 17 Dec 2026</span>
+  <span class="eyebrow">Backend modules · built</span>
   <h1>Legal pages and registrations</h1>
-  <p class="lead">Terms, privacy and FAQs that the team can edit from the admin portal, and a home for StoreEase's GST and company registration details once they exist.</p>
+  <p class="lead">The Terms, the Privacy Policy and the FAQs are written in the admin portal, saved as numbered versions and shown on storeease.in. New owners must accept the Terms when they sign up.</p>
 </header>
+
 <section>
-  <div class="sec-head"><h2>Why</h2></div>
-  <p>There are no published terms or privacy page yet. Google login needs both, and customers should be able to read the billing rules before paying.</p>
+  <div class="sec-head"><h2>Why it exists</h2></div>
+  <div class="prose"><p>Customers should be able to read the billing rules before they pay, and Google's sign-in review (and any lawyer) expects a Terms page and a Privacy Policy. Changing words must not need a developer, and an old version must never be lost: if a dispute comes up, we can show exactly what a person agreed to.</p></div>
 </section>
+
 <section>
-  <div class="sec-head"><h2>What is built</h2><p>In the pull requests, not yet on the live site. It moves to Backend modules once they are merged.</p></div>
+  <div class="sec-head"><h2>How it works</h2></div>
+  <figure class="fig">
+    <svg viewBox="0 0 800 190" role="img" aria-label="The admin saves a version and publishes it. The public API serves the published text. The homepage bakes it in at build and the visitor's browser refreshes it. The sign-up form stores the version accepted.">
+      <defs><marker id="lg-a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--fg)"/></marker></defs>
+      <rect class="bx" x="8" y="20" width="170" height="70" rx="12"/><text x="93" y="48" text-anchor="middle">Admin: Pages</text><text class="sub" x="93" y="66" text-anchor="middle">save version, publish</text>
+      <rect class="gr" x="222" y="20" width="170" height="70" rx="12"/><text x="307" y="48" text-anchor="middle">Backend</text><text class="sub" x="307" y="66" text-anchor="middle">versions never change</text>
+      <rect class="bx" x="436" y="20" width="170" height="70" rx="12"/><text x="521" y="48" text-anchor="middle">/api/v1/public/…</text><text class="sub" x="521" y="66" text-anchor="middle">read-only, no login</text>
+      <rect class="bx" x="640" y="8" width="152" height="52" rx="12"/><text x="716" y="30" text-anchor="middle">Homepage build</text><text class="sub" x="716" y="47" text-anchor="middle">text baked in</text>
+      <rect class="bx" x="640" y="70" width="152" height="52" rx="12"/><text x="716" y="92" text-anchor="middle">Visitor's browser</text><text class="sub" x="716" y="109" text-anchor="middle">refreshes in ~1 min</text>
+      <rect class="gr" x="222" y="130" width="170" height="50" rx="12"/><text x="307" y="152" text-anchor="middle">Sign-up</text><text class="sub" x="307" y="169" text-anchor="middle">stores the version accepted</text>
+      <path class="ar" d="M178 55 H220"/><path class="ar" d="M392 55 H434"/><path class="ar" d="M606 45 L638 36"/><path class="ar" d="M606 65 L638 92"/><path class="ar" d="M307 90 V128"/>
+    </svg>
+    <figcaption>The text is on three public addresses: <code>storeease.in/terms</code>, <code>/privacy</code> and <code>/faqs</code>.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="sec-head"><h2>What is built</h2></div>
   <div class="tbl"><table>
     <thead><tr><th>Part</th><th>What it does</th></tr></thead>
     <tbody>
-      <tr><td>Admin <b>Pages</b> screen</td><td>Write the Terms and the Privacy Policy with a live preview. Every save is a numbered version that never changes; nothing is public until you <b>Publish</b> a version, and <b>Take it down</b> withdraws it. FAQs have a group, an order and a Shown switch</td></tr>
-      <tr><td>Public pages</td><td><b>storeease.in/terms</b>, <b>/privacy</b> and <b>/faqs</b>, pages of the homepage in its own design, with a link in the homepage footer and on the sign-in pages. The text is built into each page when the homepage is built (so search engines and visitors without JavaScript see it) and the page asks the API again when it opens, so a publish shows within about a minute. Text is shown as plain formatted text, never as HTML</td></tr>
-      <tr><td>Sign-up</td><td>While Terms are published, a new owner must tick that the Terms and Privacy Policy are accepted, and the version is stored with them. If the Terms change while someone is signing up, they are asked to read them again</td></tr>
-      <tr><td>First drafts</td><td>The Terms, the Privacy Policy and 20 questions are already saved as <b>version 1</b>, not public and with FAQs hidden. They have [square-bracket] gaps for the owner and a lawyer</td></tr>
+      <tr><td>Admin <b>Pages</b> screen</td><td>Write the Terms and the Privacy Policy with a live preview. Every save is a numbered version that never changes; nothing is public until you <b>Publish</b> a version, and <b>Take it down</b> withdraws it. FAQs have a group, an order and a <b>Shown</b> switch, so you can write an answer and show it later.</td></tr>
+      <tr><td>Public pages</td><td><code>storeease.in/terms</code>, <code>/privacy</code> and <code>/faqs</code> are pages of the homepage in its own design, with links in the footer and on the sign-in pages. Text is shown as plain formatted text, never as HTML.</td></tr>
+      <tr><td>Two ways the page gets its text</td><td>Baked in when the homepage is built (so search engines and visitors without JavaScript see it) and asked again from the API when the page opens (so a publish shows in about a minute). A developer runs <b>Build release</b> and <b>Deploy</b> for the homepage after a publish so the baked-in copy catches up. Nothing does that by itself, on purpose.</td></tr>
+      <tr><td>Sign-up</td><td>While the Terms are published, a new owner must tick that the Terms and Privacy Policy are accepted, and the <b>version</b> is stored with the account. If the Terms change while someone is signing up, they are asked to read them again.</td></tr>
+      <tr><td>First texts</td><td>Version 1 of the Terms, the Privacy Policy and 20 FAQs are saved with the first release of this module (not public; FAQs hidden). They have <code>[square-bracket]</code> gaps for the owner and a lawyer. The team's working copies are in the private context repository.</td></tr>
+      <tr><td>Addresses</td><td>Public: <code>GET /api/v1/public/legal/{slug}</code> and <code>GET /api/v1/public/faqs</code>. Admin: <code>/api/v1/admin/legal…</code> and <code>/admin/faqs…</code> (see <a href="api-admin.html">Platform admin API</a>). Only platform data is touched: no shop's rows.</td></tr>
     </tbody></table></div>
-  <div class="callout info"><b>How the homepage reads the text</b><span>The AWS setup sends <code>storeease.in/api/v1/public/*</code> (read-only, public) to the backend, so the page can read the text from its own address and no cross-site permission is needed. That change is in the infrastructure repository and the owner applies it. Until then the pages show the text built in at the last homepage build.</span></div>
+  <div class="callout warn" style="margin-top:14px"><b>Four places on the public API that must stay</b><span>The homepage depends on the FAQs, Terms, Privacy and Plans addresses. Removing one blanks that part of storeease.in. They are written into the infra contract C12 and each repo's notes: never remove them unless the owner says so.</span></div>
 </section>
+
 <section>
-  <div class="sec-head"><h2>Still to do</h2></div>
-  <ul><li><b>Apply the AWS change</b> (infrastructure pull request) and deploy the backend before the homepage.</li><li><b>After each publish or take-down,</b> a developer runs Actions → Deploy with only <b>Homepage</b> ticked, so search engines see the new text. Nothing does this automatically, on purpose.</li><li><b>Fill the gaps and publish:</b> the legal name and address, how long data is kept, the grievance officer, the court city, and the prices and refund wording. A lawyer should read the Terms and the Privacy Policy before you publish.</li><li><b>GST registration:</b> StoreEase's GSTIN, legal name and address. The switch already exists in the admin's tax settings.</li><li><b>Company registration and bank account.</b></li><li><b>Asking again after a change:</b> owners who signed up earlier are not asked to accept a new version. To build only if the lawyer says it is needed.</li></ul>
+  <div class="sec-head"><h2>Try it: versions and publishing</h2></div>
+  <p>Press the buttons to see how a page is saved, published and taken down. Old versions stay.</p>
+  <div class="demo" style="grid-template-columns:1fr">
+    <div class="row"><button class="btn go" type="button" id="lgSave">Save as a new version</button><button class="btn" type="button" id="lgPub">Publish the newest</button><button class="btn" type="button" id="lgDown">Take it down</button><button class="btn" type="button" id="lgReset">Start again</button></div>
+    <div class="ver" id="lgV"></div>
+    <div class="pub" id="lgP"></div>
+  </div>
 </section>
+
 <section>
-  <div class="sec-head"><h2>Questions to answer</h2></div>
-  <ul><li>Will a lawyer or accountant review the terms before they go live? Recommended: yes, before the first publish.</li><li>Which legal name and registered address go in the Terms?</li></ul>
+  <div class="sec-head"><h2>Try it: what a new owner sees at sign-up</h2></div>
+  <div class="demo">
+    <div>
+      <div class="field"><b>Are the Terms published?</b>
+        <div class="seg" id="lgT"><button type="button" data-v="no" aria-pressed="true">No</button><button type="button" data-v="yes" aria-pressed="false">Yes, version 2</button></div></div>
+      <div class="field"><b>Did the Terms change while the person was signing up?</b>
+        <div class="seg" id="lgC"><button type="button" data-v="no" aria-pressed="true">No</button><button type="button" data-v="yes" aria-pressed="false">Yes</button></div></div>
+    </div>
+    <div><div class="ans" id="lgA" aria-live="polite"></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Registrations</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Registration</th><th>Where it lives</th><th>State</th></tr></thead>
+    <tbody>
+      <tr><td>GST (GSTIN, legal name, address)</td><td>The admin's <b>Tax settings</b>. The switch exists and is <b>off</b>; with it on, invoices split GST (<a href="billing-next.html">GST and invoices</a>).</td><td>Built; needs the real GSTIN from the owner</td></tr>
+      <tr><td>Company registration, bank account</td><td>Not software. They go into the Terms (who we are) and the live Razorpay account.</td><td>Owner</td></tr>
+      <tr><td>Legal name and address in the Terms</td><td>Typed into the Terms text in the admin.</td><td>Owner and a lawyer</td></tr>
+    </tbody></table></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Known gaps</h2></div>
+  <div class="prose"><ul>
+    <li>Owners who signed up earlier are <b>not asked again</b> when the Terms change. To build only if the lawyer says it is needed.</li>
+    <li>Deleting a business hides it but does not erase its data; permanent erasure is not built, and the Privacy Policy says so.</li>
+    <li>The texts still have decisions in <code>[brackets]</code> and need a lawyer before real customers join.</li>
+  </ul></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Not included</h2></div>
+  <div class="prose"><p>Translations. A cookie banner (only needed cookies are used). A separate Refund policy page (the refund rules are in the Terms). Shop-level policies for each shop's own customers.</p></div>
 </section>
 
 <nav class="pager"></nav>
-<footer class="foot">Built, waiting to be merged. The team's working notes are in the private storeease-context repository.</footer>
+<footer class="foot">Built from a plan proposed 5 Dec 2026. When this page and a repository disagree, the repository wins.</footer>
 </main>
 </div>
+<script src="assets/billing.js"></script>
+<script>
+(function () {
+  const B = Billing, $ = id => document.getElementById(id);
+  let vs, pub;
+  function reset() { vs = [1]; pub = null; draw(); }
+  function draw() {
+    $('lgV').innerHTML = vs.map(n => '<div class="v' + (n === pub ? ' now' : '') + '"><b>v' + n + '</b><span>' + (n === pub ? 'Public' : 'Saved') + '</span><span>' + (n === pub ? 'This is what visitors read' : 'Never changes; can be published') + '</span></div>').join('');
+    $('lgP').innerHTML = '<div class="p' + (pub ? ' live' : '') + '"><b>storeease.in/terms</b><br>' + (pub ? 'Shows version ' + pub + '.' : 'Nothing is public yet: the page says it is not available.') + '</div>';
+  }
+  $('lgSave').addEventListener('click', () => { if (vs.length < 5) vs.push(vs[vs.length - 1] + 1); draw(); });
+  $('lgPub').addEventListener('click', () => { pub = vs[vs.length - 1]; draw(); });
+  $('lgDown').addEventListener('click', () => { pub = null; draw(); });
+  $('lgReset').addEventListener('click', reset);
+  reset();
+  const tC = B.seg('lgT', ans), cC = B.seg('lgC', ans);
+  function ans() {
+    const t = tC(), c = cC(); let h, cls = 'ok';
+    if (t === 'no') h = '<b>No tick box.</b> There is nothing to accept yet, so sign-up goes straight on and no version is stored.';
+    else if (c === 'yes') { h = '<b>The person is asked to read the Terms again.</b> The newest version replaces the one on screen; they tick it and version 2 is stored with the account.'; cls = 'warn'; }
+    else h = '<b>A tick box:</b> "I accept the Terms and Privacy Policy". They cannot continue without it, and <b>version 2</b> is stored with the account together with the time.';
+    $('lgA').className = 'ans ' + cls; $('lgA').innerHTML = h;
+  }
+  ans();
+})();
+</script>
 <script src="assets/site.js"></script><script src="assets/shell.js"></script>
 </body>
 </html>
