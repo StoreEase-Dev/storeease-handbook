@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Data erasure and retention · StoreEase Handbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+<link rel="stylesheet" href="assets/billing.css">
+<style>
+.fig svg text{font:700 13px var(--font-body);fill:var(--fg)}
+.fig svg .bx{fill:var(--paper);stroke:var(--fg);stroke-width:2}
+.fig svg .gr{fill:var(--tint);stroke:var(--fg);stroke-width:2}
+.fig svg .wn{fill:var(--warn-tint);stroke:var(--fg);stroke-width:2}
+.fig svg .ar{stroke:var(--fg);stroke-width:2;fill:none;marker-end:url(#de-a)}
+.fig svg .sub{font-weight:600;font-size:11.5px;fill:var(--muted)}
+.live{font-variant-numeric:tabular-nums;font-size:.9rem}
+.log{font-family:var(--mono);font-size:.8rem;background:var(--chip);border-radius:12px;padding:10px 12px;min-height:3.2em;white-space:pre-wrap}
+.ans{border:2px solid var(--fg);border-radius:16px;padding:14px 16px;background:var(--paper);box-shadow:4px 4px 0 var(--shadow)}
+.ans.ok{background:var(--tint)}.ans.warn{background:var(--warn-tint)}.ans.bad{background:var(--danger-tint)}
+.field input[type=number],.field input[type=range]{font:inherit}
+</style>
+</head>
+<body>
+<div class="frame">
+<aside class="side"></aside>
+<main>
+<header class="top">
+  <span class="eyebrow">Plans · proposed 23 Dec 2026</span>
+  <h1>Data erasure and retention</h1>
+  <p class="lead">Erase a business's data for good when its owner asks, or when a shop has been silent for six months, and write down how long we keep each kind of data.</p>
+</header>
+
+<section>
+  <div class="sec-head"><h2>Why</h2></div>
+  <div class="prose">
+    <p>Today, <b>deleting a business only hides it</b>. Its shop goes dark and its owner is signed out, but every product, order, customer and image is still there, and an admin can bring it back. The <a href="plan-legal.html">Privacy Policy</a> says so honestly, but real customers will ask: <i>"I closed my shop. Is my data gone?"</i> Today the answer is no.</p>
+    <p>There is also no written rule for how long we keep anything. Only one kind of data has a clock: return photos and refund details are wiped 90 days after a return is final. This plan adds a way to erase a business for good, and an <b>internal data retention policy</b> that says what we keep, for how long and why.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>In plain words</h2></div>
+  <div class="prose">
+    <ul>
+      <li><b>Erase</b> means the data is removed from the database and the image storage. It cannot be brought back, except from an old backup (see below).</li>
+      <li>Nobody erases anything by hand. A <b>background loop inside the backend</b> does it, once a request has reached its due date. It is the same kind of loop that already sends return reminders and wipes return photos every hour.</li>
+      <li>There is always a <b>waiting period of at least 30 days</b>, so a mistake or a change of mind can be undone.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>How it would work</h2></div>
+  <div class="prose"><p>A business is on one of two roads. Both end on the same list, and the same loop does the erasing.</p></div>
+  <figure class="fig">
+    <svg viewBox="0 0 800 300" role="img" aria-label="Two ways onto the erase list: the owner asks, or an admin gives notice to a shop that has been silent or disabled for six months. Both wait at least 30 days. Owner activity cancels. Otherwise the daily loop erases the shop and writes a record with no shop data in it.">
+      <defs><marker id="de-a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--fg)"/></marker></defs>
+      <rect class="bx" x="10" y="30" width="190" height="64" rx="12"/><text x="105" y="58" text-anchor="middle">Owner asks</text><text class="sub" x="105" y="76" text-anchor="middle">in the dashboard</text>
+      <rect class="bx" x="10" y="150" width="190" height="84" rx="12"/><text x="105" y="176" text-anchor="middle">Admin gives notice</text><text class="sub" x="105" y="194" text-anchor="middle">shop silent or disabled</text><text class="sub" x="105" y="210" text-anchor="middle">for 6 months, x days</text>
+      <rect class="wn" x="290" y="85" width="210" height="84" rx="12"/><text x="395" y="112" text-anchor="middle">On the erase list</text><text class="sub" x="395" y="130" text-anchor="middle">due date = at least 30 days</text><text class="sub" x="395" y="146" text-anchor="middle">shop hidden, owner told</text>
+      <rect class="bx" x="290" y="210" width="210" height="64" rx="12"/><text x="395" y="238" text-anchor="middle">Cancelled</text><text class="sub" x="395" y="256" text-anchor="middle">owner signs in, or admin cancels</text>
+      <rect class="gr" x="590" y="85" width="200" height="84" rx="12"/><text x="690" y="112" text-anchor="middle">Erased for good</text><text class="sub" x="690" y="130" text-anchor="middle">the loop, on the due date</text><text class="sub" x="690" y="146" text-anchor="middle">a record is kept, no shop data</text>
+      <path class="ar" d="M200 62 C250 62 250 115 288 115"/><path class="ar" d="M200 192 C250 192 250 140 288 140"/><path class="ar" d="M500 127 H588"/><path class="ar" d="M395 169 V208"/>
+    </svg>
+  </figure>
+
+  <div class="sec-head"><h2>Try it</h2></div>
+  <div class="prose"><p>Choose how the request starts, move the day, and see what happens. The admin's notice can be any number of days from 30 up. A shop's owner signing in (or an order arriving) cancels it.</p></div>
+  <div class="demo" style="grid-template-columns:1fr">
+    <div class="field"><b>How did it start?</b>
+      <div class="seg" id="deK"><button type="button" data-v="owner" aria-pressed="true">The owner asked</button><button type="button" data-v="admin" aria-pressed="false">Admin notice (silent shop)</button></div></div>
+    <div class="field" id="deXw" hidden><b>Admin's notice: <span id="deXv">30</span> days</b> (30 is the least)
+      <input type="range" id="deX" min="30" max="120" step="1" value="30" aria-label="Days of notice"></div>
+    <div class="field"><b>Day <span id="deDv">0</span> since the request</b>
+      <input type="range" id="deD" min="0" max="130" step="1" value="0" aria-label="Days since the request"></div>
+    <div class="field"><b>Did the owner do anything?</b>
+      <div class="seg" id="deA"><button type="button" data-v="no" aria-pressed="true">No, silence</button><button type="button" data-v="yes" aria-pressed="false">Signs in on day 10</button></div></div>
+    <div class="ans" id="deAns" role="status" aria-live="polite"></div>
+    <div class="log" id="deLog"></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Who starts it, and the rules</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Start</th><th>Rule</th><th>What the owner sees</th></tr></thead>
+    <tbody>
+      <tr><td>The owner asks</td><td>A button on the dashboard (owner only; the password is asked again). The due date is <b>30 days</b> after the request. The owner can cancel before it.</td><td>An email with the due date and how to cancel. The shop is hidden at once.</td></tr>
+      <tr><td>Admin: a silent shop</td><td>The admin screen lists shops with <b>no activity for 6 months</b>. The admin writes a notice with <b>x days</b> (30 at the least) and sends it. Any activity inside those days cancels it by itself.</td><td>An email with the admin's words and the due date. The shop stays as it is until then.</td></tr>
+      <tr><td>Admin: a disabled shop</td><td>The same, for a shop that has been suspended or deleted for <b>6 months</b>.</td><td>The same email.</td></tr>
+      <tr><td>The loop</td><td>Runs on a timer inside the backend. Finds requests past their due date and erases them one shop at a time. A failure stops that one shop and the loop tries again on its next pass. <b>There is no "erase now" button</b>: one path means one piece of code that can destroy data.</td><td>A final email that the data is gone.</td></tr>
+      <tr><td>The admin</td><td>Can cancel or move a due date later. Cannot move it earlier than 30 days after the notice.</td><td>-</td></tr>
+    </tbody></table></div>
+  <div class="callout info"><b>What counts as activity?</b><span>My suggestion: the owner or a staff member signing in, or a shopper placing an order. Reading the storefront does not count, or a search engine would keep every shop alive. This is the first question below.</span></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>What is erased, and what is kept</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Data</th><th>On erase</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>The shop: settings, theme, logo, domain, pages</td><td>Erased. The subdomain and custom domain are released.</td><td>It is the owner's own content.</td></tr>
+      <tr><td>Products, categories, stock, and their images in storage</td><td>Erased. Images are deleted from the storage bucket first.</td><td>The owner's own content.</td></tr>
+      <tr><td>Orders and the shoppers' details on them (name, address, phone)</td><td>Erased. The shop owns this data and the shop is going.</td><td>Personal data of the shop's customers.</td></tr>
+      <tr><td>Staff of the shop and their invitations</td><td>The link to the shop is erased. A person with no other shop is erased too.</td><td>Personal data.</td></tr>
+      <tr><td>The owner's sign-in</td><td>Erased if it has no other shop. Kept if it owns another shop.</td><td>One person can own several shops.</td></tr>
+      <tr><td>Shopper accounts (one per person across shops)</td><td>Kept. Only the link to this shop's orders goes.</td><td>The shopper may still use other shops.</td></tr>
+      <tr><td>What the shop paid StoreEase: invoices, payment and refund records, GST</td><td><b>Kept</b>, with the shop's name and the owner's email as the invoice shows. Nothing else.</td><td>The law makes us keep accounts. The period is for the accountant to confirm (below).</td></tr>
+      <tr><td>The erase record</td><td>Kept: shop number, who asked, the dates. <b>No shop data.</b></td><td>Proof it was done, and so a restored backup can be cleaned again.</td></tr>
+    </tbody></table></div>
+  <div class="callout warn"><b>Backups</b><span>Erased data still lives in the nightly backups for 14 days, and in the named backups taken before a deploy for 90 days. They are never opened for ordinary work. Rule: <b>after any restore, run the erase record again</b>, so nothing erased comes back to life. The Privacy Policy will say that erased data leaves the backups within 90 days.</span></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>The internal data retention policy</h2></div>
+  <div class="prose"><p>One short internal page, kept in the private context repository, with one line per kind of data. Rows marked <b>confirm</b> need the accountant or lawyer, and I have not guessed their numbers. Pick a row to see it.</p></div>
+  <div class="demo" style="grid-template-columns:1fr">
+    <div class="field"><b>Show</b>
+      <div class="seg" id="reK"><button type="button" data-v="all" aria-pressed="true">All</button><button type="button" data-v="set" aria-pressed="false">Already in place</button><button type="button" data-v="new" aria-pressed="false">New with this plan</button><button type="button" data-v="conf" aria-pressed="false">Needs confirming</button></div></div>
+    <div class="tbl"><table>
+      <thead><tr><th>Data</th><th>How long</th><th>Status</th></tr></thead>
+      <tbody id="reB"></tbody></table></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>What changes</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Part</th><th>Work</th><th>How we check it</th></tr></thead>
+    <tbody>
+      <tr><td>Backend: the list</td><td>A table of erase requests (shop, who asked, notice text, due date, status, dates). Routes: the owner asks and cancels; the admin lists silent and disabled shops, sends a notice (at least 30 days), cancels or moves a date.</td><td>Tests: the 30-day floor; activity cancels; only the owner asks; cancel works.</td></tr>
+      <tr><td>Backend: the loop</td><td>One more pass in the existing background loop. Per shop: delete images, delete rows in a safe order, release the domain, write the erase record and send the final email. Runs on the admin database role, each shop in its own transaction.</td><td>Tests drive the pass with a fixed clock, as the returns pass does: not yet due, due, failed image delete, run twice.</td></tr>
+      <tr><td>Backend: activity</td><td>A "last activity" value per shop from sign-ins and orders, so the admin list can find silent shops.</td><td>Tests for each kind of activity.</td></tr>
+      <tr><td>Frontend: dashboard</td><td>An owner-only "Close my business" section: what is erased, what is kept, a password check, a countdown, and Cancel.</td><td>Component tests; tester steps.</td></tr>
+      <tr><td>Frontend: admin</td><td>A screen for silent and disabled shops, the notice form (days from 30), the list of waiting requests.</td><td>Component tests; tester steps.</td></tr>
+      <tr><td>Emails</td><td>Request received, notice from the admin, a reminder 7 days before, done.</td><td>Sent through Mailpit in tests.</td></tr>
+      <tr><td>Policy and legal</td><td>The retention policy in the context repository; the Privacy Policy wording on erasure and backups updated.</td><td>Read by the accountant and the lawyer.</td></tr>
+      <tr><td>Handbook</td><td>This plan moves to Backend modules once built; tester tests for each step; the Privacy review notes.</td><td><code>node tools/check.mjs</code></td></tr>
+    </tbody></table></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Questions to answer</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Question</th><th>Recommended answer</th></tr></thead>
+    <tbody>
+      <tr><td>What counts as activity for the six-month rule?</td><td>Owner or staff sign-in, or an order. Not storefront visits.</td></tr>
+      <tr><td>Does the six months run from the last activity, or from the day it was disabled?</td><td>Last activity for an active shop; the day it was disabled for a suspended or deleted one.</td></tr>
+      <tr><td>Should a shop an admin deleted also go on the erase list?</td><td>Yes, through the same disabled-for-six-months road. Never automatically at once.</td></tr>
+      <tr><td>How long do we keep invoices and payment records?</td><td>The accountant decides. Until then, keep them all.</td></tr>
+      <tr><td>Should the owner be able to ask for less than a whole business (one customer's data)?</td><td>Not in this plan. A shopper's request goes through support for now.</td></tr>
+      <tr><td>Reminder emails: how many?</td><td>One at the start and one 7 days before the due date.</td></tr>
+      <tr><td>Server logs: how long?</td><td>Check what is set today and write it in the policy; aim for 30 days.</td></tr>
+    </tbody></table></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Not included</h2></div>
+  <div class="prose"><ul>
+    <li>An "erase now" button for admins or owners. One road only.</li>
+    <li>Erasing one shopper's data on a shopper's own request across all shops.</li>
+    <li>Erasing from old backups by hand. They age out, and a restore re-runs the erase record.</li>
+    <li>Choosing the legal retention periods. That is for the accountant and the lawyer.</li>
+  </ul></div>
+</section>
+
+<nav class="pager"></nav>
+<footer class="foot">A plan, not yet built. Nothing here deletes any data today.</footer>
+</main>
+</div>
+<script src="assets/billing.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  let start = 'owner', act = 'no';
+  const kind = Billing.seg('deK', v => { start = v; $('deXw').hidden = v !== 'admin'; draw(); });
+  const doer = Billing.seg('deA', v => { act = v; draw(); });
+  $('deX').addEventListener('input', draw); $('deD').addEventListener('input', draw);
+  function draw() {
+    const x = start === 'admin' ? Math.max(30, +$('deX').value) : 30, d = +$('deD').value, cancelled = act === 'yes' && d >= 10;
+    $('deXv').textContent = x; $('deDv').textContent = d;
+    const log = [];
+    log.push('Day 0: ' + (start === 'owner' ? 'the owner asked. Shop hidden, email sent.' : 'the admin sent the notice. Email sent.') + ' Due on day ' + x + '.');
+    if (act === 'yes') log.push('Day 10: the owner signs in. ' + (d >= 10 ? 'The request is cancelled.' : '(not yet)'));
+    if (!cancelled && d >= x - 7 && d < x) log.push('Day ' + (x - 7) + ': a reminder email, 7 days before.');
+    if (!cancelled && d >= x) log.push('Day ' + x + ': the loop erases the shop, deletes its images and writes the erase record.');
+    $('deLog').textContent = log.join('\n');
+    const a = $('deAns');
+    if (cancelled) { a.className = 'ans ok'; a.innerHTML = '<b>Cancelled.</b> Nothing was erased' + (start === 'owner' ? ' and the shop is shown again.' : '.'); }
+    else if (d >= x) { a.className = 'ans bad'; a.innerHTML = '<b>Erased for good.</b> Only the erase record and the invoices remain.'; }
+    else { a.className = 'ans warn'; a.innerHTML = '<b>Waiting.</b> ' + (x - d) + ' day' + (x - d === 1 ? '' : 's') + ' left. The owner can still cancel.'; }
+  }
+  draw();
+  const rows = [
+    ['Shop data while the shop is active', 'As long as the shop is active', 'set'],
+    ['Return photos and refund details', '90 days after the return is final', 'set'],
+    ['Nightly database backups', '14 days', 'set'],
+    ['Named backups before a deploy', '90 days', 'set'],
+    ['A shop an owner asked to erase', '30 days after the request, then erased', 'new'],
+    ['A shop silent or disabled for 6 months', 'After the admin\'s notice (30 days at least), then erased', 'new'],
+    ['The erase record (no shop data)', 'Kept', 'new'],
+    ['Invoices, payment and refund records, GST', 'Statutory period, to be set by the accountant. Keep all until then', 'conf'],
+    ['Server and access logs', 'To check what is set; aim for 30 days', 'conf'],
+    ['Email and sign-in security records', 'To check what is stored; aim to match the logs', 'conf']
+  ];
+  const tag = { set: 'In place', new: 'New', conf: 'Confirm' };
+  let sel = Billing.seg('reK', () => paint());
+  function paint() { const f = sel(); $('reB').innerHTML = rows.filter(r => f === 'all' || r[2] === f).map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + tag[r[2]] + '</td></tr>').join(''); }
+  paint();
+})();
+</script>
+<script src="assets/site.js"></script><script src="assets/shell.js"></script>
+</body>
+</html>

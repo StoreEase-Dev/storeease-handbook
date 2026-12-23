@@ -371,6 +371,20 @@ window.HB_SITE = {
        "summary": "What StoreEase costs to run on AWS each month, what it earns, and how many shops it takes to make a profit.",
        "status": "proposed",
        "proposed": "2026-12-19"
+      },
+      {
+       "file": "plan-data-erasure.html",
+       "title": "Data erasure and retention",
+       "summary": "Erase a business's data for good when its owner asks, or after long inactivity, and the internal rules for how long we keep each kind of data.",
+       "status": "proposed",
+       "proposed": "2026-12-23"
+      },
+      {
+       "file": "plan-tester-results-dynamodb.html",
+       "title": "Tester results in DynamoDB",
+       "summary": "Save each tester's results to a small online table, so the team sees progress and failures without passing files around.",
+       "status": "proposed",
+       "proposed": "2026-12-23"
       }
      ]
     }
