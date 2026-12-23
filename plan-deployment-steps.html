@@ -48,7 +48,7 @@
   <div class="callout info"><b>Code goes back in seconds. The database does not.</b><span>Customers keep writing orders, so the database stays as it is when you deploy an older version. That is fine when the release only <b>added</b> things (the older code ignores them). It is a problem when a release <b>removed or renamed</b> something. For that case the box takes a <b>backup just before</b> the release changes the database. If you must go back, Deploy refuses and tells you which backup to restore. Restoring throws away everything written since the backup, so a person decides. The full story, with pictures: <a href="plan-versioned-deploys.html#plain">In plain words: why going back is tricky</a>.</span></div>
   <div class="grid g3" style="margin-top:12px">
     <div class="card"><h3>Release only added things</h3><p>Go back freely. Nothing else to do.</p></div>
-    <div class="card"><h3>Release removed or renamed</h3><p>Deploy refuses. Restore the backup it names, then go back.</p></div>
+    <div class="card"><h3>Release removed or renamed</h3><p>Deploy refuses and prints the steps: the exact restore command, then what to tick in Deploy.</p></div>
     <div class="card"><h3>Deploy failed on the box</h3><p>Read the box output. It says if the older version is healthy, or prints the restore command.</p></div>
   </div>
 </section>
