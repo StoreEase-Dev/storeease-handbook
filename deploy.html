@@ -96,7 +96,7 @@ aws ssm get-parameter --name /storeease/dev/infra/artifacts_bucket    --query Pa
 <li><b>storeease-backend → Actions → Build release → Run workflow</b>, branch <code>main</code>. Choose:<ul><li><code>bump</code>: what kind of release this is, counted from the last one. <code>patch</code> (a fix, 1.4.0 → 1.4.1), <code>minor</code> (a feature, 1.5.0), <code>major</code> (2.0.0). The first release is 1.0.0.</li><li><code>migration_kind</code>: <code>additive</code> if you only added things; <code>destructive</code> if anything was removed or renamed. The rollback safety check trusts this answer.</li><li><code>notes</code>: one line about the release.</li></ul></li>
 <li>Wait for the green tick (about 5 minutes). The run summary shows the number it was given. There is no PR to merge.</li>
 <li><b>storeease-infra → Actions → Deploy → Run workflow</b>: tick <b>Backend</b>, type the number in <code>backend_version</code>.</li>
-<li>What happens: the server pulls that version, takes a backup if the database will change, runs the migrations, starts the new API and checks its health. If it is unhealthy, the old API is started again (the database stays changed).</li>
+<li>What happens: the server pulls that version, takes a backup if the database will change, runs the migrations, starts the new API and checks its health. If it is unhealthy, the old API is started again (the database stays changed, and the box says so: whether the older version is healthy on it, and, if it is not, the exact restore command and the backup to use).</li>
 </ol>
   </details>
   <details class="svc" id="s-frontend">
@@ -175,14 +175,16 @@ node tools/check.mjs</code></pre></li>
 
 <section id="back">
   <div class="sec-head"><h2>Go back to an older version</h2><p>Run <b>Deploy</b> and type the older number. Nothing is rebuilt.</p></div>
+  <div class="callout info" style="margin-bottom:12px"><b>Why the database is the tricky part</b><span>Code goes back in seconds; the database keeps what customers wrote meanwhile. If the release only <b>added</b> things, the older code just ignores them. If it <b>removed or renamed</b> something, the older code can break, so Deploy refuses and names the backup to restore (and says if it exists). Restoring loses everything written since, so you decide. Plain-words version with pictures: <a href="plan-versioned-deploys.html#plain">Versioned deploys</a>.</span></div>
   <div class="tbl"><table>
     <thead><tr><th>Service</th><th>Careful about</th></tr></thead>
     <tbody>
       <tr><td>Homepage, frontend</td><td>Nothing: they hold no data</td></tr>
       <tr><td>Backend, releases in between were <code>additive</code></td><td>Just deploy. The database stays as it is and the older code ignores what was added</td></tr>
-      <tr><td>Backend, one was <code>destructive</code></td><td>The Deploy refuses. <a href="#restore">Restore the database</a> first, or release a fix instead. The box <b>Override the safety checks</b> overrides the refusal</td></tr>
+      <tr><td>Backend, one was <code>destructive</code></td><td>The Deploy refuses and names the <b>oldest</b> such release; the run summary says whether its backup exists in S3 (it does only if that deploy ran a database change, within 90 days). <a href="#restore">Restore the database</a> first, or release a fix instead. The box <b>Override the safety checks</b> overrides the refusal</td></tr>
       <tr><td>Terraform</td><td>Revert the PR, then apply. Read the plan closely</td></tr>
     </tbody></table></div>
+  <p style="margin-top:12px">Every step, as a picker and a checklist: <a href="plan-deployment-steps.html">Deployment steps</a>. How it is built: <a href="plan-versioned-deploys.html">Versioned deploys</a>.</p>
   <p style="margin-top:12px">The Deploy knows what is live from the <b>release register</b> (a small DynamoDB table): it marks each release deployed and keeps the time of every deploy. The files themselves stay in ECR and the artifacts bucket. Every deploy attempt (who, which version, success or failure, a link to the run) is also written there: run <code>RELEASES_TABLE=storeease-dev-releases bash scripts/release-register.sh history</code> in the infra repo to read the latest.</p>
 </section>
 

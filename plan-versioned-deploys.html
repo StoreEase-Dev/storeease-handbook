@@ -15,6 +15,10 @@
 .fig svg .ar{stroke:var(--fg);stroke-width:2;fill:none;marker-end:url(#vd-a)}
 .fig svg .sub{font-weight:600;font-size:11.5px;fill:var(--muted)}
 .fig svg .lane{font-weight:800;font-size:12px;fill:var(--muted)}
+.fig svg .dim{opacity:.28}
+.fig svg .hot .bx,.fig svg .hot.bx{fill:var(--warn-tint)}
+.fig svg .good .bx{fill:var(--tint)}
+.fig svg .bad .bx{fill:var(--danger-tint)}
 .rel{display:grid;gap:10px}
 .rel .r{display:grid;grid-template-columns:110px minmax(0,1fr) auto auto;gap:10px;align-items:center;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 12px}
 @media (max-width:640px){.rel .r{grid-template-columns:1fr 1fr}}
@@ -34,75 +38,75 @@
 <aside class="side"></aside>
 <main>
 <header class="top">
-  <span class="eyebrow">Plans · proposed 19 Dec 2026</span>
+  <span class="eyebrow">Architecture · built</span>
   <h1>Versioned deploys and price versions</h1>
-  <p class="lead">Every release of the backend, frontend and homepage gets a version number, so going back is one click.</p>
+  <p class="lead">Every release of the backend, frontend and homepage has a version number, so going back is one calm click. The database is the one thing that cannot simply go back, so the system backs it up first and tells you exactly what to do if a release fails after changing it.</p>
 </header>
+
 <section>
-  <div class="sec-head"><h2>Why</h2></div>
+  <div class="sec-head"><h2>What it gives you</h2></div>
   <div class="prose">
-    <p>The point of this plan is simple: <b>when a release goes wrong, going back must be one calm click, not a rebuild</b>. Today it is not. Here is what is true on <code>main</code> at 19 Dec 2026.</p>
+    <p>The point is simple: <b>when a release goes wrong, going back is one calm click, not a rebuild</b>. Each thing that used to make that hard now has an answer.</p>
   </div>
   <div class="tbl"><table>
-    <thead><tr><th>Thing</th><th>Today</th><th>The gap</th></tr></thead>
+    <thead><tr><th>Thing</th><th>How it works now</th></tr></thead>
     <tbody>
-      <tr><td>Backend</td><td>The Deploy workflow builds the image <i>at deploy time</i> from a branch and pushes it to ECR tagged with the git commit. The box keeps the previous image and <b>rolls back by itself</b> if the new one fails its health check. ECR keeps the last 10.</td><td>No version numbers. Tags can be overwritten. The image deployed is not the one that was tested; it was built again.</td></tr>
-      <tr><td>Frontend</td><td>Built at deploy time and copied into the bucket. After the copy, files the new build no longer has are <b>deleted</b>.</td><td>The old version is gone. Rolling back means checking out the old commit and building again (slow, and a new build is not guaranteed identical).</td></tr>
-      <tr><td>Homepage</td><td>Same as the frontend. The page text (Terms, FAQs, soon plans) is baked in at build time too.</td><td>Same. And the same code with new text is also a "different version" nobody can name.</td></tr>
-      <tr><td>Database</td><td>Each deploy runs <code>alembic upgrade head</code>. A nightly dump is kept 14 days.</td><td>No backup <i>just before</i> a risky change, and nothing says whether an old release can still run on the new database.</td></tr>
-      <tr><td>Prices</td><td><b>Already versioned.</b> A price is never edited: each change is a new dated row, and a subscription copies the terms it was bought on. Renewing the same plan and period keeps those terms.</td><td>The subscription holds a <i>copy</i> of the numbers, not a pointer to the price version. So the admin cannot see "12 shops are on price version 1".</td></tr>
-      <tr><td>Plan wording and limits</td><td>Edited in place.</td><td>No history, no "put back what it said yesterday".</td></tr>
+      <tr><td>Backend</td><td>The backend repo's <b>Build release</b> tests the code once, pushes the image to ECR under a version number (tags cannot be overwritten) and writes the release in the register. <b>Deploy</b> takes that number and builds nothing. The box still falls back to the previous image by itself if the new one fails its health check. ECR keeps the last 20.</td></tr>
+      <tr><td>Frontend and homepage</td><td>Each repo's <b>Build release</b> stores the finished files under <code>releases/&lt;service&gt;/&lt;version&gt;/</code> in the artifacts bucket and writes the release in the register. <b>Deploy</b> copies exactly that folder live. Nothing is rebuilt, so a roll back takes seconds.</td></tr>
+      <tr><td>Version numbers</td><td>Nobody types or edits a number. You pick <code>bump</code> (patch, minor or major) and the <b>release register</b> hands out the next one, safely even if two builds start together. No <code>VERSION</code> file, no "next version" pull request.</td></tr>
+      <tr><td>Database</td><td>A named backup is taken right before any deploy that changes the database. Going back past a release that removed or renamed something is refused until you have restored that backup. See <a href="#plain">In plain words</a> and <a href="#db">The database</a> below.</td></tr>
+      <tr><td>Frontend and backend pairing</td><td>A frontend release records the oldest backend it works with. Deploy refuses to put it on an older backend.</td></tr>
+      <tr><td>Prices</td><td>Each plan has versions v1, v2, v3… and each shop sits on one (see <a href="#prices">Price versions</a>).</td></tr>
     </tbody></table></div>
 </section>
 
 <section>
-  <div class="sec-head"><h2>The idea: build once, deploy by version</h2></div>
-  <div class="prose"><p>Each service gets <b>two pipelines</b>. A <b>build</b> pipeline lives in the service's own repo, tests the code and stores a numbered, frozen copy. A <b>deploy</b> pipeline lives in the infra repo, asks for a version number, and puts exactly that copy live. The same version number is used everywhere: the ECR tag, the folder in the release store, the Deploy form and the log.</p></div>
+  <div class="sec-head"><h2>Build once, deploy by version</h2></div>
+  <div class="prose"><p>Each service has <b>two pipelines</b>. A <b>build</b> pipeline lives in the service's own repo, tests the code and stores a numbered, frozen copy. A <b>deploy</b> pipeline lives in the infra repo, asks for a version number, and puts exactly that copy live. The same number is used everywhere: the ECR tag, the folder in the artifacts bucket, the register, the Deploy form and the log.</p></div>
   <figure class="fig">
-    <svg viewBox="0 0 800 330" role="img" aria-label="Build pipelines in each repo store numbered releases. The deploy pipeline in the infra repo takes a version number and makes it live.">
+    <svg viewBox="0 0 800 330" role="img" aria-label="Build pipelines in each repo store numbered releases and record them in the release register. The deploy pipeline in the infra repo takes a version number and makes it live.">
       <defs><marker id="vd-a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--fg)"/></marker></defs>
       <text class="lane" x="10" y="22">BUILD (each repo)</text><text class="lane" x="330" y="22">STORED, NEVER CHANGED</text><text class="lane" x="610" y="22">DEPLOY (infra repo) + LIVE</text>
       <rect class="bx" x="10" y="35" width="170" height="70" rx="12"/><text x="95" y="62" text-anchor="middle">backend repo</text><text class="sub" x="95" y="80" text-anchor="middle">Build release → 1.4.0</text>
       <rect class="bx" x="10" y="130" width="170" height="70" rx="12"/><text x="95" y="157" text-anchor="middle">frontend repo</text><text class="sub" x="95" y="175" text-anchor="middle">Build release → 2.7.0</text>
       <rect class="bx" x="10" y="225" width="170" height="70" rx="12"/><text x="95" y="252" text-anchor="middle">homepage repo</text><text class="sub" x="95" y="270" text-anchor="middle">Build release → 1.2.2</text>
       <rect class="gr" x="300" y="35" width="190" height="70" rx="12"/><text x="395" y="62" text-anchor="middle">ECR image</text><text class="sub" x="395" y="80" text-anchor="middle">tag 1.4.0 (cannot be re-used)</text>
-      <rect class="gr" x="300" y="130" width="190" height="70" rx="12"/><text x="395" y="157" text-anchor="middle">Release store (S3)</text><text class="sub" x="395" y="175" text-anchor="middle">releases/frontend/2.7.0/</text>
-      <rect class="gr" x="300" y="225" width="190" height="70" rx="12"/><text x="395" y="252" text-anchor="middle">Release store (S3)</text><text class="sub" x="395" y="270" text-anchor="middle">releases/homepage/1.2.2/</text>
+      <rect class="gr" x="300" y="130" width="190" height="70" rx="12"/><text x="395" y="157" text-anchor="middle">Artifacts bucket (S3)</text><text class="sub" x="395" y="175" text-anchor="middle">releases/frontend/2.7.0/</text>
+      <rect class="gr" x="300" y="225" width="190" height="70" rx="12"/><text x="395" y="252" text-anchor="middle">Artifacts bucket (S3)</text><text class="sub" x="395" y="270" text-anchor="middle">releases/homepage/1.2.2/</text>
       <rect class="bx" x="610" y="35" width="180" height="70" rx="12"/><text x="700" y="62" text-anchor="middle">Deploy: version?</text><text class="sub" x="700" y="80" text-anchor="middle">the box runs 1.4.0</text>
       <rect class="bx" x="610" y="130" width="180" height="70" rx="12"/><text x="700" y="157" text-anchor="middle">Deploy: version?</text><text class="sub" x="700" y="175" text-anchor="middle">app bucket = 2.7.0</text>
       <rect class="bx" x="610" y="225" width="180" height="70" rx="12"/><text x="700" y="252" text-anchor="middle">Deploy: version?</text><text class="sub" x="700" y="270" text-anchor="middle">homepage bucket = 1.2.2</text>
       <path class="ar" d="M180 70 H298"/><path class="ar" d="M180 165 H298"/><path class="ar" d="M180 260 H298"/>
       <path class="ar" d="M490 70 H608"/><path class="ar" d="M490 165 H608"/><path class="ar" d="M490 260 H608"/>
     </svg>
-    <figcaption>One Deploy form, three version boxes. To roll back, type the older number. Nothing is rebuilt.</figcaption>
+    <figcaption>One Deploy form, three version boxes. To roll back, type the older number. Nothing is rebuilt. The release register (below) knows every number, what it is and whether it went live.</figcaption>
   </figure>
 
   <div class="tbl" style="margin-top:16px"><table>
     <thead><tr><th></th><th>Build (service repo)</th><th>Deploy (infra repo)</th><th>Roll back</th></tr></thead>
     <tbody>
-      <tr><td>Backend</td><td>Run tests, build the image, push to ECR as <code>1.4.0</code> (tags become unchangeable), write a <b>release record</b>, tag the commit <code>v1.4.0</code></td><td>Input <code>backend_version</code>. Checks the image and record exist; takes a database backup; runs migrations; starts the new image; health check; the box falls back by itself if it fails</td><td>Deploy the older number (see the database section for the one catch)</td></tr>
-      <tr><td>Frontend</td><td>Typecheck, lint, test, build all four apps, upload them as one release folder with a list of file fingerprints</td><td>Input <code>frontend_version</code>. Copies that folder to the app bucket (assets first, <code>index.html</code> last), then clears the cache for the HTML</td><td>Deploy the older number: seconds</td></tr>
-      <tr><td>Homepage</td><td>Build with the live Terms, FAQs and plans text. The version comes from the release register at every build (so new text is a new version too)</td><td>Input <code>homepage_version</code>. Same copy, same cache step</td><td>Deploy the older build</td></tr>
-      <tr><td>Infrastructure</td><td>Nothing to build; the Terraform files in the repo are the version (tag them <code>infra-1.2.0</code>)</td><td>Existing checkbox "Terraform apply", plan then approve</td><td>Apply the older tag (the state file is already kept in a versioned bucket)</td></tr>
+      <tr><td>Backend</td><td>Pick <code>bump</code> and whether the database change is additive or destructive. Reserves the number, runs the fast tests, pushes the image to ECR, records the release, tags the commit <code>v1.4.0</code></td><td>Input <code>backend_version</code>. Checks the register and the image; safety check; backup if the database changes; migrates; starts the image; health check; falls back by itself if it fails; marks it deployed</td><td>Deploy the older number (the safety check below decides)</td></tr>
+      <tr><td>Frontend</td><td>Typecheck, lint, test, build the four apps, store them as one folder with a fingerprint of every file, record the oldest backend it works with</td><td>Input <code>frontend_version</code>. Checks that backend pairing, copies the folder (assets first, <code>index.html</code> last), clears the cache for the HTML</td><td>Deploy the older number: seconds</td></tr>
+      <tr><td>Homepage</td><td>Build with the live Terms, Privacy, FAQs and plans text (it stops if the backend is down), store the folder, record it</td><td>Input <code>homepage_version</code>. Same copy, same cache step</td><td>Deploy the older number</td></tr>
+      <tr><td>Infrastructure</td><td>Nothing to build; the Terraform files are the version</td><td>The <b>Terraform apply</b> checkbox: plan, then approve</td><td>Apply the older commit (the state file is kept in a versioned bucket)</td></tr>
     </tbody></table></div>
-  <div class="callout info" style="margin-top:14px"><b>Your ECR question</b><span>The backend <b>is</b> already an ECR image; that is how the box gets it. What changes is that the tag becomes the version number and can never be reused, and that the deploy takes an existing image instead of building one. Keep the last 20 versions plus whichever are live or previous. Storing 20 images costs about ₹50 a month.</span></div>
+  <div class="callout info" style="margin-top:14px"><b>Every deploy leaves a trace</b><span>Each service job also writes one row to the register's deploy history (who, which version, result, link to the run). It never blocks a deploy. Read it with <code>scripts/release-register.sh history</code> in the infra repo.</span></div>
 </section>
 
 <section>
-  <div class="sec-head"><h2>What a release record holds</h2></div>
-  <div class="prose"><p>A small file stored next to each release. The Deploy reads it to decide what is safe; a person reads it to know what a version <i>is</i>.</p></div>
+  <div class="sec-head"><h2>The release register</h2></div>
+  <div class="prose"><p>One small DynamoDB table, <code>&lt;prefix&gt;-releases</code>, is the index of every release. The files stay in ECR and S3; the table says what each one is. It costs cents a month and has point-in-time recovery and deletion protection on. Each row holds:</p></div>
   <pre>{
-  "service": "backend", "version": "1.4.0",
-  "commit": "9f3c2e1", "built_at": "2026-12-21T09:12Z",
-  "db_revision": "d2a9f6e41b73",        // the database change it expects
-  "min_db_revision": "c1b7a0d2e955",    // the oldest database it can still run on
-  "needs_migration": true,
-  "migration_kind": "additive",         // additive | destructive
-  "works_with_frontend": ">=2.6.0",
+  "service": "backend", "version": "1.4.0", "status": "built",   // building | built | failed
+  "bump": "minor", "migration_kind": "additive",                  // additive | destructive
+  "destructive": false, "deployed": true, "last_deployed_at": "…",
+  "artifact": "<ecr url>:1.4.0",                                  // frontend and homepage: s3://…/releases/frontend/2.7.0/
+  "commit": "9f3c2e1", "built_at": "…", "db_revision": "d2a9f6e41b73",
+  "works_with_backend": ">=1.4.0",                                // frontend rows only
   "notes": "Public plans addresses"
 }</pre>
-  <p class="hint">Plain facts only, no secrets. The frontend's record says which backend it needs, so nobody puts a new frontend on an old backend by accident.</p>
-  <div class="callout warn" style="margin-top:14px"><b>One catch for the frontend and homepage</b><span>Their address settings (<code>VITE_ROOT_DOMAIN</code>, <code>PUBLIC_APP_ORIGIN</code>) are baked into the files when they are built. With one environment (today) that is fine. When a staging or a separate production exists, either build once per environment, or make the apps read a small <code>config.json</code> at start so the very same release runs everywhere. Recommended: the config file, done in the same step as the frontend pipeline.</span></div>
+  <p class="hint">Plain facts only, no secrets. A second row per service (<code>seq 0</code>) holds the newest number and which version is live. A number is reserved with one conditional write, so two builds can never get the same one.</p>
+  <div class="callout warn" style="margin-top:14px"><b>One limit to know</b><span>The frontend and homepage bake their address settings (<code>VITE_ROOT_DOMAIN</code>, <code>PUBLIC_APP_ORIGIN</code>) into the files when they are built. With one environment that is fine. A second environment needs its own build, or a small <code>config.json</code> the apps read at start (not built yet).</span></div>
 </section>
 
 <section>
@@ -114,26 +118,48 @@
   </div>
 </section>
 
-<section>
-  <div class="sec-head"><h2>The database: the hard part</h2></div>
+<section id="plain">
+  <div class="sec-head"><h2>In plain words: why going back is tricky</h2></div>
   <div class="prose">
-    <p>Code can go back in seconds. A database cannot simply go back: customers have placed orders since. So the rule is to <b>make the database safe for both the new and the old code</b>, instead of undoing it.</p>
+    <p>Think of the database as the shop's <b>notebook</b>: every order, customer and payment is written in it. The code is the <b>staff</b> who read and write that notebook. A release is a new set of staff with a new way of working.</p>
+    <p>Sometimes a new release also changes how the notebook is laid out. That is a <b>migration</b>. Going back is easy for the staff (bring the old ones back in seconds) but not for the notebook, because customers keep writing in it. So what matters is <b>what the release did to the notebook</b>.</p>
   </div>
   <div class="grid g3">
-    <div class="card"><h3>1. Add first, remove later</h3><p>A release may only <b>add</b> things (a new nullable column, a new table). Removing or renaming is a separate later release, after no code uses the old thing. Then the previous version still runs on the new database, and rolling back is safe. Each release record says <code>additive</code> or <code>destructive</code>; the build asks for a person's tick on destructive ones.</p></div>
-    <div class="card"><h3>2. A backup right before</h3><p>Every deploy that includes a migration first takes a named backup (<code>pre-1.4.0</code>). If something truly corrupts data, we can go back to that moment (and lose what was written after it).</p></div>
-    <div class="card"><h3>3. The deploy checks</h3><p>It refuses to put an older version live if the database is <b>older than that version's <code>min_db_revision</code></b>, and warns when the database has moved on by a destructive change.</p></div>
+    <div class="card"><h3>It added a page</h3><p>A new column or table. The old staff simply ignore it. <b>Going back is safe.</b> We call this <b>additive</b>.</p></div>
+    <div class="card"><h3>It removed or renamed a page</h3><p>The old staff look for something that is gone and get confused. <b>Going back can break the shop.</b> We call this <b>destructive</b>.</p></div>
+    <div class="card"><h3>The photocopy</h3><p>Just before a release changes the notebook, the box <b>photocopies it</b> (the backup, <code>pre-&lt;version&gt;</code>). Putting the photocopy back fixes a destructive change, but <b>throws away every order written since the copy</b>. So a person always decides.</p></div>
   </div>
-  <div class="tbl" style="margin-top:16px"><table>
-    <thead><tr><th></th><th>Now: database on the same box</th><th>Later: RDS (before the first customer)</th></tr></thead>
+
+  <h3 style="margin:22px 0 8px">The two problems we had, and what we changed</h3>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>The problem</th><th>What it does now</th></tr></thead>
     <tbody>
-      <tr><td>The "backup before" step</td><td>The existing dump script, run first and stored as <code>pre-1.4.0</code> in the artifacts bucket, plus a disk snapshot of the box (a few rupees a month)</td><td>An RDS <b>manual snapshot</b> named <code>pre-1.4.0</code> (takes a minute or two, kept until we delete it)</td></tr>
-      <tr><td>Go back in time</td><td>Restore the dump with the existing restore script: the API stops for a few minutes</td><td>RDS <b>point-in-time restore</b> to any second in the last 7 to 35 days. It makes a <i>new</i> database; we switch the three database addresses in the parameter store and restart. 15 to 40 minutes.</td></tr>
-      <tr><td>Risky change, zero surprise</td><td>Rehearse on a restored copy on a laptop first</td><td>RDS <b>blue/green</b>: a copy runs the new schema; switch over in about a minute, switch back if wrong</td></tr>
-      <tr><td>If the machine dies</td><td>Rebuild from the nightly dump (up to a day lost)</td><td>Automatic backups (almost nothing lost); Multi-AZ keeps a standby</td></tr>
-      <tr><td>What changes in the pipelines</td><td>Nothing extra</td><td>Only the "backup before" and "restore" steps swap to RDS calls. The release record, version rules and Deploy form stay the same.</td></tr>
+      <tr><td><b>1. Going back, and which photocopy?</b></td><td>You ask Deploy to go back to an older version, but a release in between was destructive. Deploy refused, which is right, and told you to restore "the" backup. It listed one for every destructive release, but you only need <b>one</b>: the copy taken before the <b>oldest</b> destructive release (it still has the data from before any of them). And a copy only exists if that deploy really changed the notebook, and for 90 days. So the advice could name a copy that was never made.</td><td>The message names <b>the right one</b> (the oldest destructive release). Deploy then <b>looks in the storage</b> and writes in the run summary either "the backup exists: this file" or "no backup found, use the nightly one from before it went live", followed by the two steps to take: the exact restore command, then which boxes to tick in Deploy.</td></tr>
+      <tr><td><b>2. A release that breaks after changing the notebook</b></td><td>A deploy changes the notebook first and starts the new staff second. If the new staff then fail their health check, the box brings the old staff back by itself. That works when the release only added things. But if it removed something, the old staff cannot work either, and the log just said "failed", with nothing about the notebook.</td><td>The box now <b>remembers the photocopy it took</b> and says clearly which case you are in: "the older version is healthy again" (nothing more to do), or "the older version cannot run on the changed notebook" with the <b>exact command</b> that puts the photocopy back, with the file name filled in.</td></tr>
     </tbody></table></div>
-  <h3 style="margin:18px 0 8px">Try it: "this release is bad, can I go back?"</h3>
+  <div class="callout info" style="margin-top:14px"><b>What did not change</b><span>The system never puts the photocopy back on its own. It only tells you that you need to, which copy, and the command. You decide, because it erases recent orders.</span></div>
+</section>
+
+<section id="db">
+  <div class="sec-head"><h2>The database: the hard part</h2></div>
+  <div class="prose">
+    <p>Code goes back in seconds. A database cannot simply go back: customers have placed orders since. So the rule is to <b>make the database safe for both the new and the old code</b>, instead of undoing it, and to keep a backup for the day that is not enough.</p>
+  </div>
+  <div class="grid g3">
+    <div class="card"><h3>1. Add first, remove later</h3><p>A release should only <b>add</b> things (a new nullable column, a new table). Removing or renaming is a separate, later release. Then the previous version still runs on the new database. At build time you say <code>additive</code> or <code>destructive</code>; it is stored in the register.</p></div>
+    <div class="card"><h3>2. A backup right before</h3><p>When a backend deploy has database changes to run, the box first saves <code>backups/pre-deploy/pre-&lt;version&gt;-&lt;time&gt;.sql.gz</code> (kept 90 days). If the backup fails, nothing is touched and nothing is deployed. A deploy with no database change takes none.</p></div>
+    <div class="card"><h3>3. The going-back check</h3><p>Deploy knows what is live and reads the releases in between. Going back past a <code>destructive</code> one is <b>refused</b> and names the backup to restore, unless you tick <b>Override the safety checks</b>.</p></div>
+  </div>
+
+  <h3 style="margin:22px 0 8px">What the going-back check says</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Releases in between did this to the database</th><th>What Deploy does</th></tr></thead>
+    <tbody>
+      <tr><td>Nothing, or only added things</td><td>Allowed. The older image cannot find a database that is ahead of it, so the box <b>skips the migrations</b> and the older code runs on the newer database.</td></tr>
+      <tr><td>Removed or renamed something</td><td><b>Refused.</b> The message names the <b>oldest</b> such release (the backup taken before the oldest one holds the data from before any of them changed anything), and the run summary says whether that backup really exists in S3 and then lists the two steps with the exact restore command and the Deploy settings to use afterwards. It only exists if that deploy ran a database change and is under 90 days old; otherwise the message points to the nightly backup from before it went live.</td></tr>
+    </tbody></table></div>
+
+  <h3 style="margin:22px 0 8px">Try it: "this release is bad, can I go back?"</h3>
   <div class="demo">
     <div>
       <div class="field"><b>What did the release do to the database?</b>
@@ -141,21 +167,62 @@
       <div class="field"><b>Did the bad release write wrong data?</b>
         <div class="seg" id="dbD"><button type="button" data-v="no" aria-pressed="true">No, it just misbehaves</button><button type="button" data-v="yes" aria-pressed="false">Yes, data is wrong</button></div></div>
       <div class="field"><b>Where is the database?</b>
-        <div class="seg" id="dbW"><button type="button" data-v="box" aria-pressed="true">On the box</button><button type="button" data-v="rds" aria-pressed="false">RDS</button></div></div>
+        <div class="seg" id="dbW"><button type="button" data-v="box" aria-pressed="true">On the box</button><button type="button" data-v="rds" aria-pressed="false">RDS (later)</button></div></div>
     </div>
     <div><div class="ans" id="dbA" aria-live="polite"></div></div>
   </div>
+
+  <h3 style="margin:26px 0 8px">When a new version fails after it changed the database</h3>
+  <div class="prose"><p>This is the case that used to be quiet. The box migrates first and starts the new version second. If the new version then fails its health check, the box puts the previous version back by itself. What happens next depends on whether the older version can live with the changed database, and the box now says so and prints the exact command instead of just failing. Pick what happened:</p></div>
+  <div class="demo" style="grid-template-columns:1fr">
+    <div class="field"><b>What happened on the box?</b>
+      <div class="seg" id="fxS">
+        <button type="button" data-v="ok" aria-pressed="true">The new version is healthy</button>
+        <button type="button" data-v="mig" aria-pressed="false">The migration itself failed</button>
+        <button type="button" data-v="back" aria-pressed="false">New fails, the older one runs fine</button>
+        <button type="button" data-v="restore" aria-pressed="false">New fails, the older one fails too</button>
+      </div></div>
+    <figure class="fig" style="margin:0">
+      <svg viewBox="0 0 800 330" role="img" aria-label="The steps on the box during a backend deploy with a database change, and the three ways it can end.">
+        <g id="fx1"><rect class="bx" x="10" y="20" width="140" height="62" rx="12"/><text x="80" y="48" text-anchor="middle">1. Backup</text><text class="sub" x="80" y="66" text-anchor="middle">pre-&lt;version&gt;</text></g>
+        <g id="fx2"><rect class="bx" x="180" y="20" width="140" height="62" rx="12"/><text x="250" y="48" text-anchor="middle">2. Migrate</text><text class="sub" x="250" y="66" text-anchor="middle">one transaction</text></g>
+        <g id="fx3"><rect class="bx" x="350" y="20" width="140" height="62" rx="12"/><text x="420" y="48" text-anchor="middle">3. Start new</text><text class="sub" x="420" y="66" text-anchor="middle">version</text></g>
+        <g id="fx4"><rect class="bx" x="520" y="20" width="140" height="62" rx="12"/><text x="590" y="48" text-anchor="middle">4. Health check</text><text class="sub" x="590" y="66" text-anchor="middle">through nginx</text></g>
+        <g id="fx5" class="good"><rect class="bx" x="690" y="20" width="100" height="62" rx="12"/><text x="740" y="48" text-anchor="middle">Live</text><text class="sub" x="740" y="66" text-anchor="middle">marked deployed</text></g>
+        <path class="ar" d="M150 51 H178"/><path class="ar" d="M320 51 H348"/><path class="ar" d="M490 51 H518"/><path class="ar" d="M660 51 H688"/>
+        <g id="fx6" class="bad"><rect class="bx" x="180" y="150" width="200" height="70" rx="12"/><text x="280" y="176" text-anchor="middle">Migration failed</text><text class="sub" x="280" y="194" text-anchor="middle">old version still running,</text><text class="sub" x="280" y="209" text-anchor="middle">backup named in the log</text></g>
+        <path class="ar" d="M250 82 V148"/>
+        <g id="fx7"><rect class="bx" x="470" y="150" width="190" height="62" rx="12"/><text x="565" y="176" text-anchor="middle">5. Put the previous</text><text class="sub" x="565" y="194" text-anchor="middle">version back, check again</text></g>
+        <path class="ar" d="M590 82 V148"/>
+        <g id="fx8" class="good"><rect class="bx" x="470" y="250" width="150" height="62" rx="12"/><text x="545" y="276" text-anchor="middle">Older version live</text><text class="sub" x="545" y="294" text-anchor="middle">release only added things</text></g>
+        <g id="fx9" class="bad"><rect class="bx" x="640" y="250" width="150" height="62" rx="12"/><text x="715" y="276" text-anchor="middle">Restore command</text><text class="sub" x="715" y="294" text-anchor="middle">printed, you decide</text></g>
+        <path class="ar" d="M545 212 V248"/><path class="ar" d="M630 212 L700 248"/>
+      </svg>
+    </figure>
+    <div class="ans" id="fxA" aria-live="polite"></div>
+  </div>
+  <div class="callout info" style="margin-top:14px"><b>Putting the database back is always a person's decision</b><span>The box never restores a backup on its own. Restoring replaces the whole database, so everything written since the backup is lost (orders, sign-ups). The system's job is to tell you that it is needed, which backup, and the exact command. The steps are in <a href="plan-deployment-steps.html">Deployment steps</a>.</span></div>
+
+  <div class="tbl" style="margin-top:16px"><table>
+    <thead><tr><th></th><th>Now: database on the same box</th><th>Later: RDS</th></tr></thead>
+    <tbody>
+      <tr><td>The "backup before" step</td><td>The dump script, run first, stored as <code>pre-&lt;version&gt;-…</code> in the artifacts bucket</td><td>An RDS manual snapshot named <code>pre-&lt;version&gt;</code></td></tr>
+      <tr><td>Go back in time</td><td>Restore the dump with <code>bin/restore-db.sh</code>: the API stops for a few minutes</td><td>RDS point-in-time restore to any second in the last 7 to 35 days (a new database; switch the three addresses)</td></tr>
+      <tr><td>If the machine dies</td><td>Rebuild from the nightly dump (up to a day lost)</td><td>Automatic backups; Multi-AZ keeps a standby</td></tr>
+      <tr><td>What changes in the pipelines</td><td>Nothing extra</td><td>Only the backup and restore steps swap to RDS calls. The register, version rules and Deploy form stay the same.</td></tr>
+    </tbody></table></div>
 </section>
 
-<section>
+<section id="prices">
   <div class="sec-head"><h2>Price versions</h2></div>
   <div class="prose">
     <p>Each plan has versions: <b>v1, v2, v3…</b>. Saving a different <b>price</b> or <b>description</b> makes the next one, after a warning. A version is never edited. New shops always get the newest; a shop already on the plan stays on its version until an admin upgrades it on its business page. Switches, limits, the name and the card points belong to the plan and have no versions.</p>
   </div>
   <div class="grid g2">
     <div class="card"><h3>In the admin</h3><ul><li>Each plan card shows its version; <b>Edit plan</b> lists the earlier ones with their shop counts.</li><li>Each business page shows the plan and version, with an <b>Upgrade</b> button that works only when there is a newer one.</li></ul></div>
-    <div class="card"><h3>What an upgrade does</h3><ul><li><b>Same amount:</b> at once, no email.</li><li><b>Different amount:</b> 30 days’ notice by email, then from the first renewal. Auto-pay is turned off shortly before, to be approved again.</li><li>It can be taken back until it applies.</li></ul></div>
+    <div class="card"><h3>What an upgrade does</h3><ul><li><b>Same amount:</b> at once, no email.</li><li><b>Different amount:</b> 30 days’ notice by email, then from the first renewal. Auto-pay is turned off shortly before, to be approved again.</li><li>It can be taken back until it applies.</li><li>Shops on a hand-set amount have no version and are never moved.</li></ul></div>
   </div>
+  <div class="callout warn" style="margin-top:14px"><b>Before the first deploy of this</b><span>The database change that adds the upgrade columns stops if a price is scheduled for a later date (scheduled prices were removed). Take any scheduled price back on the admin Plans page first.</span></div>
   <h3 style="margin:18px 0 8px">Try it: raise the Chai price</h3>
   <div class="demo" style="grid-template-columns:1fr">
     <div class="row"><button class="btn go" type="button" id="pvRaise">Admin sets a new Chai price</button><button class="btn" type="button" id="pvNew">A new shop joins</button><button class="btn" type="button" id="pvUp">Admin upgrades Ravi</button><button class="btn" type="button" id="pvLapse">Asha lets it lapse, then returns</button><button class="btn" type="button" id="pvReset">Start again</button></div>
@@ -165,75 +232,43 @@
 </section>
 
 <section>
-  <div class="sec-head"><h2>Other things that can be versioned</h2></div>
-  <p>The purpose is easy roll-backs, so here is everything I found that can go wrong and what keeps its history.</p>
+  <div class="sec-head"><h2>What is not versioned yet</h2></div>
+  <p>Ideas that would make going back easier for other things. None are built; each would be planned first.</p>
   <div class="tbl"><table>
-    <thead><tr><th>Thing</th><th>Now</th><th>Suggestion</th><th>Value</th></tr></thead>
+    <thead><tr><th>Thing</th><th>Now</th><th>Idea</th><th>Value</th></tr></thead>
     <tbody>
-      <tr><td>Backend, frontend, homepage</td><td>Commit only</td><td>Numbered releases (this plan)</td><td>High</td></tr>
-      <tr><td>Frontend and backend pairing</td><td>Nothing checks</td><td><code>works_with_frontend</code> in the record; Deploy warns on a mismatch</td><td>High</td></tr>
-      <tr><td>Database before a release</td><td>Nightly dump</td><td>Named backup before each migration</td><td>High</td></tr>
-      <tr><td>Backend settings (the parameter store)</td><td>AWS already keeps every old value of a setting</td><td>Write the version of each changed setting into the release log</td><td>Medium</td></tr>
-      <tr><td>Infrastructure (Terraform)</td><td>State is in a versioned bucket</td><td>Tag the infra repo (<code>infra-1.2.0</code>)</td><td>Medium</td></tr>
-      <tr><td>Plan wording, points and limits</td><td>Edited in place</td><td>A history table: every save is a version, with who and when, and a "put this back" button</td><td>Medium (limits changes hit every shop)</td></tr>
-      <tr><td>Service prices (Bun Maska, quotes)</td><td>An order keeps its own price</td><td>Same history table as plans</td><td>Low</td></tr>
+      <tr><td>Backend settings (the parameter store)</td><td>AWS already keeps every old value of a setting</td><td>Write the version of each changed setting into the release</td><td>Medium</td></tr>
+      <tr><td>Plan wording, points and limits</td><td>Edited in place (only price and description make a version)</td><td>A history table with who and when and a "put this back" button</td><td>Medium</td></tr>
+      <tr><td>Service prices (Bun Maska, quotes)</td><td>An order keeps its own price</td><td>Same history table</td><td>Low</td></tr>
       <tr><td>GST, grace days and other billing settings</td><td>Edited in place; invoices keep their own tax figures</td><td>History table with who and when</td><td>Medium</td></tr>
-      <tr><td>Terms, Privacy, FAQs</td><td><b>Already versioned</b></td><td>Nothing</td><td>-</td></tr>
-      <tr><td>Shop templates and the template toolkit</td><td><b>Already versioned</b> and frozen</td><td>Nothing</td><td>-</td></tr>
-      <tr><td>Shops' uploaded images</td><td>A deleted file is gone</td><td>Turn on bucket versioning with a 30-day clean-up</td><td>Medium, costs a little</td></tr>
-      <tr><td>The box's own files (<code>runtime/</code>: web server, compose)</td><td>Copied fresh on each deploy</td><td>Ship them inside the backend release number, so they roll back together</td><td>Medium</td></tr>
-      <tr><td>The public API's shape (OpenAPI)</td><td>Regenerated</td><td>Store a copy in each backend release; a build step flags breaking changes</td><td>Medium</td></tr>
+      <tr><td>Shops' uploaded images</td><td>A deleted file is gone</td><td>Bucket versioning with a 30-day clean-up</td><td>Medium, costs a little</td></tr>
+      <tr><td>The box's own files (<code>runtime/</code>)</td><td>Copied fresh on each deploy; they belong to the Deploy run, not the backend number</td><td>Ship them inside the backend release so they roll back together</td><td>Medium</td></tr>
+      <tr><td>The public API's shape (OpenAPI)</td><td>Regenerated</td><td>Store a copy in each backend release and flag breaking changes</td><td>Medium</td></tr>
+      <tr><td>Terms, Privacy, FAQs; shop templates</td><td><b>Already versioned</b></td><td>Nothing</td><td>-</td></tr>
     </tbody></table></div>
 </section>
 
 <section>
-  <div class="sec-head"><h2>Built so far</h2></div>
-  <div class="callout ok"><b>Step 1, the backend, is built and working</b><span>The backend repo's <b>Build release</b> gets the next number from the release register (step 4c), runs the fast tests, stores the image in ECR under that number, records the release and tags the commit. The infra Deploy takes that number, checks the image and record exist, and builds nothing. ECR tags cannot be reused. Rolling back is deploying the older number. The build runs only the fast tests (the full suite stays on a developer machine), and the database is not backed up automatically before a deploy until step 3.</span></div>
-  <div class="callout ok" style="margin-top:14px"><b>Step 2, frontend and homepage, is built (waiting to be merged)</b><span>The frontend repo and the homepage repo each get a <b>Build release</b> workflow like the backend's. The frontend release is the four finished apps; the homepage release is the site built with the live Terms, Privacy, FAQs and plans (so it needs the live backend and stops without it). Each is stored in the artifacts bucket under <code>releases/&lt;service&gt;/&lt;version&gt;/</code> with a write-once release record (commit, address it was built for, number of files, a fingerprint of all files, and for the frontend the oldest backend it works with). The infra Deploy takes <code>frontend_version</code> and <code>homepage_version</code>, downloads that folder and publishes it; nothing is rebuilt, so a rollback takes seconds, and the old checkout token and branch input are gone. The homepage's version is the plain number in its <code>VERSION</code> file (no <code>-b7</code> suffix), because every build moves the file on. <b>Not part of this step:</b> the runtime <code>config.json</code> for addresses: the address is built into each release, which is fine with one environment. <b>Not tried on AWS yet.</b></span></div>
-  <div class="callout ok" style="margin-top:14px"><b>Step 4c, the release register, is built (waiting to be merged)</b><span>One small DynamoDB table now knows every release of the backend, frontend and homepage, so no repo keeps a <code>VERSION</code> file any more and nobody merges a "next version" pull request. You choose <code>bump</code> (patch, minor or major) when you press Build release; the register reads the last number and hands out the next one, safely even if two builds start together. Each row says: service, version, status (building, built or failed), destructive (yes/no), deployed (yes/no and when), and where the files are (ECR image or S3 folder), plus the commit and notes. The files stay in ECR and S3; the table is the index. The Deploy reads it, marks a release deployed, and now also refuses a frontend that needs a newer backend than the one that will be live. The old S3 records and the live-version notes are gone. Cost: cents a month. One-time set-up for the owner: apply the infra Terraform, then run the backfill script that loads the existing releases (see the infra repo, <code>docs/release-register.md</code>).</span></div>
-  <div class="callout ok" style="margin-top:14px"><b>Step 3, database safety, is built (waiting to be merged)</b><span>Three things, in the infra repo. <b>1. A named backup before every migration:</b> when a backend deploy has database changes, the box first saves <code>pre-&lt;version&gt;</code> (kept 90 days) and stops before touching anything if it cannot; a deploy with no database change takes none. <b>2. Rolling back now works across a migration:</b> an older image cannot find a database that is ahead of it, so it used to stop; the box now skips the migrations in that case (the older code runs on the newer database, which is safe when the release only added things). <b>3. A going-back check:</b> the Deploy remembers what is live and, when you type an older version, reads the release records in between; going back past a release marked <i>destructive</i> is refused (it names the backup to restore) unless you tick <code>allow_destructive_rollback</code>. Step by step restore: <code>storeease-infra/docs/operations.md</code>. Tested: the check (8 tests) and the migration decision (5 tests); <b>not tried on AWS yet</b>. On RDS later, the backup becomes a named snapshot. Still open: a one-click restore, and the database "min revision" field (the destructive tick covers it for now).</span></div>
-  <div class="callout ok" style="margin-top:14px"><b>Step 4, plan versions, is built (waiting to be merged)</b><span>Each plan is at v1, v2, v3…; a new price or description makes the next. Each business shows its version, and an admin upgrades it by hand: at once if the amount is the same, otherwise with <b>30 days’ notice</b>, from the first renewal after it, with <b>auto-pay turned off shortly before</b> to be approved again. Scheduled future prices and the plan-wide move were removed. Shops on a hand-set amount have no version.</span></div>
-</section>
-
-<section>
-  <div class="sec-head"><h2>Order of work</h2></div>
-  <div class="flow">
-    <div class="step g"><b>1. Backend</b><span>Built: Build release, ECR versions, Deploy by version</span></div><span class="arr">→</span>
-    <div class="step g"><b>2. Frontend + homepage</b><span>Built: release store, Deploy by version (config file later)</span></div><span class="arr">→</span>
-    <div class="step g"><b>3. Database safety</b><span>Built: backup before, safe rollback, going-back check</span></div><span class="arr">→</span>
-    <div class="step g"><b>4. Price versions</b><span>Built: v1, v2… and a manual upgrade per business</span></div><span class="arr">→</span>
-    <div class="step g"><b>5. Deployment steps page</b><span>One page for everything</span></div>
-  </div>
-  <div class="tbl" style="margin-top:14px"><table>
-    <thead><tr><th>Part</th><th>Work</th><th>How we check it</th></tr></thead>
-    <tbody>
-      <tr><td>Backend repo</td><td>"Build release" workflow (version input, refuses an existing one), release record, price pointer and the admin list, history tables</td><td>The existing test suite plus tests for the pointer, the admin list and the move-all</td></tr>
-      <tr><td>Frontend and homepage repos</td><td>"Build release" workflows; the config file for addresses; admin screens for price versions and history</td><td>Existing tests; a release deployed to a copy of the real setup</td></tr>
-      <tr><td>Infra repo</td><td>The Deploy workflow takes version inputs instead of branch names; release store; ECR tags unchangeable; the backup-before step; a list of the latest releases in each run's summary</td><td>Deploy an older version for real, then the newer again, before calling it done</td></tr>
-      <tr><td>Handbook, context, tester guide</td><td>This plan moves to Architecture. <b>A new "Deployment steps" page</b> covers every service (build, deploy, roll back, backup, restore), written as the last step and kept true after that. Tester steps for the admin price list and the move-all.</td><td>Handbook check</td></tr>
-    </tbody></table></div>
-</section>
-
-<section>
-  <div class="sec-head"><h2>Questions to answer</h2></div>
+  <div class="sec-head"><h2>Decisions made</h2></div>
   <div class="tbl"><table>
-    <thead><tr><th>Question</th><th>Recommended answer</th></tr></thead>
+    <thead><tr><th>Question</th><th>What was decided</th></tr></thead>
     <tbody>
-      <tr><td>Who chooses the version number?</td><td>You type it when you press Build (your example, 1.0.0, 1.1.0, ...). The build refuses a number that exists and tags the commit.</td></tr>
-      <tr><td>When prices change, do existing shops stay on the old price forever?</td><td>As long as they keep renewing the same plan and period (today's rule). Moving them is a deliberate admin action with a notice.</td></tr>
-      <tr><td>Do the build and deploy run on the same trigger, or only by hand?</td><td>Build by hand or on a version tag; deploy always by hand with approval, as now.</td></tr>
-      <tr><td>Keep how many old releases?</td><td>The last 20 of each plus anything live or previous. Costs next to nothing.</td></tr>
-      <tr><td>A staging environment?</td><td>Not in this plan. The release store and config file make it possible later.</td></tr>
+      <tr><td>Who chooses the version number?</td><td>Nobody types it. You choose patch, minor or major; the register gives the next one. The first release of a service is 1.0.0.</td></tr>
+      <tr><td>Do existing shops stay on the old price forever?</td><td>Until an admin upgrades them on the business page, with 30 days' notice when the amount changes.</td></tr>
+      <tr><td>Build and deploy: same trigger?</td><td>No. Both run by hand; Deploy asks for approval, as before.</td></tr>
+      <tr><td>How many old releases are kept?</td><td>ECR keeps the last 20 images. Frontend and homepage folders are kept for good (they are small).</td></tr>
+      <tr><td>Is the database restored automatically?</td><td>Never. The system names the backup and prints the command; a person runs it.</td></tr>
+      <tr><td>A staging environment?</td><td>Not built. Versioned releases make it possible later.</td></tr>
     </tbody></table></div>
 </section>
 
 <section>
   <div class="sec-head"><h2>Not included</h2></div>
-  <div class="prose"><p>Automatic deploys on merge. Zero-downtime blue/green for the app server (the box restarts the API in seconds; the database comes later with RDS). A staging environment. Versioning of shop owners' own product data. Rolling the database back <i>automatically</i>: it is always a person's decision.</p></div>
+  <div class="prose"><p>Automatic deploys on merge. Zero-downtime blue/green for the app server (the box restarts the API in seconds; the database comes later with RDS). A staging environment. Versioning of shop owners' own product data. Rolling the database back <i>automatically</i>: it is always a person's decision. The <code>config.json</code> for addresses. A one-click restore. A "minimum database revision" field on each release (the destructive flag covers it for now).</p></div>
 </section>
 
 <nav class="pager"></nav>
-<footer class="foot">A plan, not yet built. Built from the code on main, 19 Dec 2026.</footer>
+<footer class="foot">Built from a plan proposed 19 Dec 2026. When this page and a repository disagree, the repository wins.</footer>
 </main>
 </div>
 <script src="assets/billing.js"></script>
@@ -257,7 +292,7 @@
     if (d) {
       const s = svc[+d.dataset.d], pick = $('rel').querySelector('select[data-i="' + d.dataset.d + '"]').value.replace(' (live)', '');
       if (pick === s.live) { $('relLog').textContent = s.n + ' is already on ' + pick + '. Nothing to do.'; return; }
-      $('relLog').textContent = s.n + ': checking ' + pick + ' exists... backing up... deploying... health check passed.\nLive is now ' + pick + '.';
+      $('relLog').textContent = s.n + ': checking ' + pick + ' is in the register... safety check... deploying... health check passed.\nLive is now ' + pick + '.';
       s.prev = s.live; s.live = pick; rel();
     } else if (b) {
       const s = svc[+b.dataset.b];
@@ -266,18 +301,40 @@
     }
   });
   rel();
-  /* database helper */
+  /* can I go back? */
   const kC = B.seg('dbK', db), dC = B.seg('dbD', db), wC = B.seg('dbW', db);
   function db() {
     const k = kC(), d = dC(), w = wC(); let cls = 'ok', h;
-    const restore = w === 'box' ? 'Restore the <code>pre-</code> backup with the restore script (the API stops for a few minutes; orders placed since the backup are lost, so pause orders first).' : 'Use an RDS point-in-time restore to just before the deploy; it creates a new database, then switch the three addresses and restart (15 to 40 minutes).';
+    const restore = w === 'box'
+      ? 'Restore the <code>pre-</code> backup with <code>bin/restore-db.sh</code> on the box (the API stops for a few minutes; orders placed since the backup are lost, so pause orders first).'
+      : 'Use an RDS point-in-time restore to just before the deploy; it creates a new database, then switch the three addresses and restart (15 to 40 minutes).';
     if (d === 'yes') { cls = 'bad'; h = '<b>Roll the code back first, then decide about the data.</b> Deploy the older version to stop more bad writes. ' + restore + ' A person decides which wrong rows to fix by hand or which time to restore to.'; }
     else if (k === 'none') h = '<b>Deploy the older version. Done.</b> The database did not change, so nothing else is needed.';
-    else if (k === 'add') h = '<b>Deploy the older version. Done.</b> The database only gained things the older code ignores, so both versions run on it. Leave the new columns in place; the next release uses them.';
-    else { cls = 'warn'; h = '<b>Stop: the older code may not run on this database.</b> Something was removed or renamed. The Deploy will refuse the older version unless its <code>min_db_revision</code> allows it. The safe path is a small fix-forward release. If that is not possible: ' + restore; }
+    else if (k === 'add') h = '<b>Deploy the older version. Done.</b> The database only gained things the older code ignores, so both versions run on it (the box skips the migrations). Leave the new columns in place; the next release uses them.';
+    else { cls = 'warn'; h = '<b>Deploy refuses the older version.</b> Something was removed or renamed. The message names the oldest release that did it and the run summary says whether its backup exists. Then either: ' + restore + ' and Deploy the older version with <b>Override the safety checks</b> ticked; or, if you are sure the older code still works, just tick <b>Override the safety checks</b>. A small fix-forward release is often the calmest choice.'; }
     $('dbA').className = 'ans ' + cls; $('dbA').innerHTML = h;
   }
   db();
+  /* failure after a database change */
+  const sC = B.seg('fxS', fx);
+  function fx() {
+    const s = sC();
+    const on = {
+      ok: ['fx1', 'fx2', 'fx3', 'fx4', 'fx5'],
+      mig: ['fx1', 'fx2', 'fx6'],
+      back: ['fx1', 'fx2', 'fx3', 'fx4', 'fx7', 'fx8'],
+      restore: ['fx1', 'fx2', 'fx3', 'fx4', 'fx7', 'fx9']
+    }[s];
+    ['fx1', 'fx2', 'fx3', 'fx4', 'fx5', 'fx6', 'fx7', 'fx8', 'fx9'].forEach(id => { $(id).classList.toggle('dim', on.indexOf(id) < 0); });
+    const msg = {
+      ok: ['ok', '<b>Nothing to do.</b> The new version answered its health check, the register marks it deployed and the run summary shows it. The backup stays for 90 days in case you need it later.'],
+      mig: ['warn', '<b>Read the error above the box output.</b> Each migration runs inside one database transaction, so normally nothing changed and the old version is still running. The log names the backup taken just before, and prints the restore command, in case the data looks wrong. The new version was never started.'],
+      back: ['ok', '<b>The box printed: "rolled back: the previous version is healthy again".</b> It also reminds you that this release changed the database and the older version now runs on it. That is fine when the release only added things. If the older version misbehaves, restore the backup named in the message.'],
+      restore: ['bad', '<b>The box printed: "rollback did not become healthy either".</b> The release removed or renamed something the older version needs. The log prints the exact line to run on the box: <code>sudo bash /opt/storeease/bin/restore-db.sh backups/pre-deploy/&lt;the backup&gt;</code>. Everything written since the backup is lost, so decide with that in mind. Then Deploy the older version.']
+    }[s];
+    $('fxA').className = 'ans ' + msg[0]; $('fxA').innerHTML = msg[1];
+  }
+  fx();
   /* price versions */
   let st;
   function reset() { st = { v: [{ n: 1, p: 499, on: 'Oct' }], shops: [{ n: 'Asha', v: 1 }, { n: 'Ravi', v: 1 }], extra: 0 }; pv(); }

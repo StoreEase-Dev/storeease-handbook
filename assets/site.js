@@ -118,6 +118,29 @@ window.HB_SITE = {
        "summary": "Every table and column, grouped by area, with diagrams of how they connect."
       }
      ]
+    },
+    {
+     "file": "plan-versioned-deploys.html",
+     "title": "Versioned deploys and price versions",
+     "summary": "Every release of the backend, frontend and homepage gets a version number, so going back is one click.",
+     "fromPlan": "2026-12-19",
+     "built": "2026-12-23",
+     "sub": [
+      {
+       "file": "plan-deployment-steps.html",
+       "title": "Deployment steps",
+       "summary": "Build, deploy, go back, back up and restore for every service, step by step.",
+       "fromPlan": "2026-12-23",
+       "built": "2026-12-23"
+      }
+     ]
+    },
+    {
+     "file": "plan-homepage-plans.html",
+     "title": "Homepage plans from the admin",
+     "summary": "The plans, Bun Maska and extra services on storeease.in come from what the admin saved, like the Terms and FAQs do.",
+     "fromPlan": "2026-12-19",
+     "built": "2026-12-23"
     }
    ]
   },
@@ -339,20 +362,6 @@ window.HB_SITE = {
        "summary": "The login, sign-up and password pages live at auth.storeease.in.",
        "status": "building",
        "proposed": "2026-12-18"
-      },
-      {
-       "file": "plan-homepage-plans.html",
-       "title": "Homepage plans from the admin",
-       "summary": "The plans, Bun Maska and extra services on storeease.in come from what the admin saved, like the Terms and FAQs do.",
-       "status": "proposed",
-       "proposed": "2026-12-19"
-      },
-      {
-       "file": "plan-versioned-deploys.html",
-       "title": "Versioned deploys and price versions",
-       "summary": "Every release of the backend, frontend and homepage gets a version number, so going back is one click.",
-       "status": "building",
-       "proposed": "2026-12-19"
       },
       {
        "file": "plan-cost-profit.html",

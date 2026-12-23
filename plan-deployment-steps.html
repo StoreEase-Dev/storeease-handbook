@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deployment steps · StoreEase Handbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+<link rel="stylesheet" href="assets/billing.css">
+<style>
+.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--bg)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--green);color:var(--ink);font-weight:800}
+.steps li.warn{border-color:var(--fg);background:var(--warn-tint)}
+.chk{display:grid;gap:8px}
+.chk label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg);cursor:pointer}
+.chk label.done{background:var(--tint);text-decoration:line-through;color:var(--muted)}
+.chk input{width:18px;height:18px;margin-top:3px}
+.bar{height:12px;border-radius:999px;background:var(--chip);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);width:0;transition:width .2s}
+.cmd{font-family:var(--mono);font-size:.82rem;background:var(--chip);border-radius:10px;padding:8px 10px;overflow-x:auto;white-space:pre}
+</style>
+</head>
+<body>
+<div class="frame">
+<aside class="side"></aside>
+<main>
+<header class="top">
+  <span class="eyebrow">Architecture · built</span>
+  <h1>Deployment steps</h1>
+  <p class="lead">Build, deploy, go back, back up and restore, for every service, in the order you do them. Pick what you want to do and the steps appear.</p>
+</header>
+
+<section>
+  <div class="sec-head"><h2>The shape of every release</h2></div>
+  <div class="flow">
+    <div class="step"><b>1. Build</b><span>In the service's own repo: Actions → Build release → pick <code>bump</code></span></div><span class="arr">→</span>
+    <div class="step"><b>2. Register</b><span>The build gets the next number and writes the release in the register</span></div><span class="arr">→</span>
+    <div class="step"><b>3. Deploy</b><span>In the infra repo: Actions → Deploy → tick the service, type the number</span></div><span class="arr">→</span>
+    <div class="step g"><b>4. Check</b><span>The run summary, the site, the register's deploy history</span></div>
+  </div>
+  <p class="hint">Nothing builds at deploy time and nothing deploys by itself. Building a release never changes the live site. Deploying is always by hand. Why it works this way: <a href="plan-versioned-deploys.html">Versioned deploys</a>.</p>
+</section>
+
+<section>
+  <div class="sec-head"><h2>If you only read one thing: the database</h2></div>
+  <div class="callout info"><b>Code goes back in seconds. The database does not.</b><span>Customers keep writing orders, so the database stays as it is when you deploy an older version. That is fine when the release only <b>added</b> things (the older code ignores them). It is a problem when a release <b>removed or renamed</b> something. For that case the box takes a <b>backup just before</b> the release changes the database. If you must go back, Deploy refuses and tells you which backup to restore. Restoring throws away everything written since the backup, so a person decides. The full story, with pictures: <a href="plan-versioned-deploys.html#plain">In plain words: why going back is tricky</a>.</span></div>
+  <div class="grid g3" style="margin-top:12px">
+    <div class="card"><h3>Release only added things</h3><p>Go back freely. Nothing else to do.</p></div>
+    <div class="card"><h3>Release removed or renamed</h3><p>Deploy refuses and prints the steps: the exact restore command, then what to tick in Deploy.</p></div>
+    <div class="card"><h3>Deploy failed on the box</h3><p>Read the box output. It says if the older version is healthy, or prints the restore command.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Pick what you want to do</h2></div>
+  <div class="demo" style="grid-template-columns:1fr">
+    <div class="field"><b>Which service?</b>
+      <div class="seg" id="sSvc"><button type="button" data-v="backend" aria-pressed="true">Backend</button><button type="button" data-v="frontend" aria-pressed="false">Frontend</button><button type="button" data-v="homepage" aria-pressed="false">Homepage</button><button type="button" data-v="infra" aria-pressed="false">Infrastructure</button></div></div>
+    <div class="field"><b>What do you want to do?</b>
+      <div class="seg" id="sAct"><button type="button" data-v="ship" aria-pressed="true">Put a new version live</button><button type="button" data-v="back" aria-pressed="false">Go back to an older one</button><button type="button" data-v="check" aria-pressed="false">See what is live</button></div></div>
+    <ol class="steps" id="sOut" aria-live="polite"></ol>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Release day checklist</h2></div>
+  <p>For a release that touches the backend, the frontend and the homepage. Tick as you go; nothing is saved.</p>
+  <div class="demo" style="grid-template-columns:1fr">
+    <div class="bar" aria-hidden="true"><i id="ckBar"></i></div>
+    <div class="chk" id="ck"></div>
+    <div class="row"><span id="ckN" class="live"></span><button class="btn" type="button" id="ckReset">Untick everything</button></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>When a change touches more than one service</h2></div>
+  <div class="flow">
+    <div class="step"><b>Backend first</b><span>It is additive: the older frontend still works on it</span></div><span class="arr">→</span>
+    <div class="step"><b>Frontend next</b><span>Deploy refuses it if it needs a newer backend than the live one</span></div><span class="arr">→</span>
+    <div class="step"><b>Homepage last</b><span>Its build reads the live plans and legal text from the backend, so the backend must be live first</span></div>
+  </div>
+  <p class="hint">You can tick all three in one Deploy run. They go in this order, and the frontend check looks at the backend version you typed in the same run.</p>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Backups and restore</h2></div>
+  <div class="grid g3">
+    <div class="card"><h3>Every night</h3><p>At 02:00 India time the box saves the whole database to <code>backups/db/</code> in the artifacts bucket. Kept 14 days.</p></div>
+    <div class="card"><h3>Right before a database change</h3><p>A backend deploy that has a migration first saves <code>backups/pre-deploy/pre-&lt;version&gt;-&lt;time&gt;.sql.gz</code>. Kept 90 days. If the backup fails, nothing is touched.</p></div>
+    <div class="card"><h3>By hand</h3><p>On the box: <code>sudo /opt/storeease/bin/backup-db.sh pre-manual</code> saves a named one any time.</p></div>
+  </div>
+  <h3 style="margin:20px 0 8px">Restoring (this replaces the live database)</h3>
+  <div class="callout warn"><b>Everything written after the backup is lost</b><span>Orders, sign-ups, edits. Decide with that in mind, and tell people what was lost afterwards. The system never does this on its own.</span></div>
+  <div class="demo" style="grid-template-columns:1fr;margin-top:12px">
+    <div class="field"><b>Why are you restoring?</b>
+      <div class="seg" id="rWhy"><button type="button" data-v="rollback" aria-pressed="true">Going back past a release that removed something</button><button type="button" data-v="failed" aria-pressed="false">A deploy failed after it changed the database</button><button type="button" data-v="data" aria-pressed="false">Data went wrong</button></div></div>
+    <ol class="steps" id="rOut" aria-live="polite"></ol>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>If something fails</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>You see</th><th>What it means</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td>Build release stops at the register step with "Permission denied" or "jq not installed"</td><td>The build machine could not run the register script.</td><td>Fixed in the repo; pull <code>main</code> and run again. A used number is skipped, that is fine.</td></tr>
+      <tr><td>Build release fails after "Reserve the next version"</td><td>The number was taken, the build then failed. The register row says <code>failed</code>.</td><td>Fix the cause and run Build release again; it takes the next number. Failed numbers are never reused.</td></tr>
+      <tr><td>Deploy says the release is not in the register or not <code>built</code></td><td>Wrong number, or the build did not finish.</td><td>Check the number in the register (<code>list</code> below) and the build run.</td></tr>
+      <tr><td>Deploy: "REFUSED: going back… removed or renamed something"</td><td>A release in between was <code>destructive</code>. The message names the oldest one; the run summary says whether its backup exists.</td><td>Restore that backup (above), then Deploy the older version with <b>Override the safety checks</b> ticked. Or tick it now if you are sure the older code still works.</td></tr>
+      <tr><td>Deploy: "REFUSED: this frontend needs backend x or newer"</td><td>The live backend is older than the frontend needs.</td><td>Deploy the backend first (or in the same run).</td></tr>
+      <tr><td>The box says "rolled back: … is healthy again"</td><td>The new backend failed its health check; the previous one is back.</td><td>Look at the log lines above it for the cause. If it says the release changed the database, check the shop; the older version runs on the changed database.</td></tr>
+      <tr><td>The box says "rollback did not become healthy either"</td><td>The release changed the database in a way the older version cannot read.</td><td>Run the restore line the log prints (<code>restore-db.sh &lt;backup&gt;</code>), then Deploy the older version.</td></tr>
+      <tr><td>The box says "the migration failed"</td><td>One migration stopped. It ran in a single transaction, so normally nothing changed and the old version still runs.</td><td>Read the error. The backup taken just before is named in the log if the data looks wrong.</td></tr>
+      <tr><td>Homepage build: "needs the plans from …"</td><td>The backend's public plans address did not answer.</td><td>Deploy the backend first, then build the homepage again.</td></tr>
+    </tbody></table></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Handy commands</h2></div>
+  <p>Run these from a copy of the infra repo, with your AWS login active and <code>aws</code> and <code>jq</code> installed. The table name is <code>storeease-dev-releases</code>.</p>
+  <div class="grid g2">
+    <div class="card"><h3>What is live, and every release</h3>
+      <div class="cmd">RELEASES_TABLE=storeease-dev-releases bash scripts/release-register.sh live backend
+RELEASES_TABLE=storeease-dev-releases bash scripts/release-register.sh list backend</div></div>
+    <div class="card"><h3>Who deployed what, and how it ended</h3>
+      <div class="cmd">RELEASES_TABLE=storeease-dev-releases bash scripts/release-register.sh history</div></div>
+    <div class="card"><h3>List the backups</h3>
+      <div class="cmd">aws s3 ls s3://&lt;artifacts bucket&gt;/backups/pre-deploy/
+aws s3 ls s3://&lt;artifacts bucket&gt;/backups/db/</div></div>
+    <div class="card"><h3>One release in full</h3>
+      <div class="cmd">RELEASES_TABLE=storeease-dev-releases bash scripts/release-register.sh get backend 1.4.0</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Set up once</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Step</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td>1. Apply <code>bootstrap/</code> (the roles, including the register permissions)</td><td>Infra repo, on your computer, with <code>terraform apply</code></td></tr>
+      <tr><td>2. Run Deploy with <b>Terraform apply</b> only (creates the register table and the settings the builds read)</td><td>Infra repo, Actions</td></tr>
+      <tr><td>3. Set <code>BACKEND_RELEASE_ROLE_ARN</code>, <code>FRONTEND_RELEASE_ROLE_ARN</code>, <code>HOMEPAGE_RELEASE_ROLE_ARN</code> and <code>AWS_REGION</code> as repository variables</td><td>Each service repo → Settings → Actions → Variables</td></tr>
+      <tr><td>4. Load the releases that already exist: <code>scripts/backfill-release-register.sh</code> (safe to run twice)</td><td>Infra repo, on your computer</td></tr>
+      <tr><td>5. Run Build release, then Deploy</td><td>As above</td></tr>
+    </tbody></table></div>
+  <p class="hint">The full set-up of a new account is on <a href="setup.html">Set up production</a>; the day-to-day commands on <a href="deploy.html">Deploy and operate</a>.</p>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Not included</h2></div>
+  <div class="prose"><p>Automatic deploys. Restoring the database from a button. A staging environment. Deleting old frontend and homepage releases (kept for good; it is a manual job).</p></div>
+</section>
+
+<nav class="pager"></nav>
+<footer class="foot">Built from a plan proposed 23 Dec 2026. When this page and a repository disagree, the repository wins.</footer>
+</main>
+</div>
+<script src="assets/billing.js"></script>
+<script>
+(function () {
+  const B = Billing, $ = id => document.getElementById(id);
+  const li = (t, w) => '<li' + (w ? ' class="warn"' : '') + '><span>' + t + '</span></li>';
+  const name = { backend: 'Backend', frontend: 'Frontend', homepage: 'Homepage', infra: 'Infrastructure' };
+  const repo = { backend: 'the <b>backend</b> repo', frontend: 'the <b>frontend</b> repo', homepage: 'the <b>homepage</b> repo (storeease-global)' };
+  const ver = { backend: 'backend_version', frontend: 'frontend_version', homepage: 'homepage_version' };
+  const sC = B.seg('sSvc', pick), aC = B.seg('sAct', pick);
+  function pick() {
+    const s = sC(), a = aC(); let h = '';
+    if (s === 'infra') {
+      if (a === 'ship') h = li('Open a pull request with the Terraform change and get it merged.') + li('In the infra repo: Actions → <b>Deploy</b> → tick <b>Terraform apply</b> only → Run workflow.') + li('Read the plan in the run summary, then approve it when asked.') + li('Check the run finished green.');
+      else if (a === 'back') h = li('Find the older commit of the Terraform files (the state file itself is kept in a versioned bucket).') + li('Revert the change with a pull request, merge it.') + li('Run <b>Deploy</b> with <b>Terraform apply</b> only, read the plan, approve.');
+      else h = li('Infrastructure has no version number: <b>what is on <code>main</code> is the version</b>.') + li('To see what would change, run Deploy with Terraform apply and read the plan; do not approve.');
+    } else if (a === 'ship') {
+      h = li('In ' + repo[s] + ': Actions → <b>Build release</b> → Run workflow from <code>main</code>.') +
+        li('Choose <code>bump</code>: <b>patch</b> for a small fix, <b>minor</b> for a new feature, <b>major</b> for a breaking change.') +
+        (s === 'backend' ? li('Say whether the database change is <b>additive</b> (only adds things) or <b>destructive</b> (removes or renames). When unsure, say destructive: it only makes going back more careful.') : '') +
+        li('Wait for green. The run summary shows the version number, say <code>1.4.0</code>. The register now has it with status <code>built</code>; nothing is live yet.') +
+        (s === 'homepage' ? li('The homepage reads the live plans and legal text while it builds. If it stops saying it needs the plans, deploy the backend first.', true) : '') +
+        li('In the infra repo: Actions → <b>Deploy</b> → tick <b>' + name[s] + '</b> → type <code>' + '1.4.0' + '</code> in <code>' + ver[s] + '</code> → Run workflow.') +
+        (s === 'frontend' ? li('Deploy checks the live backend is new enough for this frontend. If it refuses, deploy the backend first.', true) : '') +
+        li(s === 'backend' ? 'Approve if asked. The box backs up the database first if there is a database change, migrates, starts the new version and checks it answers. If it does not, the previous version comes back by itself.' : 'Approve if asked. The files are copied (assets first, the page last) and the cache is cleared.') +
+        li('Check: the run summary, the site itself, and <code>scripts/release-register.sh history</code>. The release should now say <code>deployed</code>.');
+    } else if (a === 'back') {
+      h = li('Open the register (<code>scripts/release-register.sh list ' + s + '</code>) and pick the older number to return to.') +
+        (s === 'backend' ? li('Look at the releases newer than it: any marked <code>destructive</code>? If none, the older version runs on the current database.') : '') +
+        li('In the infra repo: Actions → <b>Deploy</b> → tick <b>' + name[s] + '</b> → type the <b>older</b> number → Run workflow. Nothing is rebuilt.') +
+        (s === 'backend' ? li('If Deploy says <b>REFUSED</b>, a release in between removed or renamed something. Restore the backup it names (see Backups and restore below), then run Deploy again with <b>Override the safety checks</b> ticked.', true) : '') +
+        (s === 'frontend' ? li('An older frontend runs on the newer backend as long as the backend releases only added things (the normal case).') : '') +
+        li('Check the site. Release rows keep <code>deployed</code> and the time, so the history still shows what was live and when.');
+    } else {
+      h = li('Run <code>RELEASES_TABLE=storeease-dev-releases bash scripts/release-register.sh live ' + s + '</code>. It prints the live version.') +
+        li('<code>... list ' + s + '</code> prints every release with its status, whether it was deployed and whether it is destructive.') +
+        li('<code>... history</code> shows the latest deploy attempts: who, which version, how it ended, and the link to the run.');
+    }
+    $('sOut').innerHTML = h;
+  }
+  pick();
+
+  /* checklist */
+  const items = [
+    'Take back any scheduled price on the admin Plans page (the database change refuses to run if one is scheduled)',
+    'Backend repo: Build release (choose <code>bump</code> and additive or destructive). Note the number',
+    'Frontend repo: Build release. Note the number',
+    'Homepage repo: Build release (needs the backend live first if plans or legal text changed)',
+    'Infra repo: Deploy with Backend, Frontend and Homepage ticked and the three numbers typed in',
+    'Approve the run if it asks. Watch the backend job: the backup, the migration, the health check',
+    'Read the run summary: the safety check and the register notes',
+    'Open the site: admin Plans page shows the version list; a shop page loads; the homepage shows the plans',
+    'Run <code>history</code>: one row per service, each <code>succeeded</code>'
+  ];
+  $('ck').innerHTML = items.map((t, i) => '<label><input type="checkbox" data-i="' + i + '"><span>' + t + '</span></label>').join('');
+  function ck() {
+    const boxes = $('ck').querySelectorAll('input'); let n = 0;
+    boxes.forEach(b => { b.parentNode.classList.toggle('done', b.checked); if (b.checked) n++; });
+    $('ckBar').style.width = Math.round(100 * n / items.length) + '%';
+    $('ckN').innerHTML = '<b>' + n + '</b> of ' + items.length + ' done' + (n === items.length ? ' 🎉' : '');
+  }
+  $('ck').addEventListener('change', ck);
+  $('ckReset').addEventListener('click', () => { $('ck').querySelectorAll('input').forEach(b => { b.checked = false; }); ck(); });
+  ck();
+
+  /* restore */
+  const wC = B.seg('rWhy', rs);
+  function rs() {
+    const w = wC();
+    const find = li('Find the backup: <code>aws s3 ls s3://&lt;artifacts bucket&gt;/backups/pre-deploy/</code>. Its name starts with the release it was taken before, e.g. <code>pre-1.4.0-…</code>: the data as it was just before 1.4.0 changed it.');
+    const run = li('On the box (<code>aws ssm start-session --target &lt;instance id&gt;</code>): <code>cd /opt/storeease &amp;&amp; sudo bash bin/restore-db.sh backups/pre-deploy/&lt;that file&gt;</code>. Type <code>restore</code> when it asks. The API stops, the database is replaced, the API starts.', true);
+    let h;
+    if (w === 'rollback') h = li('In Deploy, the refusal named the <b>oldest</b> release that removed something, and the run summary said whether its backup exists. Use that one.') + find + (run) + li('Run <b>Deploy</b> with Backend ticked, the older number, and <b>Override the safety checks</b> ticked (you have restored the database yourself).') + li('Check the shop works. Say what was lost, if anything.');
+    else if (w === 'failed') h = li('Read the box output in the failed run. It printed the exact restore line and the backup name taken in that deploy.') + run + li('Run <b>Deploy</b> with Backend ticked and the version that was live before (tick <b>Override the safety checks</b>).') + li('Check the shop works.');
+    else h = li('First stop more bad writes: Deploy the older code if a release caused it (see "Go back").') + li('Decide <b>which moment</b> to go back to. The nightly backups are in <code>backups/db/</code>; <code>pre-deploy</code> ones are exactly before a release.') + run + li('Check the shop works. Everything after that moment has to be re-entered by hand.');
+    $('rOut').innerHTML = h;
+  }
+  rs();
+})();
+</script>
+<script src="assets/site.js"></script><script src="assets/shell.js"></script>
+</body>
+</html>
