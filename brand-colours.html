@@ -152,6 +152,23 @@ details.dev summary{font-weight:800;cursor:pointer;color:var(--muted)}
 .rb select,.rb input{font:inherit;font-weight:700;color:var(--fg);background:var(--paper);border:2px solid var(--line);border-radius:10px;padding:6px 8px;min-width:0}
 .rbres{display:flex;gap:4px;flex-wrap:wrap}
 </style>
+<style>
+.rv{display:grid;gap:4px}
+.rvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.rvt{border:2px solid var(--fg);border-radius:12px;overflow:hidden;background:var(--paper);cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit}
+.rvt[aria-pressed="true"]{box-shadow:0 0 0 3px var(--green)}
+.rvt .h{padding:6px 10px;font-weight:800;font-size:.78rem}
+.rvt .b{padding:10px;display:grid;gap:6px}
+.rvt .c{border-radius:8px;padding:6px 8px;font-size:.72rem}
+.rvt .k{border-radius:999px;padding:4px 8px;font-weight:800;font-size:.72rem;display:inline-block}
+.rvt .m{padding:4px 10px;font-size:.74rem;font-weight:800;border-top:2px solid var(--fg);background:var(--paper)}
+.rvmatrix{overflow-x:auto;margin-top:10px}
+.rvmatrix table{border-collapse:collapse;font-size:.85rem}
+.rvmatrix td,.rvmatrix th{border:2px solid var(--line);padding:4px 10px;text-align:center}
+.rvmatrix .ok{color:var(--green-text);font-weight:800}.rvmatrix .mid{color:var(--warn);font-weight:800}.rvmatrix .no{color:var(--danger);font-weight:800}
+.apirow{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.apistop{border:2px solid var(--danger);background:var(--danger-tint);border-radius:12px;padding:10px 12px;margin-top:10px}
+</style>
 </head>
 <body>
 <div class="frame">
@@ -361,6 +378,64 @@ details.dev summary{font-weight:800;cursor:pointer;color:var(--muted)}
   <div class="callout info" style="margin-top:14px"><b>Logos with no colour</b>A black, white or grey logo has no colour to borrow. Then the cards use calm grey recipes plus three safe colours (blue, teal and amber), and the owner can pick their own.</div>
 </section>
 
+<section id="who-sees">
+  <div class="sec-head"><h2>Who sees what</h2><p>Updated 23 Dec 2026. The colour picker works with <b>every template</b>, whoever made it. The three designs that shipped first are just ordinary templates now (the old copies stay only as a fallback until the screenshot check passes on live shops).</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Person</th><th>Sees</th><th>Never sees</th></tr></thead>
+    <tbody>
+      <tr><td><b>A shop owner</b></td><td>Their <b>own logo</b> and the colour schemes for <b>their own shop</b>. Four to six ready cards, one brand colour, the exact button colour box.</td><td>Other shops' logos, the sample logos, or a recipe that cannot be read.</td></tr>
+      <tr><td><b>A template developer</b></td><td>The skill's reports, the <b>logo shelf</b> (15 to 20 well-known logos kept for development) and every recipe on every logo, on their own laptop.</td><td>Any real shop's data.</td></tr>
+      <tr><td><b>A StoreEase admin</b></td><td>A <b>review screen</b> for each template version: all the logos, all the recipes, every editable parameter and the API check (below).</td><td>-</td></tr>
+    </tbody></table></div>
+  <div class="callout info"><b>About the sample logos</b><span>The logo shelf is only used inside our own tools and the admin portal to test recipes. It is never shown to customers and never published. The demo on this public page uses made-up logos only.</span></div>
+</section>
+
+<section id="designer-flow">
+  <div class="sec-head"><h2>How a template developer works</h2><p>Most of this is the skill that already exists (<code>/parameterize-template</code>), plus the steps marked <b>new</b>. Press a step to see what it prints.</p></div>
+  <div class="flow" id="dfSteps" role="group" aria-label="Developer steps"></div>
+  <div class="term" id="dfTerm" aria-live="polite" style="margin-top:12px"></div>
+  <div class="callout warn" style="margin-top:12px"><b>The skill stops when the engine can't do something</b><span>If a design needs data or a form that StoreEase's API does not offer (a wishlist, blog posts, posting reviews), the skill <b>holds</b>, writes a short "needs these new APIs" list (what, why, the shape of the data) and does not go on. That list becomes the backend and frontend issues, so a new API can be built before the template is.</span></div>
+  <div class="prose" style="margin-top:10px"><ul>
+    <li><b>Parameters are written by the skill</b> (which places the owner can edit, and with what type, limits and default). The developer reviews every one: keep, rename, change a limit, or remove it.</li>
+    <li><b>Recipes are written by the skill too</b>: two to four ways to colour the template from one brand colour (page, cards, text, button, header). The developer adjusts them.</li>
+    <li><b>The logo shelf command</b> shows how each recipe looks on a chosen logo, or on all of them: <code>npm run recipes -- clean-store --logo &lt;name&gt;</code> and <code>--all</code>. It uses the same colour code as the dashboard, so what the developer sees is what shops will get.</li>
+  </ul></div>
+</section>
+
+<section id="admin-review">
+  <div class="sec-head"><h2>The admin's review screen</h2><p>When a template version is built, the admin opens it in the admin portal and goes through four tabs before publishing. Try the mock-up: the logos here are made-up.</p></div>
+  <div class="demo-box rv">
+    <div class="seg" id="rvTab" role="group" aria-label="Review tab"><button type="button" data-v="rec" aria-pressed="true">Recipes on logos</button><button type="button" data-v="par" aria-pressed="false">Parameters</button><button type="button" data-v="api" aria-pressed="false">API check</button></div>
+    <div id="rvRec">
+      <div class="row" style="margin-top:12px"><button type="button" class="btn" id="rvPrev" aria-label="Previous logo">◀</button><b id="rvLogoName"></b><button type="button" class="btn" id="rvNext" aria-label="Next logo">▶</button><span class="hint" id="rvCount"></span></div>
+      <div class="rvgrid" id="rvTiles" style="margin-top:10px"></div>
+      <div class="checks" id="rvChecks" aria-live="polite" style="margin-top:10px"></div>
+      <button type="button" class="btn" id="rvAll" style="margin-top:10px">Show every recipe on every logo</button>
+      <div class="rvmatrix" id="rvMatrix" hidden></div>
+    </div>
+    <div id="rvPar" hidden>
+      <p class="hint">Every place the owner can change, written by the skill and reviewed by the developer. The admin reads them here before publishing.</p>
+      <div class="tbl"><table><thead><tr><th>Section</th><th>Field</th><th>Type</th><th>Limits</th><th>Default</th></tr></thead><tbody id="rvParBody"></tbody></table></div>
+    </div>
+    <div id="rvApi" hidden>
+      <label class="hint"><input type="checkbox" id="rvWish"> Pretend this template also has a wishlist</label>
+      <div id="rvApiList" style="margin-top:8px"></div>
+    </div>
+  </div>
+  <div class="prose" style="margin-top:10px"><p>A tile marked <b>✓</b> is readable as is. <b>~</b> means the shade had to change a lot, so the shop may not look quite like its brand (the admin can accept it). <b>✗</b> means it can't be made readable and blocks approval. Shops never see this screen: they get only their own logo and only the cards that passed.</p></div>
+</section>
+
+<section id="easier">
+  <div class="sec-head"><h2>Making it easier to build and test a template</h2><p>Every developer already has a laptop, so the laptop is the main way. A browser editor is kept for when someone wants to work on the go.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Way</th><th>What it is</th><th>When</th></tr></thead>
+    <tbody>
+      <tr><td><b>Laptop (main)</b></td><td>Clone the templates repo, run the skill in Claude Code, preview with <code>npm run dev</code>, try recipes with <code>npm run recipes</code>, open a pull request.</td><td>Every day</td></tr>
+      <tr><td><b>Codespace (on the go)</b></td><td>A ready-made browser editor of the templates repo (everything installed, preview running, Claude Code inside, signed in with the developer's own account). A push opens a pull request.</td><td>Away from the laptop</td></tr>
+      <tr><td><b>Template studio in the admin (later, maybe)</b></td><td>A code editor, Claude keys, uploads and a separate <code>template-dev</code> address, all inside StoreEase. It needs a safe sandbox for running designer code, key storage and spend limits, and it repeats what the skill and Codespace already give. Not built now; revisit if a designer cannot use the laptop or Codespace routes.</td><td>Not now</td></tr>
+    </tbody></table></div>
+</section>
+
 <section id="approval">
   <div class="sec-head"><h2>Catching bad templates before approval</h2><p>Before a new template version can go live, an automatic check tries each of its recipes with 12 very different brand colours (red, yellow, navy, pink…). The admin sees the result next to the version, so a template that only looks good in blue is caught before any customer gets it. This is the check for the template chosen in <a href="#try">Try it</a>: each small tile is "header + page + button".</p></div>
   <div class="strip" id="strip"></div>
@@ -394,7 +469,8 @@ details.dev summary{font-weight:800;cursor:pointer;color:var(--muted)}
       <tr><td><b>storeease-templates</b></td><td><code>template.json</code> gets <code>colours.recipes</code>; templates use only the role variables. The skill proposes recipes and refuses hard-coded colours. <code>npm run check</code> runs the 12-colour test.</td></tr>
       <tr><td><b>Template SDK</b></td><td>The role CSS variables (<code>--se-bg</code>, <code>--se-accent</code>…), the recipe format, and the scheme builder, shared by the editor and the pipeline.</td></tr>
       <tr><td><b>Dashboard</b></td><td><i>Changed 2026-12-20: Store settings no longer has colours; they are each template's own settings.</i> Was: Store settings: brand colours from the logo, editable. Template editor: suggestion cards, own colour with logo chips, advanced exact button colour with contrast badge and Fix it.</td></tr>
-      <tr><td><b>Admin portal</b></td><td>The colour report strip next to each version, before approval.</td></tr>
+      <tr><td><b>Admin portal</b></td><td><b>A review screen for each template version</b> (<a href="#admin-review">above</a>): the logo shelf with every recipe on every logo, every editable parameter, the API check and the colour report. The admin approves and publishes from there.</td></tr>
+      <tr><td><b>Templates repo and skill</b></td><td>The skill gets a recipe step and a stronger API check that holds. New commands: <code>npm run recipes -- &lt;template&gt; --logo &lt;name&gt;</code> and <code>--all</code>. A logo shelf of 15 to 20 well-known logos is kept in the private repo for development only. The pipeline sends the parameters, recipes, API check and colour report with each build. A Codespace setup is added for working on the go.</td></tr>
       <tr><td><b>Backend</b></td><td>Stores the brand colours (store settings) and the chosen scheme (the owner's template design: recipe, seed, optional exact accent). Recomputes contrast on publish and refuses an unreadable scheme.</td></tr>
       <tr><td><b>Unchanged</b></td><td>Versions, Private templates, the ₹999 rule, the publish flow.</td></tr>
     </tbody>
@@ -402,7 +478,7 @@ details.dev summary{font-weight:800;cursor:pointer;color:var(--muted)}
 </section>
 
 <section id="decisions">
-  <div class="sec-head"><h2>Decisions for review</h2><p>All proposed; nothing is decided yet. Feedback welcome on any row.</p></div>
+  <div class="sec-head"><h2>Decisions for review</h2><p>Rows marked "decided 23 Dec" were settled by the owner. The rest are still proposals; feedback welcome.</p></div>
   <div class="tbl"><table>
     <thead><tr><th>Topic</th><th>Proposal</th><th>Status</th></tr></thead>
     <tbody>
@@ -410,8 +486,10 @@ details.dev summary{font-weight:800;cursor:pointer;color:var(--muted)}
       <tr><td><b>Suggestions</b></td><td>4–6 cards per template, made from the logo's colours × the template's recipes, already checked</td><td><span class="chip c-warn">proposed</span></td></tr>
       <tr><td><b>Recipes per template</b></td><td>2–4, at least one light; dark templates may be dark-only</td><td><span class="chip c-warn">proposed</span></td></tr>
       <tr><td><b>Where it's saved</b></td><td>Brand colours in Store settings, shared by all templates; the chosen recipe per template design, so switching templates keeps the brand</td><td><span class="chip c-warn">proposed</span></td></tr>
-      <tr><td><b>Unreadable text</b></td><td>Can't be published; the editor offers Fix it. Smaller issues (a fading logo) are warnings.</td><td><span class="chip c-warn">open: block or warn?</span></td></tr>
-      <tr><td><b>Exact button colour</b></td><td>Available to every plan, or Premium only?</td><td><span class="chip c-warn">open</span></td></tr>
+      <tr><td><b>Unreadable text</b></td><td>Blocks publishing; the editor offers <b>Fix it</b> (the nearest readable shade). Smaller issues (a fading logo) are warnings.</td><td><span class="chip c-ok">decided 23 Dec</span></td></tr>
+      <tr><td><b>Exact button colour</b></td><td>Available to every plan.</td><td><span class="chip c-ok">decided 23 Dec</span></td></tr>
+      <tr><td><b>Which templates</b></td><td>Every template, from the start. No special case for the first three designs.</td><td><span class="chip c-ok">decided 23 Dec</span></td></tr>
+      <tr><td><b>Template studio in the admin</b></td><td>Not now. Laptop first, a Codespace for working on the go.</td><td><span class="chip c-ok">decided 23 Dec</span></td></tr>
       <tr><td><b>Second brand colour</b></td><td>Not now; recipes use one colour. Add later if templates need a secondary accent.</td><td><span class="chip c-warn">proposed</span></td></tr>
       <tr><td><b>Library</b></td><td>Material Color Utilities (open source, TypeScript) for tones and the colour space</td><td><span class="chip c-warn">proposed</span></td></tr>
     </tbody>
@@ -869,6 +947,80 @@ details.dev summary{font-weight:800;cursor:pointer;color:var(--muted)}
   $('rbForm').addEventListener('input', (e) => { if (e.target.id === 'rbName') { RB.name = e.target.value; renderBuilderOut(); } });
 
   renderTpl(); advState(); setLogo(LOGOS[0]); renderExplainers(); renderBuilder();
+})();
+</script>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  // ---- developer steps ----
+  const steps = [
+    ['Run the skill', 'on the template folder', '$ /parameterize-template templates/clean-store\n<span class="ok">✓</span> found 14 hard-coded texts, 3 images, 6 colours, 1 font\n<span class="ok">✓</span> rewrote them to read parameters (brand colour and logo by default)'],
+    ['API check (hold)', 'does the engine offer what it uses?', '<span class="ok">✓</span> store details, categories, products, search, cart, checkout, account, orders\n<span class="dim">✗</span> wishlist: the engine has no wishlist API\n<span class="dim">HOLD:</span> wrote NEEDS-API.md (what, why, data shape). Nothing else runs until it is decided.'],
+    ['Review the parameters', 'keep, rename, limit or remove', '<span class="ok">✓</span> params.json: 5 sections, 23 fields\n  Home banner → Headline (text, up to 60 characters, default: the store name)\n  Home banner → Photo (image, default: none)\n<span class="dim">Developer reads each one and confirms.</span>'],
+    ['Recipes (new)', 'the skill writes two to four', '<span class="ok">✓</span> colours.recipes: "Clean" (light), "Tint" (light), "Bold header" (light), "Night" (dark)\n<span class="dim">Role variables only (--se-bg, --se-accent…). No hard-coded colours left.</span>'],
+    ['Try on logos (new)', 'one logo, or all of them', '$ npm run recipes -- clean-store --logo kala-studio\n  Clean ✓   Tint ✓   Bold header ✓   Night ✓\n$ npm run recipes -- clean-store --all\n<span class="ok">✓</span> 4 recipes × 18 logos: 70 ✓, 2 ~, 0 ✗ (contact sheet written)'],
+    ['Check and open a PR', 'the pipeline runs the same', '$ npm run check -- clean-store\n<span class="ok">✓</span> builds, renders full and empty shop, colours readable, Lighthouse ≥ 90\n<span class="dim">PR opened; on merge the version is built and the report goes to the admin.</span>']
+  ];
+  let cur = 0;
+  function drawFlow() {
+    $('dfSteps').innerHTML = steps.map((t, i) => (i ? '<span class="arr">→</span>' : '') + '<button type="button" class="step' + (i === cur ? ' g' : '') + '" data-i="' + i + '" aria-pressed="' + (i === cur) + '" style="font:inherit;cursor:pointer;text-align:left"><b>' + t[0] + '</b><span>' + t[1] + '</span></button>').join('');
+    $('dfTerm').innerHTML = steps[cur][2];
+  }
+  $('dfSteps').addEventListener('click', (e) => { const b = e.target.closest('button[data-i]'); if (b) { cur = +b.dataset.i; drawFlow(); } });
+  drawFlow();
+
+  // ---- colour helpers (illustration only: real code is in the template SDK) ----
+  const h2r = (h) => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+  const r2h = (a) => '#' + a.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
+  const mix = (a, b, t) => { const x = h2r(a), y = h2r(b); return r2h(x.map((v, i) => v + (y[i] - v) * t)); };
+  const lum = (h) => { const c = h2r(h).map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+  const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const onTop = (bg) => (cr('#ffffff', bg) >= cr('#111111', bg) ? '#ffffff' : '#111111');
+  const LOGOS = [['Red kitchen', '#c62828'], ['Sunny yellow', '#f5b700'], ['Deep navy', '#1a237e'], ['Soft pink', '#f4a6b8'], ['Black and white', '#111111'], ['Leaf green', '#2e7d32'], ['Teal', '#00796b'], ['Purple', '#6a1b9a']];
+  const RECIPES = ['Clean', 'Tint', 'Bold header', 'Night'];
+  function build(recipe, brand) {
+    let bg = '#ffffff', head = '#ffffff', text = '#1b1b1b', card = '#f6f6f6', acc = brand, shifted = false;
+    if (recipe === 'Tint') { bg = mix(brand, '#ffffff', 0.92); card = '#ffffff'; head = mix(brand, '#ffffff', 0.85); }
+    if (recipe === 'Bold header') { head = brand; }
+    if (recipe === 'Night') { bg = '#101114'; card = '#1b1d22'; head = '#101114'; text = '#f2f2f2'; }
+    for (let i = 0; i < 12 && cr(acc, bg) < 3; i++) { acc = recipe === 'Night' ? mix(acc, '#ffffff', 0.15) : mix(acc, '#000000', 0.12); shifted = true; }
+    const headText = onTop(head), onAcc = onTop(acc);
+    const checks = [['Text on the page', cr(text, bg), 4.5], ['Text on the button', cr(onAcc, acc), 4.5], ['Button against the page', cr(acc, bg), 3], ['Header text', cr(headText, head), 4.5]];
+    const bad = checks.some((c) => c[1] < c[2]);
+    return { bg, head, text, card, acc, onAcc, headText, checks, state: bad ? 'no' : shifted ? 'mid' : 'ok' };
+  }
+  const MARK = { ok: '✓', mid: '~', no: '✗' };
+  let li = 0, ri = 0;
+  function drawRec() {
+    const [name, brand] = LOGOS[li];
+    $('rvLogoName').textContent = name + ' (' + brand + ')';
+    $('rvCount').textContent = 'logo ' + (li + 1) + ' of ' + LOGOS.length + ' on the shelf';
+    $('rvTiles').innerHTML = RECIPES.map((r, i) => { const b = build(r, brand);
+      return '<button type="button" class="rvt" data-i="' + i + '" aria-pressed="' + (i === ri) + '"><div class="h" style="background:' + b.head + ';color:' + b.headText + '">' + name + '</div><div class="b" style="background:' + b.bg + ';color:' + b.text + '"><div class="c" style="background:' + b.card + '">Product</div><span class="k" style="background:' + b.acc + ';color:' + b.onAcc + '">Add to cart</span></div><div class="m">' + r + ' ' + MARK[b.state] + '</div></button>'; }).join('');
+    const b = build(RECIPES[ri], brand);
+    $('rvChecks').innerHTML = '<b>' + RECIPES[ri] + ' on ' + name + '</b><br>' + b.checks.map((c) => (c[1] >= c[2] ? '✓' : '✗') + ' ' + c[0] + ': ' + c[1].toFixed(1) + ' (needs ' + c[2] + ')').join('<br>') + (b.state === 'mid' ? '<br>~ the button shade was changed to stay readable' : '');
+    if (!$('rvMatrix').hidden) drawMatrix();
+  }
+  function drawMatrix() {
+    $('rvMatrix').innerHTML = '<table><thead><tr><th></th>' + RECIPES.map((r) => '<th>' + r + '</th>').join('') + '</tr></thead><tbody>' + LOGOS.map((l) => '<tr><th>' + l[0] + '</th>' + RECIPES.map((r) => { const s = build(r, l[1]).state; return '<td class="' + s + '">' + MARK[s] + '</td>'; }).join('') + '</tr>').join('') + '</tbody></table>';
+  }
+  $('rvPrev').addEventListener('click', () => { li = (li + LOGOS.length - 1) % LOGOS.length; drawRec(); });
+  $('rvNext').addEventListener('click', () => { li = (li + 1) % LOGOS.length; drawRec(); });
+  $('rvTiles').addEventListener('click', (e) => { const b = e.target.closest('.rvt'); if (b) { ri = +b.dataset.i; drawRec(); } });
+  $('rvAll').addEventListener('click', () => { const m = $('rvMatrix'); m.hidden = !m.hidden; $('rvAll').textContent = m.hidden ? 'Show every recipe on every logo' : 'Hide the table'; if (!m.hidden) drawMatrix(); });
+  drawRec();
+
+  // ---- parameters and API tabs ----
+  const PARAMS = [['Home banner', 'Headline', 'text', 'up to 60 characters', 'the store name'], ['Home banner', 'Photo', 'image', 'one image, up to 5 MB', 'none'], ['Home banner', 'Show banner', 'yes / no', '-', 'yes'], ['Products', 'Products per row', 'number', '2 to 4', '3'], ['Footer', 'About text', 'long text', 'up to 400 characters', 'the store description'], ['Look', 'Heading font', 'choice', 'three fonts', 'the store font']];
+  $('rvParBody').innerHTML = PARAMS.map((r) => '<tr>' + r.map((c) => '<td>' + c + '</td>').join('') + '</tr>').join('');
+  const API = ['Store details', 'Categories', 'Products and search', 'Cart', 'Login, checkout, account, orders', 'Returns and the UPI pay panel'];
+  function drawApi() {
+    const w = $('rvWish').checked;
+    $('rvApiList').innerHTML = API.map((a) => '<div class="apirow"><b>✓</b><span>' + a + '</span></div>').join('') + (w ? '<div class="apirow"><b>✗</b><span>Wishlist: the engine has no such API</span></div><div class="apistop"><b>Cannot be published.</b> The skill held and wrote NEEDS-API.md. Build the wishlist API (backend and engine) first, then run the skill again.</div>' : '<p class="hint" style="margin-top:8px">Everything this template uses is offered by the engine today.</p>');
+  }
+  $('rvWish').addEventListener('change', drawApi); drawApi();
+  $('rvTab').addEventListener('click', (e) => { const b = e.target.closest('button[data-v]'); if (!b) return; [].forEach.call($('rvTab').querySelectorAll('button'), (x) => x.setAttribute('aria-pressed', String(x === b))); $('rvRec').hidden = b.dataset.v !== 'rec'; $('rvPar').hidden = b.dataset.v !== 'par'; $('rvApi').hidden = b.dataset.v !== 'api'; });
 })();
 </script>
 <script src="assets/site.js"></script><script src="assets/shell.js"></script>
