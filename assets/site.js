@@ -385,6 +385,20 @@ window.HB_SITE = {
        "summary": "Save each tester's results to a small online table, so the team sees progress and failures without passing files around.",
        "status": "proposed",
        "proposed": "2026-12-23"
+      },
+      {
+       "file": "plan-admin-access-consent.html",
+       "title": "Owner approves StoreEase staff access",
+       "summary": "When StoreEase staff need to work inside a shop, the owner sees a request in their Staff list and approves it, knowing exactly why.",
+       "status": "proposed",
+       "proposed": "2026-12-23"
+      },
+      {
+       "file": "plan-cookie-consent.html",
+       "title": "Cookie choices on the website",
+       "summary": "A banner on storeease.in where visitors accept all, reject optional cookies, or choose, ready for when we add analytics.",
+       "status": "proposed",
+       "proposed": "2026-12-23"
       }
      ]
     }

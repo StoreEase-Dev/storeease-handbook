@@ -153,21 +153,27 @@ details.dev summary{font-weight:800;cursor:pointer;color:var(--muted)}
 .rbres{display:flex;gap:4px;flex-wrap:wrap}
 </style>
 <style>
-.rv{display:grid;gap:4px}
-.rvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.rvt{border:2px solid var(--fg);border-radius:12px;overflow:hidden;background:var(--paper);cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit}
-.rvt[aria-pressed="true"]{box-shadow:0 0 0 3px var(--green)}
-.rvt .h{padding:6px 10px;font-weight:800;font-size:.78rem}
-.rvt .b{padding:10px;display:grid;gap:6px}
-.rvt .c{border-radius:8px;padding:6px 8px;font-size:.72rem}
-.rvt .k{border-radius:999px;padding:4px 8px;font-weight:800;font-size:.72rem;display:inline-block}
-.rvt .m{padding:4px 10px;font-size:.74rem;font-weight:800;border-top:2px solid var(--fg);background:var(--paper)}
-.rvmatrix{overflow-x:auto;margin-top:10px}
-.rvmatrix table{border-collapse:collapse;font-size:.85rem}
-.rvmatrix td,.rvmatrix th{border:2px solid var(--line);padding:4px 10px;text-align:center}
-.rvmatrix .ok{color:var(--green-text);font-weight:800}.rvmatrix .mid{color:var(--warn);font-weight:800}.rvmatrix .no{color:var(--danger);font-weight:800}
-.apirow{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
-.apistop{border:2px solid var(--danger);background:var(--danger-tint);border-radius:12px;padding:10px 12px;margin-top:10px}
+.ed{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px;margin-top:12px}
+@media (max-width:860px){.ed{grid-template-columns:1fr}}
+.edcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;max-height:300px;overflow:auto;padding:3px}
+.edc{border:2px solid var(--line);border-radius:12px;background:var(--paper);padding:8px;text-align:left;cursor:pointer;font:inherit;color:inherit;display:grid;gap:6px}
+.edc[aria-pressed="true"]{border-color:var(--fg);box-shadow:0 0 0 3px var(--green)}
+.edc b{font-size:.82rem;line-height:1.2}
+.edc .sw{display:flex;gap:3px}.edc .sw i{width:16px;height:16px;border-radius:4px;border:1px solid rgb(0 0 0/.18)}
+.edc .lg{width:100%;height:44px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:.8rem}
+.edc small{font-size:.7rem;color:var(--muted)}
+.edcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.edcols label{font-size:.78rem;font-weight:700;display:grid;gap:3px}
+.edcols input[type=color]{width:100%;height:30px;padding:0;border:2px solid var(--line);border-radius:8px;background:none}
+.edstage{margin-top:10px;background:var(--chip);border-radius:14px;padding:12px;display:flex;justify-content:center;min-height:300px}
+.edprev{border:2px solid var(--fg);border-radius:12px;overflow:hidden;width:100%;transition:width .2s;font-size:.8rem}
+.edprev .ph{padding:10px 12px;font-weight:800;display:flex;justify-content:space-between;gap:8px}
+.edprev .pb{padding:12px;display:grid;gap:10px}
+.edprev .ban{border-radius:10px;padding:14px;font-weight:800;font-size:1.05em}
+.edprev .pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.edprev .pc{border-radius:10px;padding:8px;display:grid;gap:6px}
+.edprev .pc i{display:block;height:34px;border-radius:6px;opacity:.5}
+.edprev .bt{border-radius:999px;padding:3px 8px;font-weight:800;font-size:.85em;justify-self:start}
 </style>
 </head>
 <body>
@@ -403,26 +409,58 @@ details.dev summary{font-weight:800;cursor:pointer;color:var(--muted)}
 </section>
 
 <section id="admin-review">
-  <div class="sec-head"><h2>The admin's review screen</h2><p>When a template version is built, the admin opens it in the admin portal and goes through four tabs before publishing. Try the mock-up: the logos here are made-up.</p></div>
-  <div class="demo-box rv">
-    <div class="seg" id="rvTab" role="group" aria-label="Review tab"><button type="button" data-v="rec" aria-pressed="true">Recipes on logos</button><button type="button" data-v="par" aria-pressed="false">Parameters</button><button type="button" data-v="api" aria-pressed="false">API check</button></div>
-    <div id="rvRec">
-      <div class="row" style="margin-top:12px"><button type="button" class="btn" id="rvPrev" aria-label="Previous logo">◀</button><b id="rvLogoName"></b><button type="button" class="btn" id="rvNext" aria-label="Next logo">▶</button><span class="hint" id="rvCount"></span></div>
-      <div class="rvgrid" id="rvTiles" style="margin-top:10px"></div>
-      <div class="checks" id="rvChecks" aria-live="polite" style="margin-top:10px"></div>
-      <button type="button" class="btn" id="rvAll" style="margin-top:10px">Show every recipe on every logo</button>
-      <div class="rvmatrix" id="rvMatrix" hidden></div>
-    </div>
-    <div id="rvPar" hidden>
-      <p class="hint">Every place the owner can change, written by the skill and reviewed by the developer. The admin reads them here before publishing.</p>
-      <div class="tbl"><table><thead><tr><th>Section</th><th>Field</th><th>Type</th><th>Limits</th><th>Default</th></tr></thead><tbody id="rvParBody"></tbody></table></div>
-    </div>
-    <div id="rvApi" hidden>
-      <label class="hint"><input type="checkbox" id="rvWish"> Pretend this template also has a wishlist</label>
-      <div id="rvApiList" style="margin-top:8px"></div>
+  <div class="sec-head"><h2>The editor: the admin's review and the customer's own</h2><p>Updated 23 Dec 2026. One screen, two people. The <b>left side</b> has three tabs of cards: <b>Logos</b>, <b>Recipes</b> and <b>Parameters</b>. The <b>right side</b> is the live preview, switchable between desktop, iPad and mobile. There are no dropdowns. Try it: the logos here are made up.</p></div>
+  <div class="demo-box">
+    <div class="row" style="gap:14px;flex-wrap:wrap"><b>Viewing as</b><div class="seg" id="edMode" role="group" aria-label="Viewing as"><button type="button" data-v="admin" aria-pressed="true">StoreEase admin</button><button type="button" data-v="cust" aria-pressed="false">Shop owner</button></div><span class="hint" id="edWho"></span></div>
+    <div class="ed">
+      <div class="edL">
+        <div class="seg" id="edTab" role="group" aria-label="Section"><button type="button" data-v="logos" aria-pressed="true">Logos</button><button type="button" data-v="rec" aria-pressed="false">Recipes</button><button type="button" data-v="par" aria-pressed="false">Parameters</button></div>
+        <div id="edLogos" class="edcards" style="margin-top:10px"></div>
+        <div id="edRec" hidden style="margin-top:10px"><div class="edcards" id="edRecCards"></div>
+          <div id="edSave" class="row" style="margin-top:10px" hidden><input type="text" id="edName" maxlength="30" placeholder="Name your recipe (up to 30 letters)" aria-label="Recipe name" style="flex:1;min-width:0"><button type="button" class="btn go" id="edSaveBtn">Save recipe</button></div>
+          <p class="hint" id="edRecNote"></p></div>
+        <div id="edPar" hidden style="margin-top:10px">
+          <p class="hint" id="edParNote"></p>
+          <div class="edcols" id="edCols"></div>
+          <div class="field"><label for="edHead"><b>Headline</b> (text, up to 40 characters)</label><input type="text" id="edHead" maxlength="40" value="Fresh from our kitchen"></div>
+          <div class="field"><label><input type="checkbox" id="edBan" checked> <b>Show the banner</b> (toggle)</label></div>
+          <div class="field"><label for="edAbout"><b>About text</b> (formatted text)</label><textarea id="edAbout" rows="2" maxlength="120">Home-made, small batches. **Order by Friday.**</textarea></div>
+          <div class="field"><b>Banner photo</b> (image): <span class="hint">the real editor has an upload box here</span></div>
+        </div>
+        <div class="checks" id="edChecks" aria-live="polite" style="margin-top:10px"></div>
+      </div>
+      <div class="edR">
+        <div class="row"><div class="seg" id="edDev" role="group" aria-label="Preview size"><button type="button" data-v="d" aria-pressed="true">Desktop</button><button type="button" data-v="t" aria-pressed="false">iPad</button><button type="button" data-v="m" aria-pressed="false">Mobile</button></div></div>
+        <div class="edstage"><div class="edprev" id="edPrev"></div></div>
+      </div>
     </div>
   </div>
-  <div class="prose" style="margin-top:10px"><p>A tile marked <b>✓</b> is readable as is. <b>~</b> means the shade had to change a lot, so the shop may not look quite like its brand (the admin can accept it). <b>✗</b> means it can't be made readable and blocks approval. Shops never see this screen: they get only their own logo and only the cards that passed.</p></div>
+  <div class="tbl" style="margin-top:14px"><table>
+    <thead><tr><th>Rule</th><th>What happens</th></tr></thead>
+    <tbody>
+      <tr><td><b>Recipe cards</b></td><td>Each shows its designer-chosen name and small squares of the colours it uses (page, cards, text, button, header, header text). The chosen card is outlined.</td></tr>
+      <tr><td><b>Choosing a recipe</b></td><td>The colour fields in <b>Parameters</b> fill in from it. Changing the logo (admin) or the shop's own brand colour (owner) recalculates the designer's recipes.</td></tr>
+      <tr><td><b>Changing any colour</b></td><td>A <b>Custom</b> card appears. It is not kept until the owner names and saves it. Picking a recipe again fills the colour fields from that recipe.</td></tr>
+      <tr><td><b>Unreadable colours</b></td><td>Cannot be saved or published; <b>Fix it</b> moves the colour to the nearest readable shade.</td></tr>
+      <tr><td><b>Admin</b></td><td>Sees all three tabs and every shelf logo. Can change colours and text to see how the template behaves. <b>There is no save</b>: nothing the admin changes here is kept.</td></tr>
+      <tr><td><b>Shop owner</b></td><td>Has no Logos tab (it is their own logo). Saves recipes for their own shop only. Text, formatted text, images and the other parameters are saved with their design.</td></tr>
+    </tbody></table></div>
+</section>
+
+<section id="recipe-data">
+  <div class="sec-head"><h2>Where recipes are stored</h2><p>One <code>recipes</code> table holds both kinds.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Column</th><th>Designer's recipe</th><th>Shop's saved recipe</th></tr></thead>
+    <tbody>
+      <tr><td><code>template_id</code></td><td>The template it belongs to</td><td>Empty: it works in every template of that shop (all templates use the same colour roles)</td></tr>
+      <tr><td><code>generic</code></td><td>true</td><td>false</td></tr>
+      <tr><td><code>tenant_id</code></td><td>Empty</td><td>The shop. The database refuses a row that is both or neither.</td></tr>
+      <tr><td><code>name</code></td><td>Named by the designer (any length that fits a card)</td><td>Named by the owner, up to 30 letters</td></tr>
+      <tr><td>The colours</td><td>A <b>rule</b>, written in terms of the brand colour ("page white, button in the brand colour"), so it follows the shop's logo</td><td>Fixed colours, exactly as saved. They do not change if the logo changes</td></tr>
+      <tr><td>Who writes it</td><td>Only the release pipeline, from the developer's template files</td><td>The shop owner, up to <b>10</b> recipes per shop</td></tr>
+      <tr><td>Who can see it</td><td>The admin review screen, the developer, the shops using that template</td><td>Only that shop. The same per-shop database rules as the rest of the shop's data.</td></tr>
+    </tbody></table></div>
+  <div class="callout info"><b>One exception: the owner asks for help</b><span>If the owner raises a request for help with their colours (or any other request), an admin can be let into the business with the owner's approval, and then sees and edits the shop's saved recipes like the owner does. See <a href="plan-admin-access-consent.html">Owner approves StoreEase staff access</a>.</span></div>
 </section>
 
 <section id="easier">
@@ -970,57 +1008,85 @@ details.dev summary{font-weight:800;cursor:pointer;color:var(--muted)}
   $('dfSteps').addEventListener('click', (e) => { const b = e.target.closest('button[data-i]'); if (b) { cur = +b.dataset.i; drawFlow(); } });
   drawFlow();
 
-  // ---- colour helpers (illustration only: real code is in the template SDK) ----
+  // ---- colour helpers (illustration only: the real code is in the template SDK) ----
   const h2r = (h) => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
   const r2h = (a) => '#' + a.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
   const mix = (a, b, t) => { const x = h2r(a), y = h2r(b); return r2h(x.map((v, i) => v + (y[i] - v) * t)); };
   const lum = (h) => { const c = h2r(h).map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
   const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
   const onTop = (bg) => (cr('#ffffff', bg) >= cr('#111111', bg) ? '#ffffff' : '#111111');
-  const LOGOS = [['Red kitchen', '#c62828'], ['Sunny yellow', '#f5b700'], ['Deep navy', '#1a237e'], ['Soft pink', '#f4a6b8'], ['Black and white', '#111111'], ['Leaf green', '#2e7d32'], ['Teal', '#00796b'], ['Purple', '#6a1b9a']];
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const LOGOS = [['Red kitchen', '#c62828'], ['Sunny yellow', '#f5b700'], ['Deep navy', '#1a237e'], ['Soft pink', '#f4a6b8'], ['Black and white', '#111111'], ['Leaf green', '#2e7d32'], ['Teal studio', '#00796b'], ['Purple craft', '#6a1b9a'], ['Orange bakes', '#ef6c00'], ['Brown coffee', '#5d4037']];
   const RECIPES = ['Clean', 'Tint', 'Bold header', 'Night'];
   function build(recipe, brand) {
-    let bg = '#ffffff', head = '#ffffff', text = '#1b1b1b', card = '#f6f6f6', acc = brand, shifted = false;
+    let bg = '#ffffff', head = '#ffffff', text = '#1b1b1b', card = '#f6f6f6', acc = brand;
     if (recipe === 'Tint') { bg = mix(brand, '#ffffff', 0.92); card = '#ffffff'; head = mix(brand, '#ffffff', 0.85); }
     if (recipe === 'Bold header') { head = brand; }
     if (recipe === 'Night') { bg = '#101114'; card = '#1b1d22'; head = '#101114'; text = '#f2f2f2'; }
-    for (let i = 0; i < 12 && cr(acc, bg) < 3; i++) { acc = recipe === 'Night' ? mix(acc, '#ffffff', 0.15) : mix(acc, '#000000', 0.12); shifted = true; }
-    const headText = onTop(head), onAcc = onTop(acc);
-    const checks = [['Text on the page', cr(text, bg), 4.5], ['Text on the button', cr(onAcc, acc), 4.5], ['Button against the page', cr(acc, bg), 3], ['Header text', cr(headText, head), 4.5]];
-    const bad = checks.some((c) => c[1] < c[2]);
-    return { bg, head, text, card, acc, onAcc, headText, checks, state: bad ? 'no' : shifted ? 'mid' : 'ok' };
+    for (let i = 0; i < 12 && cr(acc, bg) < 3; i++) acc = recipe === 'Night' ? mix(acc, '#ffffff', 0.15) : mix(acc, '#000000', 0.12);
+    return { head, bg, card, text, acc };
   }
-  const MARK = { ok: '✓', mid: '~', no: '✗' };
-  let li = 0, ri = 0;
-  function drawRec() {
-    const [name, brand] = LOGOS[li];
-    $('rvLogoName').textContent = name + ' (' + brand + ')';
-    $('rvCount').textContent = 'logo ' + (li + 1) + ' of ' + LOGOS.length + ' on the shelf';
-    $('rvTiles').innerHTML = RECIPES.map((r, i) => { const b = build(r, brand);
-      return '<button type="button" class="rvt" data-i="' + i + '" aria-pressed="' + (i === ri) + '"><div class="h" style="background:' + b.head + ';color:' + b.headText + '">' + name + '</div><div class="b" style="background:' + b.bg + ';color:' + b.text + '"><div class="c" style="background:' + b.card + '">Product</div><span class="k" style="background:' + b.acc + ';color:' + b.onAcc + '">Add to cart</span></div><div class="m">' + r + ' ' + MARK[b.state] + '</div></button>'; }).join('');
-    const b = build(RECIPES[ri], brand);
-    $('rvChecks').innerHTML = '<b>' + RECIPES[ri] + ' on ' + name + '</b><br>' + b.checks.map((c) => (c[1] >= c[2] ? '✓' : '✗') + ' ' + c[0] + ': ' + c[1].toFixed(1) + ' (needs ' + c[2] + ')').join('<br>') + (b.state === 'mid' ? '<br>~ the button shade was changed to stay readable' : '');
-    if (!$('rvMatrix').hidden) drawMatrix();
+  const full = (c) => ({ ...c, headText: onTop(c.head), onAcc: onTop(c.acc) });
+  const checksOf = (c) => { const f = full(c); return [['Text on the page', cr(f.text, f.bg), 4.5], ['Text on the cards', cr(f.text, f.card), 4.5], ['Button text', cr(f.onAcc, f.acc), 4.5], ['Button against the page', cr(f.acc, f.bg), 3], ['Header text', cr(f.headText, f.head), 4.5]]; };
+  const readable = (c) => checksOf(c).every((x) => x[1] >= x[2]);
+  function fixIt(c) {
+    const n = { ...c }; const f = full(n);
+    if (cr(f.text, f.bg) < 4.5) n.text = onTop(f.bg);
+    if (cr(f.text, f.card) < 4.5) n.card = cr(f.text, '#ffffff') > cr(f.text, '#000000') ? '#ffffff' : '#000000';
+    for (let i = 0; i < 14 && cr(n.acc, n.bg) < 3; i++) n.acc = lum(n.bg) > 0.4 ? mix(n.acc, '#000000', 0.12) : mix(n.acc, '#ffffff', 0.12);
+    return n;
   }
-  function drawMatrix() {
-    $('rvMatrix').innerHTML = '<table><thead><tr><th></th>' + RECIPES.map((r) => '<th>' + r + '</th>').join('') + '</tr></thead><tbody>' + LOGOS.map((l) => '<tr><th>' + l[0] + '</th>' + RECIPES.map((r) => { const s = build(r, l[1]).state; return '<td class="' + s + '">' + MARK[s] + '</td>'; }).join('') + '</tr>').join('') + '</tbody></table>';
+  // ---- the editor mock-up ----
+  const S = { mode: 'admin', tab: 'logos', li: 0, sel: { k: 'gen', i: 0 }, saved: [], cols: null, dev: 'd' };
+  const brand = () => LOGOS[S.mode === 'cust' ? 0 : S.li][1];
+  const lname = () => (S.mode === 'cust' ? 'Your shop' : LOGOS[S.li][0]);
+  const setGen = (i) => { S.sel = { k: 'gen', i }; S.cols = build(RECIPES[i], brand()); };
+  setGen(0);
+  const KEYS = [['head', 'Header'], ['bg', 'Page'], ['card', 'Cards'], ['text', 'Text'], ['acc', 'Button']];
+  const sq = (c) => { const f = full(c); return [c.head, f.headText, c.bg, c.card, c.text, c.acc].map((x) => '<i style="background:' + x + '"></i>').join(''); };
+  function drawLeft() {
+    $('edWho').textContent = S.mode === 'admin' ? 'The admin tries things; nothing is kept.' : 'The owner sees only their own logo and their own saved recipes.';
+    const tabs = $('edTab').querySelectorAll('button');
+    tabs[0].hidden = S.mode === 'cust';
+    if (S.mode === 'cust' && S.tab === 'logos') S.tab = 'rec';
+    tabs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === S.tab)));
+    $('edLogos').hidden = S.tab !== 'logos'; $('edRec').hidden = S.tab !== 'rec'; $('edPar').hidden = S.tab !== 'par';
+    $('edLogos').innerHTML = LOGOS.map((l, i) => '<button type="button" class="edc" data-i="' + i + '" aria-pressed="' + (i === S.li) + '"><span class="lg" style="background:' + l[1] + ';color:' + onTop(l[1]) + '">' + esc(l[0].split(' ')[0]) + '</span><b>' + esc(l[0]) + '</b></button>').join('');
+    let cards = RECIPES.map((r, i) => '<button type="button" class="edc" data-g="' + i + '" aria-pressed="' + (S.sel.k === 'gen' && S.sel.i === i) + '"><b>' + r + '</b><span class="sw">' + sq(build(r, brand())) + '</span></button>').join('');
+    if (S.mode === 'cust') cards += S.saved.map((r) => '<button type="button" class="edc" data-s="' + r.id + '" aria-pressed="' + (S.sel.k === 'saved' && S.sel.id === r.id) + '"><b>' + esc(r.name) + '</b><span class="sw">' + sq(r.cols) + '</span><small>yours</small></button>').join('');
+    if (S.sel.k === 'custom') cards += '<button type="button" class="edc" aria-pressed="true"><b>Custom</b><span class="sw">' + sq(S.cols) + '</span><small>' + (S.mode === 'cust' ? 'not saved yet' : 'preview only') + '</small></button>';
+    $('edRecCards').innerHTML = cards;
+    $('edSave').hidden = !(S.mode === 'cust' && S.sel.k === 'custom');
+    $('edRecNote').textContent = S.mode === 'cust' ? 'You can keep up to 10 recipes of your own (' + S.saved.length + ' saved). Only you can see them.' : 'Designer recipes follow the logo you pick. The admin does not see any shop\'s saved recipes.';
+    $('edParNote').textContent = S.mode === 'cust' ? 'Change a colour and a Custom card appears in Recipes. Save it there to keep it.' : 'The admin can change anything here to see the template behave. Nothing is saved.';
+    $('edCols').innerHTML = KEYS.map((k) => '<label>' + k[1] + '<input type="color" data-k="' + k[0] + '" value="' + S.cols[k[0]] + '" aria-label="' + k[1] + ' colour"></label>').join('');
+    const ch = checksOf(S.cols), ok = ch.every((x) => x[1] >= x[2]);
+    $('edChecks').innerHTML = '<b>' + (ok ? '✓ Readable' : '✗ Not readable') + '</b> ' + ch.map((c) => (c[1] >= c[2] ? '✓' : '✗') + ' ' + c[0] + ' ' + c[1].toFixed(1)).join(' · ') + (ok ? '' : ' <button type="button" class="btn" id="edFix">Fix it</button>');
+    $('edSaveBtn').disabled = !ok || S.saved.length >= 10;
   }
-  $('rvPrev').addEventListener('click', () => { li = (li + LOGOS.length - 1) % LOGOS.length; drawRec(); });
-  $('rvNext').addEventListener('click', () => { li = (li + 1) % LOGOS.length; drawRec(); });
-  $('rvTiles').addEventListener('click', (e) => { const b = e.target.closest('.rvt'); if (b) { ri = +b.dataset.i; drawRec(); } });
-  $('rvAll').addEventListener('click', () => { const m = $('rvMatrix'); m.hidden = !m.hidden; $('rvAll').textContent = m.hidden ? 'Show every recipe on every logo' : 'Hide the table'; if (!m.hidden) drawMatrix(); });
-  drawRec();
-
-  // ---- parameters and API tabs ----
-  const PARAMS = [['Home banner', 'Headline', 'text', 'up to 60 characters', 'the store name'], ['Home banner', 'Photo', 'image', 'one image, up to 5 MB', 'none'], ['Home banner', 'Show banner', 'yes / no', '-', 'yes'], ['Products', 'Products per row', 'number', '2 to 4', '3'], ['Footer', 'About text', 'long text', 'up to 400 characters', 'the store description'], ['Look', 'Heading font', 'choice', 'three fonts', 'the store font']];
-  $('rvParBody').innerHTML = PARAMS.map((r) => '<tr>' + r.map((c) => '<td>' + c + '</td>').join('') + '</tr>').join('');
-  const API = ['Store details', 'Categories', 'Products and search', 'Cart', 'Login, checkout, account, orders', 'Returns and the UPI pay panel'];
-  function drawApi() {
-    const w = $('rvWish').checked;
-    $('rvApiList').innerHTML = API.map((a) => '<div class="apirow"><b>✓</b><span>' + a + '</span></div>').join('') + (w ? '<div class="apirow"><b>✗</b><span>Wishlist: the engine has no such API</span></div><div class="apistop"><b>Cannot be published.</b> The skill held and wrote NEEDS-API.md. Build the wishlist API (backend and engine) first, then run the skill again.</div>' : '<p class="hint" style="margin-top:8px">Everything this template uses is offered by the engine today.</p>');
+  function drawPrev() {
+    const f = full(S.cols), w = { d: '100%', t: '78%', m: '44%' }[S.dev];
+    $('edPrev').style.width = w;
+    const about = esc($('edAbout').value).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+    $('edPrev').innerHTML = '<div class="ph" style="background:' + f.head + ';color:' + f.headText + '"><span>' + esc(lname()) + '</span><span>Cart</span></div><div class="pb" style="background:' + f.bg + ';color:' + f.text + '">' + ($('edBan').checked ? '<div class="ban" style="background:' + f.card + '">' + esc($('edHead').value) + '</div>' : '') + '<div class="pg">' + ['Pickle', 'Jam', 'Chutney'].map((n) => '<div class="pc" style="background:' + f.card + '"><i style="background:' + f.text + '"></i><span>' + n + '</span><span class="bt" style="background:' + f.acc + ';color:' + f.onAcc + '">Add</span></div>').join('') + '</div><div>' + about + '</div></div>';
   }
-  $('rvWish').addEventListener('change', drawApi); drawApi();
-  $('rvTab').addEventListener('click', (e) => { const b = e.target.closest('button[data-v]'); if (!b) return; [].forEach.call($('rvTab').querySelectorAll('button'), (x) => x.setAttribute('aria-pressed', String(x === b))); $('rvRec').hidden = b.dataset.v !== 'rec'; $('rvPar').hidden = b.dataset.v !== 'par'; $('rvApi').hidden = b.dataset.v !== 'api'; });
+  const draw = () => { drawLeft(); drawPrev(); };
+  $('edMode').addEventListener('click', (e) => { const b = e.target.closest('button[data-v]'); if (!b) return; [].forEach.call($('edMode').querySelectorAll('button'), (x) => x.setAttribute('aria-pressed', String(x === b))); S.mode = b.dataset.v; setGen(0); draw(); });
+  $('edTab').addEventListener('click', (e) => { const b = e.target.closest('button[data-v]'); if (b) { S.tab = b.dataset.v; draw(); } });
+  $('edDev').addEventListener('click', (e) => { const b = e.target.closest('button[data-v]'); if (!b) return; [].forEach.call($('edDev').querySelectorAll('button'), (x) => x.setAttribute('aria-pressed', String(x === b))); S.dev = b.dataset.v; drawPrev(); });
+  $('edLogos').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b) return; S.li = +b.dataset.i; if (S.sel.k === 'gen') setGen(S.sel.i); draw(); });
+  $('edRecCards').addEventListener('click', (e) => {
+    const g = e.target.closest('[data-g]'), s = e.target.closest('[data-s]');
+    if (g) setGen(+g.dataset.g);
+    else if (s) { const r = S.saved.find((x) => x.id === +s.dataset.s); S.sel = { k: 'saved', id: r.id }; S.cols = { ...r.cols }; }
+    draw();
+  });
+  $('edCols').addEventListener('input', (e) => { const k = e.target.dataset.k; if (!k) return; S.cols = { ...S.cols, [k]: e.target.value }; S.sel = { k: 'custom' }; drawLeftKeepFocus(k); drawPrev(); });
+  function drawLeftKeepFocus(k) { const keep = S.tab; drawLeft(); const el = $('edCols').querySelector('[data-k="' + k + '"]'); if (el && keep === 'par') el.focus(); }
+  $('edChecks').addEventListener('click', (e) => { if (e.target.id === 'edFix') { S.cols = fixIt(S.cols); S.sel = { k: 'custom' }; draw(); } });
+  $('edSaveBtn').addEventListener('click', () => { const n = $('edName').value.trim(); if (!n || !readable(S.cols) || S.saved.length >= 10) return; const id = Date.now(); S.saved.push({ id, name: n, cols: { ...S.cols } }); S.sel = { k: 'saved', id }; $('edName').value = ''; draw(); });
+  ['edHead', 'edBan', 'edAbout'].forEach((id) => $(id).addEventListener('input', drawPrev));
+  draw();
 })();
 </script>
 <script src="assets/site.js"></script><script src="assets/shell.js"></script>

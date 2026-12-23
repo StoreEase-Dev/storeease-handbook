@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cookie choices on the website · StoreEase Handbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+<link rel="stylesheet" href="assets/billing.css">
+<style>.step.on{background:var(--tint)}
+.mock{border:2px solid var(--fg);border-radius:14px;background:var(--paper);padding:12px 14px;display:grid;gap:8px}
+.mock .t{font-weight:800}.mock .row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill2{border-radius:999px;padding:2px 10px;font-weight:800;font-size:.78rem;background:var(--warn-tint)}
+.pill2.ok{background:var(--tint)}
+.pop{border:2px solid var(--danger);background:var(--danger-tint);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.log{font-family:var(--mono);font-size:.8rem;background:var(--chip);border-radius:12px;padding:10px 12px;min-height:3.2em;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<div class="frame">
+<aside class="side"></aside>
+<main>
+<header class="top">
+  <span class="eyebrow">Plans · proposed 23 Dec 2026 · mini plan</span>
+  <h1>Cookie choices on the website</h1>
+  <p class="lead">A banner on storeease.in and the sign-in pages where visitors accept all, reject optional cookies, or choose, built before we add any analytics.</p>
+</header>
+
+<section>
+  <div class="sec-head"><h2>Why</h2></div>
+  <div class="prose">
+    <p>Today storeease.in sets <b>no cookies and runs no analytics</b>, so a banner would have nothing to ask about. The sites do use a few <b>necessary</b> things: the sign-in session on the account and dashboard pages, the cart saved in the browser, and the remembered last shop. Those do not need a yes.</p>
+    <p>The moment we add anything optional (visitor statistics, advertising pixels, a chat widget) visitors must be able to say yes or no first. This plan builds the banner <b>before</b> that day, so nothing optional ever runs without a choice.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>How it would work</h2></div>
+  <div class="prose"><ul>
+    <li>First visit to the homepage or the sign-in pages: a small bar at the bottom with three buttons: <b>Accept all</b>, <b>Reject optional</b> and <b>Choose</b>.</li>
+    <li><b>Choose</b> opens switches: <b>Necessary</b> (always on, cannot be switched off), <b>Statistics</b>, <b>Marketing</b>. Then <b>Save my choice</b>.</li>
+    <li>Optional scripts load only after a yes for their kind. Before a choice, nothing optional runs.</li>
+    <li>The choice is kept for 6 months in one small necessary cookie shared by <code>storeease.in</code> and <code>auth.storeease.in</code> (so people are asked once). A footer link, <b>Cookie settings</b>, changes it any time.</li>
+    <li>"Reject optional" and "necessary only" are the same thing, because necessary cookies cannot be refused. The button says <b>Reject optional</b> so it is clear.</li>
+  </ul></div>
+  <div class="sec-head"><h2>Try it</h2></div>
+  <div class="demo" style="grid-template-columns:1fr">
+    <div class="mock" id="ckBar">
+      <div class="t">We use cookies</div>
+      <span>Necessary ones keep you signed in and remember your cart. Optional ones help us understand the site. You choose.</span>
+      <div class="row2"><button type="button" class="btn go" id="ckAll">Accept all</button><button type="button" class="btn" id="ckRej">Reject optional</button><button type="button" class="btn" id="ckCh">Choose</button></div>
+      <div id="ckPanel" hidden class="row2" style="gap:14px"><label><input type="checkbox" checked disabled> Necessary (always on)</label><label><input type="checkbox" id="ckS"> Statistics</label><label><input type="checkbox" id="ckM"> Marketing</label><button type="button" class="btn go" id="ckSave">Save my choice</button></div>
+    </div>
+    <div class="row2"><button type="button" class="btn" id="ckSet" hidden>Cookie settings (footer link)</button></div>
+    <div class="log" id="ckLog" aria-live="polite"></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>What changes</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Part</th><th>Work</th><th>How we check it</th></tr></thead>
+    <tbody>
+      <tr><td>Homepage</td><td>The banner, the footer link, and a tiny loader that starts optional scripts only after a yes. Built into the homepage layout.</td><td>Open in a private window: nothing optional loads before a choice; each button does what it says.</td></tr>
+      <tr><td>Sign-in pages</td><td>The same banner, reading the shared choice.</td><td>Choose once, not asked again on the other address.</td></tr>
+      <tr><td>Legal pages</td><td>A cookie notice listing each cookie, why, how long. The Privacy Policy links to it.</td><td>Read by the lawyer.</td></tr>
+      <tr><td>Handbook and tester guide</td><td>A tester test for each button; the setup page when analytics is added.</td><td><code>node tools/check.mjs</code></td></tr>
+    </tbody></table></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Questions to answer</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Question</th><th>Recommended answer</th></tr></thead>
+    <tbody>
+      <tr><td>Do the shops' own storefronts get the banner?</td><td>Not in this plan. A shop is the owner's own site; its owner decides what to add. Revisit if we add anything optional there.</td></tr>
+      <tr><td>Keep a record of each visitor's choice on our server?</td><td>No. The choice lives in the visitor's browser. Less data, nothing to erase.</td></tr>
+      <tr><td>Which analytics tool?</td><td>A separate decision. Prefer one that needs no cookies; then the banner may only need to explain.</td></tr>
+      <tr><td>Wording and the law (India's data protection law, the lawyer)</td><td>The lawyer reads the banner text and the cookie notice, like the other legal pages.</td></tr>
+    </tbody></table></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Not included</h2></div>
+  <div class="prose"><ul>
+    <li>Choosing or installing an analytics tool.</li>
+    <li>Banners on the shops' own storefronts.</li>
+    <li>A consent record kept on our servers.</li>
+  </ul></div>
+</section>
+
+<nav class="pager"></nav>
+<footer class="foot">A plan, not yet built.</footer>
+</main>
+</div>
+<script src="assets/billing.js"></script>
+<script>
+(function(){
+  const $=id=>document.getElementById(id); let ch=null;
+  const log=()=>{ if(!ch){ $('ckLog').textContent='No choice yet.\nRunning: only the necessary cookies (session, cart).\nOptional scripts: not loaded.'; return; }
+    $('ckLog').textContent='Choice saved for 6 months (one necessary cookie on storeease.in).\nNecessary: on\nStatistics: '+(ch.s?'on, script loaded':'off, not loaded')+'\nMarketing: '+(ch.m?'on, script loaded':'off, not loaded'); };
+  function set(s,m){ ch={s,m}; $('ckBar').hidden=true; $('ckSet').hidden=false; log(); }
+  $('ckAll').addEventListener('click',()=>set(true,true));
+  $('ckRej').addEventListener('click',()=>set(false,false));
+  $('ckCh').addEventListener('click',()=>{$('ckPanel').hidden=!$('ckPanel').hidden;});
+  $('ckSave').addEventListener('click',()=>set($('ckS').checked,$('ckM').checked));
+  $('ckSet').addEventListener('click',()=>{ch=null;$('ckBar').hidden=false;$('ckSet').hidden=true;$('ckPanel').hidden=true;log();});
+  log();
+})();
+</script>
+<script src="assets/site.js"></script><script src="assets/shell.js"></script>
+</body>
+</html>
