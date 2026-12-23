@@ -790,7 +790,7 @@ t('ADM-26', 'Upgrade one shop to the newest version', C_ADMIN, 'Do ADM-25 first:
   'For the second shop the box says the amount stays the same; it moves to the newest version at once and no email is sent.'
 ], '2026-12-28');
 
-t('BIL-22', 'Auto-pay when a shop is upgraded to a new price', 'Shop owner', 'A TEST site with online payment set up, a test plan on sale, and a TEST shop with auto-pay on for it (BIL-11). The admin then sets a higher price on the plan and presses **Upgrade to …** on your shop’s page (ADM-26). The renewal is at least 30 days away, so for step 2 ask a developer to set the move date to today and the paid-until date to three days from now on the TEST site, or note the step as waiting.', [
+t('BIL-24', 'Auto-pay when a shop is upgraded to a new price', 'Shop owner', 'A TEST site with online payment set up, a test plan on sale, and a TEST shop with auto-pay on for it (BIL-11). The admin then sets a higher price on the plan and presses **Upgrade to …** on your shop’s page (ADM-26). The renewal is at least 30 days away, so for step 2 ask a developer to set the move date to today and the paid-until date to three days from now on the TEST site, or note the step as waiting.', [
   'Read the email about the new price and open **Billing**.',
   'After the developer has changed the dates, wait 15 minutes, then read your email and open **Billing**.',
   'Press **Turn on auto-pay** and approve it.'
