@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tester results in DynamoDB · StoreEase Handbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+<link rel="stylesheet" href="assets/billing.css">
+<style>
+.fig svg text{font:700 13px var(--font-body);fill:var(--fg)}
+.fig svg .bx{fill:var(--paper);stroke:var(--fg);stroke-width:2}
+.fig svg .gr{fill:var(--tint);stroke:var(--fg);stroke-width:2}
+.fig svg .sub{font-weight:600;font-size:11.5px;fill:var(--muted)}
+.fig svg .ar{stroke:var(--fg);stroke-width:2;fill:none;marker-end:url(#td-a)}
+.log{font-family:var(--mono);font-size:.8rem;background:var(--chip);border-radius:12px;padding:10px 12px;min-height:3.2em;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<div class="frame">
+<aside class="side"></aside>
+<main>
+<header class="top">
+  <span class="eyebrow">Plans · proposed 23 Dec 2026 · mini plan</span>
+  <h1>Tester results in DynamoDB</h1>
+  <p class="lead">Save each tester's Pass, Fail and Blocked marks to a small online table, so the team sees progress and failures without passing files around.</p>
+</header>
+
+<section>
+  <div class="sec-head"><h2>Why</h2></div>
+  <div class="prose">
+    <p>The <a href="testing-guide.html">tester guide</a> keeps a tester's progress in their own browser and lets them <b>download</b> it as a file. That is safe and simple, but it means: the team only learns a test failed when the tester sends the file; two people cannot see the same picture; clearing the browser loses the working copy; and nobody can answer "which tests did Release 1.4 fail?" without opening files one by one.</p>
+    <p>The team already uses <b>DynamoDB</b> for the release register (<a href="plan-versioned-deploys.html">Versioned deploys</a>), so the same kind of table fits here.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>How it would work</h2></div>
+  <figure class="fig">
+    <svg viewBox="0 0 800 190" role="img" aria-label="The tester guide in the browser saves a mark to a small save address, which checks the tester's key and writes one row to a DynamoDB table. The file download stays as a backup.">
+      <defs><marker id="td-a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--fg)"/></marker></defs>
+      <rect class="bx" x="10" y="50" width="200" height="80" rx="12"/><text x="110" y="82" text-anchor="middle">Tester guide</text><text class="sub" x="110" y="102" text-anchor="middle">a mark, a comment</text>
+      <rect class="bx" x="300" y="50" width="200" height="80" rx="12"/><text x="400" y="78" text-anchor="middle">Save address</text><text class="sub" x="400" y="98" text-anchor="middle">checks the tester's key</text><text class="sub" x="400" y="114" text-anchor="middle">(a small AWS function)</text>
+      <rect class="gr" x="590" y="50" width="200" height="80" rx="12"/><text x="690" y="78" text-anchor="middle">DynamoDB table</text><text class="sub" x="690" y="98" text-anchor="middle">one row per tester,</text><text class="sub" x="690" y="114" text-anchor="middle">test and list version</text>
+      <path class="ar" d="M210 90 H298"/><path class="ar" d="M500 90 H588"/>
+    </svg>
+  </figure>
+  <div class="flow">
+    <div class="step"><b>Open the guide</b><span>enter your name and the key the team gave you</span></div><span class="arr">→</span>
+    <div class="step"><b>Mark a test</b><span>saved in the browser at once, then sent online</span></div><span class="arr">→</span>
+    <div class="step g"><b>Team page</b><span>one table: who ran what, fails first</span></div>
+  </div>
+  <div class="prose"><ul>
+    <li>The browser still keeps its own copy and the <b>file download stays</b>. If the save address is down, the tester carries on and the marks are sent later.</li>
+    <li>Each row holds: tester, test ID, list version, Pass / Fail / Blocked, the comment and the time. <b>No customer data</b>: testers use test shops and test money.</li>
+    <li>The handbook is public, so the save address must not be open to everyone: each tester gets a <b>personal key</b> that can only write that tester's own rows.</li>
+  </ul></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>What changes</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Part</th><th>Work</th><th>How we check it</th></tr></thead>
+    <tbody>
+      <tr><td>Infrastructure</td><td>One DynamoDB table (on demand, so it costs nearly nothing), one small function behind an address, written in the infra repo with Terraform. The tester keys are made and stored by the team, never in the handbook.</td><td>Terraform plan reviewed; a test row written and read.</td></tr>
+      <tr><td>Tester guide</td><td>A "Sync" switch with the key box; send each mark; a "Synced" badge; fall back to the file.</td><td>Open the guide offline and online and compare.</td></tr>
+      <tr><td>Team view</td><td>A page for the team (not public): marks by test and by list version, fails first.</td><td>Mark a few tests, see them appear.</td></tr>
+      <tr><td>Setup page</td><td>The new table, the function and how to hand out keys.</td><td>Followed once from the page.</td></tr>
+    </tbody></table></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Questions to answer</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Question</th><th>Recommended answer</th></tr></thead>
+    <tbody>
+      <tr><td>Where does the team view live, given the handbook is public?</td><td>Not in the handbook. A private page in the admin portal, behind the admin sign-in.</td></tr>
+      <tr><td>Who hands out the keys?</td><td>The owner, one per tester, and can switch one off.</td></tr>
+      <tr><td>Keep the file download?</td><td>Yes, always. It works with no internet and no table.</td></tr>
+      <tr><td>Should a new list version start everyone fresh?</td><td>No: old marks are kept and the test is shown as NEW, as today.</td></tr>
+    </tbody></table></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Not included</h2></div>
+  <div class="prose"><ul>
+    <li>Testers logging in with a password or Google.</li>
+    <li>Automatic tests: this stores what people mark by hand.</li>
+    <li>Photos or screen recordings attached to a result.</li>
+  </ul></div>
+</section>
+
+<nav class="pager"></nav>
+<footer class="foot">A plan, not yet built. Today progress stays in the tester's browser and in the file they download.</footer>
+</main>
+</div>
+<script src="assets/site.js"></script><script src="assets/shell.js"></script>
+</body>
+</html>
