@@ -105,6 +105,26 @@ t('ACC-10', 'Staying signed in', A_OWNER, 'Logged in to a shop in a normal (not 
   'After you log out, opening the login page shows the login form again.'
 ]);
 
+t('ACC-12', 'Accept the Terms again when they change', 'Shop owner', 'A shop you can log in to as its owner, and the admin portal. Terms are published (ADM-24). You can use a second shop owner who signed up before the Terms were published, or one who has accepted an older version.', [
+  'Log in to the dashboard as the owner. Look at what covers the page.',
+  'Without ticking anything press **Accept and continue**.',
+  'Press Escape, then click on the dark area outside the box.',
+  'Press **Terms of Service** and **Privacy Policy** in the box. Then tick the box and press **Accept and continue**.',
+  'Reload the page.',
+  'In the admin portal, publish a new version of the Terms (ADM-24). Back in the dashboard, reload the page.',
+  'Before accepting, with the box open, let the admin publish yet another version. Then tick the box and press **Accept and continue**.',
+  'Log in as a staff member of the same shop (STF-02) while the box would be due for the owner.'
+], [
+  'A box titled “Please accept our Terms of Service” covers the dashboard. (If the owner already accepted the published version, nothing appears: that is expected.)',
+  'The box stays and a red message asks you to tick the box.',
+  'The box stays: it cannot be closed without accepting.',
+  'The two links open the pages on the StoreEase website in new tabs. The box goes away and the dashboard works.',
+  'The box does not come back.',
+  'The box comes back the next time the page loads, and goes away once accepted.',
+  'A message says the Terms were updated just now and the tick is taken back. Tick again and accept: the box goes away.',
+  'The staff member never sees the box.'
+], '2026-12-29');
+
 t('ACC-11', 'Accept the Terms when signing up', 'Shop owner', 'The admin has published the Terms and the Privacy Policy (ADM-24). Use a private window and an email address that has never signed up.', [
   'Open the sign-up page (the dashboard address, then /signup). Look below the password boxes.',
   'Fill in every box correctly but leave the tick box empty. Press **Create my store**.',
