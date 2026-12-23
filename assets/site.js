@@ -157,7 +157,16 @@ window.HB_SITE = {
     {
      "file": "auth.html",
      "title": "Sign-in and accounts",
-     "summary": "How owners, staff, shoppers and our team are authenticated, and how sessions work."
+     "summary": "How owners, staff, shoppers and our team are authenticated, and how sessions work.",
+     "sub": [
+      {
+       "file": "plan-auth-host.html",
+       "title": "Sign-in pages on auth.storeease.in",
+       "summary": "The login, sign-up and password pages live at auth.storeease.in.",
+       "fromPlan": "2026-12-18",
+       "built": "2026-12-23"
+      }
+     ]
     },
     {
      "file": "orders.html",
@@ -250,6 +259,13 @@ window.HB_SITE = {
        "summary": "Create, check and release a template: steps, kinds of setting, rules and failing checks."
       }
      ]
+    },
+    {
+     "file": "plan-legal.html",
+     "title": "Legal pages and registrations",
+     "summary": "Terms, privacy and FAQs edited from admin; GST and company registration details.",
+     "fromPlan": "2026-12-05",
+     "built": "2026-12-23"
     }
    ]
   },
@@ -329,13 +345,6 @@ window.HB_SITE = {
        "proposed": "2026-11-28"
       },
       {
-       "file": "plan-legal.html",
-       "title": "Legal pages and registrations",
-       "summary": "Terms, privacy and FAQs edited from admin; GST and company registration details.",
-       "status": "building",
-       "proposed": "2026-12-05"
-      },
-      {
        "file": "plan-custom-domains.html",
        "title": "Custom domains with HTTPS",
        "summary": "Finish shop owners' own domains: certificates and routing.",
@@ -355,13 +364,6 @@ window.HB_SITE = {
        "summary": "Everything not yet built or not yet live, in one list.",
        "status": "approved",
        "proposed": "2026-12-17"
-      },
-      {
-       "file": "plan-auth-host.html",
-       "title": "Sign-in pages on auth.storeease.in",
-       "summary": "The login, sign-up and password pages live at auth.storeease.in.",
-       "status": "building",
-       "proposed": "2026-12-18"
       },
       {
        "file": "plan-cost-profit.html",
