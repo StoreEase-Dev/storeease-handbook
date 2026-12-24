@@ -507,6 +507,45 @@ t('TPL-24', 'Unreadable colours can never be published (safety)', 'Shop owner', 
   'The shop never goes live with colours a shopper cannot read.'
 ], '2026-12-30');
 
+t('STF-07', 'Approve a StoreEase team member', 'Shop owner', 'A TEST shop where an admin asked to let a team member in (ADM-23, step 3). The owner’s inbox.', [
+  'Open the email “… is waiting for your approval” and follow it to **Team**.',
+  'Look at the card **Waiting for your approval** and at the person’s row in the list.',
+  'Press **Approve**. Read the warning box. Look at the **Give access** button before and after ticking the box.',
+  'Press **Give access**. Open **Team** again.'
+], [
+  'The card says who it is, why they were asked (for example the paid store setup) and the date it lapses. The row has no Edit or Deactivate buttons and the status says **Waiting for your approval**.',
+  'The warning says this is a StoreEase administrator, for your request, and what the role allows, and asks for a tick. **Give access** is greyed out until the box is ticked.',
+  'The person is now Active and counts as one staff seat. If every seat is taken, a clear message says the seats are full and nothing changes.',
+  'The person can now sign in to the shop (ADM-23). Before this step they could not.'
+], '2026-12-31');
+
+t('STF-08', 'Decline a StoreEase team member', 'Shop owner', 'A TEST shop where an admin asked to let a team member in.', [
+  'On **Team** press **Decline** on the waiting card.',
+  'Try to sign in as the team member.',
+  'As the admin open the shop’s page, read the Setup access box, press **Remove** next to the person, then ask again.'
+], [
+  'The card goes away and the person is listed as **Declined**, with no buttons. No seat is used.',
+  'They cannot sign in.',
+  'The admin sees that the owner said no. After Remove, asking again makes a new waiting request and the owner gets a new email.'
+], '2026-12-31');
+
+t('STF-09', 'Ask StoreEase for help', 'Shop owner and admin', 'A TEST shop and an admin. The team address from ADM-22 (it gets an email when an owner asks for help).', [
+  'As the owner open **Team**. Press **Ask StoreEase for help**.',
+  'Leave the note empty and look at the **Send request** button. Choose **My colours and saved looks**, type a short note and send.',
+  'Press **Ask StoreEase for help** again (it should not be possible) and then look at the box at the top of the page.',
+  'As the admin open **Setup access**: look at **Help requests**. Open the business, add the setup role and ask to let a team member in for the request. Approve it as the owner (STF-07).',
+  'Sign in as the team member and open a template’s **Colours**. Look for the colour looks the owner saved (TPL-21).',
+  'As the owner press **Close this request**. Try the team member’s session again.'
+], [
+  'A box asks what it is about and what is needed. **Send request** is greyed out while the note is empty.',
+  'The request is sent. The team address gets an email with the note.',
+  'The box says **Your request to StoreEase is open** with the note and a **Close this request** button; there is no way to open a second request.',
+  'The admin sees the request with a link to the business. The person is waiting until the owner approves, and the approval warning names the help request.',
+  'Only after the approval can the team member see the owner’s saved colour looks. Before it, the admin has no way to see them.',
+  'The request is closed, the team member is taken out of the shop and their session no longer works. The owner can ask again.'
+], '2026-12-31');
+
+
 t('EML-01', 'Order emails', 'Shopper and shop owner', 'An order flow (SHP-05, ORD-02, ORD-03).', [
   'Tick off the emails as you go: shopper confirmation, confirmed, shipped, cancelled by the shop, and the owner’s new-order email.',
   'In **Settings** switch off order emails to customers and place another order.'
@@ -788,31 +827,33 @@ t('ADM-22', 'Set up the setup team', C_ADMIN, 'Logged in. An email address for a
   'They show “Off” then “On”.'
 ], '2026-12-22');
 
-t('ADM-23', 'Let the team into a shop that bought the store setup', C_ADMIN, 'The setup team from ADM-22. A TEST shop that has bought the store setup (BIL-08) and an admin who can record its payment. The team address from ADM-22 can read its inbox.', [
+t('ADM-23', 'Ask to let the team into a shop that bought the store setup', C_ADMIN, 'The setup team from ADM-22. A TEST shop that has bought the store setup (BIL-08) and an admin who can record its payment. The team address from ADM-22 can read its inbox. The shop owner’s login (STF-07 uses it).', [
   'Open the shop’s page. Look for **Setup access**.',
   'Record the store setup payment (ADM-12 or BIL-19). Read the team inbox, then open the shop’s page again.',
-  'Press **Let in** before adding the role. Then press **Add the setup role**, choose the team member and press **Let in**.',
-  'Sign in as the team member. Open the catalogue and the store settings, then try Orders and Customers and the Billing page.',
-  'Fill the shop’s staff seats (3 on Chai), remove the team member, then try **Let in** again.',
-  'Move the order to **In progress**, **Ready for review**, then **Live**. Sign in as the team member again.'
+  'Press **Ask to let in** before adding the role. Then press **Add the setup role**, choose the team member and press **Ask to let in**.',
+  'Read the shop owner’s inbox. Try to sign in as the team member, before the owner has done anything.',
+  'As the owner approve the team member (STF-07). Then sign in as the team member and open the catalogue and the store settings, then try Orders and Customers and the Billing page.',
+  'Fill the shop’s staff seats (3 on Chai), remove the team member, ask again, and as the owner try to approve.',
+  'Free a seat and approve. Move the order to **In progress**, **Ready for review**, then **Live**. Sign in as the team member again.'
 ], [
   'There is no Setup access box while the setup is unpaid.',
   'The team address gets an email saying the shop paid for the store setup. The Setup access box now shows.',
-  'The button is not available until the role is added. After that the team member is listed in the shop as in.',
-  'The catalogue and store settings work. Orders, Customers and Billing are refused.',
-  'It says the staff seats are full and asks you to have the owner remove someone. It does not remove the customer’s staff. Once the owner frees a seat it works.',
-  'The team member is taken out of the shop, the setup role disappears from the owner’s roles and their old session no longer works. The Setup access box is gone. The billing log lists each step.'
-], '2026-12-22');
+  'The button is not available until the role is added. After that the team member is listed as **Waiting for the owner to approve**, with the date it lapses, and the staff seat count has not changed.',
+  'The owner got an email saying a StoreEase person is waiting for their approval. The team member cannot sign in yet.',
+  'After the approval the team member is listed as in. The catalogue and store settings work. Orders, Customers and Billing are refused.',
+  'Asking works even when the seats are full, but the owner’s approval says the staff seats are full. It does not remove the customer’s staff. Once the owner frees a seat the approval works.',
+  'The team member is taken out of the shop, the setup role disappears from the owner’s roles and their old session no longer works. The Setup access box is gone. The billing log lists each step, including the owner’s approval.'
+], '2026-12-31');
 
-t('BIL-21', 'The owner sees and can remove the setup team', 'Shop owner', 'A TEST shop where the team has been let in (ADM-23, before going live).', [
-  'Open **Staff**.',
-  'Press **Remove** next to the StoreEase setup team member (or switch them off).',
-  'Open **Staff & roles**.'
+t('BIL-21', 'The owner sees and can remove the StoreEase team', 'Shop owner', 'A TEST shop where the team has been let in and approved (ADM-23, STF-07, before going live).', [
+  'Open **Team**.',
+  'Press **Deactivate** next to the StoreEase team member.',
+  'Open **Roles**.'
 ], [
-  'The team member is listed with “StoreEase setup team: here for your store setup, they leave when it is done” and the role “StoreEase setup”.',
-  'They are removed or switched off, and their seat is free again. They can no longer open the shop.',
-  'The role “StoreEase setup” is still there until the team removes it or the order ends. Billing and Staff &amp; roles were never open to the team member.'
-], '2026-12-22');
+  'The team member is listed with “StoreEase team: here for the paid store setup … They leave when it is done” and the role “StoreEase setup”.',
+  'They are switched off, and their seat is free again. They can no longer open the shop.',
+  'The role “StoreEase setup” is still there until the team removes it or the order ends. Billing and Team were never open to the team member.'
+], '2026-12-31');
 
 t('ADM-20', 'Auto-pay seen from the admin', C_ADMIN, 'A TEST shop with auto-pay on (BIL-11), and a login to the Razorpay test dashboard. Read **Testing payments** near the top of this page first.', [
   'Open the shop’s page. Find the **Auto-pay** box. Above the **Check with Razorpay** button read the short explanation (it says when to use the button and that it never charges anyone), then press the button.',
