@@ -334,7 +334,7 @@ window.HB_SITE = {
        "file": "brand-colours.html",
        "title": "Colour picker (brand colours)",
        "summary": "Colour schemes suggested from the shop's logo, with readability checks.",
-       "status": "approved",
+       "status": "building",
        "proposed": "2026-11-24"
       },
       {
