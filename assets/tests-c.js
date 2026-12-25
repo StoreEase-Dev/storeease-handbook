@@ -610,6 +610,32 @@ t('SUP-06', 'Only one setup ticket, and a refund closes it', 'Shop owner and adm
   'The refund is recorded as before.',
   'The ticket is closed with a note that the order was refunded, and **Buy** is back on Billing.'
 ], '2027-01-04');
+t('SUP-07', 'Add a StoreEase staff member with a role', 'Admin with full access', 'An email address that is not used in the admin yet, whose inbox you can open.', [
+  'In the admin open **Staff**. Press **Add a role**, name it **Test support**, set Support to **Can look and change** and Businesses to **Can look**, and save.',
+  'Press **Add a person**, fill in a name, the email and the role **Test support**, and send.',
+  'Open the email and its link. Try a password of 5 letters, then choose one of at least 12.',
+  'Open the same link again and try to save another password.',
+  'Sign in at the admin address with the new password.'
+], [
+  'The role is in the list with **0 people**.',
+  'The person is in the list, marked **No password yet**. Nobody was asked to invent a password for them.',
+  'The link opens the **admin** address, not the customer sign-in. The short password is refused; the long one is saved.',
+  'It says the link has expired or was already used.',
+  'The menu shows only **Businesses**, **Support** and **Setup access**.'
+], '2027-01-05');
+t('SUP-08', 'A role really limits a person', 'The staff member from SUP-07, and an admin', 'Two browsers: the staff member in one, the admin in the other.', [
+  'As the staff member open a business.',
+  'Type the address of the refunds page (**/refunds**) in the browser.',
+  'Open **Support** and answer a ticket.',
+  'As the admin edit **Test support** and set Support to **No access**. Then the staff member reloads the page.',
+  'As the admin look at your own row in **Staff**. Then switch the staff member off.'
+], [
+  'A note says you can look but not change anything. There are no Suspend or Delete buttons and no payment cards.',
+  'It says **Your role does not include this page**.',
+  'The answer is sent.',
+  '**Support** is gone from the menu at once, without signing in again.',
+  'Your own row has no buttons. The staff member is signed out and cannot sign in.'
+], '2027-01-05');
 t('STF-10', 'A StoreEase staff member cannot start a business', 'Staff member', 'A staff member of a TEST shop (their own sign-in, approved by the owner).', [
   'Sign in at the customer sign-in page with the staff member’s email.',
   'On **Your businesses**, look for an **Add a business** button.',
