@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Owner approves StoreEase staff access · StoreEase Handbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+<link rel="stylesheet" href="assets/billing.css">
+<style>.step.on{background:var(--tint)}
+.mock{border:2px solid var(--fg);border-radius:14px;background:var(--paper);padding:12px 14px;display:grid;gap:8px}
+.mock .t{font-weight:800}.mock .row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill2{border-radius:999px;padding:2px 10px;font-weight:800;font-size:.78rem;background:var(--warn-tint)}
+.pill2.ok{background:var(--tint)}
+.pop{border:2px solid var(--danger);background:var(--danger-tint);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.log{font-family:var(--mono);font-size:.8rem;background:var(--chip);border-radius:12px;padding:10px 12px;min-height:3.2em;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<div class="frame">
+<aside class="side"></aside>
+<main>
+<header class="top">
+  <span class="eyebrow">Plans · proposed 23 Dec 2026 · mini plan</span>
+  <h1>Owner approves StoreEase staff access</h1>
+  <p class="lead">Before a StoreEase person works inside a shop, the owner sees why in their Staff list and says yes, after a clear warning.</p>
+</header>
+
+<section>
+  <div class="sec-head"><h2>Why</h2></div>
+  <div class="prose">
+    <p>Sometimes StoreEase staff must work inside a shop: setting it up (the paid store setup), or helping an owner who asked for help, for example with their saved colour recipes. Today, for a store setup, an admin adds a team member and that person is <b>in at once</b>. The owner sees them in the Staff list afterwards and can remove them. The owner never <i>agrees</i> first.</p>
+    <p>This plan adds a clear <b>yes from the owner</b>, with the reason in plain words, before any StoreEase person gets in.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>How it would work</h2></div>
+  <div class="flow">
+    <div class="step"><b>1. The owner asks</b><span>for a store setup, or presses <b>Ask StoreEase for help</b> and writes what they need</span></div><span class="arr">→</span>
+    <div class="step"><b>2. An admin adds a team member</b><span>for that request</span></div><span class="arr">→</span>
+    <div class="step"><b>3. The owner is asked</b><span>a card in <b>Staff</b>: "Waiting for your approval"</span></div><span class="arr">→</span>
+    <div class="step g"><b>4. Approve</b><span>after a warning box. Only then does the person get in</span></div>
+  </div>
+  <div class="prose"><ul>
+    <li>The team member is added as <b>waiting</b>. They cannot sign in to that shop, and nothing counts against the owner's staff seats until they are approved.</li>
+    <li>The owner can <b>Approve</b> or <b>Decline</b>. Declining tells the admin; nothing else happens.</li>
+    <li>Access ends when the request is closed (or the order is live or refunded), when the owner removes the person, or when the admin switches them off. Every step is written to the billing audit.</li>
+    <li>An unanswered request expires after <b>7 days</b> and the admin may ask again.</li>
+  </ul></div>
+  <div class="sec-head"><h2>Try it</h2></div>
+  <div class="demo" style="grid-template-columns:1fr">
+    <div class="row2"><button type="button" class="btn go" id="acAdd">Admin adds a team member</button><button type="button" class="btn" id="acReset">Start again</button></div>
+    <div class="mock" id="acCard" hidden>
+      <div class="t">Staff</div>
+      <div class="row2"><b>StoreEase setup team (Asha)</b> <span class="pill2" id="acPill">Waiting for your approval</span></div>
+      <div class="hint">For: <b>Help with my saved colours</b> (your request)</div>
+      <div class="row2" id="acBtns"><button type="button" class="btn go" id="acApprove">Approve</button><button type="button" class="btn" id="acDecline">Decline</button></div>
+    </div>
+    <div class="pop" id="acPop" hidden role="alertdialog" aria-label="Approve StoreEase access">
+      <b>This is a StoreEase administrator.</b>
+      <span>You are giving a StoreEase staff member access to your business, for your request <b>"Help with my saved colours"</b>. They will be able to see and change your shop's settings, designs and saved colour recipes. You can remove them at any time in Staff.</span>
+      <label><input type="checkbox" id="acTick"> I understand and I agree to give this access for this request.</label>
+      <div class="row2"><button type="button" class="btn go" id="acConfirm" disabled>Give access</button><button type="button" class="btn" id="acBack">Cancel</button></div>
+    </div>
+    <div class="log" id="acLog" aria-live="polite">Nothing has happened yet.</div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>What changes</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Part</th><th>Work</th><th>How we check it</th></tr></thead>
+    <tbody>
+      <tr><td>Backend</td><td>A team member's membership gets a status: waiting, approved, declined, expired, ended. A waiting one cannot sign in or use a seat. New routes: the owner approves or declines (owner only). A reason (a store setup order, or a help request) is stored with each grant.</td><td>Tests: waiting cannot sign in; only the owner approves; no seat used before approval; expiry; audit rows.</td></tr>
+      <tr><td>Help request</td><td>A small "Ask StoreEase for help" button for the owner with a short note and a topic (such as colours and recipes). It appears in the admin so a team member can be added for it.</td><td>Tests; the admin sees it.</td></tr>
+      <tr><td>Dashboard</td><td>The waiting card in Staff, the warning box with the tick, and the label on approved staff.</td><td>Component tests; tester steps.</td></tr>
+      <tr><td>Admin</td><td>"Add to shop" now says "request sent"; shows waiting, approved, declined or expired.</td><td>Component tests.</td></tr>
+      <tr><td>Emails</td><td>The owner is emailed when a request is waiting, with the reason.</td><td>Mailpit in tests.</td></tr>
+      <tr><td>Existing store setup</td><td>Uses the same approval. A shop that already has a team member keeps it until the order ends.</td><td>Tests on the old and new path.</td></tr>
+    </tbody></table></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Questions to answer</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Question</th><th>Recommended answer</th></tr></thead>
+    <tbody>
+      <tr><td>Does the paid store setup also need the owner's yes?</td><td>Yes. The same rule for every kind of access.</td></tr>
+      <tr><td>How long to wait for an answer?</td><td>7 days, then it expires.</td></tr>
+      <tr><td>Can the owner limit what the person can do?</td><td>Not now. The existing setup role stays; the warning says what it covers.</td></tr>
+      <tr><td>Can the admin see a shop's saved recipes without access?</td><td>No. Only after the owner approves.</td></tr>
+    </tbody></table></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Not included</h2></div>
+  <div class="prose"><ul>
+    <li>A chat or ticket system. A request is a short note.</li>
+    <li>Time-limited access that ends by itself on a date the owner picks.</li>
+    <li>The admin using a shop owner's own login (never).</li>
+  </ul></div>
+</section>
+
+<nav class="pager"></nav>
+<footer class="foot">A plan, not yet built.</footer>
+</main>
+</div>
+<script src="assets/billing.js"></script>
+<script>
+(function(){
+  const $=id=>document.getElementById(id); let st='none';
+  const log=m=>{$('acLog').textContent=m};
+  function show(){ $('acCard').hidden=st==='none'; $('acPop').hidden=st!=='asking';
+    $('acPill').textContent={waiting:'Waiting for your approval',asking:'Waiting for your approval',approved:'Approved',declined:'Declined'}[st]||''; $('acPill').className='pill2'+(st==='approved'?' ok':'');
+    $('acBtns').hidden=!(st==='waiting'||st==='asking'); }
+  $('acAdd').addEventListener('click',()=>{st='waiting';show();log('Admin added Asha for "Help with my saved colours".\nStatus: waiting. Asha cannot sign in to this shop. No staff seat used. Owner emailed.');});
+  $('acApprove').addEventListener('click',()=>{st='asking';$('acTick').checked=false;$('acConfirm').disabled=true;show();});
+  $('acTick').addEventListener('change',()=>{$('acConfirm').disabled=!$('acTick').checked;});
+  $('acBack').addEventListener('click',()=>{st='waiting';show();});
+  $('acConfirm').addEventListener('click',()=>{st='approved';show();log('Owner approved after the warning.\nAsha can now sign in to this shop for this request.\nAudit: access approved. Ends when the request is closed or the owner removes her.');});
+  $('acDecline').addEventListener('click',()=>{st='declined';show();log('Owner declined. The admin is told. Asha never got in.');});
+  $('acReset').addEventListener('click',()=>{st='none';show();log('Nothing has happened yet.');});
+  show();
+})();
+</script>
+<script src="assets/site.js"></script><script src="assets/shell.js"></script>
+</body>
+</html>

@@ -440,6 +440,73 @@ t('TPL-16', 'Try every setting before publishing', C_ADMIN, 'A template version 
   'When you are satisfied, **Publish** is on the same page.'
 ], '2026-12-15');
 
+t('TPL-20', 'A new version of a template: set it up, try it, publish it', C_ADMIN, 'A template live on version 1.0.0 and a build of 1.1.0 released by the pipeline (TPL-01). The developer raised `version` in `template.json`.', [
+  'Open **Templates**. Under **Waiting to be set up** find the row for 1.1.0.',
+  'Read the line under the name, then press **Set up as new version**.',
+  'On the preview page look for a way to pick a version number or to change anything about the template.',
+  'Press **Publish 1.1.0**, leave the notes empty and press **Publish**, then write the notes in plain words and publish again.',
+  'In a Private window start a brand-new shop (or use one that has not chosen this template) and open the template in **Templates**.',
+  'As the owner of a shop on 1.0.0 open the template.'
+], [
+  'The row says it is a new version of the template and shows the latest version it has now.',
+  'The preview of 1.1.0 opens by itself. The only action is **Publish**: there is no version picker.',
+  'An empty note is refused (“Write what changed…”). With notes it publishes.',
+  'The new shop has 1.1.0 selected and the notes are shown; 1.0.0 can still be chosen from the list.',
+  'The shop on 1.0.0 keeps 1.0.0 and is offered 1.1.0 with the notes (see TPL-09).'
+], '2026-12-30');
+
+t('TPL-21', 'Colour looks: the owner picks, changes and saves', 'Shop owner', 'A shop with a logo, a published template whose build carries colour looks (a version made with colour roles, for example clean-store 1.1.0), and a paid plan.', [
+  'Open **Templates**, start the template and look at the first section, **Colours**.',
+  'Press the small colour circles under **From your logo**, then each card in turn and watch the preview.',
+  'Change one of the ten colours (for example **Buttons**) to a very light yellow on a white page.',
+  'Press **Fix it**. Then change **Buttons** to a colour you like.',
+  'Name the new card (for example `My look`) and press **Save these colours**.',
+  'Press another card, then press `My look` again.',
+  'Press **Review and publish** and read the list of changes; publish.',
+  'Delete `My look` with its delete button.'
+], [
+  'Each card shows its ten colours as small squares. The preview follows every card at once.',
+  'Picking a brand colour from the logo changes the cards (the looks follow the brand colour).',
+  'The unreadable colour is not applied: a warning lists what is hard to read with its numbers and **Fix it** makes it readable.',
+  'A changed set appears as a card called **Your changes** and is only kept after it is named and saved.',
+  '`My look` brings its colours back when pressed again. Saved looks work in every template of the shop.',
+  'The review lists “Colours”; after publishing the live shop uses the colours.',
+  'After the delete the card is gone. A shop keeps at most 10 saved looks; trying an 11th says so.'
+], '2026-12-30');
+
+t('TPL-22', 'Colour looks work in every template, and a shop with no choice looks as before', 'Shop owner', 'The same shop with two templates (any two, for example clean-store and modern-d2c) and a saved look (TPL-21).', [
+  'Open the first template, pick the saved look and look at the preview: page, cards, buttons, header, small grey text, lines.',
+  'Open the second template and pick the same saved look.',
+  'On either, press the card called **Template’s own**.',
+  'Open a shop that never touched colours.'
+], [
+  'The colours are the same colours in both templates, each drawn in that template’s own way. Nothing becomes unreadable (white text on white, for example).',
+  'The template’s own card puts the designer’s original colours back exactly.',
+  'The shop that never chose colours looks exactly as it did before the colour picker existed.'
+], '2026-12-30');
+
+t('TPL-23', 'The admin tries the designer’s colour looks on well-known logos', C_ADMIN, 'A template version waiting to be published whose build carries colour looks (TPL-20).', [
+  'Open the version’s **Preview** page.',
+  'Under **Logos** press a few brands one by one, including **CRED** and **Pale yellow (hard case)**.',
+  'Under **Colour looks** press each card.',
+  'Look for a way to save, delete or change a colour there; press **Phone**, then **Tablet**.',
+  'Read the line under the cards.'
+], [
+  'Pressing a logo changes the sample shop’s main colour and the colour looks follow it.',
+  'Each look shows on the preview. The ten colours are shown but cannot be changed.',
+  'There is no save, delete or **Fix it** button. **Publish** is the only action.',
+  'The line says either that every look reads well on all 20 logos, or which look is hard to read on which logo. If one is hard to read, do not publish: send it back to the developer.'
+], '2026-12-30');
+
+t('TPL-24', 'Unreadable colours can never be published (safety)', 'Shop owner', 'A shop in the colour editor (TPL-21).', [
+  'Set **Text** and **Page** to nearly the same colour.',
+  'Try to publish. Then press **Fix it** and publish.'
+], [
+  'The hard-to-read set is never applied to the preview and cannot be saved or published; the page tells you what is wrong.',
+  'After **Fix it** the set is readable and can be published.',
+  'The shop never goes live with colours a shopper cannot read.'
+], '2026-12-30');
+
 t('EML-01', 'Order emails', 'Shopper and shop owner', 'An order flow (SHP-05, ORD-02, ORD-03).', [
   'Tick off the emails as you go: shopper confirmation, confirmed, shipped, cancelled by the shop, and the owner’s new-order email.',
   'In **Settings** switch off order emails to customers and place another order.'

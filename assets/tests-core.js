@@ -5,7 +5,7 @@
    2. Raise LIST_VERSION below to today's date. Tests whose `added` date is later than a tester's save file are shown as NEW.
    3. A technical word a beginner may not know goes into GLOSSARY: it is explained automatically where it appears.
    Write for someone who has never worked in IT: say where to click, what to type, what appears. */
-window.LIST_VERSION = '2026-12-29';
+window.LIST_VERSION = '2026-12-30';
 window.TESTS = [];
 window.AREAS = [
   { k: 'ACC', n: 'Sign up and sign in (shop owner)', d: 'Making an account, verifying the email, logging in and out, passwords, profile.' },
@@ -51,6 +51,7 @@ window.GLOSSARY = [
   { t: 'Draft', d: 'Work that is saved but not live yet. Shoppers cannot see a draft.' },
   { t: 'Publish', a: ['published', 'unpublish', 'unpublished'], d: 'Making something live so the public can see it. Unpublishing takes it down again without deleting it.' },
   { t: 'Template', a: ['templates'], d: 'A complete look for a shop website (home page, shop page, product page, cart). The owner picks one and changes its text, photos and colours.' },
+  { t: 'Colour look', a: ['colour looks', 'colour card', 'recipe', 'recipes'], d: 'A ready-made set of ten colours for a shop (page, cards, text, buttons, header and so on). The template’s designer makes some; the shop owner can make and save their own. A look that is hard to read is never used.' },
   { t: 'Version', a: ['versions'], d: 'A numbered release of a template, like 1.0.0 or 1.1.0. A published version never changes; improvements arrive as a new version.' },
   { t: 'Release notes', d: 'A short text saying what changed in a new version, written for shop owners.' },
   { t: 'Screenshot', a: ['screenshots'], d: 'A picture of what is on your screen. On Windows press Windows+Shift+S; on a Mac press Shift+Command+4; on a phone press the power and volume-down buttons together.' },
