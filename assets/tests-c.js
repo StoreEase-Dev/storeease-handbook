@@ -579,6 +579,37 @@ t('SUP-03', 'Limits and privacy', 'Shop owner and staff', 'Two TEST shops, and a
   'The team member now sees **Support** and can open and write tickets.',
   'The twenty-first is refused with a message to close one first.'
 ], '2027-01-04');
+t('SUP-04', 'Buy the store setup in a pop-up', 'Shop owner', 'A TEST shop with Razorpay in test mode (see BIL tests), signed in as the owner. No store setup bought yet.', [
+  'Open **Billing**. In **Services**, find **Done-for-you store setup** and press **Buy**.',
+  'Look at the pop-up. Type a wrong coupon code and press **Apply**. Then clear it.',
+  'Press **Pay ₹…** and pay with the Razorpay test card.',
+  'Look at the pop-up after the payment, and then at **Services** on the Billing page.'
+], [
+  'A pop-up opens: what the service is, its price, a coupon box with **Apply**, and a **Pay** button that shows the amount.',
+  'A wrong code is refused with one clear message and the amount stays the same. A real coupon changes the amount on the button.',
+  'Razorpay’s window opens and the payment completes.',
+  'The pop-up says the payment was received and links to your ticket. On Billing the **Buy** button is replaced by **Open your ticket**.'
+], '2027-01-04');
+t('SUP-05', 'The paid setup ticket and the billing log', 'Shop owner and admin', 'The shop from SUP-04.', [
+  'As the owner open **Support** and open the new ticket.',
+  'Try to close it.',
+  'As the admin open **Support** and find the ticket. Read the first line.',
+  'As the admin open the business, then its **Billing log**.'
+], [
+  'The ticket is called **Store setup (order #…)** and its first line says **Payment successful** with the amount and the invoice number.',
+  'There is no **Close ticket** button for the owner: only StoreEase closes this ticket.',
+  'The ticket shows the shop and who bought. The first line matches what the owner saw.',
+  'The log has a row for the payment with the price billed (price, GST and any coupon), shown as done by **The shop owner**.'
+], '2027-01-04');
+t('SUP-06', 'Only one setup ticket, and a refund closes it', 'Shop owner and admin', 'The shop from SUP-04 with its open setup ticket.', [
+  'As the owner try to open a new ticket and look at the list of types.',
+  'As the admin refund the store setup order (Services, the order, **Refund**).',
+  'As the owner look at the ticket and at **Services** on Billing.'
+], [
+  'The five usual types are offered; **Store setup** is not one of them.',
+  'The refund is recorded as before.',
+  'The ticket is closed with a note that the order was refunded, and **Buy** is back on Billing.'
+], '2027-01-04');
 t('STF-10', 'A StoreEase staff member cannot start a business', 'Staff member', 'A staff member of a TEST shop (their own sign-in, approved by the owner).', [
   'Sign in at the customer sign-in page with the staff member’s email.',
   'On **Your businesses**, look for an **Add a business** button.',
