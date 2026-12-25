@@ -546,6 +546,86 @@ t('STF-09', 'Ask StoreEase for help', 'Shop owner and admin', 'A TEST shop and a
 ], '2026-12-31');
 
 
+t('SMK-01', 'Every site opens', 'Anyone', 'Nothing. Use a Private window.', [
+  'Open storeease.in, auth.storeease.in and admin.storeease.in, one after the other.',
+  'Open the address of a shop that is live, and then one that is not live yet.',
+  'Press F5 on each (a hard refresh: Ctrl and F5 together).'
+], [
+  'The homepage, the sign-in page and the admin sign-in page load with no error page and no blank screen.',
+  'The live shop shows its products as before. The shop that is not live shows its “coming soon” page.',
+  'Nothing changes after the refresh: you are not looking at an old copy of the site.'
+], '2027-01-01');
+
+t('SMK-02', 'Old things still work (a shop owner and a shopper)', 'Shop owner', 'A TEST shop that was live before the deploy, with a product, and its owner login.', [
+  'Sign in at auth.storeease.in as the owner. Open **Products**, **Orders** and **Billing**.',
+  'In another window open the shop, add a product to the cart and go as far as the checkout page (do not pay).',
+  'Open **Settings** and look at the shop’s colours and logo.'
+], [
+  'The dashboard opens and every page shows its data, not an error message.',
+  'The shop looks the way it did before (same colours, same design) and the checkout page opens.',
+  'The colours and logo are the ones the shop had before: a shop that never chose a colour look is not changed.'
+], '2027-01-01');
+
+t('SMK-03', 'The admin portal opens and has the new parts', 'StoreEase admin', 'An admin login.', [
+  'Sign in at admin.storeease.in. Open **Businesses** and a shop’s page.',
+  'Open **Templates**.',
+  'Open **Setup access**.'
+], [
+  'The list loads and the shop’s page opens.',
+  'The templates are listed. A template with a new version waiting shows it under **Waiting to be set up** (after the templates are released).',
+  'The page has a **Help requests** box (it may say “No open requests.”) above “Who is told”. If it shows an error, say so with a photo.'
+], '2027-01-01');
+
+t('SMK-04', 'Sign-up asks for the Terms', 'Anyone', 'A new email address. Use a Private window.', [
+  'Open the sign-up page (the sign-in page has a link) and look at the bottom of the form.',
+  'Fill the form, leave the Terms box empty and press the button.'
+], [
+  'There is a box to agree to the Terms of Service and Privacy Policy, with links that open the real pages.',
+  'It does not sign you up and says you must agree first.'
+], '2027-01-01');
+
+t('SMK-05', 'The owner can ask StoreEase for help, and the admin sees it', 'Shop owner and admin', 'A TEST shop (not a real customer) and its owner login, and an admin login.', [
+  'As the owner open **Team**. Look at the top of the page.',
+  'Press **Ask StoreEase for help**, choose **My colours and saved looks**, write “Quick check” and press **Send request**.',
+  'As the admin open **Setup access** and look at **Help requests**.',
+  'As the owner press **Close this request**.'
+], [
+  'A box says “Need a hand?” with the button **Ask StoreEase for help**.',
+  'The box now says **Your request to StoreEase is open** and shows your note.',
+  'The request is listed with the shop’s name as a link and the note “Quick check”.',
+  'The request is closed, and the admin’s list no longer shows it after a refresh.'
+], '2027-01-01');
+
+t('SMK-06', 'Nobody from StoreEase gets in without the owner’s yes', 'Shop owner and admin', 'A TEST shop with a setup team member from ADM-22, and the owner login. The shop has an open help request (SMK-05, do not close it yet).', [
+  'As the admin open the shop’s page. In **Setup access** press **Add the setup role** if it is there, choose the team member and press **Ask to let in**.',
+  'Try to sign in as the team member.',
+  'As the owner open **Team**. Press **Decline** on the card.',
+  'As the admin, press **Remove** next to the person and then **Close the request**.'
+], [
+  'The person is listed as **Waiting for the owner to approve**. No staff seat is used.',
+  'The team member cannot get into the shop.',
+  'The person shows as **Declined**, with no buttons, and still cannot get in.',
+  'They disappear from the list and the request is closed.'
+], '2027-01-01');
+
+t('SMK-07', 'Colour looks appear in the owner’s editor', 'Shop owner', 'The new template builds are released and published by the admin (TPL-20). A TEST shop on one of them, with a logo.', [
+  'Open **Templates**, open the template the shop uses and look for a **Colours** section.',
+  'Pick one of the looks on the cards and watch the preview.',
+  'Press **Review** and **Publish**, then open the shop in another tab.'
+], [
+  'There is a **Colours** section with the brand colour, the designer’s looks and (later) the shop’s own looks.',
+  'The preview changes to that look and the text stays easy to read.',
+  'The live shop now has the chosen colours. (Undo it afterwards with **Go back** if this is a real shop.)'
+], '2027-01-01');
+
+t('SMK-08', 'The emails arrive', 'Shop owner and admin', 'The shop and the people from SMK-06 (run this just before the Decline step) and a mailbox for the owner and for the team address.', [
+  'When the admin presses **Ask to let in**, read the owner’s mailbox.',
+  'When the owner presses **Ask StoreEase for help**, read the team address mailbox.'
+], [
+  'The owner gets an email saying a StoreEase person is waiting for their approval, with a link to **Team**. It names the reason and does not show a password or a secret.',
+  'The team address gets an email with the shop’s name, the topic and the note. (If no team address is set in Setup access, there is none: set it first.)'
+], '2027-01-01');
+
 t('EML-01', 'Order emails', 'Shopper and shop owner', 'An order flow (SHP-05, ORD-02, ORD-03).', [
   'Tick off the emails as you go: shopper confirmation, confirmed, shipped, cancelled by the shop, and the owner’s new-order email.',
   'In **Settings** switch off order emails to customers and place another order.'
