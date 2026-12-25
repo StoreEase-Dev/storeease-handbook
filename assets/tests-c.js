@@ -544,8 +544,41 @@ t('STF-09', 'Ask StoreEase for help', 'Shop owner and admin', 'A TEST shop and a
   'Only after the approval can the team member see the owner’s saved colour looks. Before it, the admin has no way to see them.',
   'The request is closed, the team member is taken out of the shop and their session no longer works. The owner can ask again.'
 ], '2026-12-31');
-
-
+t('SUP-01', 'Open a ticket and read the answer', 'Shop owner and admin', 'A TEST shop with its owner signed in, an admin signed in, and the StoreEase team address set in Setup access (ADM-22).', [
+  'As the owner open **Support** in the menu. Press **New ticket**.',
+  'Leave the title empty and look at **Open ticket**. Choose **Something is not working**, write a title and a message, and press **Open ticket**.',
+  'As the admin open **Support**. Find the ticket. Look at who asked and which shop.',
+  'As the admin open the ticket, write an answer and press **Send**.',
+  'As the owner open the ticket again.'
+], [
+  'The page lists the owner’s tickets (empty at first) and **New ticket** shows a form with five choices: Help using StoreEase, Something is not working, Billing question, Template or colours help, Something else.',
+  'The button is greyed out while the title or message is empty. After sending, the ticket opens as a chat with the owner’s message on the right and the status **Waiting for StoreEase**. The team address gets an email that says a ticket was opened, without the message text.',
+  'The admin list shows the ticket number, title, type, the shop name, the asker’s name and **Waiting for us**.',
+  'The answer appears on the left of the chat and the admin’s status becomes **Waiting for the shop**. The person who opened the ticket gets an email that says there is a message, without its text.',
+  'The answer is there, written by the admin’s name with “(StoreEase)”, and the status is **Your turn**.'
+], '2027-01-04');
+t('SUP-02', 'Close and reopen a ticket', 'Shop owner and admin', 'The ticket from SUP-01.', [
+  'As the owner press **Close ticket**.',
+  'As the admin open the same ticket and try to write in it.',
+  'As the owner type a new message in the closed ticket and send it.',
+  'As the admin close the ticket from the admin.'
+], [
+  'The chat shows “The owner closed this ticket.” and the status is **Closed**. The box now says **Write to reopen this ticket**.',
+  'There is no box to write in: the page says the ticket is closed and the owner can reopen it.',
+  'The ticket opens again with a note that it was reopened, and the status is **Waiting for StoreEase**.',
+  'The ticket closes with “StoreEase closed this ticket.” The owner can still reopen it for 14 days.'
+], '2027-01-04');
+t('SUP-03', 'Limits and privacy', 'Shop owner and staff', 'Two TEST shops, and a team member in the first shop whose role has no Support access.', [
+  'As the second shop’s owner try to open the first shop’s ticket by typing its address (…/support/<number>).',
+  'Sign in as the team member without Support access and look at the menu.',
+  'Give that team member’s role the **Support** access (Staff and roles, Roles) and look again.',
+  'As the owner open twenty tickets and then try a twenty-first.'
+], [
+  'The page says the ticket could not be found. The second shop never sees the first shop’s tickets.',
+  'There is no **Support** in the menu.',
+  'The team member now sees **Support** and can open and write tickets.',
+  'The twenty-first is refused with a message to close one first.'
+], '2027-01-04');
 t('STF-10', 'A StoreEase staff member cannot start a business', 'Staff member', 'A staff member of a TEST shop (their own sign-in, approved by the owner).', [
   'Sign in at the customer sign-in page with the staff member’s email.',
   'On **Your businesses**, look for an **Add a business** button.',
