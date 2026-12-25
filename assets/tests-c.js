@@ -546,6 +546,22 @@ t('STF-09', 'Ask StoreEase for help', 'Shop owner and admin', 'A TEST shop and a
 ], '2026-12-31');
 
 
+t('STF-10', 'A StoreEase staff member cannot start a business', 'Staff member', 'A staff member of a TEST shop (their own sign-in, approved by the owner).', [
+  'Sign in at the customer sign-in page with the staff member’s email.',
+  'On **Your businesses**, look for an **Add a business** button.',
+  'Sign in with an account that owns a shop and look at the same page.'
+], [
+  'You reach **Your businesses** and see the shop you work in.',
+  'There is no **Add a business** button for the staff member.',
+  'The owner still sees **Add a business**.'
+], '2027-01-03');
+t('STF-11', 'Signing in before an owner has approved you', 'Staff member and admin', 'A person added as staff for a TEST shop who the owner has not approved yet.', [
+  'At the customer sign-in page, sign in with that person’s email and password.',
+  'At the admin sign-in page, sign in with the same email and password.'
+], [
+  'The message says **You are not in a shop yet. An owner has to approve you first.**',
+  'The message says **That email and password do not match. This sign-in is for StoreEase administrators only.**'
+], '2027-01-03');
 t('SMK-01', 'Every site opens', 'Anyone', 'Nothing. Use a Private window.', [
   'Open storeease.in, auth.storeease.in and admin.storeease.in, one after the other.',
   'Open the address of a shop that is live, and then one that is not live yet.',

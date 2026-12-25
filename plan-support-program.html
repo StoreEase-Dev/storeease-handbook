@@ -26,7 +26,7 @@
 <aside class="side"></aside>
 <main>
 <header class="top">
-  <span class="eyebrow">Plans · proposed 25 Dec 2026 · big plan · waiting for the owner's answers</span>
+  <span class="eyebrow">Plans · proposed 25 Dec 2026 · big plan · answers agreed · part 1 built, in review</span>
   <h1>Support: tickets, chat and StoreEase staff</h1>
   <p class="lead">One Support place for shop owners. Every request is a ticket that works like a chat. The paid store setup is bought in a pop-up and opens its own ticket. StoreEase staff enter a shop only after the owner says yes, inside that ticket.</p>
 </header>
@@ -94,7 +94,7 @@
   <div class="flow">
     <div class="step"><b>1. Ticket opens</b><span>The owner picks a type and writes. Or paying for the setup opens one by itself.</span></div><span class="arr">→</span>
     <div class="step"><b>2. Chat</b><span>Both sides write. Status shows who is up next.</span></div><span class="arr">→</span>
-    <div class="step"><b>3. Ask to enter</b><span>If staff must work in the shop, an admin picks a person on the business page. A message appears in the chat.</span></div><span class="arr">→</span>
+    <div class="step"><b>3. Ask to enter</b><span>If staff must work in the shop, an admin picks a person on the business page and gives the ticket number (checked: exists, open, from this shop). A message appears in the chat.</span></div><span class="arr">→</span>
     <div class="step"><b>4. Owner says yes</b><span>Warning box and a tick, like today. Only then does the person get in.</span></div><span class="arr">→</span>
     <div class="step g"><b>5. Done</b><span>The owner is happy. The admin removes the person and closes the ticket.</span></div>
   </div>
@@ -112,6 +112,7 @@
     <li><b>One sign-in</b> at the admin address. A staff member never signs in at the customer sign-in page and is never offered "create a business".</li>
     <li>A staff member can have <b>two kinds of roles</b>: an <b>admin role</b> (what they may do in the admin, covering everything an admin can do) and the <b>StoreEase to store</b> role (what they may do inside a shop).</li>
     <li>The shop role is edited by an admin in a pop-up. It is seen only by that shop and StoreEase, never by other shops.</li>
+    <li>Assigning always needs a <b>ticket number</b>. The server refuses if the ticket does not exist, is closed, or belongs to another shop.</li>
     <li>On the business page, a list shows only staff whose admin role allows them to join shops. Picking one sets up the shop role for them and posts the request in the ticket.</li>
     <li>Access works only after the owner approves in the chat. <b>Open shop</b> in the admin then takes the person into that shop's dashboard with the shop role.</li>
     <li>Access is no longer limited to the paid setup. Any ticket type can ask for it, with the owner's yes.</li>
@@ -148,7 +149,7 @@
 </section>
 
 <section>
-  <div class="sec-head"><h2>Questions to answer</h2><p>Recommended answers are what I will build unless you say otherwise.</p></div>
+  <div class="sec-head"><h2>Questions to answer</h2><p>The owner agreed with the recommended answers on 25 Dec 2026.</p></div>
   <div class="tbl"><table>
     <thead><tr><th>Question</th><th>Recommended answer</th></tr></thead>
     <tbody>
@@ -159,7 +160,7 @@
       <tr><td>What about a setup already paid and in progress today?</td><td>It gets a ticket made for it when this ships, so it moves over. Its old thread is copied in, then deleted.</td></tr>
       <tr><td>Refunds of the setup?</td><td>Stay as today. A refund closes the ticket and removes the staff, as the order does now.</td></tr>
       <tr><td>What can a shop role never do?</td><td>Change the owner, billing, or remove the owner's own staff. Everything else is up to the role.</td></tr>
-      <tr><td>Can an admin enter a shop without a ticket?</td><td>No. Every entry is tied to a ticket and an approval, so there is always a trail.</td></tr>
+      <tr><td>Can an admin enter a shop without a ticket?</td><td><b>Decided by the owner (25 Dec 2026): no.</b> Every time an admin assigns a staff member to a shop they must give the <b>ticket number</b>. The server checks that the ticket exists, is <b>open</b>, and was made by <b>the same shop</b> the person is being assigned to. Otherwise it refuses.</td></tr>
       <tr><td>Does a staff member's admin role cap what they can do in a shop?</td><td>No. The two roles are separate: the admin role says whether they may join shops at all, the shop role says what they do there.</td></tr>
     </tbody></table></div>
 </section>
