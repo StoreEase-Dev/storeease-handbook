@@ -390,7 +390,7 @@ window.HB_SITE = {
        "file": "plan-admin-access-consent.html",
        "title": "Owner approves StoreEase staff access",
        "summary": "When StoreEase staff need to work inside a shop, the owner sees a request in their Staff list and approves it, knowing exactly why.",
-       "status": "proposed",
+       "status": "building",
        "proposed": "2026-12-23"
       },
       {

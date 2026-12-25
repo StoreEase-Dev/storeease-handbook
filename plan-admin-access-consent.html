@@ -22,10 +22,26 @@
 <aside class="side"></aside>
 <main>
 <header class="top">
-  <span class="eyebrow">Plans · proposed 23 Dec 2026 · mini plan</span>
+  <span class="eyebrow">Plans · proposed 23 Dec 2026 · mini plan · being built</span>
   <h1>Owner approves StoreEase staff access</h1>
   <p class="lead">Before a StoreEase person works inside a shop, the owner sees why in their Staff list and says yes, after a clear warning.</p>
 </header>
+
+<section id="progress">
+  <div class="sec-head"><h2>Where it stands (24 Dec 2026)</h2><p>Built and waiting for the owner to merge. Nothing is live, and nothing has been looked at in a browser. This page stays a plan until it is merged and deployed.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Piece</th><th>What it does</th><th>State</th></tr></thead>
+    <tbody>
+      <tr><td><b>Waiting access</b></td><td>A StoreEase person an admin asks to add is <b>waiting</b>: no sign-in and no staff seat. The database itself refuses an active person who is not approved. The reason (the paid setup, or the owner's help request) is stored.</td><td>Built, in review</td></tr>
+      <tr><td><b>The owner's yes</b></td><td>An email, then a card in <b>Team</b> with <b>Approve</b> (the warning box and a tick) and <b>Decline</b>. The staff seat is checked when the owner approves. An unanswered request lapses after 7 days. Declined or lapsed people stay listed until an admin removes them and asks again.</td><td>Built, in review</td></tr>
+      <tr><td><b>Ask StoreEase for help</b></td><td>A button for the owner (topic and a short note, one open at a time) that emails the StoreEase team address. The admin sees the requests on the Setup access page and asks to let a person in for one. Closing the request takes the person out.</td><td>Built, in review</td></tr>
+      <tr><td><b>The paid store setup</b></td><td>Uses the same rule. People who were already in stay in.</td><td>Built, in review</td></tr>
+      <tr><td><b>The trail</b></td><td>Every step is in the billing log: asked, approved, declined, lapsed (shown as the shop owner or Automatic), help request opened and closed.</td><td>Built, in review</td></tr>
+    </tbody></table></div>
+  <div class="callout info"><b>How an admin sees a shop's saved colour looks</b><span>Only as an approved staff member with the setup role, through the same screens the owner uses. There is no other way, and the role decides what they can open.</span></div>
+  <div class="callout info"><b>Different from the plan below</b><span>Asking an admin to wait for the owner shows as <b>Ask to let in</b> on the business page; there is no separate "request sent" screen. The questions below were answered with the recommendations.</span></div>
+  <div class="callout info"><b>Tested by</b><span>The tester guide: STF-07 (approve), STF-08 (decline), STF-09 (ask for help), and the updated ADM-23 and BIL-21.</span></div>
+</section>
 
 <section>
   <div class="sec-head"><h2>Why</h2></div>
