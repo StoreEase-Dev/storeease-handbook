@@ -35,22 +35,14 @@
 </section>
 
 <section id="setup-access">
-  <div class="sec-head"><h2>Letting the team into a shop (store setup)</h2><p>The store setup is paid for so that we do the work. This is how the team gets in, with only the access it needs.</p></div>
-  <div class="grid g2">
-    <div class="card"><h3>Once, in the admin</h3><ul>
-      <li>Open <b>Setup access</b>.</li>
-      <li><b>Who is told:</b> the team address that gets an email when a store setup is paid. Empty means nobody is emailed.</li>
-      <li><b>The role:</b> what the "StoreEase setup" role may do. It starts as catalogue, stock and store settings, and leaves out orders, customers and returns because those hold shoppers' details.</li>
-      <li><b>The team:</b> each person with an email of their own (never one that owns or works for a shop). They get an email to set a password. One person can be switched off, which takes them out of every shop at once.</li>
-    </ul></div>
-    <div class="card"><h3>For each shop</h3><ul>
-      <li>Open the business. The <b>Setup access</b> box is there only while its store setup is paid and not yet live.</li>
-      <li><b>Add the setup role</b> copies the role into the shop's own roles. Roles are not limited by plan.</li>
-      <li><b>Let in</b> adds a team member as staff with that role. If the shop's staff seats are full it says so: ask the owner, in the order's messages, to remove someone, then try again. We never remove the customer's own staff.</li>
-      <li>The owner sees the person in <b>Staff</b> with a label and can remove them at any time. Billing and Staff &amp; roles are never open to them.</li>
-      <li>When the order goes <b>Live</b>, or is refunded, or the person is switched off, they are taken out and the role is removed. Everything is in the billing log.</li>
-    </ul></div>
+  <div class="sec-head"><h2>Letting the team into a shop</h2><p>The store setup is paid for so that we do the work. The team gets in only through the ticket, and only after the owner says yes.</p></div>
+  <div class="flow">
+    <div class="step"><b>1. Paid</b><span>the setup's <b>Support</b> ticket opens by itself and the team address is emailed</span></div><span class="arr">→</span>
+    <div class="step"><b>2. Ask</b><span>on the business page an admin checks the role, picks a person and gives the ticket number</span></div><span class="arr">→</span>
+    <div class="step"><b>3. The owner's yes</b><span>in the ticket, after a warning and a tick. It uses one staff seat</span></div><span class="arr">→</span>
+    <div class="step g"><b>4. Work and close</b><span>the person presses <b>Open shop</b>. Closing the ticket, or a refund, takes them out</span></div>
   </div>
+  <div class="callout info"><b>What the person may do</b><span>A new shop starts with Catalog and Store settings. Leave out orders, customers and returns unless the work needs them: they hold shoppers' details. Billing and Team are never open to them. More in the <a href="plan-support-program.html">Support plan</a>.</span></div>
 </section>
 
 <section id="flow">
@@ -106,7 +98,7 @@
   const S = [
     ['Request', 'Request a quote', 'Picks the kind of work, describes it, adds reference links or photos and a phone number.', 'Requested', 'Sees the request in admin and may call to understand it.'],
     ['Quote', 'Your quote is ready', 'Email and dashboard badge: items, price, delivery date, number of revisions. Valid 15 days.', 'Quoted', 'Writes the quote and sends it.'],
-    ['Decide', 'Accept, ask or decline', 'Accept and pay, ask a question (the messages stay on the quote), or decline.', 'Quoted', 'Answers questions; can replace the quote.'],
+    ['Decide', 'Accept, ask or decline', 'Accept and pay, ask a question in the ticket the request opened, or decline.', 'Quoted', 'Answers questions; can replace the quote.'],
     ['Pay', 'Payment', 'Plan and service in one payment, shown as separate lines.', 'Paid', 'The work order opens once payment is confirmed.'],
     ['Material', 'Send your material', 'Uploads photos, text and price list.', 'Waiting for material', 'Checks it is complete. The delivery clock starts.'],
     ['Build', 'Work in progress', 'Watches the status and delivery date.', 'In progress', 'Builds the design.'],

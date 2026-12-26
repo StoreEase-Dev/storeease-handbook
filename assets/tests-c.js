@@ -456,7 +456,7 @@ t('TPL-20', 'A new version of a template: set it up, try it, publish it', C_ADMI
 ], '2026-12-30');
 
 t('TPL-21', 'Colour looks: the owner picks, changes and saves', 'Shop owner', 'A shop with a logo, a published template whose build carries colour looks (a version made with colour roles, for example clean-store 1.1.0), and a paid plan.', [
-  'Open **Templates**, start the template and look at the first section, **Colours**.',
+  'Open **Templates**, start the template and look at the first section, **Design**.',
   'Press the small colour circles under **From your logo**, then each card in turn and watch the preview.',
   'Change one of the ten colours (for example **Buttons**) to a very light yellow on a white page.',
   'Press **Fix it**. Then change **Buttons** to a colour you like.',
@@ -465,10 +465,10 @@ t('TPL-21', 'Colour looks: the owner picks, changes and saves', 'Shop owner', 'A
   'Press **Review and publish** and read the list of changes; publish.',
   'Delete `My look` with its delete button.'
 ], [
-  'Each card shows its ten colours as small squares. The preview follows every card at once.',
+  'Each card is a small picture of a shop in that look, with its name under it that fits the card. The preview follows every card at once.',
   'Picking a brand colour from the logo changes the cards (the looks follow the brand colour).',
   'The unreadable colour is not applied: a warning lists what is hard to read with its numbers and **Fix it** makes it readable.',
-  'A changed set appears as a card called **Your changes** and is only kept after it is named and saved.',
+  'A changed set appears as a new card called **Your changes** that has its own name box and **Save these colours** button inside it. It is only kept after it is named and saved.',
   '`My look` brings its colours back when pressed again. Saved looks work in every template of the shop.',
   'The review lists “Colours”; after publishing the live shop uses the colours.',
   'After the delete the card is gone. A shop keeps at most 10 saved looks; trying an 11th says so.'
@@ -486,15 +486,16 @@ t('TPL-22', 'Colour looks work in every template, and a shop with no choice look
 ], '2026-12-30');
 
 t('TPL-23', 'The admin tries the designer’s colour looks on well-known logos', C_ADMIN, 'A template version waiting to be published whose build carries colour looks (TPL-20).', [
-  'Open the version’s **Preview** page.',
-  'Under **Logos** press a few brands one by one, including **CRED** and **Pale yellow (hard case)**.',
-  'Under **Colour looks** press each card.',
-  'Look for a way to save, delete or change a colour there; press **Phone**, then **Tablet**.',
+  'Open the version’s **Preview** page. Look at its two sections, **Design** and **Parameters**, and for any “Sample shop” part.',
+  'In **Parameters** find **Or try a well-known logo** and press a few brands one by one, including **CRED** and **Pale yellow (hard case)**.',
+  'In **Design** press each look card.',
+  'Look for a way to save, delete or change a colour there; press **Phone**, then **Tablet**, and the page buttons **Shop** and **Cart**.',
   'Read the line under the cards.'
 ], [
-  'Pressing a logo changes the sample shop’s main colour and the colour looks follow it.',
+  'There are only two sections and no “Sample shop” settings. Each brand card shows that brand’s own logo (a brand whose file is not added yet shows its name on its colour).',
+  'Pressing a logo shows it on the sample shop, a loader covers **Design** and the preview for a moment while its colours are worked out, and then the looks follow the logo. Nothing is saved.',
   'Each look shows on the preview. The ten colours are shown but cannot be changed.',
-  'There is no save, delete or **Fix it** button. **Publish** is the only action.',
+  'There is no save, delete or **Fix it** button. **Publish** is the only action. The pages and the three sizes all work.',
   'The line says either that every look reads well on all 20 logos, or which look is hard to read on which logo. If one is hard to read, do not publish: send it back to the developer.'
 ], '2026-12-30');
 
@@ -507,45 +508,197 @@ t('TPL-24', 'Unreadable colours can never be published (safety)', 'Shop owner', 
   'The shop never goes live with colours a shopper cannot read.'
 ], '2026-12-30');
 
-t('STF-07', 'Approve a StoreEase team member', 'Shop owner', 'A TEST shop where an admin asked to let a team member in (ADM-23, step 3). The owner’s inbox.', [
-  'Open the email “… is waiting for your approval” and follow it to **Team**.',
-  'Look at the card **Waiting for your approval** and at the person’s row in the list.',
-  'Press **Approve**. Read the warning box. Look at the **Give access** button before and after ticking the box.',
-  'Press **Give access**. Open **Team** again.'
+t('SUP-01', 'Open a ticket and read the answer', 'Shop owner and admin', 'A TEST shop with its owner signed in, an admin signed in, and the StoreEase team address set in the admin (SUP-13).', [
+  'As the owner open **Support** in the menu. Press **New ticket**.',
+  'Leave the title empty and look at **Open ticket**. Choose **Something is not working**, write a title and a message, and press **Open ticket**.',
+  'As the admin open **Support**. Find the ticket. Look at who asked and which shop.',
+  'As the admin open the ticket, write an answer and press **Send**.',
+  'As the owner open the ticket again.'
 ], [
-  'The card says who it is, why they were asked (for example the paid store setup) and the date it lapses. The row has no Edit or Deactivate buttons and the status says **Waiting for your approval**.',
-  'The warning says this is a StoreEase administrator, for your request, and what the role allows, and asks for a tick. **Give access** is greyed out until the box is ticked.',
-  'The person is now Active and counts as one staff seat. If every seat is taken, a clear message says the seats are full and nothing changes.',
-  'The person can now sign in to the shop (ADM-23). Before this step they could not.'
-], '2026-12-31');
-
-t('STF-08', 'Decline a StoreEase team member', 'Shop owner', 'A TEST shop where an admin asked to let a team member in.', [
-  'On **Team** press **Decline** on the waiting card.',
-  'Try to sign in as the team member.',
-  'As the admin open the shop’s page, read the Setup access box, press **Remove** next to the person, then ask again.'
+  'The page lists the owner’s tickets (empty at first) and **New ticket** shows a form with five choices: Help using StoreEase, Something is not working, Billing question, Template or colours help, Something else.',
+  'The button is greyed out while the title or message is empty. After sending, the ticket opens as a chat with the owner’s message on the right and the status **Waiting for StoreEase**. The team address gets an email that says a ticket was opened, without the message text.',
+  'The admin list shows the ticket number, title, type, the shop name, the asker’s name and **Waiting for us**.',
+  'The answer appears on the left of the chat and the admin’s status becomes **Waiting for the shop**. The person who opened the ticket gets an email that says there is a message, without its text.',
+  'The answer is there, written by the admin’s name with “(StoreEase)”, and the status is **Your turn**.'
+], '2027-01-04');
+t('SUP-02', 'Close and reopen a ticket', 'Shop owner and admin', 'The ticket from SUP-01.', [
+  'As the owner press **Close ticket**.',
+  'As the admin open the same ticket and try to write in it.',
+  'As the owner type a new message in the closed ticket and send it.',
+  'As the admin close the ticket from the admin.'
 ], [
-  'The card goes away and the person is listed as **Declined**, with no buttons. No seat is used.',
-  'They cannot sign in.',
-  'The admin sees that the owner said no. After Remove, asking again makes a new waiting request and the owner gets a new email.'
-], '2026-12-31');
-
-t('STF-09', 'Ask StoreEase for help', 'Shop owner and admin', 'A TEST shop and an admin. The team address from ADM-22 (it gets an email when an owner asks for help).', [
-  'As the owner open **Team**. Press **Ask StoreEase for help**.',
-  'Leave the note empty and look at the **Send request** button. Choose **My colours and saved looks**, type a short note and send.',
-  'Press **Ask StoreEase for help** again (it should not be possible) and then look at the box at the top of the page.',
-  'As the admin open **Setup access**: look at **Help requests**. Open the business, add the setup role and ask to let a team member in for the request. Approve it as the owner (STF-07).',
-  'Sign in as the team member and open a template’s **Colours**. Look for the colour looks the owner saved (TPL-21).',
-  'As the owner press **Close this request**. Try the team member’s session again.'
+  'The chat shows “The owner closed this ticket.” and the status is **Closed**. The box now says **Write to reopen this ticket**.',
+  'There is no box to write in: the page says the ticket is closed and the owner can reopen it.',
+  'The ticket opens again with a note that it was reopened, and the status is **Waiting for StoreEase**.',
+  'The ticket closes with “StoreEase closed this ticket.” The owner can still reopen it for 14 days.'
+], '2027-01-04');
+t('SUP-03', 'Limits and privacy', 'Shop owner and staff', 'Two TEST shops, and a team member in the first shop whose role has no Support access.', [
+  'As the second shop’s owner try to open the first shop’s ticket by typing its address (…/support/<number>).',
+  'Sign in as the team member without Support access and look at the menu.',
+  'Give that team member’s role the **Support** access (Staff and roles, Roles) and look again.',
+  'As the owner open twenty tickets and then try a twenty-first.'
 ], [
-  'A box asks what it is about and what is needed. **Send request** is greyed out while the note is empty.',
-  'The request is sent. The team address gets an email with the note.',
-  'The box says **Your request to StoreEase is open** with the note and a **Close this request** button; there is no way to open a second request.',
-  'The admin sees the request with a link to the business. The person is waiting until the owner approves, and the approval warning names the help request.',
-  'Only after the approval can the team member see the owner’s saved colour looks. Before it, the admin has no way to see them.',
-  'The request is closed, the team member is taken out of the shop and their session no longer works. The owner can ask again.'
-], '2026-12-31');
-
-
+  'The page says the ticket could not be found. The second shop never sees the first shop’s tickets.',
+  'There is no **Support** in the menu.',
+  'The team member now sees **Support** and can open and write tickets.',
+  'The twenty-first is refused with a message to close one first.'
+], '2027-01-04');
+t('SUP-04', 'Buy the store setup in a pop-up', 'Shop owner', 'A TEST shop with Razorpay in test mode (see BIL tests), signed in as the owner. No store setup bought yet.', [
+  'Open **Billing**. In **Services**, find **Done-for-you store setup** and press **Buy**.',
+  'Look at the pop-up. Type a wrong coupon code and press **Apply**. Then clear it.',
+  'Press **Pay ₹…** and pay with the Razorpay test card.',
+  'Look at the pop-up after the payment, and then at **Services** on the Billing page.'
+], [
+  'A pop-up opens: what the service is, its price, a coupon box with **Apply**, and a **Pay** button that shows the amount.',
+  'A wrong code is refused with one clear message and the amount stays the same. A real coupon changes the amount on the button.',
+  'Razorpay’s window opens and the payment completes.',
+  'The pop-up says the payment was received and links to your ticket. On Billing the **Buy** button is replaced by **Open your ticket**.'
+], '2027-01-04');
+t('SUP-05', 'The paid setup ticket and the billing log', 'Shop owner and admin', 'The shop from SUP-04.', [
+  'As the owner open **Support** and open the new ticket.',
+  'Try to close it.',
+  'As the admin open **Support** and find the ticket. Read the first line.',
+  'As the admin open the business, then its **Billing log**.'
+], [
+  'The ticket is called **Store setup (order #…)** and its first line says **Payment successful** with the amount and the invoice number.',
+  'There is no **Close ticket** button for the owner: only StoreEase closes this ticket.',
+  'The ticket shows the shop and who bought. The first line matches what the owner saw.',
+  'The log has a row for the payment with the price billed (price, GST and any coupon), shown as done by **The shop owner**.'
+], '2027-01-04');
+t('SUP-06', 'Only one setup ticket, and a refund closes it', 'Shop owner and admin', 'The shop from SUP-04 with its open setup ticket.', [
+  'As the owner try to open a new ticket and look at the list of types.',
+  'As the admin refund the store setup order (Services, the order, **Refund**).',
+  'As the owner look at the ticket and at **Services** on Billing.'
+], [
+  'The five usual types are offered; **Store setup** is not one of them.',
+  'The refund is recorded as before.',
+  'The ticket is closed with a note that the order was refunded, and **Buy** is back on Billing.'
+], '2027-01-04');
+t('SUP-07', 'Add a StoreEase staff member with a role', 'Admin with full access', 'An email address that is not used in the admin yet, whose inbox you can open.', [
+  'In the admin open **Staff**. Press **Add a role**, name it **Test support**, set Support to **Can look and change** and Businesses to **Can look**, and save.',
+  'Press **Add a person**, fill in a name, the email and the role **Test support**, and send.',
+  'Open the email and its link. Try a password of 5 letters, then choose one of at least 12.',
+  'Open the same link again and try to save another password.',
+  'Sign in at the admin address with the new password.'
+], [
+  'The role is in the list with **0 people**.',
+  'The person is in the list, marked **No password yet**. Nobody was asked to invent a password for them.',
+  'The link opens the **admin** address, not the customer sign-in. The short password is refused; the long one is saved.',
+  'It says the link has expired or was already used.',
+  'The menu shows only **Businesses** and **Support**.'
+], '2027-01-05');
+t('SUP-08', 'A role really limits a person', 'The staff member from SUP-07, and an admin', 'Two browsers: the staff member in one, the admin in the other.', [
+  'As the staff member open a business.',
+  'Type the address of the refunds page (**/refunds**) in the browser.',
+  'Open **Support** and answer a ticket.',
+  'As the admin edit **Test support** and set Support to **No access**. Then the staff member reloads the page.',
+  'As the admin look at your own row in **Staff**. Then switch the staff member off.'
+], [
+  'A note says you can look but not change anything. There are no Suspend or Delete buttons and no payment cards.',
+  'It says **Your role does not include this page**.',
+  'The answer is sent.',
+  '**Support** is gone from the menu at once, without signing in again.',
+  'Your own row has no buttons. The staff member is signed out and cannot sign in.'
+], '2027-01-05');
+t('SUP-09', 'Ask an owner to let a StoreEase person in', 'Admin with full access, and a shop owner', 'A TEST shop with one open ticket and one closed ticket, a second TEST shop with an open ticket, and a StoreEase staff member whose role has **May be asked into shops** on (Staff page).', [
+  'In the admin open the first shop’s business page and find **StoreEase staff in this shop**. Press **Edit the role**, set Catalog to **View and change**, and save.',
+  'Choose the person and leave the ticket number empty.',
+  'Try the number 999999999, then the closed ticket’s number, then the other shop’s ticket number.',
+  'Give the open ticket’s number and press **Ask the owner**.',
+  'As the owner, open the email and the ticket.'
+], [
+  'The role is saved, and the box says what it allows.',
+  '**Ask the owner** cannot be pressed.',
+  'Each is refused with its own reason: there is no such ticket, it is closed, it was made by another business.',
+  'The person is listed as **Waiting for the owner**. The staff seats used did not change.',
+  'The email links to the ticket. The ticket shows who would like to work in the store and what they could do.'
+], '2027-01-06');
+t('SUP-10', 'The owner says yes, and Open shop works', 'Shop owner and StoreEase staff member', 'The waiting request from SUP-09. Two browsers.', [
+  'As the staff member sign in to the admin and open **My shops**.',
+  'As the owner press **Give access** in the ticket. Look at the button in the box before and after ticking.',
+  'As the staff member reload **My shops** and press **Open shop**.',
+  'In the shop’s dashboard look at the menu, then try to open Billing and Team by typing their address.',
+  'As the owner open **Team**, then **Roles**.'
+], [
+  'The shop is listed as **Waiting for the owner**, with no **Open shop** button.',
+  '**Give access** works only after the tick. The ticket then says the person can work in your store.',
+  'The shop’s dashboard opens without asking for another password.',
+  'Only what the role allows is there (Catalog). Billing and Team are refused.',
+  'The person is in Team with a link to the ticket and no **Edit** button. **StoreEase to store** is in Roles, marked **Set by StoreEase**, and cannot be edited or deleted.'
+], '2027-01-06');
+t('SUP-11', 'Access ends when it should', 'Shop owner, admin and StoreEase staff member', 'A person who is in a TEST shop (SUP-10), with the shop’s dashboard open in their browser.', [
+  'As the owner close the ticket. Then the staff member clicks anything in the shop.',
+  'Reopen the ticket by writing in it, ask again, say yes, open the shop. This time the owner presses **Take away access** in the ticket.',
+  'Ask again and say yes. This time the admin presses **Remove** on the business page.',
+  'Ask again and say yes. This time switch the person off on the admin’s **Staff** page.'
+], [
+  'They are signed out of the shop, and it is gone from **My shops**. The ticket says they no longer have access.',
+  'They are signed out of the shop straight away.',
+  'The same, and the ticket says so.',
+  'They are out of the shop and out of the admin.'
+], '2027-01-06');
+t('SUP-12', 'The owner says no, and a role change is told', 'Shop owner and admin', 'A TEST shop with an open ticket, and a team member of that shop whose role has Support.', [
+  'As the admin ask for a person. As the team member open the ticket.',
+  'As the owner press **Decline**.',
+  'As the admin ask again, and the owner says yes. Then the admin presses **Edit the role** and adds Orders **View only**.',
+  'As the owner look at the last line of the ticket.'
+], [
+  'The team member sees the request, but it says only the owner can answer.',
+  'The ticket says you said no, and the admin’s page says **The owner said no**.',
+  'Asking again works, and the role is saved.',
+  'A line says what StoreEase can do in the shop now.'
+], '2027-01-06');
+t('SUP-13', 'Who is told', C_ADMIN, 'A mailbox you can read, and a TEST shop.', [
+  'Open **Support** and scroll to **Who is told**. Type “abc” and press **Save address**.',
+  'Type the mailbox’s address and save. Reload the page.',
+  'As the shop’s owner open a ticket.',
+  'Empty the box and save. As the owner write in the ticket again. Put the right address back afterwards.'
+], [
+  'It is refused with a message under the box.',
+  'It says **Saved**, and the address is still there after the reload.',
+  'The mailbox gets an email about the new ticket.',
+  'No email arrives, but the message is in the ticket.'
+], '2027-01-07');
+t('SUP-14', 'Every quote has its own ticket', 'Shop owner and admin', 'A TEST shop that has no open request for the service you pick.', [
+  'As the owner open **Billing**, and under Services press **Request a quote** for a custom look. Describe what you want and send it.',
+  'Open the order and press **Write to us in its ticket**.',
+  'As the admin open **Services**, open that order and follow the ticket link. Ask a question there.',
+  'As the admin send the quote. As the owner answer the question, then accept the quote.',
+  'As the admin quote another TEST business from the Services page, without a request.'
+], [
+  'The request is sent.',
+  'The ticket is called “Quote: … (order #…)” and your description is its first message.',
+  'The order has no message box of its own. The question shows in the owner’s ticket.',
+  'The quote can be accepted while the ticket stays open. The ticket can be closed like any other.',
+  'That business has a ticket saying StoreEase made a quote, and it is their turn to write.'
+], '2027-01-07');
+t('SUP-15', 'The old ways in are gone, and nothing was lost', 'Shop owner and admin', 'After the deploy. If you can, a TEST shop that had a help request, order messages or a paid store setup **before** it.', [
+  'As the owner open **Team**.',
+  'Open **Support**.',
+  'As the admin look at the menu and at a business’s page.',
+  'If the shop had a paid store setup that was not live: look for its ticket and ask for a person with its number.'
+], [
+  'There is no “Need a hand?” box and no approval card. StoreEase people from before are no longer in the list.',
+  'The old help request is a ticket (open or closed, as it was), and old order messages are in the order’s ticket with their old dates.',
+  'There is no **Setup access** in the menu or on the page, only **StoreEase staff in this shop**.',
+  'There is a **Store setup** ticket for it, and asking works as in SUP-09.'
+], '2027-01-07');
+t('STF-10', 'A StoreEase staff member cannot start a business', 'Staff member', 'A staff member of a TEST shop (their own sign-in, approved by the owner).', [
+  'Sign in at the customer sign-in page with the staff member’s email.',
+  'On **Your businesses**, look for an **Add a business** button.',
+  'Sign in with an account that owns a shop and look at the same page.'
+], [
+  'You reach **Your businesses** and see the shop you work in.',
+  'There is no **Add a business** button for the staff member.',
+  'The owner still sees **Add a business**.'
+], '2027-01-03');
+t('STF-11', 'Signing in before an owner has approved you', 'Staff member and admin', 'A person added as staff for a TEST shop who the owner has not approved yet.', [
+  'At the customer sign-in page, sign in with that person’s email and password.',
+  'At the admin sign-in page, sign in with the same email and password.'
+], [
+  'The message says **You are not in a shop yet. An owner has to approve you first.**',
+  'The message says **That email and password do not match. This sign-in is for StoreEase administrators only.**'
+], '2027-01-03');
 t('SMK-01', 'Every site opens', 'Anyone', 'Nothing. Use a Private window.', [
   'Open storeease.in, auth.storeease.in and admin.storeease.in, one after the other.',
   'Open the address of a shop that is live, and then one that is not live yet.',
@@ -569,11 +722,11 @@ t('SMK-02', 'Old things still work (a shop owner and a shopper)', 'Shop owner', 
 t('SMK-03', 'The admin portal opens and has the new parts', 'StoreEase admin', 'An admin login.', [
   'Sign in at admin.storeease.in. Open **Businesses** and a shop’s page.',
   'Open **Templates**.',
-  'Open **Setup access**.'
+  'Open **Support** and scroll to the bottom.'
 ], [
   'The list loads and the shop’s page opens.',
   'The templates are listed. A template with a new version waiting shows it under **Waiting to be set up** (after the templates are released).',
-  'The page has a **Help requests** box (it may say “No open requests.”) above “Who is told”. If it shows an error, say so with a photo.'
+  'The list of tickets loads (it may say “No tickets”), with **Who is told** under it. The menu has no **Setup access** any more.'
 ], '2027-01-01');
 
 t('SMK-04', 'Sign-up asks for the Terms', 'Anyone', 'A new email address. Use a Private window.', [
@@ -584,29 +737,25 @@ t('SMK-04', 'Sign-up asks for the Terms', 'Anyone', 'A new email address. Use a 
   'It does not sign you up and says you must agree first.'
 ], '2027-01-01');
 
-t('SMK-05', 'The owner can ask StoreEase for help, and the admin sees it', 'Shop owner and admin', 'A TEST shop (not a real customer) and its owner login, and an admin login.', [
-  'As the owner open **Team**. Look at the top of the page.',
-  'Press **Ask StoreEase for help**, choose **My colours and saved looks**, write “Quick check” and press **Send request**.',
-  'As the admin open **Setup access** and look at **Help requests**.',
-  'As the owner press **Close this request**.'
+t('SMK-05', 'The owner can write to StoreEase, and the admin sees it', 'Shop owner and admin', 'A TEST shop (not a real customer) and its owner login, and an admin login.', [
+  'As the owner open **Support**, press **New ticket**, write “Quick check” and open it.',
+  'As the admin open **Support** and open that ticket.',
+  'As the owner press **Close ticket**.'
 ], [
-  'A box says “Need a hand?” with the button **Ask StoreEase for help**.',
-  'The box now says **Your request to StoreEase is open** and shows your note.',
-  'The request is listed with the shop’s name as a link and the note “Quick check”.',
-  'The request is closed, and the admin’s list no longer shows it after a refresh.'
-], '2027-01-01');
+  'The ticket opens as a chat with your message in it.',
+  'The ticket is in the list with the shop’s name and the text “Quick check”.',
+  'The ticket is closed, and the admin’s **Open** list no longer shows it after a refresh.'
+], '2027-01-07');
 
-t('SMK-06', 'Nobody from StoreEase gets in without the owner’s yes', 'Shop owner and admin', 'A TEST shop with a setup team member from ADM-22, and the owner login. The shop has an open help request (SMK-05, do not close it yet).', [
-  'As the admin open the shop’s page. In **Setup access** press **Add the setup role** if it is there, choose the team member and press **Ask to let in**.',
-  'Try to sign in as the team member.',
-  'As the owner open **Team**. Press **Decline** on the card.',
-  'As the admin, press **Remove** next to the person and then **Close the request**.'
+t('SMK-06', 'Nobody from StoreEase gets in without the owner’s yes', 'Shop owner and admin', 'A TEST shop with an open ticket, and a StoreEase person who may join shops.', [
+  'As the admin open the shop’s page and ask for the person with the ticket’s number.',
+  'As that person open **My shops**.',
+  'As the owner open the ticket and press **Decline**.'
 ], [
-  'The person is listed as **Waiting for the owner to approve**. No staff seat is used.',
-  'The team member cannot get into the shop.',
-  'The person shows as **Declined**, with no buttons, and still cannot get in.',
-  'They disappear from the list and the request is closed.'
-], '2027-01-01');
+  'The person is listed as **Waiting for the owner**. No staff seat is used.',
+  'The shop is there, but there is no **Open shop** button.',
+  'The ticket says you said no, and the person still cannot get in.'
+], '2027-01-07');
 
 t('SMK-07', 'Colour looks appear in the owner’s editor', 'Shop owner', 'The new template builds are released and published by the admin (TPL-20). A TEST shop on one of them, with a logo.', [
   'Open **Templates**, open the template the shop uses and look for a **Colours** section.',
@@ -618,13 +767,53 @@ t('SMK-07', 'Colour looks appear in the owner’s editor', 'Shop owner', 'The ne
   'The live shop now has the chosen colours. (Undo it afterwards with **Go back** if this is a real shop.)'
 ], '2027-01-01');
 
-t('SMK-08', 'The emails arrive', 'Shop owner and admin', 'The shop and the people from SMK-06 (run this just before the Decline step) and a mailbox for the owner and for the team address.', [
-  'When the admin presses **Ask to let in**, read the owner’s mailbox.',
-  'When the owner presses **Ask StoreEase for help**, read the team address mailbox.'
+t('SMK-08', 'The emails arrive', 'Shop owner and admin', 'The steps of SMK-05 and SMK-06, a mailbox for the owner and one for the team address (SUP-13).', [
+  'When the owner opens the ticket, read the team’s mailbox.',
+  'When the admin asks for a person, read the owner’s mailbox.'
 ], [
-  'The owner gets an email saying a StoreEase person is waiting for their approval, with a link to **Team**. It names the reason and does not show a password or a secret.',
-  'The team address gets an email with the shop’s name, the topic and the note. (If no team address is set in Setup access, there is none: set it first.)'
-], '2027-01-01');
+  'The team gets an email with the shop’s name and the ticket number, without the text of the message.',
+  'The owner gets an email saying a StoreEase person is waiting for their approval, with a link to the ticket. It shows no password or secret.'
+], '2027-01-07');
+
+t('TPL-25', 'Design and Parameters: the logo and the preview (owner)', 'Shop owner', 'A shop on a version with colour looks (TPL-21), a logo file (PNG, JPG or WebP) with several colours, and a second, different logo.', [
+  'Open the template in **Templates**. Look at the left side and the preview.',
+  'In **Parameters** press **Replace logo** (or **Upload a logo**) and choose the multi-colour logo.',
+  'Watch **Design** and the preview while it uploads, then look at the circles under **From your logo**.',
+  'Press the page buttons **Shop**, **Product**, **Cart** and **Page not found**, then **Tablet** and **Phone**.',
+  'Upload the second logo.',
+  'Open a version of a template that has no colour looks (an older one).'
+], [
+  'The left side has two sections, **Design** and **Parameters**, and the preview has page buttons and three sizes (the same as the admin’s).',
+  'The logo is saved as the shop’s logo (you also see it in **Store settings**).',
+  'A loader (the StoreEase switch trying to turn on) covers **Design** and the preview, then the cards update to the logo’s colours and the preview shows the logo.',
+  'Every page and size works.',
+  'The looks follow the second logo’s colours the same way, with the loader again.',
+  'A plain note says the version has no colour looks, so its colours cannot be changed here. Nothing breaks.'
+], '2027-01-02');
+
+t('UIX-01', 'Loaders: storefront and everything else', 'Anyone', 'A slow connection helps: in Chrome press F12, open the **Network** tab and choose **Slow 4G**. Use a Private window. A live shop, the dashboard and admin logins.', [
+  'Open a live shop’s address and reload (Ctrl and F5). Watch the screen before the shop appears.',
+  'Open the dashboard (or auth.storeease.in and sign in). Watch the screen before the dashboard appears.',
+  'In the dashboard open **Products**, then **Templates**, then **Settings**, one after another.',
+  'Open admin.storeease.in and sign in. Watch the screen.',
+  'Turn off the slow connection.'
+], [
+  'A simple green circle turns on a white screen until the shop appears. There is no blank white page and no grey blocks.',
+  'The StoreEase switch (green with a dark knob) tries to turn on, moving a little and falling back. When the dashboard is ready the knob slides over, the switch turns on and the page fades in.',
+  'Moving between pages shows the same switch briefly if a page has to load; lists that load their data still show their quiet placeholders.',
+  'The admin portal does the same as the dashboard.',
+  'Nothing is stuck: every screen ends on the real page.'
+], '2027-01-02');
+
+t('UIX-02', 'Scrollbars look like StoreEase', 'Anyone', 'A page with a long list or long page, and a small box that scrolls (for example a long dialog or the Roles page). Chrome or Edge.', [
+  'Scroll the page and look at the bar on the right edge. Do the same on a shop, the dashboard and the admin portal.',
+  'Move the mouse over a bar.',
+  'Look at a scrolling box inside a page (a dialog or a table that scrolls sideways).'
+], [
+  'The bars are slim and round, in a soft tone of the page’s own text colour, not the grey Windows bars.',
+  'The bar under the mouse turns StoreEase green.',
+  'The small boxes use the same bars. A shop with a dark template has bars that still show on its dark page.'
+], '2027-01-02');
 
 t('EML-01', 'Order emails', 'Shopper and shop owner', 'An order flow (SHP-05, ORD-02, ORD-03).', [
   'Tick off the emails as you go: shopper confirmation, confirmed, shipped, cancelled by the shop, and the owner’s new-order email.',
@@ -892,48 +1081,6 @@ t('ADM-24', 'Edit and publish the Terms, the Privacy Policy and the FAQs', C_ADM
   'The hidden question is not on the public page. After **Shown** is ticked it appears under its group name, and its answer opens when you press the question.',
   'The order on the public page follows the order in the admin. The edited answer shows after a refresh. The deleted question is gone from both.'
 ], '2026-12-24');
-
-t('ADM-22', 'Set up the setup team', C_ADMIN, 'Logged in. An email address for a new team member that does not belong to any shop (you can read its inbox).', [
-  'Open **Setup access**. In **Who is told** type a team email and press **Save address**.',
-  'In **The “StoreEase setup” role** leave Orders, Customers and Returns at **No access**, set Catalog and Store settings to **View and change**, and press **Save role**.',
-  'Under **The setup team** add a person with the new email. Open the invite email and set a password.',
-  'Try to add the email of a shop owner, then the same new email again.',
-  'Press **Switch off** next to the new person, then **Switch on**.'
-], [
-  'It saves. The page keeps what you typed after a refresh.',
-  'It saves.',
-  'The person is listed as “Invite not accepted” until they set a password, then as “On”.',
-  'Both are refused with a clear reason (an email that owns or works for a shop cannot be on the team, and nobody is added twice).',
-  'They show “Off” then “On”.'
-], '2026-12-22');
-
-t('ADM-23', 'Ask to let the team into a shop that bought the store setup', C_ADMIN, 'The setup team from ADM-22. A TEST shop that has bought the store setup (BIL-08) and an admin who can record its payment. The team address from ADM-22 can read its inbox. The shop owner’s login (STF-07 uses it).', [
-  'Open the shop’s page. Look for **Setup access**.',
-  'Record the store setup payment (ADM-12 or BIL-19). Read the team inbox, then open the shop’s page again.',
-  'Press **Ask to let in** before adding the role. Then press **Add the setup role**, choose the team member and press **Ask to let in**.',
-  'Read the shop owner’s inbox. Try to sign in as the team member, before the owner has done anything.',
-  'As the owner approve the team member (STF-07). Then sign in as the team member and open the catalogue and the store settings, then try Orders and Customers and the Billing page.',
-  'Fill the shop’s staff seats (3 on Chai), remove the team member, ask again, and as the owner try to approve.',
-  'Free a seat and approve. Move the order to **In progress**, **Ready for review**, then **Live**. Sign in as the team member again.'
-], [
-  'There is no Setup access box while the setup is unpaid.',
-  'The team address gets an email saying the shop paid for the store setup. The Setup access box now shows.',
-  'The button is not available until the role is added. After that the team member is listed as **Waiting for the owner to approve**, with the date it lapses, and the staff seat count has not changed.',
-  'The owner got an email saying a StoreEase person is waiting for their approval. The team member cannot sign in yet.',
-  'After the approval the team member is listed as in. The catalogue and store settings work. Orders, Customers and Billing are refused.',
-  'Asking works even when the seats are full, but the owner’s approval says the staff seats are full. It does not remove the customer’s staff. Once the owner frees a seat the approval works.',
-  'The team member is taken out of the shop, the setup role disappears from the owner’s roles and their old session no longer works. The Setup access box is gone. The billing log lists each step, including the owner’s approval.'
-], '2026-12-31');
-
-t('BIL-21', 'The owner sees and can remove the StoreEase team', 'Shop owner', 'A TEST shop where the team has been let in and approved (ADM-23, STF-07, before going live).', [
-  'Open **Team**.',
-  'Press **Deactivate** next to the StoreEase team member.',
-  'Open **Roles**.'
-], [
-  'The team member is listed with “StoreEase team: here for the paid store setup … They leave when it is done” and the role “StoreEase setup”.',
-  'They are switched off, and their seat is free again. They can no longer open the shop.',
-  'The role “StoreEase setup” is still there until the team removes it or the order ends. Billing and Team were never open to the team member.'
-], '2026-12-31');
 
 t('ADM-20', 'Auto-pay seen from the admin', C_ADMIN, 'A TEST shop with auto-pay on (BIL-11), and a login to the Razorpay test dashboard. Read **Testing payments** near the top of this page first.', [
   'Open the shop’s page. Find the **Auto-pay** box. Above the **Check with Razorpay** button read the short explanation (it says when to use the button and that it never charges anyone), then press the button.',
