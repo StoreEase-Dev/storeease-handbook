@@ -399,6 +399,13 @@ window.HB_SITE = {
        "summary": "A banner on storeease.in where visitors accept all, reject optional cookies, or choose, ready for when we add analytics.",
        "status": "proposed",
        "proposed": "2026-12-23"
+      },
+      {
+       "file": "plan-support-program.html",
+       "title": "Support: tickets, chat and StoreEase staff",
+       "summary": "One Support place for owners: tickets as chat, the paid store setup bought in a pop-up, and StoreEase staff who enter a shop only after the owner says yes.",
+       "status": "proposed",
+       "proposed": "2026-12-25"
       }
      ]
     }
