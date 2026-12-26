@@ -5,7 +5,7 @@
    2. Raise LIST_VERSION below to today's date. Tests whose `added` date is later than a tester's save file are shown as NEW.
    3. A technical word a beginner may not know goes into GLOSSARY: it is explained automatically where it appears.
    Write for someone who has never worked in IT: say where to click, what to type, what appears. */
-window.LIST_VERSION = '2027-01-01';
+window.LIST_VERSION = '2027-01-02';
 window.TESTS = [];
 window.AREAS = [
   { k: 'ACC', n: 'Sign up and sign in (shop owner)', d: 'Making an account, verifying the email, logging in and out, passwords, profile.' },
@@ -25,6 +25,7 @@ window.AREAS = [
   { k: 'EML', n: 'Emails', d: 'Every email the system sends, and when.' },
   { k: 'SEC', n: 'Safety checks', d: 'Things that must NOT work: seeing another shop’s data, using pages without logging in.' },
   { k: 'SMK', n: 'Quick checks after a deploy', d: 'About 20 minutes: is everything up, did the new parts arrive, did nothing old break. Do these first; the detailed tests come after.' },
+  { k: 'UIX', n: 'Loaders and scrollbars', d: 'The waiting animations while a page loads, and the scrollbars everywhere.' },
   { k: 'MOB', n: 'Phone and keyboard', d: 'The same journeys on a small phone screen and with the keyboard only.' }
 ];
 /* Short helper used by the test files. */
