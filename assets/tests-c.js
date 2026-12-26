@@ -636,6 +636,54 @@ t('SUP-08', 'A role really limits a person', 'The staff member from SUP-07, and 
   '**Support** is gone from the menu at once, without signing in again.',
   'Your own row has no buttons. The staff member is signed out and cannot sign in.'
 ], '2027-01-05');
+t('SUP-09', 'Ask an owner to let a StoreEase person in', 'Admin with full access, and a shop owner', 'A TEST shop with one open ticket and one closed ticket, a second TEST shop with an open ticket, and a StoreEase staff member whose role has **May be asked into shops** on (Staff page).', [
+  'In the admin open the first shop’s business page and find **StoreEase staff in this shop**. Press **Edit the role**, set Catalog to **View and change**, and save.',
+  'Choose the person and leave the ticket number empty.',
+  'Try the number 999999999, then the closed ticket’s number, then the other shop’s ticket number.',
+  'Give the open ticket’s number and press **Ask the owner**.',
+  'As the owner, open the email and the ticket.'
+], [
+  'The role is saved, and the box says what it allows.',
+  '**Ask the owner** cannot be pressed.',
+  'Each is refused with its own reason: there is no such ticket, it is closed, it was made by another business.',
+  'The person is listed as **Waiting for the owner**. The staff seats used did not change.',
+  'The email links to the ticket. The ticket shows who would like to work in the store and what they could do.'
+], '2027-01-06');
+t('SUP-10', 'The owner says yes, and Open shop works', 'Shop owner and StoreEase staff member', 'The waiting request from SUP-09. Two browsers.', [
+  'As the staff member sign in to the admin and open **My shops**.',
+  'As the owner press **Give access** in the ticket. Look at the button in the box before and after ticking.',
+  'As the staff member reload **My shops** and press **Open shop**.',
+  'In the shop’s dashboard look at the menu, then try to open Billing and Team by typing their address.',
+  'As the owner open **Team**, then **Roles**.'
+], [
+  'The shop is listed as **Waiting for the owner**, with no **Open shop** button.',
+  '**Give access** works only after the tick. The ticket then says the person can work in your store.',
+  'The shop’s dashboard opens without asking for another password.',
+  'Only what the role allows is there (Catalog). Billing and Team are refused.',
+  'The person is in Team with a link to the ticket and no **Edit** button. **StoreEase to store** is in Roles, marked **Set by StoreEase**, and cannot be edited or deleted.'
+], '2027-01-06');
+t('SUP-11', 'Access ends when it should', 'Shop owner, admin and StoreEase staff member', 'A person who is in a TEST shop (SUP-10), with the shop’s dashboard open in their browser.', [
+  'As the owner close the ticket. Then the staff member clicks anything in the shop.',
+  'Reopen the ticket by writing in it, ask again, say yes, open the shop. This time the owner presses **Take away access** in the ticket.',
+  'Ask again and say yes. This time the admin presses **Remove** on the business page.',
+  'Ask again and say yes. This time switch the person off on the admin’s **Staff** page.'
+], [
+  'They are signed out of the shop, and it is gone from **My shops**. The ticket says they no longer have access.',
+  'They are signed out of the shop straight away.',
+  'The same, and the ticket says so.',
+  'They are out of the shop and out of the admin.'
+], '2027-01-06');
+t('SUP-12', 'The owner says no, and a role change is told', 'Shop owner and admin', 'A TEST shop with an open ticket, and a team member of that shop whose role has Support.', [
+  'As the admin ask for a person. As the team member open the ticket.',
+  'As the owner press **Decline**.',
+  'As the admin ask again, and the owner says yes. Then the admin presses **Edit the role** and adds Orders **View only**.',
+  'As the owner look at the last line of the ticket.'
+], [
+  'The team member sees the request, but it says only the owner can answer.',
+  'The ticket says you said no, and the admin’s page says **The owner said no**.',
+  'Asking again works, and the role is saved.',
+  'A line says what StoreEase can do in the shop now.'
+], '2027-01-06');
 t('STF-10', 'A StoreEase staff member cannot start a business', 'Staff member', 'A staff member of a TEST shop (their own sign-in, approved by the owner).', [
   'Sign in at the customer sign-in page with the staff member’s email.',
   'On **Your businesses**, look for an **Add a business** button.',
