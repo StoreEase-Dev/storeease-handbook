@@ -952,6 +952,16 @@ t('TPL-31', 'When a design cannot be loaded', 'Anyone', 'A live shop. Chrome on 
   'The shop opens.'
 ], '2027-01-15');
 
+t('TPL-32', 'The preview has the shape of a real screen', 'Shop owner and admin', 'A computer. The owner’s template editor, and an admin’s template preview (TPL-15).', [
+  'Press **Desktop**, **Tablet** and **Phone**, one after another.',
+  'On each one make the browser window wider, narrower and lower.',
+  'Scroll inside the preview.'
+], [
+  'Desktop is a wide screen (16:9), Tablet an upright one (3:4), Phone a tall narrow one (9:16).',
+  'The preview gets bigger or smaller but keeps its shape, and the whole screen stays visible. The empty space is at its sides or below it.',
+  'The shop scrolls inside the screen, as on a real device.'
+], '2027-01-16');
+
 t('UIX-01', 'Loaders: storefront and everything else', 'Anyone', 'A slow connection helps: in Chrome press F12, open the **Network** tab and choose **Slow 4G**. Use a Private window. A live shop, the dashboard and admin logins.', [
   'Open a live shop’s address and reload (Ctrl and F5). Watch the screen before the shop appears.',
   'Open the dashboard (or auth.storeease.in and sign in). Watch the screen before the dashboard appears.',
