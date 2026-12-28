@@ -718,6 +718,61 @@ t('SUP-18', 'More rights need a new yes from the owner', 'Shop owner, admin and 
   'Orders is in the menu now.',
   'It is refused: StoreEase changed what it asks for. Close the box and the card shows the new question.'
 ], '2027-01-09');
+t('SUP-19', 'Set up your phone for the admin', 'StoreEase staff member', 'Your own admin login, never signed in since this release (or your phone code was reset). A phone with a free authenticator app. A mailbox you can read.', [
+  'Sign in at admin.storeease.in with your email and password.',
+  'Scan the square with the app and type the 6 digits. Try to go on without ticking the box.',
+  'Keep the ten codes somewhere, tick the box and press **Open the admin**. Read your email.',
+  'Sign out and sign in again. Type 000000 first, then the digits from the app.'
+], [
+  'The password alone does not open the admin: it shows a square to scan.',
+  'Ten recovery codes are shown. The button does not work until you tick the box.',
+  'The admin opens. An email says a phone was set up.',
+  'No square this time. 000000 is refused; the digits from the app let you in.'
+], '2027-01-12');
+t('SUP-20', 'Lost phone and wrong codes', 'StoreEase staff member', 'SUP-19 done, with your recovery codes at hand.', [
+  'Type your password. On the code page press **I don’t have my phone** and type a recovery code.',
+  'Scan the new square, finish, and sign in once more. Try the same recovery code again.',
+  'Type a wrong code five times. In between go back and type your password again.',
+  'Wait 15 minutes and sign in normally.'
+], [
+  'A new square is shown for the new phone. An email says a recovery code was used.',
+  'You get ten new codes. The old recovery code is refused.',
+  'After five wrong codes you are told to wait. Typing the password again does not give you more tries.',
+  'You are in.'
+], '2027-01-12');
+t('SUP-21', 'Reset the phone code of a colleague', C_ADMIN, 'A second person on the Staff page who did SUP-19, and one with a role that has less than yours.', [
+  'Open **Staff** and press **Reset the phone code** beside the person. Read the warning, then confirm.',
+  'As that person reload the admin.',
+  'As that person sign in again.',
+  'Look at your own row, and sign in to a shop as a shop owner.'
+], [
+  'The row then says **No phone code yet**.',
+  'They are signed out within 15 minutes, and get an email.',
+  'They have to set up their phone again.',
+  'You cannot reset yourself. A shop owner is never asked for a code.'
+], '2027-01-12');
+t('SUP-22', 'Reset the sign-in of a business', 'Admin, shop owner and shop staff', 'A TEST shop whose owner’s mailbox you can read, with two staff members. The owner and one staff member are signed in, each in their own browser.', [
+  'As the admin open the business and press **Reset sign-in**. Read the warning. Try the last button before typing the shop’s name.',
+  'Write a reason, type the name and press **Reset sign-in**.',
+  'Reload the owner’s and the staff member’s dashboards. Then try to sign in with their old passwords.',
+  'Open the shop’s website and add a product to the cart.',
+  'As the owner open the email, choose a new password and sign in.'
+], [
+  'The warning says what happens and which email gets the link. The last button does not work yet.',
+  'A message says who was emailed and that 2 staff members wait.',
+  'Both are signed out at once. The owner’s old password is refused. The staff member is told to ask the shop owner.',
+  'The website works as always.',
+  'The owner is in.'
+], '2027-01-12');
+t('SUP-23', 'The owner lets people back in', 'Shop owner and shop staff', 'Right after SUP-22.', [
+  'As the owner open **Team**.',
+  'Press **Let back in** for one person and **Keep out** for the other.',
+  'As both staff members try to sign in with their usual passwords.'
+], [
+  'A box says how many people are waiting for your yes. Nobody was let in by itself.',
+  'The first is Active again. The second is Deactivated.',
+  'The first gets in with the same role as before. The second does not.'
+], '2027-01-12');
 t('STF-10', 'A StoreEase staff member cannot start a business', 'Staff member', 'A staff member of a TEST shop (their own sign-in, approved by the owner).', [
   'Sign in at the customer sign-in page with the staff member’s email.',
   'On **Your businesses**, look for an **Add a business** button.',

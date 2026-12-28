@@ -5,7 +5,7 @@
    2. Raise LIST_VERSION below to today's date. Tests whose `added` date is later than a tester's save file are shown as NEW.
    3. A technical word a beginner may not know goes into GLOSSARY: it is explained automatically where it appears.
    Write for someone who has never worked in IT: say where to click, what to type, what appears. */
-window.LIST_VERSION = '2027-01-10';
+window.LIST_VERSION = '2027-01-12';
 window.TESTS = [];
 window.AREAS = [
   { k: 'ACC', n: 'Sign up and sign in (shop owner)', d: 'Making an account, verifying the email, logging in and out, passwords, profile.' },
@@ -41,7 +41,8 @@ window.GLOSSARY = [
   { t: 'Refresh', a: ['reload'], d: 'Loading the page again to see its newest version. Press F5, or the circular arrow next to the address bar.' },
   { t: 'Log in', a: ['sign in', 'logged in', 'log out', 'sign out', 'logged out'], d: 'Proving who you are with your email and password. Logging out ends that. The system remembers you were logged in until you log out or close a private window.' },
   { t: 'Dashboard', d: 'The shop owner’s control room: products, orders, customers, settings, billing. Reached after logging in at auth.storeease.in.' },
-  { t: 'Admin portal', a: ['admin'], d: 'The StoreEase team’s control room, at admin.storeease.in. It manages every business on the platform. Only the owner of StoreEase gives out its login.' },
+  { t: 'Admin portal', a: ['admin'], d: 'The StoreEase team’s control room, at admin.storeease.in. It manages every business on the platform. Only the owner of StoreEase gives out its login. Each person has their own, because it also asks for a code from their phone.' },
+  { t: 'Authenticator app', a: ['phone code', 'recovery code'], d: 'A free app on your phone (Google Authenticator, Microsoft Authenticator) that shows a new 6-digit number every 30 seconds. The admin portal asks for it when you sign in. Recovery codes are ten spare codes for the day you lose the phone.' },
   { t: 'Storefront', a: ['shop website'], d: 'The public website of one shop, the one shoppers see (for example priya.storeease.in).' },
   { t: 'Shop owner', a: ['owner'], d: 'The person who runs a business on StoreEase and uses the dashboard.' },
   { t: 'Shopper', a: ['customer'], d: 'Someone who buys from a shop’s website. They log in with a code sent by email, not a password.' },

@@ -326,7 +326,7 @@ window.HB_SITE = {
       {
        "file": "google-login.html",
        "title": "Google login and the admin code",
-       "summary": "Continue with Google for owners and staff, and a second code for our own team only.",
+       "summary": "Continue with Google for owners and staff, (planned), and a second code for our own team only (built).",
        "status": "approved",
        "proposed": "2026-11-22"
       },
