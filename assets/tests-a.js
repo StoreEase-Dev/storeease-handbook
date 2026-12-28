@@ -124,6 +124,17 @@ t('ACC-12', 'Accept the Terms again when they change', 'Shop owner', 'A shop you
   'A message says the Terms were updated just now and the tick is taken back. Tick again and accept: the box goes away.',
   'The staff member never sees the box.'
 ], '2026-12-29');
+t('ACC-13', 'An owner stays signed in', 'Shop owner', 'A TEST shop you own, a phone and a computer. If you can, an account that owns two shops.', [
+  'On the phone sign in as the owner. Close the browser fully (also swipe it away from the open apps), then open the shop’s dashboard again.',
+  'Do the same again the next day.',
+  'On the computer sign in with the same account. If it owns two shops, open the second one there.',
+  'On the computer press your initial at the top right, then **Log out everywhere**. Wait 15 minutes, then reload the dashboard on the phone.'
+], [
+  'You are still signed in. Nothing is asked.',
+  'Still signed in. An owner is asked for the password again only after 90 days.',
+  'Both devices are signed in at the same time.',
+  'The phone asks you to sign in, and so does the second shop.'
+], '2027-01-10');
 
 t('ACC-11', 'Accept the Terms when signing up', 'Shop owner', 'The admin has published the Terms and the Privacy Policy (ADM-24). Use a private window and an email address that has never signed up.', [
   'Open the sign-up page (the dashboard address, then /signup). Look below the password boxes.',

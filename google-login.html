@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Google login · StoreEase Handbook</title>
+<title>Google login and the admin code · StoreEase Handbook</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
 <link rel="stylesheet" href="assets/handbook.css">
@@ -121,9 +121,10 @@
 <aside class="side"></aside>
 <main>
 <header class="top" id="top">
-  <span class="eyebrow">Planned · 22 Nov 2026</span>
+  <span class="eyebrow">Planned · 22 Nov 2026 · admin code added 28 Dec 2026</span>
   <h1>Log in and sign up <span class="hl">with Google</span>.</h1>
   <p class="lead">Owners and staff get a <b>Continue with Google</b> button on the login and signup pages at <code>auth.storeease.in</code>. No password to make up, no email code to type: Google has already checked the address. Everything that works today keeps working.</p>
+  <p class="lead" style="margin-top:10px">The plan has a second, separate part: <a href="#admin-code">a second code for our own team</a> at <code>admin.storeease.in</code>. <b>Shop owners and their staff are never asked for it.</b></p>
   <p class="script" style="margin-top:14px">one tap to your shop</p>
   <div class="grid g3" style="margin-top:24px">
     <div class="stat"><b>1 button</b><span>on login, signup and staff invites</span></div>
@@ -218,7 +219,45 @@
     <div class="step"><b>Frontend PR</b><span>button, finish-signup step, profile</span></div><span class="arr">→</span>
     <div class="step g"><b>Live</b><span>tested with a real Google account in all four cases</span></div>
   </div>
-  <div class="callout warn" style="margin-top:14px"><b>Before Google approves the consent screen</b>storeease.in needs a privacy policy and terms page. Today it has neither.</div>
+  <div class="callout warn" style="margin-top:14px"><b>Before Google approves the consent screen</b>storeease.in needs its privacy policy and terms published. The pages are built; the texts wait for a lawyer.</div>
+</section>
+
+<section id="admin-code">
+  <div class="sec-head"><h2>Part 2: a second code for our own team</h2><p>Approved by the owner on 28 Dec 2026, not built yet. One stolen admin password should not open every shop.</p></div>
+  <div class="grid g2">
+    <div class="card green"><h3>Our team: password and a code</h3><p>After the password, six digits from a free app on their own phone. The app works without a signal, and nothing is sent by SMS or email.</p></div>
+    <div class="card"><h3>Shop owners: nothing new</h3><p>Many owners are older people who are not used to codes. They keep their password, get Continue with Google, and stay signed in for 90 days.</p></div>
+  </div>
+  <div class="flow" style="margin-top:16px">
+    <div class="step"><b>Email and password</b><span>at admin.storeease.in, as today</span></div><span class="arr">→</span>
+    <div class="step w"><b>First time only</b><span>scan a QR code with the phone app, keep 10 recovery codes</span></div><span class="arr">→</span>
+    <div class="step"><b>Six digits</b><span>from the app, new every 30 seconds</span></div><span class="arr">→</span>
+    <div class="step g"><b>In the admin</b><span>for 24 hours at most</span></div>
+  </div>
+  <h3 style="margin-top:22px">Try it</h3>
+  <p class="hint">Pick a situation and follow the buttons. An example, not the real page.</p>
+  <div class="row" style="margin:10px 0"><div class="seg" role="group" aria-label="Situation" id="acWho">
+    <button type="button" data-k="first" aria-pressed="true">First time</button><button type="button" data-k="daily" aria-pressed="false">Every day</button><button type="button" data-k="thief" aria-pressed="false">Stolen password</button><button type="button" data-k="lost" aria-pressed="false">Lost phone</button><button type="button" data-k="owner" aria-pressed="false">A shop owner</button>
+  </div></div>
+  <div class="detail" id="acBox" aria-live="polite"></div>
+  <div class="tbl" style="margin-top:18px"><table>
+    <thead><tr><th>Topic</th><th>Proposal</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td><b>Who</b></td><td>Everyone who signs in at <code>admin.storeease.in</code>; nobody at <code>auth.storeease.in</code></td><td><span class="chip c-ok">decided</span></td></tr>
+      <tr><td><b>Kind of code</b></td><td>A free authenticator app, not SMS or email</td><td><span class="chip c-ok">decided</span></td></tr>
+      <tr><td><b>Can it be skipped?</b></td><td>No. Everyone sets it up at their next sign-in after the release</td><td><span class="chip c-warn">recommended</span></td></tr>
+      <tr><td><b>How often</b></td><td>At every sign-in, about once a working day</td><td><span class="chip c-warn">recommended</span></td></tr>
+      <tr><td><b>Lost phone</b></td><td>A recovery code, or a reset by another admin who manages Staff; full-access admins are reset on the server. The person is emailed</td><td><span class="chip c-warn">recommended</span></td></tr>
+      <tr><td><b>Google for the admin</b></td><td>No: the admin keeps password and code</td><td><span class="chip c-warn">recommended</span></td></tr>
+    </tbody></table></div>
+  <div class="tbl" style="margin-top:14px"><table>
+    <thead><tr><th>Where</th><th>Change</th><th>How it is checked</th></tr></thead>
+    <tbody>
+      <tr><td><b>Backend</b></td><td>The password alone no longer signs anyone in; the code's secret is stored encrypted; recovery codes work once; wrong codes lock the account like wrong passwords</td><td>Tests: no way in without the second step, a used code is refused, who may reset</td></tr>
+      <tr><td><b>Admin</b></td><td>The set-up and code steps on the sign-in page; on Staff, who has set it up and <b>Reset the phone code</b></td><td>New tests in the tester guide</td></tr>
+      <tr><td><b>Infra</b></td><td>One new secret key for the stored codes</td><td>The Deploy checks it is there</td></tr>
+    </tbody></table></div>
+  <div class="callout info" style="margin-top:14px"><b>Which part first?</b><span>The admin code: it is smaller, protects every shop, and waits for nothing at Google. Then Google login.</span></div>
   <nav class="pager"></nav>
   <footer class="foot">Planned, not built yet. Source of truth for building it: the team's context repo (<code>plans/google-login.md</code>).</footer>
 </section>
@@ -292,6 +331,31 @@
 })();
 </script>
 
+<script>
+(function () {
+  const S = {
+    first: [['Email and password', 'Asha types them as always.', 'Sign in'], ['Set up your phone', 'The page shows a QR code. Asha scans it with the app on her phone and types the six digits it shows.', 'Confirm the code'], ['Keep your recovery codes', 'Ten codes, shown once. Asha prints them and keeps them away from her phone.', 'I have kept them'], ['In the admin', 'Done. This set-up happens once.']],
+    daily: [['Email and password', 'Asha types them as always.', 'Sign in'], ['Six digits', 'Asha opens the app and types the number it shows now.', 'Continue'], ['In the admin', 'For 24 hours at most, then the same again.']],
+    thief: [['Email and password', 'Somebody has Asha’s password and types it.', 'Sign in'], ['Six digits', 'They do not have Asha’s phone. They guess.', 'Guess five times'], ['Locked out', 'Five wrong codes lock the account for 15 minutes. They never saw a single shop.']],
+    lost: [['Six digits', 'Asha’s phone is gone, so she uses one of her recovery codes.', 'Use a recovery code'], ['Set up your new phone', 'The used code is dead. Asha scans a new QR code with the new phone, and gets an email that this happened.', 'Confirm the code'], ['In the admin', 'No recovery codes either? Another admin who manages Staff presses Reset the phone code.']],
+    owner: [['Your shop', 'Priya opens her shop’s dashboard. She signed in 40 days ago and is still signed in.', 'Open the dashboard'], ['In her shop', 'No code, now or ever. After 90 days: her password, or one tap on Continue with Google once that is built.']]
+  };
+  const box = document.getElementById('acBox'), who = document.getElementById('acWho');
+  let k = 'first', i = 0;
+  function draw() {
+    const s = S[k][i], end = i === S[k].length - 1;
+    box.innerHTML = '<span class="hint">Step ' + (i + 1) + ' of ' + S[k].length + '</span><h3>' + s[0] + '</h3><p>' + s[1] + '</p><div class="row"><button type="button" class="btn' + (end ? '' : ' go') + '">' + (end ? 'Start over' : s[2]) + '</button></div>';
+    box.querySelector('button').addEventListener('click', () => { i = end ? 0 : i + 1; draw(); });
+  }
+  who.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    k = b.dataset.k; i = 0;
+    who.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    draw();
+  });
+  draw();
+})();
+</script>
 <script src="assets/site.js"></script><script src="assets/shell.js"></script>
 </body>
 </html>

@@ -325,8 +325,8 @@ window.HB_SITE = {
      "sub": [
       {
        "file": "google-login.html",
-       "title": "Google login",
-       "summary": "Continue with Google for owners and staff.",
+       "title": "Google login and the admin code",
+       "summary": "Continue with Google for owners and staff, and a second code for our own team only.",
        "status": "approved",
        "proposed": "2026-11-22"
       },
