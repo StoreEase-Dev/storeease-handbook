@@ -637,17 +637,17 @@ t('SUP-11', 'Access ends when it should', 'Shop owner, admin and StoreEase staff
   'The same, and the ticket says so.',
   'They are out of the shop and out of the admin.'
 ], '2027-01-06');
-t('SUP-12', 'The owner says no, and a role change is told', 'Shop owner and admin', 'A TEST shop with an open ticket, and a team member of that shop whose role has Support.', [
+t('SUP-12', 'The owner says no, and giving less is told', 'Shop owner and admin', 'A TEST shop with an open ticket, and a team member of that shop whose role has Support.', [
   'As the admin ask for a person. As the team member open the ticket.',
   'As the owner press **Decline**.',
-  'As the admin ask again, and the owner says yes. Then the admin presses **Edit the role** and adds Orders **View only**.',
+  'As the admin ask again, and the owner says yes. Then the admin presses **Edit the role** and sets Catalog to **View only**.',
   'As the owner look at the last line of the ticket.'
 ], [
   'The team member sees the request, but it says only the owner can answer.',
   'The ticket says you said no, and the admin’s page says **The owner said no**.',
   'Asking again works, and the role is saved.',
-  'A line says what StoreEase can do in the shop now.'
-], '2027-01-06');
+  'A line says what StoreEase can do in the shop now. You are not asked anything.'
+], '2027-01-09');
 t('SUP-13', 'Who is told', C_ADMIN, 'A mailbox you can read, and a TEST shop.', [
   'Open **Support** and scroll to **Who is told**. Type “abc” and press **Save address**.',
   'Type the mailbox’s address and save. Reload the page.',
@@ -703,6 +703,21 @@ t('SUP-17', 'Signing out of the admin closes the shops too', 'StoreEase staff me
   'The shop asks you to sign in.',
   'The shop opens again. The owner does not have to say yes a second time.'
 ], '2027-01-08');
+t('SUP-18', 'More rights need a new yes from the owner', 'Shop owner, admin and StoreEase staff member', 'A person who is in a TEST shop (SUP-10). The shop’s role does not have Orders. A mailbox for the owner.', [
+  'As the admin open the shop’s page, press **Edit the role**, set Orders to **View only** and save.',
+  'As the staff member reload the shop’s dashboard.',
+  'As the owner read your email and open the ticket. Press **No**.',
+  'As the admin ask for Orders again. As the owner press **Yes, allow this**, tick the box and press **Allow this**.',
+  'As the staff member reload the shop’s dashboard.',
+  'As the admin add one more right. As the owner press **Yes, allow this** and tick the box, but wait. The admin now adds another right and saves. Then press **Allow this**.'
+], [
+  'It says that what you added works once the owner says yes, and the page shows what is waiting.',
+  'Orders is still not in the menu.',
+  'The email links to the ticket. The card names each right and what works now. After **No** the card is gone and the ticket says nothing changed.',
+  'The card is gone and the ticket says you agreed.',
+  'Orders is in the menu now.',
+  'It is refused: StoreEase changed what it asks for. Close the box and the card shows the new question.'
+], '2027-01-09');
 t('STF-10', 'A StoreEase staff member cannot start a business', 'Staff member', 'A staff member of a TEST shop (their own sign-in, approved by the owner).', [
   'Sign in at the customer sign-in page with the staff member’s email.',
   'On **Your businesses**, look for an **Add a business** button.',
