@@ -136,6 +136,7 @@ terraform apply        # read the list, then type yes</code></pre>
 <ol class="steps">
 <li>Then <b>Deploy → Backend</b> with the version already live: this rewrites the settings file and restarts the API.</li>
 <li>Some settings are written by Terraform (database addresses, mail settings, sign-in secrets). Change those in Terraform, or the next apply puts the old value back.</li>
+<li>Changing <code>ADMIN_TOTP_KEY</code> breaks the phone code of every admin; each then needs <code>reset-code</code>.</li>
 <li>Changing <code>JWT_SECRET</code> signs everyone out. Don't change database passwords without reading <code>docs/operations.md</code> in the infra repo.</li>
 </ol>
 <p><b>Razorpay</b> (shop owners paying StoreEase): <code>RAZORPAY_KEY_ID</code>, <code>RAZORPAY_KEY_SECRET</code> and <code>RAZORPAY_WEBHOOK_SECRET</code> are set by hand this way. The webhook address in Razorpay is <code>https://auth.storeease.in/api/v1/webhooks/razorpay</code>, with all <code>subscription.*</code> events. Keys starting <code>rzp_test_</code> charge nothing (test card <code>4718 6091 0820 4366</code>); live keys (<code>rzp_live_</code>) take real money, so only the owner switches them. Test and live never share a database.</p>
@@ -243,7 +244,8 @@ sudo docker compose logs --tail=100 nginx postgres</code></pre></div>
     <div class="card"><h3>Look in the database</h3><p>Run on the server. Only read; never change data by hand.</p><pre><code>sudo docker compose exec postgres psql -U postgres -d storeease
 \dt        -- list tables
 \q         -- leave</code></pre></div>
-    <div class="card"><h3>Create a platform admin</h3><pre><code>sudo docker compose exec api python -m app.cli.admin create --email you@example.com --name "Your Name"</code></pre></div>
+    <div class="card"><h3>Create a platform admin</h3><pre><code>sudo docker compose exec api python -m app.cli.admin create --email you@example.com --name "Your Name"</code></pre><p>At the first sign-in they set up a phone app that gives the sign-in codes.</p></div>
+    <div class="card"><h3>A full-access admin lost their phone and recovery codes</h3><pre><code>sudo docker compose exec api python -m app.cli.admin reset-code --email you@example.com</code></pre><p>Anybody else is reset on the admin’s Staff page.</p></div>
   </div>
 </section>
 
