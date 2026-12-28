@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Support: tickets, chat and StoreEase staff · StoreEase Handbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+<style>.step.on{background:var(--tint)}
+.mock{border:2px solid var(--fg);border-radius:14px;background:var(--paper);padding:12px 14px;display:grid;gap:8px}
+.mock .t{font-weight:800}.row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill2{border-radius:999px;padding:2px 10px;font-weight:800;font-size:.78rem;background:var(--warn-tint)}
+.pill2.ok{background:var(--tint)}
+.pop{border:2px solid var(--fg);background:var(--paper);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.pop.warn{border-color:var(--danger);background:var(--danger-tint)}
+.chat{display:grid;gap:6px;max-height:260px;overflow:auto;background:var(--chip);border-radius:12px;padding:10px}
+.msg{border-radius:12px;padding:6px 10px;max-width:85%;background:var(--paper);font-size:.9rem}
+.msg.you{justify-self:end;background:var(--tint)}.msg.sys{justify-self:center;font-size:.78rem;background:transparent;font-weight:700}
+.log{font-family:var(--mono);font-size:.8rem;background:var(--chip);border-radius:12px;padding:10px 12px;min-height:3.2em;white-space:pre-wrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+</style>
+</head>
+<body>
+<div class="frame">
+<aside class="side"></aside>
+<main>
+<header class="top">
+  <span class="eyebrow">Plans · proposed 25 Dec 2026 · big plan · answers agreed · all five parts built, in review</span>
+  <h1>Support: tickets, chat and StoreEase staff</h1>
+  <p class="lead">One Support place for shop owners. Every request is a ticket that works like a chat. The paid store setup is bought in a pop-up and opens its own ticket. StoreEase staff enter a shop only after the owner says yes, inside that ticket.</p>
+</header>
+
+<section id="progress">
+  <div class="sec-head"><h2>Where it stands (26 Dec 2026)</h2><p>This page stays a plan until all five parts are merged and deployed.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Part</th><th>State</th></tr></thead>
+    <tbody>
+      <tr><td><b>1. Quick fixes</b></td><td>Built, in review: staff are not offered "create a business"; clearer sign-in messages.</td></tr>
+      <tr><td><b>2. Tickets and chat</b></td><td>Built, in review (backend and frontend). Owners and admins can open, answer, close and reopen tickets. Emails say there is a message, never its text. New staff-role area <b>Support</b>. Nothing has been looked at in a browser. Tested by SUP-01 to SUP-03.</td></tr>
+      <tr><td><b>3. The purchase pop-up</b></td><td>Built, in review (backend and frontend, stacked on part 2). Buy opens a pop-up with the coupon box and a Pay button showing the amount; the payment opens the unique Store setup ticket whose first line is the payment; while it is open Buy is a link to it; a refund closes it; the billing log shows the price billed. Tested by SUP-04 to SUP-06.</td></tr>
+      <tr><td><b>4a. Admin staff and roles</b></td><td>Built, in review (26 Dec 2026). A <b>Staff</b> page adds people and roles. Each role has a level for every area: no access, can look, can look and change. The server checks it on every call. Nobody can give access higher than their own. New people choose their own password from an emailed link to the admin address. Tested by SUP-07 and SUP-08.</td></tr>
+      <tr><td><b>4b. Staff in a shop</b></td><td>Built, in review (26 Dec 2026). On a business page an admin edits the shop's private <b>StoreEase to store</b> role in a pop-up, picks a person and gives a <b>ticket number</b>; the server refuses a ticket that does not exist, is closed or is from another shop. The owner sees what the person could do and says yes or no inside the ticket. <b>My shops</b> and <b>Open shop</b> in the admin then take the person into the shop. Closing the ticket ends it. If the role is changed later, the ticket says so. Not looked at in a browser yet. Tested by SUP-09 to SUP-12.</td></tr>
+      <tr><td><b>5. Removal of the old pieces</b></td><td>Built, in review (26 Dec 2026). Everything in <b>What gets removed</b> is gone, with its tests and docs. What the old pieces held is moved into tickets: every paid setup that is not live yet, every open quote, the old order messages and the old help requests. People of the old setup team leave the shops; add them on the <b>Staff</b> page and ask again with the ticket number. <b>New:</b> every quote opens its own ticket, so both sides can talk about it. The team address moved to the bottom of the admin's <b>Support</b> page. The empty tables are dropped one release later, so a rollback still works. Not looked at in a browser yet. Tested by SUP-13 to SUP-15.</td></tr>
+    </tbody></table></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Why</h2></div>
+  <div class="prose">
+    <p>Today there are three separate pieces that all try to answer "an owner needs StoreEase to do something":</p>
+    <ul>
+      <li><b>Need a hand?</b> on the Team page, a one-line note that is emailed to us.</li>
+      <li>A <b>Help requests</b> box on the admin's Setup access page.</li>
+      <li>The <b>paid store setup</b> (Bun Maska, the done-for-you setup) with its own small message thread, and a "waiting for your approval" card on the Team page.</li>
+    </ul>
+    <p>They overlap and the owner does not know which one to use. Also, a StoreEase staff member is treated like a customer when they sign in, so they are offered "create a business", which they must never do.</p>
+    <p>This plan makes <b>one Support section</b>. No separate support centre, no phone line, no knowledge base: just tickets.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>The big picture</h2><p>Who does what, and where it happens.</p></div>
+  <div class="flow">
+    <div class="step"><b>Owner</b><span>opens a ticket in <b>Support</b>, or buys the store setup in a pop-up</span></div><span class="arr">→</span>
+    <div class="step"><b>Ticket (chat)</b><span>every message, every approval and the payment note live here</span></div><span class="arr">→</span>
+    <div class="step"><b>Admin Support</b><span>one list of all tickets, with who asked and which shop</span></div><span class="arr">→</span>
+    <div class="step g"><b>Staff works</b><span>only after the owner approves in the chat</span></div>
+  </div>
+  <div class="cols" style="margin-top:12px">
+    <div class="card"><h3>Owner side (dashboard)</h3><div class="prose"><ul><li>New <b>Support</b> section: list of your tickets, a chat for each.</li><li>Billing: the setup's <b>Buy</b> opens a pop-up.</li><li>The Team page loses "Need a hand?" and the waiting card.</li><li>The "StoreEase to store" role shows in Roles, read only.</li></ul></div></div>
+    <div class="card"><h3>StoreEase side (admin)</h3><div class="prose"><ul><li>New <b>Support</b> section: all tickets, newest first, with the asker and shop.</li><li>New <b>Staff</b> settings: add staff, make <b>admin roles</b> and edit the private <b>StoreEase to store</b> role.</li><li>On a business page: a list of staff who may join shops. Pick one and the shop role is set up for them.</li><li>One sign-in at the admin address; <b>Open shop</b> only for approved shops.</li></ul></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Try the whole journey</h2><p>Press the green button each time. Nothing here is real.</p></div>
+  <div class="demo" style="grid-template-columns:1fr">
+    <div class="cols">
+      <div class="mock"><div class="t">Owner: Billing</div>
+        <div class="row2"><span>Done-for-you store setup</span><button type="button" class="btn go" id="sBuy">Buy</button><a href="#" id="sLink" hidden>Open your setup ticket</a></div>
+        <div class="pop" id="sPop" hidden role="dialog" aria-label="Buy the store setup">
+          <b>Done-for-you store setup</b>
+          <span class="hint">Our team sets up your shop with you: products, look and settings. You follow it in a ticket.</span>
+          <div class="row2"><input id="sCode" placeholder="Coupon code" aria-label="Coupon code"><button type="button" class="btn" id="sApply">Apply</button></div>
+          <span class="hint" id="sCoupon">Try the code <b>WELCOME</b> for 10% off.</span>
+          <div class="row2"><button type="button" class="btn go" id="sPay">Pay ₹<span id="sAmt">4,999</span></button><button type="button" class="btn" id="sCancel">Not now</button></div>
+        </div>
+      </div>
+      <div class="mock"><div class="t">Ticket: Store setup <span class="pill2" id="sPill">no ticket yet</span></div>
+        <div class="chat" id="sChat" aria-live="polite"><div class="msg sys">Nothing yet.</div></div>
+        <div class="pop warn" id="sAsk" hidden role="alertdialog" aria-label="Approve StoreEase access">
+          <b>This is a StoreEase staff member.</b>
+          <span>You give <b>Asha</b> access to your business for this ticket. They can see and change your shop's settings and designs. You can remove them at any time.</span>
+          <label><input type="checkbox" id="sTick"> I understand and I agree to give this access.</label>
+          <div class="row2"><button type="button" class="btn go" id="sYes" disabled>Give access</button><button type="button" class="btn" id="sNo">Decline</button></div>
+        </div>
+        <div class="row2" id="sAdminBtns"></div>
+      </div>
+    </div>
+    <div class="log" id="sLog" aria-live="polite">Start by pressing Buy.</div>
+    <div class="row2"><button type="button" class="btn" id="sReset">Start again</button></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>How it works, step by step</h2></div>
+  <div class="flow">
+    <div class="step"><b>1. Ticket opens</b><span>The owner picks a type and writes. Or paying for the setup opens one by itself.</span></div><span class="arr">→</span>
+    <div class="step"><b>2. Chat</b><span>Both sides write. Status shows who is up next.</span></div><span class="arr">→</span>
+    <div class="step"><b>3. Ask to enter</b><span>If staff must work in the shop, an admin picks a person on the business page and gives the ticket number (checked: exists, open, from this shop). A message appears in the chat.</span></div><span class="arr">→</span>
+    <div class="step"><b>4. Owner says yes</b><span>Warning box and a tick, like today. Only then does the person get in.</span></div><span class="arr">→</span>
+    <div class="step g"><b>5. Done</b><span>The owner is happy. The admin removes the person and closes the ticket.</span></div>
+  </div>
+  <div class="prose"><h3>Ticket types the owner can open</h3><ul>
+    <li><b>Help using StoreEase</b></li><li><b>Something is not working</b></li><li><b>Billing question</b></li><li><b>Template or colours help</b></li><li><b>Anything else</b> (we can add more types later)</li>
+  </ul>
+  <p>And one <b>system-only type: Store setup</b>. An owner cannot pick it. Only a successful payment for the setup can create it. That is how we know a ticket of this type was paid for.</p>
+  <h3>The paid setup</h3><ul>
+    <li><b>Buy</b> opens a pop-up: what the service is, a coupon box with <b>Apply</b>, and a <b>Pay ₹amount</b> button (the amount changes when a coupon is applied). This reuses today's coupon check and Razorpay payment, so no money logic is new.</li>
+    <li>When the payment succeeds, the ticket opens and its first message says "Payment successful" with the amount.</li>
+    <li>The admin confirms the payment in the shop's <b>billing log</b>, which shows the price billed (coupon included).</li>
+    <li>While that ticket is open, the Buy button is replaced by a link to the ticket. When it closes, Buy comes back.</li>
+  </ul>
+  <h3>Staff, roles and the private shop role</h3><ul>
+    <li><b>One sign-in</b> at the admin address. A staff member never signs in at the customer sign-in page and is never offered "create a business".</li>
+    <li>A staff member can have <b>two kinds of roles</b>: an <b>admin role</b> (what they may do in the admin, covering everything an admin can do) and the <b>StoreEase to store</b> role (what they may do inside a shop).</li>
+    <li>The shop role is edited by an admin in a pop-up. It is seen only by that shop and StoreEase, never by other shops.</li>
+    <li>Assigning always needs a <b>ticket number</b>. The server refuses if the ticket does not exist, is closed, or belongs to another shop.</li>
+    <li>On the business page, a list shows only staff whose admin role allows them to join shops. Picking one sets up the shop role for them and posts the request in the ticket.</li>
+    <li>Access works only after the owner approves in the chat. <b>Open shop</b> in the admin then takes the person into that shop's dashboard with the shop role.</li>
+    <li>Access is no longer limited to the paid setup. Any ticket type can ask for it, with the owner's yes.</li>
+  </ul></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>What gets removed</h2><p>Everything this replaces goes in the same change, with its tests and docs.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Removed</th><th>Replaced by</th></tr></thead>
+    <tbody>
+      <tr><td>"Need a hand?" on the Team page, and its email</td><td>The Support section</td></tr>
+      <tr><td>The <b>Help requests</b> box and its routes and table</td><td>The admin Support list</td></tr>
+      <tr><td>The waiting card on the Team page</td><td>The approval inside the ticket chat (same warning and tick)</td></tr>
+      <tr><td>The order's small message thread</td><td>The ticket chat</td></tr>
+      <tr><td>The admin's "setup team" and "setup role" on Setup access</td><td>Admin staff, admin roles and the StoreEase to store role</td></tr>
+      <tr><td>The set-password email that points staff to the customer sign-in</td><td>Staff sign in at the admin address</td></tr>
+    </tbody></table></div>
+  <div class="callout info"><b>Kept</b><span>The 7-day lapse of an unanswered request, the database rule that a person who is not approved cannot be active, the billing log entries for every step, and the payment, coupon and refund code.</span></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>What changes</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Part</th><th>Work</th><th>How we check it</th></tr></thead>
+    <tbody>
+      <tr><td>1. Quick fixes first</td><td>Hide "create a business" for StoreEase staff (the backend already refuses it). Reword the staff sign-in messages.</td><td>Tests on both; tester step.</td></tr>
+      <tr><td>2. Tickets and chat</td><td>Backend: tickets and messages (type, status, who is up next, the shop and the asker), owner and admin routes, emails for new messages. Frontend: Support section for owners and admins.</td><td>Backend tests (one shop never sees another's tickets); component tests; tester guide.</td></tr>
+      <tr><td>3. The pop-up purchase</td><td>The pop-up with coupon and Pay. A paid setup opens the unique ticket and posts the payment message. The Buy button turns into a link while the ticket is open. The billing log shows the price billed.</td><td>Tests with the payment faked (no real money); tester steps in test mode.</td></tr>
+      <tr><td>4. Staff and roles</td><td>Admin staff and admin roles; the StoreEase to store role and its pop-up; the staff list on the business page; approval in the chat; Open shop; remove and close.</td><td>Tests: admin permissions, role privacy, no access before the yes.</td></tr>
+      <tr><td>5. Removal</td><td>Delete everything in the table above, with tests, docs, API list and database notes.</td><td>Searches for the old names return nothing.</td></tr>
+    </tbody></table></div>
+  <div class="callout info"><b>Part 4 is two steps</b><span>Decided by the owner (26 Dec 2026): <b>4a</b> admin staff and roles, then <b>4b</b> staff in a shop. Open shop reuses the shop's normal staff access through a login linked to the admin account, so there is no new kind of session, and the approval, seat and sign-out rules stay as they are.</span></div>
+  <div class="prose"><p>Each part is its own pull request, in this order, so the owner can merge and deploy them one by one. The database changes only add things until part 5, so a rollback is safe.</p></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Questions to answer</h2><p>The owner agreed with the recommended answers on 25 Dec 2026.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Question</th><th>Recommended answer</th></tr></thead>
+    <tbody>
+      <tr><td>Who can open tickets in a shop?</td><td>The owner, and team members who have a Support permission the owner can give.</td></tr>
+      <tr><td>Who can close a ticket?</td><td>The admin closes it. The owner can also close their own, and a closed ticket can be reopened by writing in it within 14 days.</td></tr>
+      <tr><td>Do people get an email for a new message?</td><td>Yes, one email per new message to the other side, with a link. No message text in the email, only that there is one.</td></tr>
+      <tr><td>Can people attach files or photos?</td><td>Not in the first version. A link in the text is enough.</td></tr>
+      <tr><td>What about a setup already paid and in progress today?</td><td>It gets a ticket made for it when this ships, so it moves over. Its old thread is copied in, then deleted.</td></tr>
+      <tr><td>Refunds of the setup?</td><td>Stay as today. A refund closes the ticket and removes the staff, as the order does now.</td></tr>
+      <tr><td>What can a shop role never do?</td><td>Change the owner, billing, or remove the owner's own staff. Everything else is up to the role.</td></tr>
+      <tr><td>Can an admin enter a shop without a ticket?</td><td><b>Decided by the owner (25 Dec 2026): no.</b> Every time an admin assigns a staff member to a shop they must give the <b>ticket number</b>. The server checks that the ticket exists, is <b>open</b>, and was made by <b>the same shop</b> the person is being assigned to. Otherwise it refuses.</td></tr>
+      <tr><td>Does a staff member's admin role cap what they can do in a shop?</td><td>No. The two roles are separate: the admin role says whether they may join shops at all, the shop role says what they do there.</td></tr>
+    </tbody></table></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Not included</h2></div>
+  <div class="prose"><ul>
+    <li>A support centre, help articles, live chat bots or phone support.</li>
+    <li>Priorities, deadlines, ticket assignment rules and reports.</li>
+    <li>File attachments.</li>
+    <li>An admin using an owner's own login (never).</li>
+    <li>Changing the payment, coupon or refund rules.</li>
+  </ul></div>
+</section>
+
+<nav class="pager"></nav>
+<footer class="foot">A plan, not yet built.</footer>
+</main>
+</div>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  let st, price;
+  const chat=(who,t)=>{const d=document.createElement('div');d.className='msg '+who;d.textContent=t;$('sChat').appendChild(d);$('sChat').scrollTop=1e5;};
+  const log=m=>{$('sLog').textContent=m;};
+  function btn(label,fn){const b=document.createElement('button');b.type='button';b.className='btn go';b.textContent=label;b.addEventListener('click',fn);$('sAdminBtns').appendChild(b);}
+  function admin(){
+    $('sAdminBtns').innerHTML='';
+    if(st==='paid') btn('Admin: check billing log and ask to enter',()=>{
+      st='asked';chat('sys','Admin to owner: Please approve Asha (StoreEase) to work in your shop.');$('sAsk').hidden=false;$('sTick').checked=false;$('sYes').disabled=true;$('sPill').textContent='waiting for you';
+      log('Admin saw "Payment successful ₹'+price+'" and the same price in the billing log.\nAsha chosen from the staff list. Her StoreEase to store role is set up. She is waiting: no access yet.');admin();});
+    if(st==='in') btn('Admin: customer is happy, remove and close',()=>{
+      st='closed';chat('sys','Admin removed Asha and closed the ticket.');$('sPill').textContent='closed';$('sPill').className='pill2 ok';
+      $('sLink').hidden=true;$('sBuy').hidden=false;log('Asha has no access any more. Ticket closed. Buy is back.');admin();});
+  }
+  function reset(){st='none';price='4,999';$('sBuy').hidden=false;$('sLink').hidden=true;$('sPop').hidden=true;$('sAsk').hidden=true;
+    $('sChat').innerHTML='<div class="msg sys">Nothing yet.</div>';$('sPill').textContent='no ticket yet';$('sPill').className='pill2';$('sAmt').textContent=price;
+    $('sCode').value='';$('sAdminBtns').innerHTML='';log('Start by pressing Buy.');}
+  $('sBuy').addEventListener('click',()=>{$('sPop').hidden=false;log('The pop-up explains the service, takes a coupon and shows the amount on the Pay button.');});
+  $('sApply').addEventListener('click',()=>{if($('sCode').value.trim().toUpperCase()==='WELCOME'){price='4,499';$('sAmt').textContent=price;$('sCoupon').textContent='Coupon applied: 10% off.';}else{$('sCoupon').textContent='That code is not valid.';}});
+  $('sCancel').addEventListener('click',()=>{$('sPop').hidden=true;});
+  $('sPay').addEventListener('click',()=>{
+    st='paid';$('sPop').hidden=true;$('sBuy').hidden=true;$('sLink').hidden=false;$('sChat').innerHTML='';
+    chat('you','Payment successful: ₹'+price+' for the store setup.');$('sPill').textContent='open · waiting for StoreEase';
+    log('Payment confirmed. A ticket of the type "Store setup" opened by itself (only a payment can open this type).\nThe Buy button is now a link to this ticket.');admin();});
+  $('sLink').addEventListener('click',e=>{e.preventDefault();log('This link opens the ongoing ticket.');});
+  $('sTick').addEventListener('change',()=>{$('sYes').disabled=!$('sTick').checked;});
+  $('sYes').addEventListener('click',()=>{st='in';$('sAsk').hidden=true;chat('you','Owner: I approve Asha.');chat('sys','Asha has joined your shop with the StoreEase to store role.');$('sPill').textContent='open · being worked on';
+    log('Access starts now. Admin staff can press Open shop. Every step is in the billing log.');admin();});
+  $('sNo').addEventListener('click',()=>{st='paid';$('sAsk').hidden=true;chat('you','Owner: I would rather not. Please explain first.');log('Declined. Asha never got in. The admin can answer in the chat and ask again.');admin();});
+  $('sReset').addEventListener('click',reset);
+  reset();
+})();
+</script>
+<script src="assets/site.js"></script><script src="assets/shell.js"></script>
+</body>
+</html>
