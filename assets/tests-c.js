@@ -456,7 +456,7 @@ t('TPL-20', 'A new version of a template: set it up, try it, publish it', C_ADMI
 ], '2026-12-30');
 
 t('TPL-21', 'Colour looks: the owner picks, changes and saves', 'Shop owner', 'A shop with a logo, a published template whose build carries colour looks (a version made with colour roles, for example clean-store 1.1.0), and a paid plan.', [
-  'Open **Templates**, start the template and look at the first section, **Colours**.',
+  'Open **Templates**, start the template and look at the first section, **Design**.',
   'Press the small colour circles under **From your logo**, then each card in turn and watch the preview.',
   'Change one of the ten colours (for example **Buttons**) to a very light yellow on a white page.',
   'Press **Fix it**. Then change **Buttons** to a colour you like.',
@@ -465,10 +465,10 @@ t('TPL-21', 'Colour looks: the owner picks, changes and saves', 'Shop owner', 'A
   'Press **Review and publish** and read the list of changes; publish.',
   'Delete `My look` with its delete button.'
 ], [
-  'Each card shows its ten colours as small squares. The preview follows every card at once.',
+  'Each card is a small picture of a shop in that look, with its name under it that fits the card. The preview follows every card at once.',
   'Picking a brand colour from the logo changes the cards (the looks follow the brand colour).',
   'The unreadable colour is not applied: a warning lists what is hard to read with its numbers and **Fix it** makes it readable.',
-  'A changed set appears as a card called **Your changes** and is only kept after it is named and saved.',
+  'A changed set appears as a new card called **Your changes** that has its own name box and **Save these colours** button inside it. It is only kept after it is named and saved.',
   '`My look` brings its colours back when pressed again. Saved looks work in every template of the shop.',
   'The review lists “Colours”; after publishing the live shop uses the colours.',
   'After the delete the card is gone. A shop keeps at most 10 saved looks; trying an 11th says so.'
@@ -486,15 +486,16 @@ t('TPL-22', 'Colour looks work in every template, and a shop with no choice look
 ], '2026-12-30');
 
 t('TPL-23', 'The admin tries the designer’s colour looks on well-known logos', C_ADMIN, 'A template version waiting to be published whose build carries colour looks (TPL-20).', [
-  'Open the version’s **Preview** page.',
-  'Under **Logos** press a few brands one by one, including **CRED** and **Pale yellow (hard case)**.',
-  'Under **Colour looks** press each card.',
-  'Look for a way to save, delete or change a colour there; press **Phone**, then **Tablet**.',
+  'Open the version’s **Preview** page. Look at its two sections, **Design** and **Parameters**, and for any “Sample shop” part.',
+  'In **Parameters** find **Or try a well-known logo** and press a few brands one by one, including **CRED** and **Pale yellow (hard case)**.',
+  'In **Design** press each look card.',
+  'Look for a way to save, delete or change a colour there; press **Phone**, then **Tablet**, and the page buttons **Shop** and **Cart**.',
   'Read the line under the cards.'
 ], [
-  'Pressing a logo changes the sample shop’s main colour and the colour looks follow it.',
+  'There are only two sections and no “Sample shop” settings. Each brand card shows that brand’s own logo (a brand whose file is not added yet shows its name on its colour).',
+  'Pressing a logo shows it on the sample shop, a loader covers **Design** and the preview for a moment while its colours are worked out, and then the looks follow the logo. Nothing is saved.',
   'Each look shows on the preview. The ten colours are shown but cannot be changed.',
-  'There is no save, delete or **Fix it** button. **Publish** is the only action.',
+  'There is no save, delete or **Fix it** button. **Publish** is the only action. The pages and the three sizes all work.',
   'The line says either that every look reads well on all 20 logos, or which look is hard to read on which logo. If one is hard to read, do not publish: send it back to the developer.'
 ], '2026-12-30');
 
@@ -625,6 +626,46 @@ t('SMK-08', 'The emails arrive', 'Shop owner and admin', 'The shop and the peopl
   'The owner gets an email saying a StoreEase person is waiting for their approval, with a link to **Team**. It names the reason and does not show a password or a secret.',
   'The team address gets an email with the shop’s name, the topic and the note. (If no team address is set in Setup access, there is none: set it first.)'
 ], '2027-01-01');
+
+t('TPL-25', 'Design and Parameters: the logo and the preview (owner)', 'Shop owner', 'A shop on a version with colour looks (TPL-21), a logo file (PNG, JPG or WebP) with several colours, and a second, different logo.', [
+  'Open the template in **Templates**. Look at the left side and the preview.',
+  'In **Parameters** press **Replace logo** (or **Upload a logo**) and choose the multi-colour logo.',
+  'Watch **Design** and the preview while it uploads, then look at the circles under **From your logo**.',
+  'Press the page buttons **Shop**, **Product**, **Cart** and **Page not found**, then **Tablet** and **Phone**.',
+  'Upload the second logo.',
+  'Open a version of a template that has no colour looks (an older one).'
+], [
+  'The left side has two sections, **Design** and **Parameters**, and the preview has page buttons and three sizes (the same as the admin’s).',
+  'The logo is saved as the shop’s logo (you also see it in **Store settings**).',
+  'A loader (the StoreEase switch trying to turn on) covers **Design** and the preview, then the cards update to the logo’s colours and the preview shows the logo.',
+  'Every page and size works.',
+  'The looks follow the second logo’s colours the same way, with the loader again.',
+  'A plain note says the version has no colour looks, so its colours cannot be changed here. Nothing breaks.'
+], '2027-01-02');
+
+t('UIX-01', 'Loaders: storefront and everything else', 'Anyone', 'A slow connection helps: in Chrome press F12, open the **Network** tab and choose **Slow 4G**. Use a Private window. A live shop, the dashboard and admin logins.', [
+  'Open a live shop’s address and reload (Ctrl and F5). Watch the screen before the shop appears.',
+  'Open the dashboard (or auth.storeease.in and sign in). Watch the screen before the dashboard appears.',
+  'In the dashboard open **Products**, then **Templates**, then **Settings**, one after another.',
+  'Open admin.storeease.in and sign in. Watch the screen.',
+  'Turn off the slow connection.'
+], [
+  'A simple green circle turns on a white screen until the shop appears. There is no blank white page and no grey blocks.',
+  'The StoreEase switch (green with a dark knob) tries to turn on, moving a little and falling back. When the dashboard is ready the knob slides over, the switch turns on and the page fades in.',
+  'Moving between pages shows the same switch briefly if a page has to load; lists that load their data still show their quiet placeholders.',
+  'The admin portal does the same as the dashboard.',
+  'Nothing is stuck: every screen ends on the real page.'
+], '2027-01-02');
+
+t('UIX-02', 'Scrollbars look like StoreEase', 'Anyone', 'A page with a long list or long page, and a small box that scrolls (for example a long dialog or the Roles page). Chrome or Edge.', [
+  'Scroll the page and look at the bar on the right edge. Do the same on a shop, the dashboard and the admin portal.',
+  'Move the mouse over a bar.',
+  'Look at a scrolling box inside a page (a dialog or a table that scrolls sideways).'
+], [
+  'The bars are slim and round, in a soft tone of the page’s own text colour, not the grey Windows bars.',
+  'The bar under the mouse turns StoreEase green.',
+  'The small boxes use the same bars. A shop with a dark template has bars that still show on its dark page.'
+], '2027-01-02');
 
 t('EML-01', 'Order emails', 'Shopper and shop owner', 'An order flow (SHP-05, ORD-02, ORD-03).', [
   'Tick off the emails as you go: shopper confirmation, confirmed, shipped, cancelled by the shop, and the owner’s new-order email.',
