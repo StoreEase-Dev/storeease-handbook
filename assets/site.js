@@ -255,8 +255,8 @@ window.HB_SITE = {
      "sub": [
       {
        "file": "template-developer.html",
-       "title": "Build and release a template",
-       "summary": "Create, check and release a template: steps, kinds of setting, rules and failing checks."
+       "title": "Make a template with AI",
+       "summary": "The designer's guide in six steps: prompts to paste, testing, release and putting a template on sale."
       }
      ]
     },

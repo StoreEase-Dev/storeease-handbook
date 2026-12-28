@@ -1,220 +1,406 @@
 <!doctype html>
-
 <html lang="en-IN">
-
 <head>
-
 <meta name="robots" content="noindex, nofollow">
-
 <meta charset="utf-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-
-<title>Build and release a template · StoreEase Handbook</title>
-
+<title>Make a template with AI · StoreEase Handbook</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
-
 <link rel="stylesheet" href="assets/handbook.css">
-
-<style>.lanes{display:grid;gap:16px}.lanes .card.bold h3{font-size:1.15rem}.lanes ol{margin:0;padding-left:20px;display:grid;gap:4px;color:var(--muted)}</style>
+<style>
+.road{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.road button{font:inherit;text-align:left;color:var(--fg);background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;display:grid;gap:4px;align-content:start}
+.road button:hover{border-color:var(--fg)}
+.road button[aria-current="step"]{border-color:var(--fg);box-shadow:4px 4px 0 var(--shadow);background:var(--tint)}
+.road b{font-size:.95rem;line-height:1.2}.road small{color:var(--muted);font-size:.8rem}
+.road .n{transition:none}.road .done .n{font-size:0;background:var(--green);color:var(--ink)}.road .done .n::before{content:"✓";font-size:.9rem}
+.made{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}.made figure{margin:0}.made img{display:block;width:100%;height:auto;border:2px solid var(--line);border-radius:12px}.made figcaption{font-size:.84rem;color:var(--muted);margin-top:5px}
+@container page (max-width:760px){.road{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container page (max-width:420px){.road{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.panel{background:var(--paper);border:2px solid var(--fg);border-radius:20px;padding:20px;margin-top:16px;display:grid;gap:16px;min-width:0}
+.panel[hidden]{display:none}.panel>*{min-width:0}
+.panel ul,.panel ol{margin:0;padding-left:20px;display:grid;gap:5px}
+.who{justify-self:start}
+.copy{position:relative}.copy pre{white-space:pre-wrap;overflow-wrap:anywhere;padding-right:86px}
+.copy pre.long{max-height:270px;overflow:auto}
+.btn{font:800 .88rem var(--font-body);color:var(--fg);background:var(--paper);border:2px solid var(--fg);border-radius:999px;padding:7px 15px;cursor:pointer}
+.btn.go{background:var(--green);color:#000c3f}
+.copy .btn{position:absolute;top:8px;right:8px;padding:4px 12px;font-size:.8rem}
+.cap{font-weight:800;font-size:.92rem;margin-bottom:6px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@container page (max-width:560px){.form{grid-template-columns:minmax(0,1fr)}}
+.form label,.err label{display:grid;gap:4px;font-weight:750;font-size:.9rem}
+.form input:not([type=radio]),.err textarea,#cur{font:500 1rem var(--font-body);color:var(--fg);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:9px 11px;width:100%;min-width:0}
+.form .wide{grid-column:1/-1}
+.pick{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0}.pick legend{font-weight:750;font-size:.9rem;margin-bottom:6px;padding:0}
+.pick label{display:inline-flex;gap:7px;align-items:center;border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.9rem;cursor:pointer}
+.pick label:has(:checked){border-color:var(--green-text);background:var(--tint)}
+.ticks{list-style:none;padding:0!important}.ticks label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.ticks input{width:19px;height:19px;margin:3px 0 0;flex:none;accent-color:#147a3a}
+.steps-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.shop{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+@container page (max-width:640px){.shop{grid-template-columns:minmax(0,1fr)}}
+.mock{border:2px solid var(--fg);border-radius:18px;padding:10px;display:grid;gap:8px;background:var(--bg)}
+.mock button{font:750 .86rem var(--font-body);color:var(--fg);border:2px dashed var(--line);border-radius:10px;background:var(--paper);padding:11px;cursor:pointer;text-align:left}
+.mock button[aria-pressed="true"]{border:2px solid var(--fg);background:var(--tint)}
+.mock .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mock .tall{min-height:82px}
+details{border:2px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--paper)}
+details+details{margin-top:10px}summary{cursor:pointer;font-weight:800}details>*+*{margin-top:12px}
+.found{border-left:5px solid var(--green);padding:2px 0 2px 14px;display:grid;gap:2px}
+.err textarea{min-height:92px;font-family:var(--mono);font-size:.84rem}
+</style>
 </head>
 <body>
-
 <div class="frame">
-
 <aside class="side"></aside>
-
 <main>
 
 <header class="top" id="top">
-  <span class="eyebrow">For template developers · written 9 Dec 2026</span>
-  <h1>Build and release <span class="hl">a template</span>.</h1>
-  <p class="lead">Everything a developer needs, in order: set up, create a template, make its content editable, check it, release it, and what happens after. The tooling lives in the <code>storeease-templates</code> repo; the <a href="template-platform.html">Template platform</a> page explains the idea behind it.</p>
-  <div class="callout ok" style="margin-top:16px"><b>The whole path works</b><span>Build, preview, check, and release on merge. A released version then waits in the admin portal to be set up and published.</span></div>
+  <span class="eyebrow">For designers</span>
+  <h1>Make a template <span class="hl">with AI</span>.</h1>
+  <p class="lead">You decide how the shop looks. Your AI writes the code. This page gives you the exact words to paste, the checks to run, and the way to put the template on sale.</p>
+  <div class="made">
+    <figure><img src="assets/template-rasoi.webp" width="720" height="540" alt="Rasoi: a green food shop with round plates"><figcaption><b>Rasoi</b>, food</figcaption></figure>
+    <figure><img src="assets/template-libaas.webp" width="720" height="540" alt="Libaas: a white fashion shop with arched photos"><figcaption><b>Libaas</b>, fashion</figcaption></figure>
+    <figure><img src="assets/template-mela.webp" width="720" height="540" alt="Mela: an indigo gift shop with a garland"><figcaption><b>Mela</b>, gifts</figcaption></figure>
+  </div>
 </header>
 
-<section id="need">
-  <div class="sec-head"><h2>Before you start</h2></div>
-  <div class="grid g3">
-    <div class="card"><h3>You need</h3><ul><li>Node 22 or newer and npm</li><li>Access to the <code>StoreEase-Dev/storeease-templates</code> repo</li><li>Chrome (only for the Lighthouse check)</li></ul></div>
-    <div class="card"><h3>You get</h3><ul><li>A starter you copy</li><li>One command that runs every check</li><li>A local preview over a made-up shop</li></ul></div>
-    <div class="card"><h3>You do not need</h3><ul><li>The backend or a database</li><li>Any StoreEase account</li><li>To know how the shop page loads a template</li></ul></div>
+<section id="road">
+  <div class="sec-head"><h2>Six steps</h2><p>Press a step. Your ticks and answers are kept in this browser.</p></div>
+  <div class="road" id="roadmap" role="group" aria-label="The six steps">
+    <button type="button" data-go="1"><span class="n">1</span><b>Set up</b><small>You, once</small></button>
+    <button type="button" data-go="2"><span class="n">2</span><b>Design</b><small>You + AI</small></button>
+    <button type="button" data-go="3"><span class="n">3</span><b>Make it editable</b><small>AI, you review</small></button>
+    <button type="button" data-go="4"><span class="n">4</span><b>Test</b><small>Commands + your eyes</small></button>
+    <button type="button" data-go="5"><span class="n">5</span><b>Release</b><small>You ask, the owner merges</small></button>
+    <button type="button" data-go="6"><span class="n">6</span><b>Put on sale</b><small>StoreEase admin</small></button>
   </div>
-  <pre style="margin-top:14px"><code>git clone https://github.com/StoreEase-Dev/storeease-templates
+
+  <div class="panel" id="step-1" data-step="1">
+    <span class="chip c-info who">You, once per laptop</span>
+    <h3>1. Set up</h3>
+    <ul class="ticks">
+      <li><label><input type="checkbox" data-tick="node"><span>Install <a href="https://nodejs.org">Node</a> 22 or newer, <a href="https://git-scm.com">Git</a> and Chrome.</span></label></li>
+      <li><label><input type="checkbox" data-tick="ai"><span>Have an AI coding tool that can open a folder, change files and run commands. We use <a href="https://claude.com/claude-code">Claude Code</a>. A chat window alone is not enough.</span></label></li>
+      <li><label><input type="checkbox" data-tick="access"><span>Ask the owner for access to <code>storeease-templates</code> on GitHub. It is private.</span></label></li>
+      <li><label><input type="checkbox" data-tick="clone"><span>Get the code, in a terminal:</span></label></li>
+    </ul>
+    <div class="copy"><pre>git clone https://github.com/StoreEase-Dev/storeease-templates
 cd storeease-templates
-npm ci</code></pre>
-</section>
-
-<section id="steps">
-  <div class="sec-head"><h2>The steps</h2><p>Work on a branch. Nothing reaches <code>main</code> except through a reviewed pull request.</p></div>
-  <div class="lanes">
-
-  <div class="card bold"><h3>1. Create the template</h3>
-    <pre><code>npm run new -- bakery "Warm Bakery"</code></pre>
-    <p>This copies the starter to <code>templates/bakery/</code>. The folder name is the template's id: lowercase letters, digits and dashes, 2 to 40 characters, starting with a letter. It cannot change later.</p>
-    <p>Open <code>templates/bakery/template.json</code> and fill it in:</p>
-    <div class="tbl"><table>
-      <tr><th>Field</th><th>Meaning</th></tr>
-      <tr><td><code>id</code></td><td>Same as the folder name.</td></tr>
-      <tr><td><code>name</code>, <code>description</code></td><td>What the admin and owners see in the gallery.</td></tr>
-      <tr><td><code>version</code></td><td>Three numbers, like <code>1.0.0</code>. Start at <code>1.0.0</code>. See step 8.</td></tr>
-      <tr><td><code>tags</code></td><td>Kinds of shop it suits ("bakery", "fashion"), at most 10.</td></tr>
-      <tr><td><code>tier</code></td><td>A suggestion: <code>regular</code> or <code>premium</code>. The admin sets the real tier and who may see it.</td></tr>
-      <tr><td><code>sdk</code></td><td>The SDK major version it is built for. The checks refuse a number that differs from the installed SDK.</td></tr>
-    </table></div>
+npm ci</pre></div>
+    <p class="muted">You need no database, no server and no StoreEase account. The preview has its own made-up shop.</p>
+    <p class="cap">What you design, and what StoreEase does</p>
+      <div class="shop">
+        <div class="mock" id="mock">
+          <button type="button" data-say="<b>You design it.</b> The shop's name and logo come from the owner, and the cart count from the shop.">Header, menu, footer</button>
+          <button type="button" class="tall" data-say="<b>You design it, the owner fills it.</b> Words and photo are settings. It must look good without a photo too.">Home page and its blocks</button>
+          <div class="row">
+            <button type="button" data-say="<b>You design it.</b> Names, photos, prices, stock and ratings come from the shop by themselves. Never type a made-up product.">Shop page</button>
+            <button type="button" data-say="<b>You design it.</b> Include photo, price, sold out, quantity and Add to cart.">Product page</button>
+            <button type="button" data-say="<b>You design it.</b> The shop keeps the cart. You show the lines, the total and the Checkout button.">Cart</button>
+          </div>
+          <button type="button" data-say="<b>StoreEase does this. Do not build it.</b> These pages take your colours and font, and sit between your header and footer.">Sign in, checkout, UPI payment, orders, returns</button>
+          <button type="button" data-say="<b>The owner chooses.</b> Your stylesheet uses ten colour roles instead of fixed colours, so any brand colour and a dark look work.">Colours</button>
+        </div>
+        <div class="callout info" id="mock-say" role="status"><b>Press a part</b><span>See who does what.</span></div>
+      </div>
   </div>
 
-  <div class="card bold"><h3>2. Design it</h3>
-    <p>The code is React and TypeScript in <code>templates/bakery/src/</code>. <code>index.tsx</code> exports the template; <code>styles.css</code> is its one stylesheet. Read the starter first: it shows a header, home page, catalogue, product page and cart, and how each reads its settings.</p>
-    <ul>
-      <li><b>Pages you build:</b> the browsing pages (home, shop, product, cart view). <b>Pages you do not build:</b> login, checkout, account, orders, returns and the UPI pay panel belong to the shop engine and appear automatically.</li>
-      <li><b>Data comes from the SDK:</b> <code>useStore</code>, <code>useProducts</code>, <code>useProduct</code>, <code>useCategories</code>, <code>useCart</code>, <code>useCustomer</code>. Prices are whole paise; show them with <code>formatPaise</code>. The SDK also gives <code>ProductRating</code>, <code>AfterSaleBadges</code>, <code>AfterSaleNote</code> and <code>isApiError</code> (to tell a missing product from another failure). Fonts: a template cannot bundle one; use the shop's font (<code>--sf-font</code>), or name <code>'Manrope Variable'</code> or <code>'Bricolage Grotesque'</code>, which the shop page loads for every template.</li>
-      <li><b>Prefix every CSS class</b> (the starter uses <code>st-</code>) so two templates can never clash.</li>
-      <li><b>Colours</b> come from the role variables <code>--se-bg</code>, <code>--se-text</code>, <code>--se-accent</code> and friends, never fixed colour codes. Use them and a shop's brand and a later brand-colour change just work.</li>
-      <li><b>Design for 390 px (phone) and 1440 px (desktop).</b> Most shoppers are on phones.</li>
-      <li><b>Reserve space</b> for things that load (a product grid, an image) so the page does not jump. The starter's Lighthouse score dropped to 88 until it did.</li>
+  <div class="panel" id="step-2" data-step="2">
+    <span class="chip c-ok who">You + AI</span>
+    <h3>2. Design</h3>
+    <p>Fill this in. Every command and prompt on this page then uses your answers.</p>
+    <div class="form">
+      <label>Template name<input id="f-name" maxlength="40" placeholder="Warm Bakery" autocomplete="off"></label>
+      <label>What the shop sells<input id="f-sells" maxlength="80" placeholder="cakes and breads baked at home" autocomplete="off"></label>
+      <label>How it should feel<input id="f-mood" maxlength="120" placeholder="warm, homely, a little old-fashioned" autocomplete="off"></label>
+      <label>One thing no other template has<input id="f-special" maxlength="160" placeholder="a baking calendar: what is fresh on which day" autocomplete="off"></label>
+      <fieldset class="pick wide"><legend>What do you start from?</legend>
+        <label><input type="radio" name="from" value="idea" checked>Only an idea</label>
+        <label><input type="radio" name="from" value="picture">A picture or Figma screen</label>
+        <label><input type="radio" name="from" value="code">Code from v0, Lovable or similar</label>
+      </fieldset>
+    </div>
+    <p id="id-note" class="muted" role="status"></p>
+    <div><p class="cap">First, in the terminal: a fresh branch and a working copy of the starter</p>
+      <div class="copy"><pre data-t="new"></pre></div></div>
+    <div id="ui-wrap" hidden><p class="cap">For the UI tool (v0, Lovable, ...): ask like this, and the result will be easy to move over</p>
+      <div class="copy"><pre class="long" data-t="ui"></pre></div></div>
+    <div><p class="cap">Then, in your AI coding tool, opened in the <code>storeease-templates</code> folder</p>
+      <div class="copy"><pre class="long" data-t="design"></pre></div></div>
+    <div><p class="cap">Look at it while the AI works</p>
+      <div class="copy"><pre>npm run dev</pre></div>
+      <p class="muted" style="margin-top:6px">Open the address it prints, choose your template at the top, and press <b>Phone (390)</b> first. Most shoppers are on phones.</p></div>
+    <div><p class="cap">Not happy yet? Press one, then paste it</p>
+      <div class="chips" id="nudges">
+        <button type="button" class="btn" data-say="This looks like any AI-made page. Remove the generic parts (centred headline over a gradient, three equal cards, everything rounded). Give me one strong idea that belongs only to this kind of shop, and use it in the banner, the product cards and the footer.">It looks generic</button>
+        <button type="button" class="btn" data-say="Look only at 390 px wide. Make the first screen show what the shop sells and one clear button. Buttons at least 44 px high, nothing cut off, no sideways scrolling.">Fix the phone</button>
+        <button type="button" class="btn" data-say="Use product names of 60 letters, a price of ₹1,24,999, a shop name of 40 letters and Hindi text. Fix everything that breaks, wraps badly or gets cut off.">Long names break it</button>
+        <button type="button" class="btn" data-say="Show me the empty shop: no products, no photos, no logo, nothing filled in. It must still look finished and friendly, with no empty boxes.">Empty shop looks bad</button>
+        <button type="button" class="btn" data-say="Compare this with templates/rasoi, templates/libaas and templates/mela. List where it looks too much like one of them, then change those parts.">Too close to another one</button>
+      </div>
+      <p id="nudge-msg" class="muted" role="status" style="margin-top:6px"></p></div>
+  </div>
+
+  <div class="panel" id="step-3" data-step="3">
+    <span class="chip c-ok who">AI does it, you review</span>
+    <h3>3. Make it editable</h3>
+    <p>Owners change words, photos and blocks without code. Each thing they can change is a <b>setting</b>. Paste this when you like the design:</p>
+    <div><p class="cap">In Claude Code</p><div class="copy"><pre data-t="param"></pre></div></div>
+    <div><p class="cap">In another AI tool</p><div class="copy"><pre data-t="param2"></pre></div></div>
+    <p>It stops and shows you a table of settings. <b>Do not just say yes.</b> Look for:</p>
+    <ul class="ticks">
+      <li><label><input type="checkbox" data-tick="p1"><span>Every headline, photo and block can be changed or hidden.</span></label></li>
+      <li><label><input type="checkbox" data-tick="p2"><span>The labels are plain words: "Banner photo", not "hero image asset".</span></label></li>
+      <li><label><input type="checkbox" data-tick="p3"><span>No ready-made text promises something the shop may not do, such as "Free delivery".</span></label></li>
+      <li><label><input type="checkbox" data-tick="p4"><span>There are 3 or 4 colour looks, and each looks different.</span></label></li>
     </ul>
+    <div class="callout warn"><b>The AI says "on hold" and writes NEEDS-API.md?</b>The design needs something StoreEase cannot do yet, for example a table booking. Send that file to the owner, or drop that part. Don't let the AI fake it.</div>
   </div>
 
-  <div class="card bold"><h3>3. Make the content editable</h3>
-    <p>Anything an owner might want to change is a <b>setting</b>: headlines, button words, photos, colours, a block you can show or hide, lists of repeating things. You describe settings in <code>params.json</code> and read them in the code. You pick the names and the number of settings; only the <i>kinds</i> are fixed.</p>
-    <p>If you use Claude Code, <code>/parameterize-template templates/bakery</code> does this step for you: it lists what an owner would change, writes <code>params.json</code>, replaces the hard-coded content, and runs the checks. Read what it did before you commit.</p>
-    <p><b>The kinds of setting</b></p>
-    <div class="tbl"><table>
-      <tr><th>Kind</th><th>The owner gets</th><th>In code</th><th>Limit</th></tr>
-      <tr><td><code>text</code></td><td>One line</td><td><code>useParam('hero.title')</code></td><td>200 characters</td></tr>
-      <tr><td><code>longtext</code></td><td>A paragraph</td><td><code>useParam</code></td><td>2000</td></tr>
-      <tr><td><code>richtext</code></td><td>Bold, italic, links, lists</td><td><code>&lt;RichText id="about.body" /&gt;</code></td><td>4000</td></tr>
-      <tr><td><code>image</code></td><td>Upload a photo (optional <code>ratio</code> like <code>16:9</code>)</td><td><code>&lt;ParamImage id="hero.image" alt="" /&gt;</code></td><td></td></tr>
-      <tr><td><code>gallery</code></td><td>Several photos</td><td><code>useParamGallery</code></td><td>20 photos</td></tr>
-      <tr><td><code>colour</code></td><td>A colour picker</td><td>becomes a CSS variable</td><td></td></tr>
-      <tr><td><code>toggle</code></td><td>On or off</td><td><code>useParamToggle('about.show', true)</code></td><td></td></tr>
-      <tr><td><code>choice</code></td><td>One of your options (<code>{ "value", "label" }</code>)</td><td><code>useParam</code></td><td>20 options</td></tr>
-      <tr><td><code>font</code></td><td>One of the allowed fonts</td><td><code>useParam</code></td><td></td></tr>
-      <tr><td><code>link</code></td><td>A shop page or an <code>https://</code> address</td><td><code>useParamLink</code></td><td></td></tr>
-      <tr><td><code>list</code></td><td>Repeating items, each with up to 10 settings of its own</td><td><code>useParamList</code> + <code>paramText</code></td><td>20 items; no list inside a list</td></tr>
-      <tr><td><code>category</code></td><td>Pick one of the shop's categories</td><td>(value is a category)</td><td></td></tr>
-      <tr><td><code>products</code></td><td>Pick products</td><td>(value is a product list)</td><td>12 products</td></tr>
-    </table></div>
-    <p style="margin-top:10px">Settings are grouped into sections, and every setting is addressed as <code>section.field</code>. A small example:</p>
-<pre><code>{ "sections": [ {
-  "id": "hero", "label": "Top banner",
-  "fields": [
-    { "id": "title", "type": "text", "label": "Headline", "max": 60,
-      "default": { "from": "brand.business_name" } },
-    { "id": "image", "type": "image", "label": "Banner photo", "ratio": "16:9" }
-  ] } ] }</code></pre>
-    <ul style="margin-top:10px">
-      <li><b>Every setting has a label</b> in plain words (at most 60 characters). Add a <code>help</code> line (at most 200) when it is not obvious.</li>
-      <li><b>Defaults:</b> give one wherever you can. Use the shop's brand so a new shop already looks like itself: <code>{ "from": "brand.business_name" }</code>. The brand values are <code>business_name</code>, <code>about_text</code>, <code>logo</code>, <code>primary_color</code>, <code>secondary_color</code>, <code>accent_color</code> and <code>font</code>, and each only fits its own kind of setting.</li>
-      <li><b>Always set limits</b> (<code>max</code>, <code>ratio</code>) so an owner's long text cannot break your layout.</li>
-      <li>An owner never has to fill anything in. Every setting must show something sensible when it is empty or hidden.</li>
+  <div class="panel" id="step-4" data-step="4">
+    <span class="chip c-ok who">Commands + your eyes</span>
+    <h3>4. Test</h3>
+    <div><p class="cap">The machine's checks</p><div class="copy"><pre data-t="check"></pre></div></div>
+    <div class="flow">
+      <div class="step"><b>Rules</b><span>Settings and code follow the rules</span></div>
+      <div class="step"><b>Size</b><span>At most 25 KB</span></div>
+      <div class="step"><b>Every page</b><span>Full shop, empty shop, long and hostile text</span></div>
+      <div class="step"><b>Colours</b><span>Readable on 20 brand colours</span></div>
+      <div class="step g"><b>Speed and access</b><span>90 or more out of 100, on a phone</span></div>
+    </div>
+    <div class="err" id="fix"><label for="err-in">Something failed? Paste what the terminal says<textarea id="err-in" spellcheck="false" placeholder="  ✗ source rules ..."></textarea></label>
+      <p class="muted small" style="margin-top:4px">It stays in your browser.</p>
+      <div id="err-out" role="status" style="display:grid;gap:12px;margin-top:10px"></div>
+      <div id="err-prompt" hidden style="margin-top:12px"><p class="cap">Paste this to your AI</p><div class="copy"><pre class="long" data-t="fix"></pre></div></div></div>
+    <div><p class="cap">Your eyes, in <code>npm run dev</code></p>
+    <ul class="ticks">
+      <li><label><input type="checkbox" data-tick="e1"><span>All pages in the Page list, on Phone and Desktop.</span></label></li>
+      <li><label><input type="checkbox" data-tick="e2"><span>Shop set to <b>empty</b>: still looks finished.</span></label></li>
+      <li><label><input type="checkbox" data-tick="e3"><span><b>Fill every setting</b>: nothing breaks when everything is used.</span></label></li>
+      <li><label><input type="checkbox" data-tick="e4"><span>Only the keyboard: Tab reaches every button, and you can see where you are.</span></label></li>
+      <li><label><input type="checkbox" data-tick="e5"><span>The colour sheet: run the command below and open <code>dist/recipes/<span data-id></span>.html</code>.</span></label></li>
+    </ul></div>
+    <div class="copy"><pre data-t="recipes"></pre></div>
+  </div>
+
+  <div class="panel" id="step-5" data-step="5">
+    <span class="chip c-info who">You ask, the owner merges</span>
+    <h3>5. Release</h3>
+    <div><p class="cap">Take four pictures</p>
+      <p>With <code>npm run dev</code> running, open each link. In Chrome press F12, then Ctrl+Shift+M, set the width, and choose <b>⋮ → Capture screenshot</b>. Save them in <code>templates/<span data-id></span>/screenshots/</code> (PNG, JPG or WebP, under 5 MB each).</p>
+      <ul id="shots" style="margin-top:6px"></ul></div>
+    <div class="ver" style="display:grid;gap:10px"><p class="cap" style="margin:0">Which version number?</p>
+      <fieldset class="pick"><legend class="small muted">What did you do?</legend>
+        <label><input type="radio" name="chg" value="new" checked>A new template</label>
+        <label><input type="radio" name="chg" value="fix">Fixed or polished something</label>
+        <label><input type="radio" name="chg" value="add">Added a setting or block</label>
+        <label><input type="radio" name="chg" value="big">Redesigned, or removed a setting</label>
+      </fieldset>
+      <label id="cur-wrap" hidden style="display:none;font-weight:750;font-size:.9rem">Version on sale now <input id="cur" value="1.0.0" style="max-width:120px" inputmode="decimal"></label>
+      <div class="callout ok" role="status"><b id="ver-out"></b><span id="ver-why"></span></div>
+    </div>
+    <div><p class="cap">Ask your AI to send it</p><div class="copy"><pre class="long" data-t="pr"></pre></div></div>
+    <p class="cap">Then this happens</p>
+    <div class="flow">
+      <div class="step"><b>Check</b><span>GitHub repeats every test on your pull request</span></div><span class="arr">→</span>
+      <div class="step w"><b>Review</b><span>The owner looks and merges. You never merge or push to main</span></div><span class="arr">→</span>
+      <div class="step"><b>Release</b><span>Runs by itself and uploads this version</span></div><span class="arr">→</span>
+      <div class="step g"><b>Waiting</b><span>It is in the StoreEase admin. No shop sees it yet</span></div>
+    </div>
+    <div class="callout warn"><b>A released version is frozen</b>Even a small fix needs a new number. No server deploy is needed, for a new template or for an update.</div>
+  </div>
+
+  <div class="panel" id="step-6" data-step="6">
+    <span class="chip c-warn who">Someone with admin access to Templates</span>
+    <h3>6. Put on sale</h3>
+    <ol>
+      <li>Admin → <b>Templates</b> → <b>Waiting to be set up</b>. New: <b>Set up as a new template</b>, then fill in name, plan and who can see it. Update: <b>Set up as new version</b>.</li>
+      <li>Open it and press <b>Preview</b>. Try the colour looks with a logo, and change a few settings.</li>
+      <li>Under <b>Screenshots</b> add the four pictures. The first one is the gallery card.</li>
+      <li>Press <b>Publish</b> and write what is new, in words an owner understands.</li>
+      <li>New template only: press <b>Put on sale</b>.</li>
+    </ol>
+    <p class="cap">Last look, on a real shop</p>
+    <ul class="ticks">
+      <li><label><input type="checkbox" data-tick="r1"><span>Choose it for a test shop, change words and a photo, publish, and open the shop on a real phone.</span></label></li>
+      <li><label><input type="checkbox" data-tick="r2"><span>Place one cash-on-delivery order from start to finish.</span></label></li>
     </ul>
+    <details><summary>Something is wrong after it went on sale</summary><p>Shops keep the version they have, so nothing changes under an owner's feet. Fix it, use the next version number, and go through steps 4 to 6 again. Owners are offered the new version and move when they want. For a serious fault the admin can also press <b>Retire</b> on the bad version once a newer one is published: nobody new can choose it.</p></details>
   </div>
 
-  <div class="card bold"><h3>4. Rules the code must follow</h3>
-    <p>The checks enforce these; knowing them saves time.</p>
-    <div class="tbl"><table>
-      <tr><th>Do</th><th>Never</th></tr>
-      <tr><td>Import only <code>react</code>, <code>react/jsx-runtime</code>, <code>react-dom</code>, <code>react-router</code> (ten names only: <code>Link</code>, <code>NavLink</code>, <code>Navigate</code>, <code>Outlet</code>, <code>useHref</code>, <code>useInRouterContext</code>, <code>useLocation</code>, <code>useNavigate</code>, <code>useParams</code>, <code>useSearchParams</code>; the shop owns the routes), <code>@storeease/template-sdk</code> and your own files</td><td>Import any other package. The build fails and names it. The shop already loads React, so you never bundle your own copy.</td></tr>
-      <tr><td>Show owner text as text</td><td>Use <code>dangerouslySetInnerHTML</code> or <code>innerHTML</code> on owner values</td></tr>
-      <tr><td>Show photos with <code>ParamImage</code> or the SDK's image helpers</td><td>Put an owner value straight into <code>img src</code></td></tr>
-      <tr><td>Get data from the SDK hooks</td><td>Call <code>fetch</code>, <code>XMLHttpRequest</code> or <code>WebSocket</code></td></tr>
-      <tr><td>Keep state in React</td><td>Use <code>localStorage</code>, <code>sessionStorage</code> or cookies (the engine keeps the cart)</td></tr>
-      <tr><td>Write all styles in your own <code>styles.css</code></td><td>Load outside CSS, fonts or scripts; add tracking; use <code>eval</code> or a dynamic <code>import()</code></td></tr>
-      <tr><td>Give images a text alternative (<code>alt</code>), make everything usable by keyboard</td><td>Leave an image without <code>alt</code></td></tr>
-    </table></div>
-    <div class="callout info" style="margin-top:12px"><b>Need something the SDK does not give?</b>Do not work around it. Open an engine request issue in <code>storeease-frontend</code> describing the design that needs it. The SDK and the engine are changed there, with a version number.</div>
-  </div>
-
-  <div class="card bold"><h3>5. Preview it</h3>
-    <pre><code>npm run dev</code></pre>
-    <p>Open the address it prints. Pick your template, a page, a shop with products or an empty one, and phone or desktop width. The settings box lets you type the owner's values as JSON (the keys are <code>section.field</code>); "Fill every setting" fills them all, so you can see your longest case. The shop here is made up: you never connect to a real one.</p>
-  </div>
-
-  <div class="card bold"><h3>6. Check it</h3>
-    <pre><code>npm run check -- bakery</code></pre>
-    <p>One command, five steps. If it passes, the pipeline's checks pass too.</p>
-    <ol>
-      <li><b>The two JSON files:</b> every mistake is listed with its path, like <code>hero.fields[2].max</code>.</li>
-      <li><b>Source rules:</b> the table in step 4.</li>
-      <li><b>Types:</b> TypeScript against the installed SDK.</li>
-      <li><b>Build and size:</b> at most 25 KB compressed (JavaScript and CSS together).</li>
-      <li><b>Render:</b> every page, in the real shop engine, in six cases (with products, empty shop, defaults only, every setting filled, hostile owner text, and an accessibility check).</li>
-    </ol>
-    <pre><code>npm run lighthouse -- bakery</code></pre>
-    <p>Lighthouse on the phone-size home and shop pages: performance and accessibility must each reach 90. Needs Chrome.</p>
-  </div>
-
-  <div class="card bold"><h3>7. Take the screenshots</h3>
-    <p>Save <code>desktop.png</code> (1440 wide) and <code>mobile.png</code> (390 wide) in <code>templates/bakery/screenshots/</code>, taken from the preview with products. They are for the admin portal's gallery.</p>
-  </div>
-
-  <div class="card bold"><h3>8. Set the version, then open the pull request</h3>
-    <p><b>A version is frozen once released.</b> The release refuses to overwrite one, so every change that should reach shops needs a new number in <code>template.json</code>:</p>
-    <div class="tbl"><table>
-      <tr><th>Change</th><th>Bump</th><th>Example</th></tr>
-      <tr><td>A fix, or a small look change</td><td>last number</td><td>1.0.0 → 1.0.1</td></tr>
-      <tr><td>A new setting or section</td><td>middle number</td><td>1.0.1 → 1.1.0</td></tr>
-      <tr><td>A redesign, or settings removed or renamed</td><td>first number</td><td>1.1.0 → 2.0.0</td></tr>
-    </table></div>
-    <p style="margin-top:10px">Owners keep the version they chose until they move themselves. When they do, settings with the same name keep their values and the editor tells them what is new or no longer used. So <b>never rename a setting for tidiness</b>: it silently empties it for everyone who upgrades.</p>
-    <p>Then:</p>
-<pre><code>git switch -c add-bakery-template
-git add templates/bakery
-git commit -m "Add the Warm Bakery template 1.0.0"
-git push -u origin add-bakery-template</code></pre>
-    <p>Open a pull request. A teammate reviews it, and the <b>Check</b> workflow runs the same checks and Lighthouse. Merge once both are green.</p>
-  </div>
-
-  <div class="card bold"><h3>9. What happens when it merges</h3>
-    <p>The <b>Release</b> workflow runs by itself on <code>main</code>:</p>
-    <ol>
-      <li>Runs the checks and Lighthouse again on every template.</li>
-      <li>Uploads <code>template.js</code>, <code>template.css</code> and <code>manifest.json</code> to the CDN folder <code>templates/&lt;id&gt;/&lt;version&gt;/</code>. A folder that already exists is never overwritten.</li>
-      <li>Tells the StoreEase backend. The version now appears in the admin portal under <b>uploaded builds</b>.</li>
-    </ol>
-    <p>Releasing is safe to repeat. If a run fails half way, run it again: an identical upload is skipped, and a changed one under the same version fails with "bump the version".</p>
-  </div>
-
-  <div class="card bold"><h3>10. In the admin portal</h3>
-    <p>This is not done by the developer's tools. A platform admin takes the new build, gives a new template its name, description and tier (Regular or Premium) and visibility (public, or private to named shops), or adds a new version to an existing template; writes the release notes; and publishes it. <b>Nothing is shown to any shop until the admin publishes</b>, and owners then choose when to move to it.</p>
-  </div>
-
-  </div>
+  <div class="steps-nav" style="margin-top:14px"><button type="button" class="btn" id="prev">← Back</button><button type="button" class="btn go" id="next">Next step →</button></div>
 </section>
 
-<section id="fix">
-  <div class="sec-head"><h2>When a check fails</h2></div>
-  <div class="tbl"><table>
-    <tr><th>You see</th><th>What it means and what to do</th></tr>
-    <tr><td><code>hero.fields[1].default: … is not a brand value</code></td><td>A <code>{ "from": "brand.x" }</code> default with a name that is not in the list in step 3. The message lists the valid ones.</td></tr>
-    <tr><td><code>sdk: … installed SDK major</code></td><td><code>template.json</code> asks for a different SDK major than the repo has installed. Change <code>sdk</code> only if you really rebuilt the design for that major.</td></tr>
-    <tr><td>A build error naming a package</td><td>You imported something that is not on the allowed list. Use the SDK, or write it yourself.</td></tr>
-    <tr><td>A source-rule message naming a file and line</td><td>Fetch, storage, HTML from owner text, outside CSS, <code>eval</code> or a dynamic import. Remove it.</td></tr>
-    <tr><td>Over the size budget</td><td>The built files are above 25 KB compressed. Show the owner's photos instead of bundling pictures, drop unused code, and avoid large inline data.</td></tr>
-    <tr><td>A render test fails "under attack"</td><td>Your template broke on hostile owner text (very long words, markup, script-like strings). Use <code>max</code>, wrap long text with CSS, and always render as text.</td></tr>
-    <tr><td>An accessibility finding</td><td>Usually a missing <code>alt</code>, a missing label, a low-contrast colour, or a link with no words. Fix as listed.</td></tr>
-    <tr><td>Lighthouse performance under 90</td><td>Most often layout jump (reserve the space), large images without a size, or too much CSS. The failing audits are printed under the score.</td></tr>
-    <tr><td>Release: "already uploaded with different files"</td><td>You changed a released version. Bump <code>version</code> in <code>template.json</code>.</td></tr>
-  </table></div>
-</section>
-
-<section id="later">
-  <div class="sec-head"><h2>Good to know</h2></div>
-  <div class="grid g3">
-    <div class="card"><h3>SDK versions</h3><p>The SDK (now 1.1.0; a new minor version only adds things) is installed from its file on the CDN. A template is built for one SDK <i>major</i>; a shop shows its template only if the shop page carries that major, otherwise it shows the built-in design. A new major is rare and planned: how it is rolled out has still to be designed, so ask before depending on one.</p></div>
-    <div class="card"><h3>Changing a released template</h3><p>Branch, change, bump the version, check, pull request. Only the admin publishing the new version makes it visible, and only owners moving to it change their shop. You can never alter a live shop by merging.</p></div>
-    <div class="card"><h3>Private templates</h3><p>A template made for one shop is built exactly like any other. The admin marks it Private and picks the shop; no other shop can see or load it. Nothing in the code differs.</p></div>
-  </div>
-  <div class="callout info" style="margin-top:14px"><b>Coming: colour looks and a simpler new-version flow</b><span>Built and waiting for review, not live yet: templates that use the ten colour roles with a few designer-made looks, a logo shelf to try them on, and the admin's one-click "Set up as new version". They will be described here once merged. Until then the plan is on <a href="brand-colours.html#progress">the colour picker page</a>.</span></div>
+<section id="rules">
+  <div class="sec-head"><h2>Look it up</h2><p>The prompts already tell your AI all of this. Open one only when you need it.</p></div>
+  <details><summary>What an AI usually does, and what we need instead</summary>
+    <div class="tbl"><table><thead><tr><th>AI likes to use</th><th>Here</th></tr></thead><tbody>
+      <tr><td>Tailwind, shadcn, icon packs, animation libraries</td><td>One plain <code>styles.css</code>, icons drawn as inline SVG. The build refuses any other package.</td></tr>
+      <tr><td>Google Fonts</td><td>The shop's own font, or <code>'Manrope Variable'</code> and <code>'Bricolage Grotesque'</code>, which are already loaded.</td></tr>
+      <tr><td>Fixed colours like <code>#0f766e</code></td><td>The ten colour roles, read with a fallback as the starter does. Never set a <code>--se-</code> role yourself: that switches off the owner's choice.</td></tr>
+      <tr><td>Made-up products, prices and reviews</td><td>Real ones from the SDK: <code>useStore</code>, <code>useProducts</code>, <code>useProduct</code>, <code>useCategories</code>, <code>useCart</code>.</td></tr>
+      <tr><td><code>fetch</code>, <code>localStorage</code>, cookies, tracking</td><td>Not allowed. The shop does this.</td></tr>
+      <tr><td>Its own login and checkout</td><td>Leave them out. StoreEase adds them.</td></tr>
+      <tr><td>Stock photos from other sites</td><td>Photo settings that the owner fills. Show something nice when empty.</td></tr>
+    </tbody></table></div></details>
+  <details><summary>The kinds of setting</summary>
+    <div class="tbl"><table><thead><tr><th>Kind</th><th>The owner gets</th><th>Limit</th></tr></thead><tbody>
+      <tr><td><code>text</code></td><td>One line</td><td>200 letters</td></tr>
+      <tr><td><code>longtext</code></td><td>A paragraph</td><td>2,000 letters</td></tr>
+      <tr><td><code>richtext</code></td><td>Bold, italic, links, lists</td><td>4,000 letters</td></tr>
+      <tr><td><code>image</code>, <code>gallery</code></td><td>One photo, or several</td><td>20 in a gallery</td></tr>
+      <tr><td><code>toggle</code></td><td>On or off</td><td></td></tr>
+      <tr><td><code>choice</code></td><td>One of your options</td><td>20 options</td></tr>
+      <tr><td><code>colour</code>, <code>font</code></td><td>A colour, or one of our fonts</td><td></td></tr>
+      <tr><td><code>link</code></td><td>A shop page or an https address</td><td></td></tr>
+      <tr><td><code>category</code>, <code>products</code></td><td>Pick from the shop</td><td>12 products</td></tr>
+      <tr><td><code>list</code></td><td>Repeating items, such as questions and answers</td><td>20 items, 10 settings in each</td></tr>
+    </tbody></table></div>
+    <p>At most 24 groups in a template. Never rename a setting later: owners would lose what they typed there.</p></details>
+  <details><summary>The files</summary>
+    <div class="tbl"><table><tbody>
+      <tr><td><code>template.json</code></td><td>Name, version, description, tags, suggested plan, colour looks</td></tr>
+      <tr><td><code>params.json</code></td><td>All settings</td></tr>
+      <tr><td><code>src/</code></td><td>The design: React with TypeScript, and one <code>styles.css</code></td></tr>
+      <tr><td><code>screenshots/</code></td><td>The gallery pictures</td></tr>
+    </tbody></table></div>
+    <p>Change nothing outside your own template's folder. How shops load a template: <a href="template-platform.html">Template platform</a>. How the colour looks work: <a href="brand-colours.html">Colour picker</a>.</p></details>
 </section>
 
 <nav class="pager"></nav>
 </main>
 </div>
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
+  var KEY = 'se-template-guide', mem = {};
+  try { mem = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { mem = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) { /* private window */ } }
+  function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
+
+  var USED = ['starter', 'clean-store', 'modern-d2c', 'dark-futuristic', 'rasoi', 'libaas', 'mela'];
+  function radio(n) { return $('input[name="' + n + '"]:checked').value; }
+  function info() {
+    var name = $('#f-name').value.replace(/["`$\\]/g, '').trim() || 'Warm Bakery';
+    var id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^[^a-z]+/, '').slice(0, 40).replace(/-+$/, '');
+    if (id.length < 2) id = '';
+    return { typed: !!$('#f-name').value.trim(), name: name, id: id || 'my-template', ok: !!id,
+      sells: $('#f-sells').value.trim() || 'cakes and breads baked at home', mood: $('#f-mood').value.trim() || 'warm, homely, a little old-fashioned',
+      special: $('#f-special').value.trim() || 'a baking calendar: what is fresh on which day', from: radio('from') };
+  }
+  function nextVersion() {
+    var c = radio('chg'), m = /^(\d+)\.(\d+)\.(\d+)$/.exec($('#cur').value.trim());
+    if (c === 'new') return ['1.0.0', 'The first release is always 1.0.0. The starter says 0.1.0, so change it.'];
+    if (!m) return ['', 'Type the number on sale now, like 1.0.0.'];
+    var a = +m[1], b = +m[2], d = +m[3];
+    if (c === 'fix') return [a + '.' + b + '.' + (d + 1), 'A fix raises the last number.'];
+    if (c === 'add') return [a + '.' + (b + 1) + '.0', 'Something new raises the middle number.'];
+    return [(a + 1) + '.0.0', 'A big change raises the first number. Owners lose what they typed in a removed setting.'];
+  }
+  function text(i) {
+    var dir = 'templates/' + i.id, v = nextVersion()[0] || '1.0.0';
+    var start = {
+      idea: 'Before any code, describe three clearly different directions in three lines each (layout idea, type, what makes it belong to this shop). Wait for me to choose.',
+      picture: 'I attach a picture of the look I want. Take over its layout, spacing and feeling. Do not copy its brand, words, logo or photos. First tell me in five lines what you see, and wait for my yes.',
+      code: 'I have code from another tool in the folder ../design-' + i.id + ' (outside this repo). Treat it as a picture of the look, not as code to copy: rebuild it by the rules below, without its packages. Do not run anything in that folder. First list what you keep and what cannot come over, and wait for my yes.'
+    }[i.from];
+    return {
+      new: 'git fetch origin\ngit switch -c template/' + i.id + ' origin/main\nnpm run new -- ' + i.id + ' "' + i.name + '"',
+      ui: 'Design a small online shop called "' + i.name + '" that sells ' + i.sells + '. It should feel ' + i.mood + '. What makes it special: ' + i.special + '.\n\nPages: home, all products, one product, cart. No sign-in, no checkout.\nPlain HTML and one CSS file. No Tailwind, no component library, no icon package, no animation library, no web fonts.\nAll colours as CSS variables at the top. Phone first (390 px), then 1440 px.\nNo fake reviews, no promises like "free delivery", no photos from other websites: use plain boxes where photos go.',
+      design: 'Design a StoreEase shop template in ' + dir + ' (already created from the starter).\n\nThe shop: "' + i.name + '", sells ' + i.sells + '.\nIt should feel: ' + i.mood + '.\nWhat no other template has: ' + i.special + '.\n\nRead CLAUDE.md first, then everything in starter/. Look at templates/rasoi, templates/libaas and templates/mela only so that this one looks clearly different.\n\n' + start + '\n\nRules:\n- Change files only in ' + dir + '. Never change tools, tests or other templates.\n- React, TypeScript and one plain styles.css. No new packages, no Tailwind, no web fonts. Icons as inline SVG. Under 25 KB in total.\n- Give every CSS class its own short prefix instead of st-.\n- Colours: only the ten roles, each read with a fallback exactly as starter/src/styles.css does. No fixed colours. Never set a --se- variable.\n- Shop name, products, prices, stock and cart come from the SDK hooks. No made-up products, reviews or promises.\n- Build the header, footer, home, shop, product, cart and not-found pages. Not sign-in, checkout, account or orders: StoreEase adds those.\n- Keep what the starter does well: loading, empty, sold-out and error states, page titles, the skip link, labels.\n- Design for 390 px first, then 1440 px. Long names wrap, nothing scrolls sideways, and the page does not jump while loading.\n- An empty shop without photos must still look finished.\n- If the design needs something the SDK does not have, stop and tell me.\n\nWhen you are done, run: npm run check -- ' + i.id + '\nFix what it finds, then tell me in plain words what to look at. Do not commit or push.',
+      param: '/parameterize-template ' + dir,
+      param2: 'Read .claude/skills/parameterize-template/SKILL.md and follow it step by step for ' + dir + '. Stop at the parameter review: show me the table of settings and wait for my answer.',
+      check: 'npm run check -- ' + i.id + '\nnpm run lighthouse -- ' + i.id,
+      recipes: 'npm run recipes -- ' + i.id + ' --all',
+      pr: 'Get ' + dir + ' ready to release as version ' + v + '.\n\n1. Set "version" to ' + v + ' in ' + dir + '/template.json. Check that the description and tags fit.\n2. Run npm run format, npm run typecheck, npm test, npm run check -- ' + i.id + ' and npm run lighthouse -- ' + i.id + '. Fix only files in ' + dir + '. If something else fails, stop and tell me.\n3. Check that ' + dir + '/screenshots has at least four pictures.\n4. Show me the list of changed files. Only ' + dir + ' may be in it. Wait for my yes.\n5. Then commit on this branch, push it, and open a pull request into main. In it say in plain words what the template is for, what is special, and what you checked. Never push to main and never merge.',
+      fix: 'The checks of ' + dir + ' fail. Fix the cause in ' + dir + ' only. Do not change the tools, the tests or the limits, and do not remove a feature to make a check pass without asking me. Run npm run check -- ' + i.id + ' again until it passes, then tell me in plain words what was wrong.\n\n' + $('#err-in').value.trim()
+    };
+  }
+
+  function draw() {
+    var i = info(), t = text(i), v = nextVersion();
+    $$('[data-t]').forEach(function (p) { p.textContent = t[p.dataset.t]; });
+    $$('[data-id]').forEach(function (s) { s.textContent = i.id; });
+    $('#ui-wrap').hidden = i.from !== 'code';
+    var note = $('#id-note');
+    if (!i.typed) note.textContent = 'Nothing typed yet, so you see an example.';
+    else if (!i.ok) note.textContent = 'The name needs at least two English letters, because the folder name is made from it.';
+    else if (USED.indexOf(i.id) > -1) note.textContent = 'The name "' + i.id + '" is already used. Choose another.';
+    else note.textContent = 'Folder name: ' + i.id + '. It can never change later.';
+    var isNew = radio('chg') === 'new'; $('#cur-wrap').hidden = isNew; $('#cur-wrap').style.display = isNew ? 'none' : 'block';
+    $('#ver-out').textContent = v[0] || 'Not a version number'; $('#ver-why').textContent = v[1];
+    var shots = $('#shots'); shots.textContent = '';
+    [['Home, 1440 wide', '/'], ['Shop, 1440 wide', '/shop'], ['Product, 1440 wide', '/p/sample-1'], ['Home, 390 wide', '/']].forEach(function (s) {
+      var li = el('li'), a = el('a', s[0]); a.href = 'http://localhost:5173/?frame=1&template=' + i.id + '&path=' + encodeURIComponent(s[1]); a.target = '_blank'; a.rel = 'noopener'; li.appendChild(a); shots.appendChild(li); });
+  }
+
+  /* error helper: the words our own checks print, and what they mean */
+  var HELP = [
+    [/NEEDS-API\.md exists/i, 'The design needs something StoreEase cannot do yet', 'Send NEEDS-API.md to the owner, or drop that part of the design. The template cannot be released while the file exists.'],
+    [/calls fetch|talks to the network/i, 'The code calls the internet', 'Data must come from the SDK hooks.'],
+    [/uses browser storage/i, 'The code saves things in the browser', 'The shop keeps the cart and the sign-in. Remove it.'],
+    [/writes HTML/i, 'Owner text is put in as HTML', 'Show it as plain text, or with RichText.'],
+    [/from another site \(CSS\)|adds a script|dynamic import|runs generated code/i, 'It loads something from outside', 'No web fonts, outside styles or scripts. Use the shop fonts and one stylesheet.'],
+    [/over the \d+ KB budget|extra files/i, 'The template is too heavy', 'Take out pictures and long repeated code. Photos should be settings the owner fills.'],
+    [/✗ colour recipes/i, 'A colour look cannot be read on some brand colours', 'Change or remove the look that is named.'],
+    [/is not a brand value|can't be the default|is not a property|needs 1 to|must be one of|is used twice|is required/i, 'A mistake in the settings file', 'The line names the exact place, such as sections[0].fields[2].'],
+    [/✗ types|error TS\d+/i, 'A coding mistake', 'Nothing for you to decide. Your AI can fix it.'],
+    [/✗ shows every page|AssertionError|toHaveNoViolations/i, 'A page breaks or is hard to use for some people', 'Often a photo without a description, a button without a name, or long text.'],
+    [/performance ([0-9]|[1-8][0-9])\b/i, 'The page is slow or jumps', 'Usually space is not kept free for photos and products while they load.'],
+    [/accessibility ([0-9]|[1-8][0-9])\b/i, 'Some people cannot use the page', 'Usually weak contrast, or a field or button without a name.'],
+    [/Code style issues/i, 'Only the layout of the code', 'Run npm run format, and it is gone.'],
+    [/already uploaded with different files/i, 'This version was released before', 'Versions are frozen. Use the next number (step 5).'],
+    [/not recognized|command not found|ENOENT.*package\.json|Cannot find (module|package)/i, 'The tools are missing or you are in the wrong folder', 'Go into the storeease-templates folder and run npm ci. If npm is not known, install Node first.'],
+    [/already exists/i, 'That folder or branch exists already', 'Choose another name, or go on with the one you have.']
+  ];
+  function errors() {
+    var s = $('#err-in').value.trim(), out = $('#err-out'); out.textContent = '';
+    $('#err-prompt').hidden = !s; if (!s) return;
+    var hits = HELP.filter(function (h) { return h[0].test(s); });
+    var fine = /All checks passed/.test(s) || (/✓/.test(s) && !/✗/.test(s));
+    if (!hits.length) hits = [[0, fine ? 'This says everything passed' : 'I do not know this one', fine ? 'Nothing to fix. Go on.' : 'Give it to your AI with the words below.']];
+    hits.forEach(function (h) { var d = el('div'); d.className = 'found'; d.appendChild(el('b', h[1])); d.appendChild(el('span', h[2])); out.appendChild(d); });
+  }
+
+  function copy(str, done) {
+    function old() { var a = el('textarea'); a.value = str; a.style.position = 'fixed'; a.style.opacity = 0; document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; } a.remove(); done(ok); }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(str).then(function () { done(true); }, old); else old();
+  }
+  $$('.copy').forEach(function (c) {
+    var b = el('button', 'Copy'); b.type = 'button'; b.className = 'btn'; b.setAttribute('aria-live', 'polite');
+    b.onclick = function () { copy(c.querySelector('pre').textContent, function (ok) { b.textContent = ok ? 'Copied' : 'Select it'; setTimeout(function () { b.textContent = 'Copy'; }, 1600); }); };
+    c.appendChild(b);
+  });
+  $$('#nudges button').forEach(function (b) { b.onclick = function () { copy(b.dataset.say, function (ok) { $('#nudge-msg').textContent = (ok ? 'Copied: ' : 'Copy this: ') + b.dataset.say; }); }; });
+  $$('#mock button').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); b.onclick = function () {
+    $$('#mock button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); $('#mock-say').innerHTML = b.dataset.say; }; });
+
+  /* one step at a time */
+  var step = 1;
+  function marks() { $$('.panel').forEach(function (p) { var t = [].slice.call(p.querySelectorAll('[data-tick]')); $('[data-go="' + p.dataset.step + '"]').classList.toggle('done', t.length > 0 && t.every(function (x) { return x.checked; })); }); }
+  function go(n, move) {
+    step = Math.min(6, Math.max(1, n)); mem.step = step; save();
+    $$('.panel').forEach(function (p) { p.hidden = +p.dataset.step !== step; });
+    $$('[data-go]').forEach(function (b) { if (+b.dataset.go === step) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    $('#prev').style.visibility = step === 1 ? 'hidden' : 'visible'; $('#next').style.visibility = step === 6 ? 'hidden' : 'visible';
+    if (move) { var h = $('#step-' + step + ' h3'); h.tabIndex = -1; $('#road').scrollIntoView(); h.focus({ preventScroll: true }); }
+  }
+  $$('[data-go]').forEach(function (b) { b.onclick = function () { go(+b.dataset.go); }; });
+  $('#prev').onclick = function () { go(step - 1, true); }; $('#next').onclick = function () { go(step + 1, true); };
+  function fromHash() { var t = location.hash.length > 1 && document.getElementById(location.hash.slice(1)), p = t && t.closest('.panel'); if (p) { go(+p.dataset.step); t.scrollIntoView(); return true; } return false; }
+  window.addEventListener('hashchange', fromHash);
+
+  ['name', 'sells', 'mood', 'special'].forEach(function (k) { var f = $('#f-' + k); f.value = mem['f-' + k] || ''; f.oninput = function () { mem['f-' + k] = f.value; save(); draw(); }; });
+  $$('input[name="from"]').forEach(function (r) { r.checked = r.value === (mem.from || 'idea'); r.onchange = function () { mem.from = r.value; save(); draw(); }; });
+  $$('input[name="chg"]').forEach(function (r) { r.onchange = draw; }); $('#cur').oninput = draw;
+  $('#err-in').oninput = function () { draw(); errors(); };
+  $$('[data-tick]').forEach(function (c) { c.checked = !!mem['t-' + c.dataset.tick]; c.onchange = function () { mem['t-' + c.dataset.tick] = c.checked; save(); marks(); }; });
+  draw(); marks(); if (!fromHash()) go(mem.step || 1);
+})();
+</script>
 <script src="assets/site.js"></script><script src="assets/shell.js"></script>
 </body>
 </html>
