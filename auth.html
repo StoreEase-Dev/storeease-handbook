@@ -25,9 +25,23 @@
     <tbody>
       <tr><td>Where</td><td><code>auth.storeease.in</code> (sign in <code>/login</code>, sign up <code>/signup</code>, forgot password, the links in emails and the business picker)</td><td>The shop's own address</td><td><code>admin.storeease.in</code></td></tr>
       <tr><td>With</td><td>Email and password</td><td>A 6-digit code by email, no password</td><td>Email and password (12 characters or more)</td></tr>
-      <tr><td>Account</td><td>One person, many businesses</td><td>One account across all shops; each shop sees only its own customers</td><td>Created from the command line only</td></tr>
+      <tr><td>Account</td><td>One person, many businesses</td><td>One account across all shops; each shop sees only its own customers</td><td>Staff are added on the admin's Staff page with a role; full-access admins from the command line only</td></tr>
       <tr><td>Short key (access token)</td><td>15 minutes</td><td>30 minutes</td><td>15 minutes</td></tr>
       <tr><td>Stays signed in</td><td>14 days, at most 30</td><td>30 days, at most 90</td><td>12 hours, at most 24</td></tr>
+    </tbody></table></div>
+</section>
+<section>
+  <div class="sec-head"><h2>A StoreEase person inside a shop</h2></div>
+  <p>Our own staff have no password for any shop. They sign in to the admin, and <b>Open shop</b> lets them into a shop whose owner said yes in an open ticket.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Rule</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td>One way in</td><td>The shop sign-in page refuses them. Open shop checks the person, their role, the owner's yes, the open ticket and that the shop is not paused, every time.</td></tr>
+      <tr><td>Only what the role allows</td><td>The shop's <b>StoreEase to store</b> role is checked on every request. Billing, Team and publishing stay with the owner.</td></tr>
+      <tr><td>Ends with the ticket</td><td>Closing the ticket, removing the person, or switching them off ends it on their next click.</td></tr>
+      <tr><td>Ends with the admin sign-in</td><td>Signing out of the admin or a new password closes their shops too, within 15 minutes. No shop stays open more than 24 hours without signing in to the admin again.</td></tr>
+      <tr><td>Never a business of their own</td><td>That login cannot start a business, and staff are not offered it.</td></tr>
+      <tr><td>Written down</td><td>Asking, the owner's answer and every opening are in the billing log.</td></tr>
     </tbody></table></div>
 </section>
 <section>

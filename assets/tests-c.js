@@ -683,6 +683,26 @@ t('SUP-15', 'The old ways in are gone, and nothing was lost', 'Shop owner and ad
   'There is no **Setup access** in the menu or on the page, only **StoreEase staff in this shop**.',
   'There is a **Store setup** ticket for it, and asking works as in SUP-09.'
 ], '2027-01-07');
+t('SUP-16', 'Staff can switch shops but not add one', 'StoreEase staff member and shop owner', 'A StoreEase staff member who is in one TEST shop (SUP-10), and a second TEST shop with an open ticket.', [
+  'As the staff member press **Open shop** and look at the shop’s name at the top of the menu.',
+  'Get into the second shop the same way (ask with its ticket number, its owner says yes). Go back to the first shop, reload the page and press the shop’s name.',
+  'Pick the second shop.',
+  'As a shop owner, open your own dashboard and press the shop’s name.'
+], [
+  'The name is shown, but it is not a button.',
+  'The menu lists the second shop. There is no **Add a business**.',
+  'The second shop’s dashboard opens.',
+  'The owner still sees **Add a business**.'
+], '2027-01-08');
+t('SUP-17', 'Signing out of the admin closes the shops too', 'StoreEase staff member', 'You are in a TEST shop (SUP-10), with the admin and the shop open in two tabs of one browser, and you are signed in to the admin nowhere else.', [
+  'At the shop sign-in page (auth.storeease.in) try your admin email and password.',
+  'In the admin tab sign out. Wait 15 minutes, then reload the shop tab.',
+  'Sign in to the admin again, open **My shops** and press **Open shop**.'
+], [
+  'It is refused, unless you also have a shop login of your own with that email.',
+  'The shop asks you to sign in.',
+  'The shop opens again. The owner does not have to say yes a second time.'
+], '2027-01-08');
 t('STF-10', 'A StoreEase staff member cannot start a business', 'Staff member', 'A staff member of a TEST shop (their own sign-in, approved by the owner).', [
   'Sign in at the customer sign-in page with the staff member’s email.',
   'On **Your businesses**, look for an **Add a business** button.',
