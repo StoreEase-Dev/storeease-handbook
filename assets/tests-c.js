@@ -460,15 +460,15 @@ t('TPL-21', 'Colour looks: the owner picks, changes and saves', 'Shop owner', 'A
   'Press the small colour circles under **From your logo**, then each card in turn and watch the preview.',
   'Change one of the ten colours (for example **Buttons**) to a very light yellow on a white page.',
   'Press **Fix it**. Then change **Buttons** to a colour you like.',
-  'Name the new card (for example `My look`) and press **Save these colours**.',
+  'Under **Name your look** type a name (for example `My look`) and press **Save look**.',
   'Press another card, then press `My look` again.',
   'Press **Review and publish** and read the list of changes; publish.',
   'Delete `My look` with its delete button.'
 ], [
   'Each card is a small picture of a shop in that look, with its name under it that fits the card. The preview follows every card at once.',
   'Picking a brand colour from the logo changes the cards (the looks follow the brand colour).',
-  'The unreadable colour is not applied: a warning lists what is hard to read with its numbers and **Fix it** makes it readable.',
-  'A changed set appears as a new card called **Your changes** that has its own name box and **Save these colours** button inside it. It is only kept after it is named and saved.',
+  'The unreadable colour shows in the preview only: a warning lists what is hard to read with its numbers and **Fix it** makes it readable.',
+  'As soon as a colour is changed the choice moves to the card **Custom**, and a box to name and save the look appears under the colours. It is only kept as a look after it is named and saved.',
   '`My look` brings its colours back when pressed again. Saved looks work in every template of the shop.',
   'The review lists “Colours”; after publishing the live shop uses the colours.',
   'After the delete the card is gone. A shop keeps at most 10 saved looks; trying an 11th says so.'
@@ -503,7 +503,7 @@ t('TPL-24', 'Unreadable colours can never be published (safety)', 'Shop owner', 
   'Set **Text** and **Page** to nearly the same colour.',
   'Try to publish. Then press **Fix it** and publish.'
 ], [
-  'The hard-to-read set is never applied to the preview and cannot be saved or published; the page tells you what is wrong.',
+  'The preview shows the hard-to-read set, but it cannot be saved or published; the page tells you what is wrong.',
   'After **Fix it** the set is readable and can be published.',
   'The shop never goes live with colours a shopper cannot read.'
 ], '2026-12-30');
@@ -902,6 +902,44 @@ t('TPL-25', 'Design and Parameters: the logo and the preview (owner)', 'Shop own
   'The looks follow the second logo’s colours the same way, with the loader again.',
   'A plain note says the version has no colour looks, so its colours cannot be changed here. Nothing breaks.'
 ], '2027-01-02');
+
+t('TPL-28', 'All ten colours, and Custom (owner)', 'Shop owner', 'A shop in the template editor on a version with colour looks (TPL-21).', [
+  'Press each look, also **Template’s own**, and read the ten colours under **Colours** every time.',
+  'With a designer’s look on, change **Header bar**.',
+  'Press another look, then press **Custom**.',
+  'Name it `Festival` and press **Save look**. Press `Festival`, change **Buttons** and press **Update look**.',
+  'Press `Festival`, change a colour, type the new name `Festival 2` and press **Save look**.',
+  'Reload the page.'
+], [
+  'Every card is a small picture of a shop in its own colours; none is empty. The ten colours are always there, in four groups, and are those of the look that is on.',
+  'The choice moves to **Custom** by itself and the preview follows.',
+  'The colours you made under Custom come back.',
+  'The first save makes a look. The second changes that same look: there is still one `Festival`, with the new button colour.',
+  'Now there are two looks, and the first one did not change.',
+  'The chosen colours and the saved looks are still there. A shop that already published `Festival` does not change until it publishes again.'
+], '2027-01-14');
+
+t('TPL-29', 'The settings and the preview scroll apart', 'Shop owner and admin', 'A computer with a normal window. The owner’s template editor, and an admin’s template preview (TPL-15).', [
+  'Look at the shop in the preview on **Desktop**, **Tablet** and **Phone**.',
+  'With the mouse over the settings on the left, scroll to the end.',
+  'With the mouse over the preview, scroll down and up.',
+  'Make the window smaller and larger. Then open the owner’s editor on a real phone.'
+], [
+  'The shop starts at the top left corner of its box and is not cut off or moved to the side.',
+  'Only the settings move. The title, the publish button, the page buttons and the whole preview stay where they are.',
+  'Only the shop inside the preview moves. The settings stay where they are.',
+  'The two sides fit the window again. Only a very low window scrolls as a whole. On a phone the parts stand under each other.'
+], '2027-01-14');
+
+t('TPL-30', 'The admin tries any colour and keeps nothing', C_ADMIN, 'A template version with colour looks (TPL-15).', [
+  'Open the preview and press a look, then change two of the ten colours.',
+  'Look for a place to name or save the colours.',
+  'Reload the page.'
+], [
+  'The choice moves to **Custom** and the preview follows.',
+  'There is none.',
+  'Everything is as it was at the start.'
+], '2027-01-14');
 
 t('UIX-01', 'Loaders: storefront and everything else', 'Anyone', 'A slow connection helps: in Chrome press F12, open the **Network** tab and choose **Slow 4G**. Use a Private window. A live shop, the dashboard and admin logins.', [
   'Open a live shop’s address and reload (Ctrl and F5). Watch the screen before the shop appears.',
