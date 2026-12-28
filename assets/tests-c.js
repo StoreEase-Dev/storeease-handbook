@@ -865,6 +865,28 @@ t('SMK-08', 'The emails arrive', 'Shop owner and admin', 'The steps of SMK-05 an
   'The owner gets an email saying a StoreEase person is waiting for their approval, with a link to the ticket. It shows no password or secret.'
 ], '2027-01-07');
 
+t('TPL-26', 'The three new designs: Rasoi, Libaas and Mela', 'Shop owner', 'A shop with at least eight products in three categories, some marked Featured. The three templates are on sale.', [
+  'Open the template gallery. Try each of the three on your shop, on a computer and on a phone.',
+  'In each one open the home page, the shop page, a product and the cart. Add a product with its Add button.',
+  'Publish one and open the shop’s website.'
+], [
+  'Rasoi shows plates and a menu card with prices. Libaas shows tall arched photos and a lookbook. Mela shows a garland and gifts by budget.',
+  'Everything can be read and pressed. Nothing is cut off and the page does not move sideways on a phone. A short message says the product was added.',
+  'The website shows the design you published.'
+], '2027-01-13');
+t('TPL-27', 'The settings of the new designs', 'Shop owner', 'TPL-26 done. A few photos at hand.', [
+  'In the editor change these one by one and look at the preview: what comes first on the home page, style of the headings, corners, shape of product photos, layout of the top banner.',
+  'Add three photos to the top banner, two questions with answers, and a line above the header.',
+  'Under Contact type a WhatsApp number of ten digits. Open the website on a phone and press the WhatsApp button.',
+  'Under Cart type 999 for free delivery. Put a cheap product in the cart, then a second one.',
+  'Rasoi: fill in when to order. Libaas: add two sizes. Mela: add two occasions, and change the first budget.'
+], [
+  'Every change shows in the preview at once and looks tidy.',
+  'They appear. A block with nothing in it stays hidden.',
+  'WhatsApp opens a chat with that number and a first sentence.',
+  'The cart says how much more to buy, and then that delivery is free. The price itself does not change.',
+  'The line is on the menu and on products. The sizes are a table on product pages. The occasions and the new budget are on the home page.'
+], '2027-01-13');
 t('TPL-25', 'Design and Parameters: the logo and the preview (owner)', 'Shop owner', 'A shop on a version with colour looks (TPL-21), a logo file (PNG, JPG or WebP) with several colours, and a second, different logo.', [
   'Open the template in **Templates**. Look at the left side and the preview.',
   'In **Parameters** press **Replace logo** (or **Upload a logo**) and choose the multi-colour logo.',
