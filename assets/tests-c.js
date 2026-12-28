@@ -400,19 +400,22 @@ t('TPL-13', 'Dropping to a lower plan', 'Shop owner and admin', 'A shop using a 
   'Wait 7 days (or ask a developer to run the plan sweep) and look again.'
 ], [
   'The design stays and can still be edited, with a Premium note and the date the grace period ends; it can no longer be published. Shoppers see no change for 7 days.',
-  'After the grace the shop shows the default design and the owner’s settings are kept. Upgrading lets the owner publish the kept design again.'
+  'After the grace the shop shows the default template (TPL-14) and the owner’s settings are kept. Upgrading lets the owner publish the kept design again.'
 ]);
 
-t('TPL-14', 'Move the built-in designs onto templates', C_ADMIN, 'The three built-in templates released and on sale (runbook steps 4 and 5). A test shop on a built-in design.', [
-  'Open **Templates**, then **Move shops off the built-in designs**, then **Check what would move**.',
-  'Type one test shop’s number and move only that shop.',
-  'Open the shop as the owner and as a shopper. Compare it with before.',
-  'Move again.'
+t('TPL-14', 'The default template', C_ADMIN, 'Two Regular, Public templates on sale and one Premium. A live test shop that has published no template, and one that has.', [
+  'Open **Templates** and look for the word **Default**. Open the other Regular template and press **Make this the default**.',
+  'Open the website of the shop that published none, then the website of the other shop.',
+  'As the owner of the first shop open **Templates**.',
+  'As the admin try to take the default template off sale. Then open the Premium template.',
+  'As the owner publish a template of your choice and open the website again.'
 ], [
-  'The first check changes nothing and reports counts per design (and says if a template is not on sale yet).',
-  'The moved shop now has a live design on the matching template and looks the same; the owner can edit it.',
-  'A second run moves nobody who was already moved.'
-]);
+  'Exactly one template is marked **Default**, and the mark moves to the one you pressed.',
+  'The first shop shows the new default with its own name and products. The other shop did not change.',
+  'The card of that template says **On your shop until you publish one**.',
+  'The default one has no buttons to take it off sale or retire it, and says why. The Premium one cannot be made the default.',
+  'The shop shows the template the owner published.'
+], '2027-01-15');
 
 t('TPL-15', 'Preview a template before publishing it', C_ADMIN, 'A template that has been set up (TPL-01).', [
   'Open **Templates**, open the template and press **Preview 1.0.0** next to the version.',
@@ -940,6 +943,14 @@ t('TPL-30', 'The admin tries any colour and keeps nothing', C_ADMIN, 'A template
   'There is none.',
   'Everything is as it was at the start.'
 ], '2027-01-14');
+
+t('TPL-31', 'When a design cannot be loaded', 'Anyone', 'A live shop. Chrome on a computer.', [
+  'Press F12, open **Network**, right-click any row from `cdn` whose name is `template.js` and choose **Block request URL**. Reload the shop.',
+  'Wait a few seconds, then take the block away and press **Try again**.'
+], [
+  'After a few tries the page says it could not load this store, with a **Try again** button. It does not stay empty.',
+  'The shop opens.'
+], '2027-01-15');
 
 t('UIX-01', 'Loaders: storefront and everything else', 'Anyone', 'A slow connection helps: in Chrome press F12, open the **Network** tab and choose **Slow 4G**. Use a Private window. A live shop, the dashboard and admin logins.', [
   'Open a live shop’s address and reload (Ctrl and F5). Watch the screen before the shop appears.',

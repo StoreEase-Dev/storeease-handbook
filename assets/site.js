@@ -110,7 +110,7 @@ window.HB_SITE = {
       {
        "file": "apps.html",
        "title": "The apps",
-       "summary": "Frontend apps and packages, built-in templates, brand and design rules."
+       "summary": "Frontend apps and packages, templates, brand and design rules."
       },
       {
        "file": "database.html",

@@ -33,7 +33,7 @@
 <section>
   <div class="sec-head"><h2>How the code is arranged</h2><p>Apps use shared packages; dependencies only point downwards. Storefront templates never use the dashboard's design system, so shops look nothing like the back office.</p></div>
   <figure class="fig" style="margin:0">
-    <svg class="wide" viewBox="0 0 880 300" role="img" aria-label="Apps account, dashboard, admin use auth, ui, api, config packages; storefront uses storefront-core which lazy loads three templates">
+    <svg class="wide" viewBox="0 0 880 300" role="img" aria-label="Apps account, dashboard, admin use auth, ui, api, config packages; storefront uses storefront-core and loads the shop's template from the CDN">
       <defs><marker id="d1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" class="arrow"/></marker>
       <marker id="d2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" class="arrow-m"/></marker></defs>
       <text x="20" y="28" class="t-s" font-weight="800">APPS</text>
@@ -49,10 +49,10 @@
       <rect x="640" y="160" width="200" height="46" rx="12" class="box"/><text x="740" y="182" text-anchor="middle" class="t-b">storefront-core</text><text x="740" y="198" text-anchor="middle" class="t-xs">cart · login · checkout</text>
       <path d="M95 92 L80 156" class="wire" marker-end="url(#d1)"/><path d="M265 92 L205 156" class="wire" marker-end="url(#d1)"/><path d="M435 92 L330 156" class="wire" marker-end="url(#d1)"/>
       <path d="M740 92 V156" class="wire" marker-end="url(#d1)"/><path d="M638 183 H509" class="wire-d" marker-end="url(#d2)"/><text x="530" y="176" class="t-xs">api, config</text>
-      <text x="560" y="248" class="t-s" font-weight="800">TEMPLATES (loaded on demand)</text>
-      <rect x="560" y="256" width="100" height="36" rx="10" class="box-i"/><text x="610" y="279" text-anchor="middle" class="t-xs">Clean Store</text>
-      <rect x="670" y="256" width="100" height="36" rx="10" class="box-i"/><text x="720" y="279" text-anchor="middle" class="t-xs">Modern D2C</text>
-      <rect x="780" y="256" width="96" height="36" rx="10" class="box-i"/><text x="828" y="279" text-anchor="middle" class="t-xs">Dark Futuristic</text>
+      <text x="560" y="248" class="t-s" font-weight="800">TEMPLATES (from the CDN)</text>
+      <rect x="560" y="256" width="100" height="36" rx="10" class="box-i"/><text x="610" y="279" text-anchor="middle" class="t-xs">Rasoi</text>
+      <rect x="670" y="256" width="100" height="36" rx="10" class="box-i"/><text x="720" y="279" text-anchor="middle" class="t-xs">Libaas</text>
+      <rect x="780" y="256" width="96" height="36" rx="10" class="box-i"/><text x="828" y="279" text-anchor="middle" class="t-xs">Mela</text>
       <path d="M740 208 V252" class="wire-d" marker-end="url(#d2)"/>
     </svg>
     <figcaption>Dashboard features each live in their own folder (<code>apps/dashboard/src/features/&lt;area&gt;</code>) and are listed in one registry, so several people can add features without touching the same file.</figcaption>
@@ -65,13 +65,19 @@
 </section>
 
 <section>
-  <div class="sec-head"><h2>Three storefront templates</h2><p>Completely different designs, not recolours. A visitor downloads the shop engine plus only the one template the store uses. The owner's own colours, font and logo sit on top.</p></div>
+  <div class="sec-head"><h2>Storefront templates</h2><p>Completely different designs, not recolours. They live in their own repository and are loaded from the CDN; no design is part of the frontend. A visitor downloads the shop engine plus only the one template the shop uses.</p></div>
   <div class="grid g3">
-    <div class="card" style="border-top:6px solid #e9eef0"><span class="chip">minimal</span><h3>Clean Store</h3><p>Bright, lots of white space, restrained motion. Suits small catalogues.</p></div>
-    <div class="card" style="border-top:6px solid var(--green)"><span class="chip">vibrant</span><h3>Modern D2C</h3><p>Big imagery, campaign hero, quick add, sticky add-to-bag on phones.</p></div>
-    <div class="card" style="border-top:6px solid #10162e"><span class="chip">dark</span><h3>Dark Futuristic</h3><p>Dark surfaces, high contrast, accent glow, spotlight sections.</p></div>
+    <div class="card" style="border-top:6px solid #c2571a"><h3>Rasoi</h3><p>For food: plates, a menu card with prices, when to order.</p></div>
+    <div class="card" style="border-top:6px solid #7a1f4b"><h3>Libaas</h3><p>For fashion: tall arched photos, a lookbook, a size table.</p></div>
+    <div class="card" style="border-top:6px solid #e0a100"><h3>Mela</h3><p>For gifts and handmade: a garland, gifts by budget and occasion.</p></div>
   </div>
-  <p class="muted small" style="margin-top:10px">Mobile Lighthouse: performance 95-98, accessibility 100 on every template. The designs are placeholders the owner may replace; swapping one is a new package plus one line.</p>
+  <div class="flow" style="margin-top:16px">
+    <div class="step"><b>A shopper opens a shop</b></div><span class="arr">→</span>
+    <div class="step g"><b>The owner published a template</b><span>it is shown</span></div><span class="arr">or</span>
+    <div class="step"><b>None published</b><span>the default template an admin picked</span></div><span class="arr">→</span>
+    <div class="step w"><b>It can't be loaded</b><span>three tries, then "Try again"</span></div>
+  </div>
+  <p class="muted small" style="margin-top:10px">More: <a href="template-platform.html">Template platform</a> and <a href="template-developer.html">Make a template with AI</a>.</p>
 </section>
 
 <section>
