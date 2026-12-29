@@ -962,6 +962,20 @@ t('TPL-32', 'The preview has the shape of a real screen', 'Shop owner and admin'
   'The shop scrolls inside the screen, as on a real device.'
 ], '2027-01-16');
 
+t('TPL-33', 'Try well-known logos (admin)', C_ADMIN, 'An admin’s template preview (TPL-15) of a version with colour looks.', [
+  'Open the preview and look at the top of the sample shop.',
+  'Under **Parameters**, go to **Or try a well-known logo** and press **Amul**, then **Dabur**, then **Paytm**.',
+  'Look at **From your logo** each time and press the second colour.',
+  'Pick a look other than **Template’s own**, then press two more logos.',
+  'Leave the page and open it again.'
+], [
+  'A logo is already there, beside the shop’s name.',
+  'Every brand shows its real logo. The one you press replaces the logo in the sample shop.',
+  'A logo with several colours gives several circles (Amul red and green, Paytm dark and light blue). Pressing one changes the small shops under **Pick a look**.',
+  'The whole sample shop changes colour with each logo.',
+  'Nothing was saved: the page opens as it did the first time.'
+], '2027-01-17');
+
 t('UIX-01', 'Loaders: storefront and everything else', 'Anyone', 'A slow connection helps: in Chrome press F12, open the **Network** tab and choose **Slow 4G**. Use a Private window. A live shop, the dashboard and admin logins.', [
   'Open a live shop’s address and reload (Ctrl and F5). Watch the screen before the shop appears.',
   'Open the dashboard (or auth.storeease.in and sign in). Watch the screen before the dashboard appears.',
