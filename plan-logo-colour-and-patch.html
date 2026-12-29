@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The shop's logo · StoreEase Handbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+<link rel="stylesheet" href="assets/billing.css">
+<style>
+main section>.tbl,main section>.flow,main section>.prose,main section>.callout,main section>.grid,main section>h3{margin-top:14px}
+[hidden]{display:none!important}
+.lg{border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px;cursor:pointer;display:grid;place-items:center;height:64px;flex:1 1 110px}
+.lg svg{height:40px;max-width:100%}.lg[aria-pressed="true"]{border-color:var(--green-text);box-shadow:0 0 0 2px var(--green-text)}
+.looks{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px}
+.looks button{font:inherit;font-size:.78rem;font-weight:800;color:var(--fg);background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:6px;cursor:pointer;display:grid;gap:5px;text-align:left}
+.looks button[aria-pressed="true"]{border-color:var(--fg);box-shadow:0 0 0 1px var(--fg)}
+.looks .m{display:block;height:44px;border-radius:7px;overflow:hidden;border:1px solid rgb(0 0 0/.15)}
+.looks .m u{display:block;height:14px}.looks .m s{display:block;width:26px;height:10px;border-radius:9px;margin:9px 0 0 7px}
+.shopx{border:2px solid var(--fg);border-radius:14px;overflow:hidden;font-size:.86rem}
+.shopx .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;font-weight:700;flex-wrap:wrap}
+.shopx .hd span.lgbox{display:inline-flex;border-radius:8px;padding:5px 8px}.shopx .hd svg{height:36px;display:block}
+.shopx .bd{padding:16px 14px;display:grid;gap:12px}.shopx .bd h4{margin:0;font-size:1.05rem}.shopx .bd p{margin:0}
+.shopx .bt{justify-self:start;border-radius:8px;padding:8px 16px;font-weight:800}
+.shopx .cs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.shopx .cs>div{border-radius:10px;padding:8px;border:1px solid}.shopx .ph{height:46px;border-radius:7px;margin-bottom:6px}
+.code{font-family:var(--mono);font-size:.8rem;background:var(--chip);border-radius:12px;padding:10px 12px;white-space:pre-wrap;margin:0}
+</style>
+</head>
+<body>
+<div class="frame">
+<aside class="side"></aside>
+<main>
+<header class="top">
+  <span class="eyebrow">Backend modules · built 29 Dec 2026</span>
+  <h1>The shop's logo</h1>
+  <p class="lead">A shop's looks follow the one main colour of its logo, and the logo stays visible on every header.</p>
+</header>
+
+<section>
+  <div class="sec-head"><h2>Try it</h2><p>The logos are made up. The colour rules are the real ones.</p></div>
+  <div class="demo">
+    <div>
+      <b>1. The shop's logo</b><div class="row" id="lgs"></div>
+      <label class="row"><input type="color" id="brand" aria-label="Your brand colour"> <span><b>Your brand colour</b><br><span class="hint" id="from"></span></span></label>
+      <b>2. Pick a look</b><div class="looks" id="looks"></div>
+    </div>
+    <div>
+      <div class="shopx" id="shop"></div>
+      <label><input type="checkbox" id="patch" checked> Patch behind the logo when it would fade</label>
+      <p class="hint" id="say" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>The colour from the logo</h2></div>
+  <div class="flow">
+    <div class="step"><b>Logo uploaded</b><span>its colours are measured in the browser. Shades of one colour count as one</span></div><span class="arr">→</span>
+    <div class="step"><b>The largest is used</b><span>it becomes the brand colour. Nothing to choose</span></div><span class="arr">→</span>
+    <div class="step g"><b>The looks follow</b><span>buttons, headers and light washes, always readable</span></div>
+  </div>
+  <div class="prose"><ul><li>An owner who prefers another colour changes <b>Your brand colour</b>, or any of the ten colours under Custom.</li><li>A logo with only black, white or grey keeps the colour the shop had.</li><li>How a look is made: <a href="brand-colours.html">Colours and looks</a>.</li></ul></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>The patch behind the logo</h2></div>
+  <div class="prose"><p>Some looks have a header in the shop's own colour, and a logo in that colour would disappear. StoreEase puts a small rounded patch behind it, by itself. There is no setting.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>The question</th><th>Answer</th></tr></thead>
+    <tbody>
+      <tr><td>Does the logo have its own background?</td><td>Then it cannot fade: <b>no patch</b></td></tr>
+      <tr><td>Is less than a quarter of it hard to see on this header?</td><td><b>No patch</b>. "Hard to see" is a contrast below 1.8 : 1</td></tr>
+      <tr><td>Is the logo mostly white?</td><td>A <b>dark patch</b></td></tr>
+      <tr><td>Is the header almost white?</td><td><b>No patch</b>: a white one would not help</td></tr>
+      <tr><td>Everything else</td><td>A <b>white patch</b></td></tr>
+    </tbody></table></div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+    <div class="card"><h3>17 of 19</h3><p>well-known logos get a patch on a header in their own colour</p></div>
+    <div class="card"><h3>5 of 19</h3><p>get one on a dark header</p></div>
+    <div class="card"><h3>0 of 19</h3><p>get one on a white or light header</p></div>
+  </div>
+  <div class="prose"><ul><li>It works with every look, with Custom and with the template's own colours.</li><li>The logo picture is never changed.</li><li>The logo is measured once, at upload, and the result is saved with the shop.</li></ul></div>
+  <div class="callout warn"><b>A logo from before</b><span>A logo uploaded before this was released was not measured. Upload it once more to get the patch. The template must be version 1.1.0 or newer.</span></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Where it lives</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Part</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td>Measuring</td><td><code>packages/colour-editor</code>, <code>logoColours.ts</code>; the owner's upload in <code>useLogo.ts</code></td></tr>
+      <tr><td>Saved in</td><td><code>store_settings.logo_colours</code>, sent with <code>POST /store/logo</code> and returned by <code>GET /store</code></td></tr>
+      <tr><td>The rule and the logo</td><td><code>logoPatch</code> and <code>&lt;StoreLogo /&gt;</code> in the template SDK, from 1.3.0</td></tr>
+      <tr><td>Templates</td><td>Must use <code>&lt;StoreLogo /&gt;</code>; <code>npm run check</code> refuses a template that draws the logo by itself</td></tr>
+      <tr><td>Admin preview</td><td>Works the same with the shelf of logos, and saves nothing</td></tr>
+      <tr><td>Tests by hand</td><td><a href="testing-guide.html">Tester guide</a>, TPL-25, TPL-33 and TPL-34</td></tr>
+    </tbody></table></div>
+</section>
+
+<nav class="pager"></nav>
+<footer class="foot">Built from a plan proposed 29 Dec 2026. When this page and a repository disagree, the repository wins.</footer>
+</main>
+</div>
+<script src="assets/colour-rules.js"></script>
+<script>(()=>{
+const T=(c,t,x,y,z)=>`<text x="${x}" y="${y}" font-family="Manrope,sans-serif" font-weight="800" font-size="${z}" style="fill:${c}">${t}</text>`;
+const LOGOS=[
+ {n:"Priya's Bakes",c:['#c8102e','#1b7a3d'],ink:[['#c8102e',.6],['#1b7a3d',.4]],svg:`<svg viewBox="0 0 150 44" role="img" aria-label="Priya's Bakes, red and green"><circle cx="20" cy="22" r="17" fill="#c8102e"/><path d="M20 12c7 4 7 14 0 20c-7-6-7-16 0-20" fill="#1b7a3d"/>${T('#c8102e','Priya’s',44,21,19)}${T('#1b7a3d','BAKES',44,38,15)}</svg>`},
+ {n:'Suraj Oils',c:['#ffd21f','#17357a'],ink:[['#ffd21f',.55],['#17357a',.45]],svg:`<svg viewBox="0 0 150 44" role="img" aria-label="Suraj Oils, yellow and navy"><circle cx="22" cy="22" r="20" fill="#ffd21f"/>${T('#17357a','SURAJ',48,22,20)}${T('#17357a','OILS',48,39,14)}</svg>`},
+ {n:'Rang Mela',c:['#7b2cbf','#f2711c'],more:5,ink:[['#7b2cbf',.4],['#f2711c',.25],['#e5247b',.15],['#17a398',.12],['#f7c600',.08]],svg:`<svg viewBox="0 0 150 44" role="img" aria-label="Rang Mela, five colours"><rect x="2" y="4" width="22" height="36" rx="6" fill="#7b2cbf"/><rect x="26" y="4" width="12" height="36" rx="5" fill="#f2711c"/><circle cx="48" cy="12" r="7" fill="#e5247b"/><circle cx="48" cy="26" r="5" fill="#17a398"/><circle cx="48" cy="37" r="4" fill="#f7c600"/>${T('#7b2cbf','Rang',62,21,18)}${T('#f2711c','Mela',62,39,18)}</svg>`},
+ {n:'Chandni',c:[],ink:[['#ffffff',1]],svg:`<svg viewBox="0 0 150 44" role="img" aria-label="Chandni, all white"><path d="M26 4a18 18 0 1 0 0 36a14 14 0 1 1 0-36" fill="#fff"/>${T('#ffffff','Chandni',42,30,24)}</svg>`,dark:1},
+ {n:'Neel Studio',c:['#1f5fbf'],ink:[['#1f5fbf',1]],svg:`<svg viewBox="0 0 150 44" role="img" aria-label="Neel Studio, blue only"><path d="M4 38V6l28 32V6" stroke="#1f5fbf" stroke-width="7" fill="none"/>${T('#1f5fbf','Neel',46,21,19)}${T('#1f5fbf','STUDIO',46,38,13)}</svg>`}];
+const LOOKS=[
+ {id:'clean-white',name:'Clean white',page:'white',head:'page'},{id:'soft-tint',name:'Soft tint',page:'tint',head:'tint'},
+ {id:'bold-header',name:'Bold header',page:'white',head:'brand'},{id:'night',name:'Night',page:'dark',head:'page'}];
+const build=(r,c)=>SE.buildScheme(r,c).scheme;
+const made=l=>({see_through:true,parts:l.ink.map(([colour,share])=>({colour,share}))});
+const lost=(ink,bg)=>ink.reduce((n,[c,p])=>n+(SE.contrastRatio(c,bg)<1.8?p:0),0);
+const USUAL='#0f766e';let logo=LOGOS[0],main=logo.c[0],look='bold-header';const $=id=>document.getElementById(id);
+function draw(){
+ const r=LOOKS.find(x=>x.id===look),s=build(r,main),p=SE.logoPatch(made(logo),s.head),show=p&&$('patch').checked,own=logo.c[0]??USUAL;
+ $('lgs').innerHTML=LOGOS.map((l,i)=>`<button type="button" class="lg" data-i="${i}" aria-pressed="${l===logo}"${l.dark?' style="background:#9aa3b5"':''}>${l.svg}</button>`).join('');
+ $('brand').value=main;
+ $('from').textContent=main!==own?'Your own choice':!logo.c.length?'This logo is all white, so the shop keeps the colour it had':logo.c.length>1?`The largest of this logo's ${logo.more??logo.c.length} colours`:"This logo's colour";
+ $('looks').innerHTML=LOOKS.map(x=>{const q=build(x,main);return`<button type="button" data-l="${x.id}" aria-pressed="${x.id===look}"><span class="m" style="background:${q.bg}"><u style="background:${q.head}"></u><s style="background:${q.accent}"></s></span>${x.name}</button>`}).join('');
+ $('shop').innerHTML=`<div class="hd" style="background:${s.head};color:${s['head-text']}"><span class="lgbox" style="background:${show?p:'transparent'}">${logo.svg}</span><span>Shop · Cart</span></div><div class="bd" style="background:${s.bg};color:${s.text}"><h4>Fresh things, made at home</h4><p>Order today, delivered on Saturday.</p><span class="bt" style="background:${s.accent};color:${s['on-accent']}">Order now</span><div class="cs">${['Almond cake ₹450','Honey jar ₹250'].map(t=>`<div style="background:${s.surface};border-color:${s.border}"><div class="ph" style="background:${s['image-tint']}"></div>${t}</div>`).join('')}</div></div>`;
+ $('say').textContent=p?`About ${Math.round(lost(logo.ink,s.head)*100)}% of this logo would be lost on this header, so ${show?'it gets a patch.':'it needs the patch. Tick the box to see it.'}`:'The logo is clear on this header, so there is no patch.';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-i],[data-l]');if(!b)return;const d=b.dataset,k=Object.keys(d)[0],v=d[k];
+ if(k==='i'){logo=LOGOS[v];main=logo.c[0]??USUAL}else look=v;draw();document.querySelector(`[data-${k}="${v}"]`)?.focus()});
+$('brand').addEventListener('input',e=>{main=e.target.value;draw()});$('patch').addEventListener('change',draw);draw();
+})();
+</script>
+<script src="assets/site.js"></script><script src="assets/shell.js"></script>
+</body>
+</html>
