@@ -165,6 +165,13 @@ window.HB_SITE = {
        "summary": "The login, sign-up and password pages live at auth.storeease.in.",
        "fromPlan": "2026-12-18",
        "built": "2026-12-23"
+      },
+      {
+       "file": "plan-admin-code.html",
+       "title": "The admin's second code",
+       "summary": "Our team signs in with a password and six digits from a phone. Shop owners never do.",
+       "fromPlan": "2026-12-28",
+       "built": "2026-12-29"
       }
      ]
     },
@@ -176,7 +183,16 @@ window.HB_SITE = {
     {
      "file": "notifications.html",
      "title": "Email, jobs and domains",
-     "summary": "The email outbox, the background loops, file storage and custom domains."
+     "summary": "The email outbox, the background loops, file storage and custom domains.",
+     "sub": [
+      {
+       "file": "plan-shop-domains.html",
+       "title": "A shop's own domain",
+       "summary": "How an owner adds an address such as shop.priyasweets.com, how StoreEase proves it is theirs, and what the daily check does.",
+       "fromPlan": "2026-12-13",
+       "built": "2026-12-29"
+      }
+     ]
     },
     {
      "file": "billing.html",
@@ -257,6 +273,13 @@ window.HB_SITE = {
        "file": "template-developer.html",
        "title": "Make a template with AI",
        "summary": "The designer's guide in six steps: prompts to paste, testing, release and putting a template on sale."
+      },
+      {
+       "file": "brand-colours.html",
+       "title": "Colours and looks",
+       "summary": "One brand colour, the designer's looks, Custom and saved looks, and the check that every text can be read.",
+       "fromPlan": "2026-11-24",
+       "built": "2026-12-29"
       }
      ]
     },
@@ -266,6 +289,22 @@ window.HB_SITE = {
      "summary": "Terms, privacy and FAQs edited from admin; GST and company registration details.",
      "fromPlan": "2026-12-05",
      "built": "2026-12-23"
+    },
+    {
+     "file": "plan-support-program.html",
+     "title": "Support",
+     "summary": "Tickets as a chat, the paid store setup, and StoreEase staff with their roles.",
+     "fromPlan": "2026-12-25",
+     "built": "2026-12-29",
+     "sub": [
+      {
+       "file": "plan-admin-access-consent.html",
+       "title": "StoreEase staff in a shop",
+       "summary": "How our own people get into a shop: an open ticket, the owner's yes, and a role the owner can see.",
+       "fromPlan": "2026-12-23",
+       "built": "2026-12-29"
+      }
+     ]
     }
    ]
   },
@@ -325,17 +364,10 @@ window.HB_SITE = {
      "sub": [
       {
        "file": "google-login.html",
-       "title": "Google login and the admin code",
-       "summary": "Continue with Google for owners and staff, (planned), and a second code for our own team only (built).",
+       "title": "Google login",
+       "summary": "Continue with Google for owners and staff.",
        "status": "approved",
        "proposed": "2026-11-22"
-      },
-      {
-       "file": "brand-colours.html",
-       "title": "Colour picker (brand colours)",
-       "summary": "Colour schemes suggested from the shop's logo, with readability checks.",
-       "status": "building",
-       "proposed": "2026-11-24"
       },
       {
        "file": "whatsapp-catalogue.html",
@@ -347,7 +379,7 @@ window.HB_SITE = {
       {
        "file": "plan-custom-domains.html",
        "title": "Custom domains with HTTPS",
-       "summary": "Finish shop owners' own domains: certificates and routing.",
+       "summary": "What is left for shop owners' own domains: the certificate, the AWS set-up and the plan rule.",
        "status": "approved",
        "proposed": "2026-12-13"
       },
@@ -387,25 +419,11 @@ window.HB_SITE = {
        "proposed": "2026-12-23"
       },
       {
-       "file": "plan-admin-access-consent.html",
-       "title": "Owner approves StoreEase staff access",
-       "summary": "When StoreEase staff need to work inside a shop, the owner sees a request in their Staff list and approves it, knowing exactly why.",
-       "status": "building",
-       "proposed": "2026-12-23"
-      },
-      {
        "file": "plan-cookie-consent.html",
        "title": "Cookie choices on the website",
        "summary": "A banner on storeease.in where visitors accept all, reject optional cookies, or choose, ready for when we add analytics.",
        "status": "proposed",
        "proposed": "2026-12-23"
-      },
-      {
-       "file": "plan-support-program.html",
-       "title": "Support: tickets, chat and StoreEase staff",
-       "summary": "One Support place for owners: tickets as chat, the paid store setup bought in a pop-up, and StoreEase staff who enter a shop only after the owner says yes.",
-       "status": "proposed",
-       "proposed": "2026-12-25"
       }
      ]
     }

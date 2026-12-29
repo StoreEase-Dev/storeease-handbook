@@ -4,1110 +4,164 @@
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Colour picker (brand colours) · StoreEase Handbook</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<title>Colours and looks · StoreEase Handbook</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
 <link rel="stylesheet" href="assets/handbook.css">
+<link rel="stylesheet" href="assets/billing.css">
 <style>
-/* Brand colours page: the colour-scheme demo on top of the handbook look. */
-.btn{font:inherit;font-weight:800;font-size:.9rem;border:2px solid var(--fg);background:var(--paper);color:var(--fg);padding:7px 16px;border-radius:999px;cursor:pointer;box-shadow:3px 3px 0 var(--shadow)}
-.btn:hover{transform:translate(-1px,-1px)}
-.btn:active{transform:translate(2px,2px);box-shadow:none}
-.btn.go{background:var(--green);color:var(--ink)}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.hint{font-size:.85rem;color:var(--muted)}
-.seg{display:inline-flex;gap:4px;padding:4px;border:2px solid var(--fg);border-radius:999px;background:var(--paper);flex-wrap:wrap}
-.seg button{font:inherit;font-weight:800;font-size:.86rem;border:0;background:none;color:var(--fg);padding:6px 14px;border-radius:999px;cursor:pointer}
-.seg button[aria-pressed="true"]{background:var(--green);color:var(--ink)}
-.seg button:hover:not([aria-pressed="true"]){background:var(--tint)}
-
-/* the demo frame */
-.lab{background:var(--paper);border:2px solid var(--fg);border-radius:20px;padding:16px;box-shadow:5px 5px 0 var(--shadow);display:grid;gap:18px}
-.lab h3{font-size:1.05rem}
-.stepno{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--green);color:var(--ink);font-weight:800;font-size:.85rem;margin-right:8px;flex:none}
-.lab-step{display:grid;gap:10px;padding-top:14px;border-top:2px dashed var(--line)}
-.lab-step:first-child{border-top:0;padding-top:0}
-.lab-step > .h{display:flex;align-items:center;flex-wrap:wrap;gap:4px 0}
-.logos{display:flex;gap:10px;flex-wrap:wrap}
-.logo-pick{font:inherit;border:2px solid var(--line);background:#fff;border-radius:14px;padding:6px;cursor:pointer;width:84px;height:84px;display:grid;place-items:center}
-.logo-pick img{max-width:100%;max-height:100%}
-.logo-pick[aria-pressed="true"]{border-color:var(--green-text);outline:3px solid var(--green);outline-offset:1px}
-.logo-pick.up{background:var(--bg);color:var(--fg);font-weight:800;font-size:.78rem;text-align:center;border-style:dashed;line-height:1.25}
-.extract{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.extract .lg{width:72px;height:72px;border-radius:14px;background:#fff;border:2px solid var(--line);display:grid;place-items:center;padding:6px;flex:none}
-.extract .lg img{max-width:100%;max-height:100%}
-.pal{display:flex;gap:8px;flex-wrap:wrap}
-.pal .c{display:grid;gap:2px;justify-items:center;font-size:.72rem;font-weight:750;color:var(--muted);font-family:var(--mono)}
-.pal .c i{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);display:block}
-.pal .c.seed i{outline:3px solid var(--green);outline-offset:2px}
-
-/* suggestion cards */
-.sugs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.sug{font:inherit;text-align:left;color:var(--fg);background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:8px;cursor:pointer;display:grid;gap:8px;min-width:0}
-.sug:hover{border-color:var(--fg)}
-.sug[aria-pressed="true"]{border-color:var(--green-text);outline:3px solid var(--green);outline-offset:1px;background:var(--tint)}
-.sug .meta{display:grid;gap:4px;padding:0 4px 4px}
-.sug .meta b{font-size:.9rem}
-.sug .sw5{display:flex;gap:3px}
-.sug .sw5 i{flex:1;height:10px;border-radius:4px;border:1px solid rgb(0 0 0 / .12)}
-.badges{display:flex;gap:4px;flex-wrap:wrap}
-.bdg{font-size:.7rem;font-weight:800;padding:1px 8px;border-radius:999px;background:var(--chip);color:var(--muted)}
-.bdg.ok{background:var(--tint);color:var(--green-text)}
-.bdg.wa{background:var(--warn-tint);color:var(--warn)}
-.bdg.bad{background:var(--danger-tint);color:var(--danger)}
-
-/* the shop mock; all of its colours come from the scheme's CSS variables */
-.shopv{--r:14px;background:var(--s-bg);color:var(--s-text);border-radius:12px;overflow:hidden;border:1px solid rgb(0 0 0 / .14);font-family:var(--font-body);min-width:0}
-.shopv .hd{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--s-head);color:var(--s-headtext);border-bottom:1px solid var(--s-border)}
-.shopv .hd img{height:30px;width:auto;max-width:90px;flex:none}
-.shopv .hd b{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.shopv .hd span{margin-left:auto;font-size:.78rem;opacity:.85;white-space:nowrap}
-.shopv .hero{padding:18px 14px;display:grid;gap:8px}
-.shopv .hero h4{margin:0;font-family:var(--s-font);font-size:1.35rem;line-height:1.15;color:var(--s-text)}
-.shopv .hero p{font-size:.86rem;color:var(--s-muted)}
-.shopv .cta{justify-self:start;background:var(--s-acc);color:var(--s-onacc);border-radius:var(--r);padding:7px 16px;font-weight:800;font-size:.85rem}
-.shopv .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 14px 14px}
-.shopv .p{background:var(--s-surface);border:1px solid var(--s-border);border-radius:calc(var(--r) - 4px);overflow:hidden;font-size:.76rem}
-.shopv .p i{display:block;height:46px;background:var(--s-img)}
-.shopv .p div{padding:6px 8px;display:grid}
-.shopv .p b{color:var(--s-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.shopv .p span{color:var(--s-muted)}
-.shopv .ft{padding:8px 14px;font-size:.72rem;color:var(--s-muted);border-top:1px solid var(--s-border)}
-.shopv.mini .hero{padding:10px}
-.shopv.mini .hero h4{font-size:.95rem}
-.shopv.mini .hero p,.shopv.mini .ft{display:none}
-.shopv.mini .hd{padding:7px 10px}
-.shopv.mini .hd img{height:20px}
-.shopv.mini .hd b{font-size:.78rem}
-.shopv.mini .hd span{display:none}
-.shopv.mini .cta{padding:4px 10px;font-size:.72rem}
-.shopv.mini .grid3{padding:0 10px 10px;gap:5px}
-.shopv.mini .p i{height:26px}
-.shopv.mini .p div{display:none}
-
-.big{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px;align-items:start}
-@media (max-width:860px){.big{grid-template-columns:1fr}}
-.checks{display:grid;gap:8px;font-size:.88rem}
-.checks div{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px}
-.checks .k{font-weight:800}
-.roles{display:grid;gap:4px;font-size:.8rem}
-.roles div{display:grid;grid-template-columns:18px 1fr auto;gap:8px;align-items:center}
-.roles i{width:18px;height:18px;border-radius:5px;border:1px solid rgb(0 0 0 / .15)}
-.roles code{font-size:.74rem}
-
-.own{display:grid;gap:10px;background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:12px}
-.own input[type=color]{width:46px;height:40px;border:2px solid var(--line);border-radius:10px;padding:2px;background:var(--paper);cursor:pointer}
-.own input[type=text]{font:inherit;font-family:var(--mono);width:110px;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--paper);color:var(--fg)}
-.chipbtn{font:inherit;font-size:.78rem;font-weight:800;border:2px solid var(--line);border-radius:999px;padding:3px 10px 3px 4px;background:var(--paper);color:var(--fg);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
-.chipbtn i{width:18px;height:18px;border-radius:50%;border:1px solid rgb(0 0 0 / .15)}
-.adv summary{font-weight:800;cursor:pointer}
-.adv .row{margin-top:8px}
-
-/* approval strip */
-.strip{display:grid;gap:8px;overflow-x:auto;padding-bottom:4px}
-.strip .r{display:grid;grid-template-columns:150px repeat(12,minmax(54px,1fr));gap:6px;align-items:center;min-width:860px}
-.strip .r > b{font-size:.84rem}
-.tile{border-radius:10px;overflow:hidden;border:1px solid rgb(0 0 0 / .15);height:54px;display:grid;grid-template-rows:16px 1fr;position:relative}
-.tile .th{background:var(--s-head)}
-.tile .tb{background:var(--s-bg);display:grid;place-items:center}
-.tile .tb span{background:var(--s-acc);color:var(--s-onacc);font-size:.7rem;font-weight:800;border-radius:6px;padding:1px 6px}
-.tile em{position:absolute;top:1px;right:3px;font-style:normal;font-size:.7rem;font-weight:800}
-.strip .hues{font-size:.7rem;color:var(--muted);text-align:center;font-weight:700}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.84rem;color:var(--muted)}
-.term{background:#0b1233;color:#d7f5e1;border-radius:14px;padding:12px 14px;font-family:var(--mono);font-size:.82rem;line-height:1.6;overflow-x:auto;white-space:pre}
-.term .dim{color:#8f9bc6}.term .ok{color:#5fd37f}
-/* plain-language explainers */
-.cx{display:grid;gap:6px}
-.cx div{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center;font-size:.86rem}
-.cx b.s{border-radius:10px;padding:8px 10px;font-weight:800;text-align:center;border:1px solid rgb(0 0 0 / .12)}
-.ladder{display:flex;gap:3px}
-.ladder i{flex:1;height:34px;border-radius:6px;border:1px solid rgb(0 0 0 / .1)}
-.ladder i.me{outline:3px solid var(--fg);outline-offset:2px}
-.ladder-ends{display:flex;justify-content:space-between;font-size:.76rem;font-weight:800;color:var(--muted)}
-.jobwrap{position:relative}
-.jobwrap .dot{position:absolute;width:24px;height:24px;border-radius:50%;background:var(--fg);color:var(--bg);font-weight:800;font-size:.8rem;display:grid;place-items:center;transform:translate(-50%,-50%);box-shadow:0 0 0 3px var(--bg);pointer-events:none}
-.jobwrap .hit{outline:3px dashed #e11d74 !important;outline-offset:-3px}
-.joblist{display:grid;gap:8px;align-content:start}
-.joblist button{font:inherit;text-align:left;color:var(--fg);background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:8px 12px;cursor:pointer;display:grid;grid-template-columns:26px 1fr;gap:4px 8px}
-.joblist button b.n{grid-row:span 2;width:24px;height:24px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-size:.8rem}
-.joblist button span{font-size:.84rem;color:var(--muted)}
-.joblist button[aria-pressed="true"]{border-color:#e11d74;background:var(--tint)}
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.trio figure{margin:0;display:grid;gap:6px}
-.trio figcaption{font-size:.84rem;color:var(--muted)}
-@media (max-width:760px){.trio{grid-template-columns:1fr}}
-.howsteps{display:grid;gap:14px}
-.hs{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:14px 16px}
-.hs > div{display:grid;gap:8px;min-width:0}
-.hs p{color:var(--muted);font-size:.94rem}
-.fixdemo{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
-.fixdemo figure{margin:0;display:grid;gap:4px;justify-items:start;font-size:.8rem;color:var(--muted)}
-.fixdemo .b{border-radius:999px;padding:8px 18px;font-weight:800}
-details.dev{margin-top:14px;border:2px dashed var(--line);border-radius:14px;padding:10px 14px}
-details.dev summary{font-weight:800;cursor:pointer;color:var(--muted)}
-/* recipe builder */
-.rb{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
-.rb label{display:grid;gap:4px;font-size:.8rem;font-weight:800;color:var(--muted)}
-.rb label span{font-weight:600;font-size:.76rem}
-.rb select,.rb input{font:inherit;font-weight:700;color:var(--fg);background:var(--paper);border:2px solid var(--line);border-radius:10px;padding:6px 8px;min-width:0}
-.rbres{display:flex;gap:4px;flex-wrap:wrap}
-</style>
-<style>
-.ed{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px;margin-top:12px}
-@media (max-width:860px){.ed{grid-template-columns:1fr}}
-.edcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;max-height:300px;overflow:auto;padding:3px}
-.edc{border:2px solid var(--line);border-radius:12px;background:var(--paper);padding:8px;text-align:left;cursor:pointer;font:inherit;color:inherit;display:grid;gap:6px}
-.edc[aria-pressed="true"]{border-color:var(--fg);box-shadow:0 0 0 3px var(--green)}
-.edc b{font-size:.82rem;line-height:1.2}
-.edc .sw{display:flex;gap:3px}.edc .sw i{width:16px;height:16px;border-radius:4px;border:1px solid rgb(0 0 0/.18)}
-.edc .lg{width:100%;height:44px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:.8rem}
-.edc small{font-size:.7rem;color:var(--muted)}
-.edcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
-.edcols label{font-size:.78rem;font-weight:700;display:grid;gap:3px}
-.edcols input[type=color]{width:100%;height:30px;padding:0;border:2px solid var(--line);border-radius:8px;background:none}
-.edstage{margin-top:10px;background:var(--chip);border-radius:14px;padding:12px;display:flex;justify-content:center;min-height:300px}
-.edprev{border:2px solid var(--fg);border-radius:12px;overflow:hidden;width:100%;transition:width .2s;font-size:.8rem}
-.edprev .ph{padding:10px 12px;font-weight:800;display:flex;justify-content:space-between;gap:8px}
-.edprev .pb{padding:12px;display:grid;gap:10px}
-.edprev .ban{border-radius:10px;padding:14px;font-weight:800;font-size:1.05em}
-.edprev .pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
-.edprev .pc{border-radius:10px;padding:8px;display:grid;gap:6px}
-.edprev .pc i{display:block;height:34px;border-radius:6px;opacity:.5}
-.edprev .bt{border-radius:999px;padding:3px 8px;font-weight:800;font-size:.85em;justify-self:start}
+[hidden]{display:none!important}
+main section>.tbl,main section>.flow,main section>.prose,main section>.callout,main section>.grid,main section>h3{margin-top:14px}
+.looks{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px}
+.looks button{font:inherit;font-size:.78rem;font-weight:800;color:var(--fg);background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:6px;cursor:pointer;display:grid;gap:5px;text-align:left}
+.looks button[aria-pressed="true"]{border-color:var(--fg);box-shadow:0 0 0 1px var(--fg)}
+.looks .m{display:block;height:44px;border-radius:7px;overflow:hidden;border:1px solid rgb(0 0 0/.15)}
+.looks .m u{display:block;height:14px}.looks .m s{display:block;width:26px;height:10px;border-radius:9px;margin:9px 0 0 7px}
+.ten{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}.ten label{display:flex;gap:8px;align-items:center;font-size:.85rem;font-weight:700}
+.demo input[type=color]{width:38px;height:30px;padding:2px;border:2px solid var(--line);border-radius:8px;background:var(--paper);cursor:pointer;flex:none}
+.shopx{border:2px solid var(--fg);border-radius:14px;overflow:hidden;font-size:.86rem}
+.shopx .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;font-weight:700;flex-wrap:wrap}
+.shopx .bd{padding:16px 14px;display:grid;gap:12px}.shopx .bd h4{margin:0;font-size:1.05rem}.shopx .bd p{margin:0}
+.shopx .bt{justify-self:start;border-radius:8px;padding:8px 16px;font-weight:800}
+.shopx .cs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.shopx .cs>div{border-radius:10px;padding:8px;border:1px solid}.shopx .ph{height:46px;border-radius:7px;margin-bottom:6px}
+.code{font-family:var(--mono);font-size:.8rem;background:var(--chip);border-radius:12px;padding:10px 12px;white-space:pre-wrap;margin:14px 0 0;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
 <div class="frame">
 <aside class="side"></aside>
 <main>
-
-<header class="top" id="top">
-  <span class="eyebrow">Plan · proposed 24 Nov 2026 · being built</span>
-  <h1>Every template in <span class="hl">the shop's own colours</span>.</h1>
-  <p class="lead">Part of the <a href="template-platform.html">template platform</a>. Owners shouldn't need a designer's eye. They pick <b>one brand colour</b>, or just upload their logo, and StoreEase offers a few colour schemes that the template's designer has already shaped and that we have checked for readability.</p>
-  <p class="script" style="margin-top:14px">your logo picks the paint</p>
-  <div class="grid g3" style="margin-top:24px">
-    <div class="stat"><b>1 colour</b><span>is all the owner has to choose; the rest is worked out</span></div>
-    <div class="stat"><b>4–6</b><span>ready schemes suggested from the logo, for each template</span></div>
-    <div class="stat"><b>0</b><span>published shops with text shoppers can't read</span></div>
-  </div>
+<header class="top">
+  <span class="eyebrow">Backend modules · built 24 to 28 Dec 2026</span>
+  <h1>Colours and looks</h1>
+  <p class="lead">An owner picks one brand colour, or just uploads a logo. The template's designer has already prepared looks around it, and StoreEase makes sure every one can be read.</p>
 </header>
 
-<section id="progress">
-  <div class="sec-head"><h2>Where it stands (24 Dec 2026)</h2><p>Built and waiting for the owner to merge. Nothing is live yet, and nothing has been looked at in a browser. This page stays a plan until all of it is merged and deployed.</p></div>
-  <div class="tbl"><table>
-    <thead><tr><th>Piece</th><th>What it does</th><th>Where</th><th>State</th></tr></thead>
-    <tbody>
-      <tr><td><b>1. Recipes table</b></td><td>One <code>recipes</code> table for designers' looks and shops' saved looks; routes to list, save (up to 10), change and delete; the admin lists a build's looks.</td><td>Backend, first pull request</td><td>Built, in review</td></tr>
-      <tr><td><b>2. A shop's colours in its design</b></td><td>The chosen ten colours are kept with the design under <code>_scheme</code> (draft and published), carried by review, publish, discard, go back and version updates. Unreadable sets are refused.</td><td>Backend, stacked on 1</td><td>Built, in review</td></tr>
-      <tr><td><b>3. Template tools</b></td><td>Looks written in <code>template.json</code>, <code>npm run recipes</code> with the logo shelf (20 brands), a check that fails on a look nobody can read, a Codespace set-up, and the <code>/parameterize-template</code> skill with its "stop if an API is missing" step.</td><td>Templates repository</td><td>Built, in review</td></tr>
-      <tr><td><b>4. The three templates</b></td><td>clean-store, modern-d2c and dark-futuristic 1.1.0 use the ten colour roles, each with four looks. With no choice made they look exactly as before.</td><td>Templates repository</td><td>Built, in review. Not looked at in a browser.</td></tr>
-      <tr><td><b>5. The engine applies colours</b></td><td>Template SDK 1.2.0 builds a look from a brand colour (nudging mid-tone colours until text reads) and sets the ten colours on the shop.</td><td>Frontend</td><td>Built, in review</td></tr>
-      <tr><td><b>6. The owner's editor</b></td><td>A <b>Colours</b> section first in the template editor: brand colour with colours from the logo, cards, <b>Custom</b>, name and save, <b>Fix it</b>. It is one shared screen.</td><td>Frontend</td><td>Built, in review</td></tr>
-      <tr><td><b>7. The admin's review</b></td><td>The same screen in review mode on the admin's preview page, with the 20 logos and a line on whether every look reads on every logo. Publish only.</td><td>Frontend</td><td>Built, in review</td></tr>
-      <tr><td><b>8. A new version of a template</b></td><td>The admin sets up a new build as a new version, previews it and publishes it with release notes. New shops start on the newest; older shops are offered it.</td><td>Frontend</td><td>Built, in review</td></tr>
-    </tbody></table></div>
-  <div class="callout info"><b>What is different from the sketches below</b><span>The sketches above were drawn before building. In the built version the admin's left side is a stack (Logos, Colour looks, Template settings) instead of three tabs; the admin can try any colour but save none; there are <b>ten</b> colours, not five; a designer's look follows the picked logo; and the check on every logo is a line under the cards, not a blocker (the template's own check does block).</span></div>
-  <div class="callout warn"><b>Still to build</b><span>The admin seeing a shop's saved looks after the owner approves help (<a href="plan-admin-access-consent.html">its own plan</a>); the real template drawn in each look's preview on the developer's laptop; logo pictures on the shelf (colours only today); moving the templates tool onto the published SDK 1.2.0; an alert when a new build arrives and a "what changed" view for the admin.</span></div>
-  <div class="callout info"><b>Tested by</b><span>The tester guide, area <b>TPL</b>: TPL-20 (a new version), TPL-21 to TPL-24 (colour looks for the owner and the admin, every template, safety).</span></div>
-  <div class="callout info"><b>25 Dec 2026: Design and Parameters</b><span>The admin's preview and the owner's editor now share one layout: <b>Design</b> (the looks as small-shop cards, a card for your own mix, the ten colours) and <b>Parameters</b> (the logo, then the designer's settings), with one preview (five pages, three sizes). A new logo's colours are worked out at once, with a loader, and the looks follow it. Only the admin has the shelf of well-known logos. The old "Sample shop" panel is gone. Tests: TPL-23, TPL-25.</span></div>
-  <div class="callout info"><b>28 Dec 2026: Custom, and two sides that scroll apart</b><span>The ten colours are always listed and filled in from the look that is on, also for <b>Template's own</b>. Changing one moves the choice to a <b>Custom</b> card. The owner can name it and save it as a look, and later <b>update</b> that look; designs keep their own copy, so a live shop never changes by that. The admin can try every colour and has no name or save. The title, the publish button and the preview stay in place while the settings scroll. This replaced the "Your changes" card. Tests: TPL-28 to TPL-30.</span></div>
-</section>
-
-<section id="problem">
-  <div class="sec-head"><h2>Why "a colour picker for each colour" fails</h2><p>Giving each colour in a template its own parameter (background, button, headings and so on) looks flexible, but it hands design work to people who didn't sign up for it.</p></div>
-  <div class="grid g3">
-    <div class="card"><h3>Too many choices</h3><p>Five independent colours can be combined in endless ways, and almost all of them clash. Most owners will leave the defaults, which then don't match their logo, or pick colours that fight each other.</p></div>
-    <div class="card"><h3>Unreadable shops</h3><p>Light yellow text on white or a dark logo on a dark header are easy mistakes to make. Shoppers can't read prices or find the button, and the shop loses orders without knowing why.</p></div>
-    <div class="card"><h3>Templates lose their design</h3><p>A template's designer made deliberate choices, such as a calm background or one strong button colour. Free colour fields can undo all of them, so a "premium" template no longer looks premium.</p></div>
-  </div>
-</section>
-
-<section id="idea">
-  <div class="sec-head"><h2>The idea in one line</h2><p>The <b>template</b> decides <i>where</i> colour goes, the <b>owner's brand</b> decides <i>which</i> colour, and <b>StoreEase</b> makes sure the result is readable.</p></div>
+<section>
+  <div class="sec-head"><h2>The idea in one line</h2></div>
   <div class="flow">
-    <div class="step"><b>Logo</b><span>uploaded once in Store settings</span></div><span class="arr">→</span>
-    <div class="step"><b>Brand colours</b><span>2–4 main colours pulled from the logo</span></div><span class="arr">→</span>
-    <div class="step"><b>Template recipes</b><span>the designer's 2–4 looks, filled with each colour</span></div><span class="arr">→</span>
-    <div class="step"><b>Checked and ranked</b><span>readable text, visible logo, true to the brand</span></div><span class="arr">→</span>
-    <div class="step g"><b>Owner taps one</b><span>or picks their own colour, with guardrails</span></div>
+    <div class="step"><b>The brand colour</b><span>one, taken from the shop's logo or picked</span></div><span class="arr">→</span>
+    <div class="step"><b>The designer's looks</b><span>say where that colour goes</span></div><span class="arr">→</span>
+    <div class="step"><b>A check</b><span>every text must be readable</span></div><span class="arr">→</span>
+    <div class="step g"><b>The owner taps one</b><span>or changes any colour</span></div>
   </div>
+  <div class="prose"><p>The template decides <b>where</b> colour goes, the shop's brand decides <b>which</b> colour, and StoreEase makes sure people can read it.</p></div>
 </section>
 
-<section id="try">
-  <div class="sec-head"><h2>Try it</h2><p>Pick a sample logo or upload your own (it stays in your browser; nothing is uploaded). Then choose a template and watch the suggestions change. This demo uses a simplified version of the colour maths; the real build uses Google's open-source colour library (see <a href="#how">How it works</a>).</p></div>
-  <div class="lab">
-    <div class="lab-step">
-      <div class="h"><span class="stepno">1</span><h3>The shop's logo</h3></div>
-      <div class="logos" id="logos" role="group" aria-label="Sample logos"></div>
-      <input type="file" id="upload" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
-      <div class="extract" aria-live="polite">
-        <div class="lg"><img id="logoImg" alt="Selected logo"></div>
-        <div style="display:grid;gap:6px;min-width:0">
-          <b style="font-size:.9rem">Colours found in the logo</b>
-          <div class="pal" id="logoPal"></div>
-          <p class="hint" id="palNote"></p>
-        </div>
-      </div>
+<section>
+  <div class="sec-head"><h2>Try it</h2><p>The same colour rules as the real editor. Change the brand colour, pick a look, or change one of the ten colours.</p></div>
+  <div class="demo">
+    <div>
+      <label class="row"><input type="color" id="brand" value="#c8102e" aria-label="Your brand colour"> <b>Your brand colour</b></label>
+      <b>Pick a look</b><div class="looks" id="looks"></div>
+      <b>The ten colours</b><div class="ten" id="ten"></div>
     </div>
-
-    <div class="lab-step">
-      <div class="h"><span class="stepno">2</span><h3>The template</h3></div>
-      <div class="seg" id="tplSeg" role="group" aria-label="Template"></div>
-      <p class="hint" id="tplNote"></p>
-    </div>
-
-    <div class="lab-step">
-      <div class="h"><span class="stepno">3</span><h3>Suggested schemes</h3></div>
-      <p class="hint">Each card is one of the template's recipes filled with one of the logo's colours. Anything with unreadable text has already been removed. The best matches come first.</p>
-      <div class="sugs" id="sugs"></div>
-    </div>
-
-    <div class="lab-step">
-      <div class="h"><span class="stepno">4</span><h3>Preview and checks</h3></div>
-      <div class="big">
-        <div id="bigPreview"></div>
-        <div style="display:grid;gap:14px">
-          <div class="checks" id="checks" aria-live="polite"></div>
-          <div class="roles" id="roles"></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="lab-step">
-      <div class="h"><span class="stepno">5</span><h3>Or choose your own colour</h3></div>
-      <div class="own">
-        <div class="row">
-          <input type="color" id="ownColour" value="#7c3aed" aria-label="Brand colour">
-          <input type="text" id="ownHex" value="#7c3aed" aria-label="Brand colour as hex" maxlength="7">
-          <button type="button" class="btn go" id="ownApply">Use this colour</button>
-        </div>
-        <div class="row" id="ownChips"><span class="hint">From your logo:</span></div>
-        <p class="hint">Only the brand colour is picked. The template's recipes build the background, text and buttons around it, so even an unusual colour gives a readable shop.</p>
-        <details class="adv">
-          <summary>Advanced: set the button colour exactly</summary>
-          <p class="hint" style="margin-top:6px">For owners whose brand guide fixes an exact colour. The badge shows whether the button text is readable on it; <b>Fix it</b> finds the nearest readable shade.</p>
-          <div class="row">
-            <input type="color" id="advColour" value="#f5b700" aria-label="Button colour">
-            <span class="bdg" id="advBadge"></span>
-            <button type="button" class="btn" id="advFix">Fix it</button>
-            <button type="button" class="btn" id="advApply">Apply to preview</button>
-          </div>
-        </details>
-      </div>
+    <div>
+      <div class="shopx" id="shop"></div>
+      <p id="say" aria-live="polite"></p>
+      <div class="row"><button type="button" class="btn go" id="fix" hidden>Fix it</button></div>
     </div>
   </div>
 </section>
 
-<section id="words">
-  <div class="sec-head"><h2>Five colour words, in plain language</h2><p>You only need these to follow the rest of this page.</p></div>
-  <div class="grid g2">
-    <div class="card"><h3>Contrast: can you read it?</h3><p>How different two colours are in <b>lightness</b>. Dark text on a white page is very different, so it's easy to read. Light grey text on white is too similar, so it's hard to read. Contrast is measured as a number: <b>4.5 or more</b> is the international minimum for normal text (the WCAG accessibility standard). Bigger is easier.</p><div class="cx" id="cxDemo"></div></div>
-    <div class="card"><h3>Shade: the same colour, lighter or darker</h3><p>Every colour can be made lighter or darker while staying "the same colour", like paint with white or black mixed in. Below are shades of Priya's red, from dark to light; the ringed one is the red in her logo. The very light shades are good for backgrounds, the dark ones for text.</p><div class="ladder" id="ladderDemo"></div><div class="ladder-ends"><span>darker</span><span>lighter</span></div></div>
-    <div class="card"><h3>Brand colour</h3><p>The main colour of the shop's logo, like Priya's red. It's the colour shoppers remember. StoreEase finds it in the logo automatically, and the owner can change it.</p></div>
-    <div class="card"><h3>Colour scheme</h3><p>The full set of colours one shop uses: one for the page, one for the cards, one for the text, one for the buttons, one for the header. A good scheme has one strong colour (the brand) and calm colours everywhere else.</p></div>
-  </div>
-</section>
-
-<section id="jobs">
-  <div class="sec-head"><h2>Every colour on a shop page has a job</h2><p>Look at any shop page and the colours do five jobs. Tap a job to see where it is. <b>Every template uses the same five jobs</b>, which is why a colour scheme made for one template works in all of them.</p></div>
-  <div class="big">
-    <div class="jobwrap" id="jobWrap"></div>
-    <div class="joblist" id="jobList" role="group" aria-label="Colour jobs"></div>
-  </div>
-  <details class="dev"><summary>For developers: the role names</summary>
-    <div class="tbl" style="margin-top:10px"><table>
-      <thead><tr><th>Job</th><th>Role (CSS variable)</th><th>Rule the generator enforces</th></tr></thead>
-      <tbody>
-        <tr><td>Page</td><td><code>--se-bg</code></td><td>Text on it ≥ 4.5:1</td></tr>
-        <tr><td>Cards</td><td><code>--se-surface</code>, <code>--se-border</code></td><td>Text on it ≥ 4.5:1; visibly different from the page</td></tr>
-        <tr><td>Text</td><td><code>--se-text</code>, <code>--se-muted</code> (prices, hints)</td><td>Both ≥ 4.5:1</td></tr>
-        <tr><td>Button</td><td><code>--se-accent</code>, <code>--se-on-accent</code> (the button's text)</td><td>Button text ≥ 4.5:1; button vs page ≥ 3:1</td></tr>
-        <tr><td>Header</td><td><code>--se-head</code>, <code>--se-head-text</code></td><td>The logo's main colour vs the header ≥ 2:1, else a light badge behind the logo</td></tr>
-      </tbody>
-    </table></div>
-  </details>
-</section>
-
-<section id="recipes">
-  <div class="sec-head"><h2>Recipes: the designer decides which job gets which colour</h2><p>A template's designer doesn't pick fixed colours. They write 2–4 <b>recipes</b>: short instructions such as "page white, buttons in the brand colour, header white". StoreEase fills in each shop's brand colour. So the designer keeps control of the look, and every shop still gets its own colours.</p></div>
-  <div class="card" style="max-width:none">
-    <h3>One recipe, three different shops</h3>
-    <p>The recipe <b>"Clean white"</b>: page and header white, cards light grey, text near-black, <b>buttons in the brand colour</b>. Below it is applied to three logos. Notice the pink: the logo's pale pink would barely show on a white page, so StoreEase used a deeper shade of the same pink for the button, with dark text on it.</p>
-    <div class="trio" id="trioShops"></div>
-  </div>
-  <div class="card" style="max-width:none;margin-top:14px">
-    <h3>One shop, three recipes</h3>
-    <p>Clean Store's three recipes, all filled with Priya's red. These are the cards an owner would see.</p>
-    <div class="trio" id="trioRecipes"></div>
-  </div>
-</section>
-
-<section id="make-recipe">
-  <div class="sec-head"><h2>How a template developer makes a recipe</h2><p>No colour theory needed. Making a recipe means answering one question for each of the five jobs: <b>"should this follow the shop's brand, or stay calm and neutral?"</b> The answer is chosen from a short menu, not typed as a colour code.</p></div>
-  <div class="howsteps">
-    <div class="hs"><span class="stepno">1</span><div><h3>Design the template as usual</h3><p>The developer builds the template in whatever colours look good, say a white page with red buttons, exactly as today.</p></div></div>
-    <div class="hs"><span class="stepno">2</span><div><h3>Turn each colour into a menu choice</h3><p>For each job they pick what the colour <i>means</i>. The red button means "the shop's brand colour", so they choose <b>Brand colour</b>. The white page should stay white for every shop, so they choose <b>White</b>. Text is normally left on <b>Automatic</b>: StoreEase uses near-black on light colours and near-white on dark ones, so it is always readable.</p></div></div>
-    <div class="hs"><span class="stepno">3</span><div><h3>Check it with other shops' logos</h3><p>The developer previews the recipe with very different brand colours (red, navy, yellow, pink). If one of them doesn't work, StoreEase shows ✗ and they pick a different menu option.</p></div></div>
-    <div class="hs"><span class="stepno">4</span><div><h3>Make 2–4 recipes and save them</h3><p>Usually a light one, a soft tinted one and a bolder one (or dark ones for a dark template). They're saved in the template's settings file. In practice the <code>/parameterize-template</code> skill does steps 2–4 for them: it reads the design, proposes the recipes and checks them, and the developer only adjusts.</p></div></div>
-  </div>
-
-  <div class="lab" style="margin-top:16px">
-    <div class="lab-step">
-      <div class="h"><span class="stepno">✎</span><h3>Try it: the recipe builder</h3></div>
-      <p class="hint">Start from one of the four example recipes, or change any menu yourself. The three shops below use your recipe with their own brand colours.</p>
-      <div class="row" id="rbPresets" role="group" aria-label="Example recipes"></div>
-      <div class="rb" id="rbForm"></div>
-    </div>
-    <div class="lab-step">
-      <div class="h"><span class="stepno">👀</span><h3>Your recipe on three different shops</h3></div>
-      <div class="trio" id="rbShops"></div>
-    </div>
-    <div class="lab-step">
-      <div class="h"><span class="stepno">💾</span><h3>What gets saved in the template</h3></div>
-      <p class="hint">This is all a recipe is: a name and one menu choice per job. It goes into the template's <code>template.json</code>.</p>
-      <pre id="rbJson"></pre>
-    </div>
-  </div>
-
-  <div class="grid g2" style="margin-top:16px">
-    <div class="card"><h3>Rules of thumb for developers</h3><ul>
-      <li><b>One strong colour per recipe.</b> Usually the button is the brand colour; page and cards stay calm (white, light grey or a very light tint).</li>
-      <li><b>Leave text on Automatic</b> unless the design really needs dark brand-coloured text.</li>
-      <li><b>A brand-coloured header</b> looks bold, but some logos fade into it. Offer it as one option, not the only one.</li>
-      <li><b>At least one light recipe</b>, unless the template is designed dark only.</li>
-    </ul></div>
-    <div class="card"><h3>What the developer never does</h3><ul>
-      <li>Type colour codes for the shop. The shop's colour always comes from its logo or its owner.</li>
-      <li>Check contrast numbers by hand. StoreEase checks every combination and shows ✓ or ✗.</li>
-      <li>Worry about one shop's logo. The 12-colour check before approval (below) tests the recipe against every kind of brand colour.</li>
-    </ul></div>
-  </div>
-</section>
-
-<section id="how">
-  <div class="sec-head"><h2>What StoreEase does, step by step</h2><p>All of this happens in a split second in the owner's editor. Nobody has to know any colour theory.</p></div>
-  <div class="howsteps">
-    <div class="hs"><span class="stepno">1</span><div><h3>Find the logo's colours</h3><p>It looks at the logo's pixels, ignores the background, and groups similar colours. The biggest colourful one becomes the brand colour. Black, white and grey are ignored as brand colours (they're used only to check the logo stays visible).</p><div class="extract" id="howLogo"></div></div></div>
-    <div class="hs"><span class="stepno">2</span><div><h3>Make lighter and darker shades</h3><p>For each brand colour it makes a ladder of shades, from almost black to almost white. Recipes then pick from the ladder: "a very light shade for the page", "the logo's own shade for buttons".</p><div class="ladder" id="howLadder"></div></div></div>
-    <div class="hs"><span class="stepno">3</span><div><h3>Fill in every recipe</h3><p>Each recipe of the chosen template is filled with each brand colour. Two brand colours × three recipes = six possible schemes.</p></div></div>
-    <div class="hs"><span class="stepno">4</span><div><h3>Check everything can be read, and fix it if not</h3><p>Every piece of text is checked against the colour behind it (contrast, 4.5 or more). If a button is too pale to read, StoreEase doesn't give up: it picks the nearest darker shade of the <i>same</i> colour. Only if nothing works is the scheme thrown away.</p><div class="fixdemo" id="fixDemo"></div></div></div>
-    <div class="hs"><span class="stepno">5</span><div><h3>Show the best 4–6</h3><p>Schemes using the logo's main colour come first, then the ones that needed the smallest change. A scheme where the logo would blend into the header goes lower and is marked. The owner taps one, as in <a href="#try">Try it</a>.</p></div></div>
-  </div>
-  <details class="dev"><summary>For developers: the libraries and rules</summary>
-    <div class="prose" style="margin-top:10px;display:grid;gap:8px;max-width:78ch">
-      <p><b>Extract:</b> the logo is drawn to ~64×64 pixels; transparent pixels and the background (the most common border colour) are skipped; colours are grouped by OKLab distance and ranked by area. The dashboard's <code>logoColours.ts</code> already does a basic version; it moves to the SDK.</p>
-      <p><b>Shades:</b> <a href="https://github.com/material-foundation/material-color-utilities/">Material Color Utilities</a> (Google, open source, TypeScript, Apache 2.0), the engine behind Android's colours from the wallpaper. It builds a tonal palette (tone 0–100) in the HCT colour space, where a tone is equally light for every hue, so the contrast rules behave the same for red and for yellow.</p>
-      <p><b>Fix:</b> a failing button colour moves along its tonal palette to the nearest tone that passes. <b>Rank:</b> logo share, then distance between the button colour and the brand colour; penalties for a fading logo and a big shade change; at most two cards per recipe and per colour.</p>
-      <p><b>Where:</b> in the browser (instant); the backend recomputes contrast on publish and refuses an unreadable scheme. This page's demo uses a simplified version (OKLCH) of the same idea.</p>
-    </div>
-  </details>
-  <div class="callout info" style="margin-top:14px"><b>Logos with no colour</b>A black, white or grey logo has no colour to borrow. Then the cards use calm grey recipes plus three safe colours (blue, teal and amber), and the owner can pick their own.</div>
-</section>
-
-<section id="who-sees">
-  <div class="sec-head"><h2>Who sees what</h2><p>Updated 23 Dec 2026. The colour picker works with <b>every template</b>, whoever made it. The three designs that shipped first are just ordinary templates now (the old copies stay only as a fallback until the screenshot check passes on live shops).</p></div>
+<section>
+  <div class="sec-head"><h2>Ten colours, the same in every template</h2></div>
   <div class="tbl"><table>
-    <thead><tr><th>Person</th><th>Sees</th><th>Never sees</th></tr></thead>
+    <thead><tr><th>Colour</th><th>Name in the code</th><th>Checked</th></tr></thead>
     <tbody>
-      <tr><td><b>A shop owner</b></td><td>Their <b>own logo</b> and the colour schemes for <b>their own shop</b>. Four to six ready cards, one brand colour, the exact button colour box.</td><td>Other shops' logos, the sample logos, or a recipe that cannot be read.</td></tr>
-      <tr><td><b>A template developer</b></td><td>The skill's reports, the <b>logo shelf</b> (15 to 20 well-known logos kept for development) and every recipe on every logo, on their own laptop.</td><td>Any real shop's data.</td></tr>
-      <tr><td><b>A StoreEase admin</b></td><td>A <b>review screen</b> for each template version: all the logos, all the recipes, every editable parameter and the API check (below).</td><td>-</td></tr>
+      <tr><td><b>Page</b></td><td><code>--se-bg</code></td><td>Text on it at least 4.5 : 1</td></tr>
+      <tr><td><b>Cards</b></td><td><code>--se-surface</code></td><td>Text on it at least 4.5 : 1</td></tr>
+      <tr><td><b>Text</b></td><td><code>--se-text</code></td><td></td></tr>
+      <tr><td><b>Small text</b></td><td><code>--se-muted</code></td><td>On the page at least 4.5 : 1</td></tr>
+      <tr><td><b>Button</b></td><td><code>--se-accent</code></td><td>Against the page at least 3 : 1</td></tr>
+      <tr><td><b>Text on a button</b></td><td><code>--se-on-accent</code></td><td>At least 4.5 : 1</td></tr>
+      <tr><td><b>Header</b></td><td><code>--se-head</code></td><td></td></tr>
+      <tr><td><b>Text on the header</b></td><td><code>--se-head-text</code></td><td>At least 4.5 : 1</td></tr>
+      <tr><td><b>Lines</b></td><td><code>--se-border</code></td><td></td></tr>
+      <tr><td><b>Behind photos</b></td><td><code>--se-image-tint</code></td><td></td></tr>
     </tbody></table></div>
-  <div class="callout info"><b>About the sample logos</b><span>The logo shelf is only used inside our own tools and the admin portal to test recipes. It is never shown to customers and never published. The demo on this public page uses made-up logos only.</span></div>
+  <div class="prose"><p>"4.5 : 1" is contrast: how different two colours are in lightness. It is the international minimum for normal text. A template never has a fixed colour of its own in its code, so a look made for one template works in all of them.</p></div>
 </section>
 
-<section id="designer-flow">
-  <div class="sec-head"><h2>How a template developer works</h2><p>Most of this is the skill that already exists (<code>/parameterize-template</code>), plus the steps marked <b>new</b>. Press a step to see what it prints.</p></div>
-  <div class="flow" id="dfSteps" role="group" aria-label="Developer steps"></div>
-  <div class="term" id="dfTerm" aria-live="polite" style="margin-top:12px"></div>
-  <div class="callout warn" style="margin-top:12px"><b>The skill stops when the engine can't do something</b><span>If a design needs data or a form that StoreEase's API does not offer (a wishlist, blog posts, posting reviews), the skill <b>holds</b>, writes a short "needs these new APIs" list (what, why, the shape of the data) and does not go on. That list becomes the backend and frontend issues, so a new API can be built before the template is.</span></div>
-  <div class="prose" style="margin-top:10px"><ul>
-    <li><b>Parameters are written by the skill</b> (which places the owner can edit, and with what type, limits and default). The developer reviews every one: keep, rename, change a limit, or remove it.</li>
-    <li><b>Recipes are written by the skill too</b>: two to four ways to colour the template from one brand colour (page, cards, text, button, header). The developer adjusts them.</li>
-    <li><b>The logo shelf command</b> shows how each recipe looks on a chosen logo, or on all of them: <code>npm run recipes -- clean-store --logo &lt;name&gt;</code> and <code>--all</code>. It uses the same colour code as the dashboard, so what the developer sees is what shops will get.</li>
-  </ul></div>
-</section>
-
-<section id="admin-review">
-  <div class="sec-head"><h2>The editor: the admin's review and the customer's own</h2><p>Updated 23 Dec 2026. One screen, two people. The <b>left side</b> has three tabs of cards: <b>Logos</b>, <b>Recipes</b> and <b>Parameters</b>. The <b>right side</b> is the live preview, switchable between desktop, iPad and mobile. There are no dropdowns. Try it: the logos here are made up.</p></div>
-  <div class="demo-box">
-    <div class="row" style="gap:14px;flex-wrap:wrap"><b>Viewing as</b><div class="seg" id="edMode" role="group" aria-label="Viewing as"><button type="button" data-v="admin" aria-pressed="true">StoreEase admin</button><button type="button" data-v="cust" aria-pressed="false">Shop owner</button></div><span class="hint" id="edWho"></span></div>
-    <div class="ed">
-      <div class="edL">
-        <div class="seg" id="edTab" role="group" aria-label="Section"><button type="button" data-v="logos" aria-pressed="true">Logos</button><button type="button" data-v="rec" aria-pressed="false">Recipes</button><button type="button" data-v="par" aria-pressed="false">Parameters</button></div>
-        <div id="edLogos" class="edcards" style="margin-top:10px"></div>
-        <div id="edRec" hidden style="margin-top:10px"><div class="edcards" id="edRecCards"></div>
-          <div id="edSave" class="row" style="margin-top:10px" hidden><input type="text" id="edName" maxlength="30" placeholder="Name your recipe (up to 30 letters)" aria-label="Recipe name" style="flex:1;min-width:0"><button type="button" class="btn go" id="edSaveBtn">Save recipe</button></div>
-          <p class="hint" id="edRecNote"></p></div>
-        <div id="edPar" hidden style="margin-top:10px">
-          <p class="hint" id="edParNote"></p>
-          <div class="edcols" id="edCols"></div>
-          <div class="field"><label for="edHead"><b>Headline</b> (text, up to 40 characters)</label><input type="text" id="edHead" maxlength="40" value="Fresh from our kitchen"></div>
-          <div class="field"><label><input type="checkbox" id="edBan" checked> <b>Show the banner</b> (toggle)</label></div>
-          <div class="field"><label for="edAbout"><b>About text</b> (formatted text)</label><textarea id="edAbout" rows="2" maxlength="120">Home-made, small batches. **Order by Friday.**</textarea></div>
-          <div class="field"><b>Banner photo</b> (image): <span class="hint">the real editor has an upload box here</span></div>
-        </div>
-        <div class="checks" id="edChecks" aria-live="polite" style="margin-top:10px"></div>
-      </div>
-      <div class="edR">
-        <div class="row"><div class="seg" id="edDev" role="group" aria-label="Preview size"><button type="button" data-v="d" aria-pressed="true">Desktop</button><button type="button" data-v="t" aria-pressed="false">iPad</button><button type="button" data-v="m" aria-pressed="false">Mobile</button></div></div>
-        <div class="edstage"><div class="edprev" id="edPrev"></div></div>
-      </div>
-    </div>
-  </div>
-  <div class="tbl" style="margin-top:14px"><table>
-    <thead><tr><th>Rule</th><th>What happens</th></tr></thead>
+<section>
+  <div class="sec-head"><h2>Looks: what the designer writes</h2></div>
+  <div class="prose"><p>A designer's look, or <b>recipe</b>, is a name and two choices in the template's <code>template.json</code>. It has no colour codes, so one recipe suits every shop.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Choice</th><th>Can be</th><th>Means</th></tr></thead>
     <tbody>
-      <tr><td><b>Recipe cards</b></td><td>Each shows its designer-chosen name and small squares of the colours it uses (page, cards, text, button, header, header text). The chosen card is outlined.</td></tr>
-      <tr><td><b>Choosing a recipe</b></td><td>The colour fields in <b>Parameters</b> fill in from it. Changing the logo (admin) or the shop's own brand colour (owner) recalculates the designer's recipes.</td></tr>
-      <tr><td><b>Changing any colour</b></td><td>The choice moves to <b>Custom</b>. It becomes a look of its own when the owner names and saves it, and a saved look can be updated later. Picking a recipe again fills the colour fields from that recipe.</td></tr>
-      <tr><td><b>Unreadable colours</b></td><td>Cannot be saved or published; <b>Fix it</b> moves the colour to the nearest readable shade.</td></tr>
-      <tr><td><b>Admin</b></td><td>Sees all three tabs and every shelf logo. Can change colours and text to see how the template behaves. <b>There is no save</b>: nothing the admin changes here is kept.</td></tr>
-      <tr><td><b>Shop owner</b></td><td>Has no Logos tab (it is their own logo). Saves recipes for their own shop only. Text, formatted text, images and the other parameters are saved with their design.</td></tr>
+      <tr><td><code>page</code></td><td><code>white</code>, <code>tint</code>, <code>dark</code></td><td>A white page, a very light wash of the brand colour, or a dark page</td></tr>
+      <tr><td><code>head</code></td><td><code>page</code>, <code>tint</code>, <code>brand</code></td><td>A header like the page, a light wash, or the brand colour itself</td></tr>
     </tbody></table></div>
+  <pre class="code">{ "id": "festive-border", "name": "Festive border", "page": "white", "head": "brand" }</pre>
+  <div class="prose"><ul><li>StoreEase works out all ten colours. A button too pale to read moves along its own shades until it can be read.</li><li>Each template has 3 or 4 looks. <code>npm run recipes</code> tries them on 20 well-known brand colours, and the check refuses a look nobody can read. See <a href="template-developer.html">Make a template with AI</a>.</li></ul></div>
 </section>
 
-<section id="recipe-data">
-  <div class="sec-head"><h2>Where recipes are stored</h2><p>One <code>recipes</code> table holds both kinds.</p></div>
+<section>
+  <div class="sec-head"><h2>The owner's editor</h2></div>
   <div class="tbl"><table>
-    <thead><tr><th>Column</th><th>Designer's recipe</th><th>Shop's saved recipe</th></tr></thead>
+    <thead><tr><th>Part</th><th>What it does</th></tr></thead>
     <tbody>
-      <tr><td><code>template_id</code></td><td>The template it belongs to</td><td>Empty: it works in every template of that shop (all templates use the same colour roles)</td></tr>
-      <tr><td><code>generic</code></td><td>true</td><td>false</td></tr>
-      <tr><td><code>tenant_id</code></td><td>Empty</td><td>The shop. The database refuses a row that is both or neither.</td></tr>
-      <tr><td><code>name</code></td><td>Named by the designer (any length that fits a card)</td><td>Named by the owner, up to 30 letters</td></tr>
-      <tr><td>The colours</td><td>A <b>rule</b>, written in terms of the brand colour ("page white, button in the brand colour"), so it follows the shop's logo</td><td>Fixed colours, exactly as saved. They do not change if the logo changes</td></tr>
-      <tr><td>Who writes it</td><td>Only the release pipeline, from the developer's template files</td><td>The shop owner, up to <b>10</b> recipes per shop</td></tr>
-      <tr><td>Who can see it</td><td>The admin review screen, the developer, the shops using that template</td><td>Only that shop. The same per-shop database rules as the rest of the shop's data.</td></tr>
+      <tr><td><b>Design</b></td><td>The brand colour, the looks as small-shop cards, and the ten colours of the look that is on</td></tr>
+      <tr><td><b>Template's own</b></td><td>The first card: the colours the designer gave the template</td></tr>
+      <tr><td><b>Custom</b></td><td>Changing any of the ten colours moves the choice here. The owner can name it and save it as a look</td></tr>
+      <tr><td><b>Saved looks</b></td><td>Up to 10 for each shop. They work in every template and can be updated or deleted. A design keeps its own copy, so a live shop never changes by that</td></tr>
+      <tr><td><b>Unreadable colours</b></td><td>Cannot be saved or published. <b>Fix it</b> moves to the nearest readable shade. The server checks again</td></tr>
+      <tr><td><b>Parameters</b></td><td>The logo first, then the template's own settings. A new logo's main colours are worked out in the browser; the one covering most of it becomes the brand colour</td></tr>
+      <tr><td><b>Preview</b></td><td>Five pages on a desktop, tablet or phone screen, in their real shape. The settings scroll; the preview and the publish button stay</td></tr>
     </tbody></table></div>
-  <div class="callout info"><b>One exception: the owner asks for help</b><span>If the owner raises a request for help with their colours (or any other request), an admin can be let into the business with the owner's approval, and then sees and edits the shop's saved recipes like the owner does. See <a href="plan-admin-access-consent.html">Owner approves StoreEase staff access</a>.</span></div>
+  <div class="callout info"><b>Black, white and grey logos</b><span>They have no colour to borrow, so the shop keeps the brand colour it had.</span></div>
 </section>
 
-<section id="easier">
-  <div class="sec-head"><h2>Making it easier to build and test a template</h2><p>Every developer already has a laptop, so the laptop is the main way. A browser editor is kept for when someone wants to work on the go.</p></div>
+<section>
+  <div class="sec-head"><h2>The admin's preview</h2></div>
+  <div class="prose"><p>The same screen, for every version of a template, before it goes on sale.</p><ul><li>A shelf of well-known logos to try the looks on. They are never shown to customers.</li><li>A line says whether every look can be read with every logo.</li><li>Any colour can be tried. <b>Nothing is saved</b>: there is no name box and no save button, only Publish.</li></ul></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Where it is stored</h2></div>
   <div class="tbl"><table>
-    <thead><tr><th>Way</th><th>What it is</th><th>When</th></tr></thead>
+    <thead><tr><th>What</th><th>Where</th><th>Who sees it</th></tr></thead>
     <tbody>
-      <tr><td><b>Laptop (main)</b></td><td>Clone the templates repo, run the skill in Claude Code, preview with <code>npm run dev</code>, try recipes with <code>npm run recipes</code>, open a pull request.</td><td>Every day</td></tr>
-      <tr><td><b>Codespace (on the go)</b></td><td>A ready-made browser editor of the templates repo (everything installed, preview running, Claude Code inside, signed in with the developer's own account). A push opens a pull request.</td><td>Away from the laptop</td></tr>
-      <tr><td><b>Template studio in the admin (later, maybe)</b></td><td>A code editor, Claude keys, uploads and a separate <code>template-dev</code> address, all inside StoreEase. It needs a safe sandbox for running designer code, key storage and spend limits, and it repeats what the skill and Codespace already give. Not built now; revisit if a designer cannot use the laptop or Codespace routes.</td><td>Not now</td></tr>
+      <tr><td>A designer's look</td><td><code>recipes</code>, a rule. Written only by the release pipeline and frozen with the version</td><td>The admin, and shops that use the template</td></tr>
+      <tr><td>A shop's saved look</td><td><code>recipes</code>, ten fixed colours. It does not change with the logo</td><td>Only that shop. StoreEase sees it only as <a href="plan-admin-access-consent.html">staff the owner let in</a></td></tr>
+      <tr><td>The colours a shop uses</td><td>In its design, as <code>_scheme</code> (draft and published), so review, publish and go back work as for every setting</td><td>Shoppers see the published ones</td></tr>
+      <tr><td>The rules</td><td>Template SDK <code>colour.ts</code>, checked again by <code>app/services/colour.py</code></td><td></td></tr>
     </tbody></table></div>
+  <div class="prose"><p>Tests by hand: <a href="testing-guide.html">Tester guide</a>, TPL-20 to TPL-25 and TPL-28 to TPL-33.</p></div>
 </section>
 
-<section id="approval">
-  <div class="sec-head"><h2>Catching bad templates before approval</h2><p>Before a new template version can go live, an automatic check tries each of its recipes with 12 very different brand colours (red, yellow, navy, pink…). The admin sees the result next to the version, so a template that only looks good in blue is caught before any customer gets it. This is the check for the template chosen in <a href="#try">Try it</a>: each small tile is "header + page + button".</p></div>
-  <div class="strip" id="strip"></div>
-  <div class="legend"><span><b style="color:var(--green-text)">✓</b> works as is</span><span><b style="color:var(--warn)">~</b> works after a big shade change: the shop may not look like its brand</span><span><b style="color:var(--danger)">✗</b> can't be made readable: blocks approval</span></div>
-  <details class="dev" style="margin-top:14px"><summary>For developers: the same check on the command line</summary><div class="term" style="margin-top:10px"><span class="dim">$ npm run check -- clean-store</span>
-<span class="ok">✓</span> colours: 3 recipes × 12 sample brands, all readable
-<span class="dim">~</span> "Bold header" + yellow: button shade changed a lot (tone 80 → 45)
-<span class="ok">✓</span> report attached to the version for the admin</div></details>
-  <p class="hint" style="margin-top:10px">Proposal: a recipe that can't be made readable for some colour blocks approval; "~" results are warnings the admin can accept. Whether the logo stays visible depends on the real logo, so that check happens in the owner's editor.</p>
+<section>
+  <div class="sec-head"><h2>Left out on purpose</h2></div>
+  <div class="prose"><ul><li>Looks made from <b>two</b> logo colours. Shop owners have not asked for it; an owner can set any colour under Custom. The idea is kept in <a href="plan-template-later.html">later changes</a>.</li><li>A free colour picker for each part of a template: it gives clashing, unreadable shops.</li></ul></div>
 </section>
 
-<section id="others">
-  <div class="sec-head"><h2>How others handle it</h2><p>Nobody in this space leaves owners alone with five free colour pickers. The common answers are schemes instead of single colours, and generating them from one seed colour.</p></div>
-  <div class="tbl"><table>
-    <thead><tr><th>Product</th><th>What they do</th><th>What we take from it</th></tr></thead>
-    <tbody>
-      <tr><td><b>Shopify</b></td><td>Themes define <i>colour schemes</i>: sets of background, text and button colours. Each section of the shop picks a scheme. Merchants edit the schemes by hand; nothing comes from the logo and contrast is up to them.</td><td>Schemes, not loose colours. We add the logo and the checks.</td></tr>
-      <tr><td><b>Squarespace</b></td><td>The owner sets a small site palette of about five colours. Squarespace derives light and dark "colour themes" from it, and sections choose a theme, never an individual colour.</td><td>A few inputs, many derived looks; sections stay consistent.</td></tr>
-      <tr><td><b>Android (Material You)</b></td><td>One seed colour, taken from the wallpaper, generates a complete scheme of tonal palettes with contrast built in. The engine is open source.</td><td>The generator itself: Material Color Utilities (TypeScript, Apache 2.0).</td></tr>
-      <tr><td><b>Canva, Coolors, Adobe Color</b></td><td>Brand kits store brand colours; generators suggest palettes from a photo or from colour-harmony rules (complementary, analogous colours).</td><td>Brand colours saved once and reused everywhere; palette from an image.</td></tr>
-    </tbody>
-  </table></div>
-  <p class="hint" style="margin-top:10px">Sources: <a href="https://help.shopify.com/en/manual/online-store/themes/theme-structure/color-scheme">Shopify colour schemes</a> · <a href="https://www.paigebrunton.com/blog/squarespace-site-styles-editor">Squarespace style editor guide</a> · <a href="https://github.com/material-foundation/material-color-utilities/">Material Color Utilities</a> · <a href="https://material.io/blog/science-of-color-design">The science of colour and design (Material)</a></p>
-</section>
-
-<section id="changes">
-  <div class="sec-head"><h2>What changes, where</h2><p>Built as part of the template platform, mostly in wave 1 (SDK and editor) and wave 2 (pipeline checks).</p></div>
-  <div class="tbl"><table>
-    <thead><tr><th>Where</th><th>Change</th></tr></thead>
-    <tbody>
-      <tr><td><b>storeease-templates</b></td><td><code>template.json</code> gets <code>colours.recipes</code>; templates use only the role variables. The skill proposes recipes and refuses hard-coded colours. <code>npm run check</code> runs the 12-colour test.</td></tr>
-      <tr><td><b>Template SDK</b></td><td>The role CSS variables (<code>--se-bg</code>, <code>--se-accent</code>…), the recipe format, and the scheme builder, shared by the editor and the pipeline.</td></tr>
-      <tr><td><b>Dashboard</b></td><td><i>Changed 2026-12-20: Store settings no longer has colours; they are each template's own settings.</i> Was: Store settings: brand colours from the logo, editable. Template editor: suggestion cards, own colour with logo chips, advanced exact button colour with contrast badge and Fix it.</td></tr>
-      <tr><td><b>Admin portal</b></td><td><b>A review screen for each template version</b> (<a href="#admin-review">above</a>): the logo shelf with every recipe on every logo, every editable parameter, the API check and the colour report. The admin approves and publishes from there.</td></tr>
-      <tr><td><b>Templates repo and skill</b></td><td>The skill gets a recipe step and a stronger API check that holds. New commands: <code>npm run recipes -- &lt;template&gt; --logo &lt;name&gt;</code> and <code>--all</code>. A logo shelf of 15 to 20 well-known logos is kept in the private repo for development only. The pipeline sends the parameters, recipes, API check and colour report with each build. A Codespace setup is added for working on the go.</td></tr>
-      <tr><td><b>Backend</b></td><td>Stores the brand colours (store settings) and the chosen scheme (the owner's template design: recipe, seed, optional exact accent). Recomputes contrast on publish and refuses an unreadable scheme.</td></tr>
-      <tr><td><b>Unchanged</b></td><td>Versions, Private templates, the ₹999 rule, the publish flow.</td></tr>
-    </tbody>
-  </table></div>
-</section>
-
-<section id="decisions">
-  <div class="sec-head"><h2>Decisions for review</h2><p>Rows marked "decided 23 Dec" were settled by the owner. The rest are still proposals; feedback welcome.</p></div>
-  <div class="tbl"><table>
-    <thead><tr><th>Topic</th><th>Proposal</th><th>Status</th></tr></thead>
-    <tbody>
-      <tr><td><b>What the owner picks</b></td><td>One brand colour (from the logo or their own). Not a colour per element.</td><td><span class="chip c-warn">proposed</span></td></tr>
-      <tr><td><b>Suggestions</b></td><td>4–6 cards per template, made from the logo's colours × the template's recipes, already checked</td><td><span class="chip c-warn">proposed</span></td></tr>
-      <tr><td><b>Recipes per template</b></td><td>2–4, at least one light; dark templates may be dark-only</td><td><span class="chip c-warn">proposed</span></td></tr>
-      <tr><td><b>Where it's saved</b></td><td>Brand colours in Store settings, shared by all templates; the chosen recipe per template design, so switching templates keeps the brand</td><td><span class="chip c-warn">proposed</span></td></tr>
-      <tr><td><b>Unreadable text</b></td><td>Blocks publishing; the editor offers <b>Fix it</b> (the nearest readable shade). Smaller issues (a fading logo) are warnings.</td><td><span class="chip c-ok">decided 23 Dec</span></td></tr>
-      <tr><td><b>Exact button colour</b></td><td>Available to every plan.</td><td><span class="chip c-ok">decided 23 Dec</span></td></tr>
-      <tr><td><b>Which templates</b></td><td>Every template, from the start. No special case for the first three designs.</td><td><span class="chip c-ok">decided 23 Dec</span></td></tr>
-      <tr><td><b>Template studio in the admin</b></td><td>Not now. Laptop first, a Codespace for working on the go.</td><td><span class="chip c-ok">decided 23 Dec</span></td></tr>
-      <tr><td><b>Second brand colour</b></td><td>Not now; recipes use one colour. Add later if templates need a secondary accent.</td><td><span class="chip c-warn">proposed</span></td></tr>
-      <tr><td><b>Library</b></td><td>Material Color Utilities (open source, TypeScript) for tones and the colour space</td><td><span class="chip c-warn">proposed</span></td></tr>
-    </tbody>
-  </table></div>
-  <nav class="pager"></nav>
-  <footer class="foot">Proposal for review, not built. Source of truth for building it: the team's context repo (<code>plans/brand-colours.md</code>).</footer>
-</section>
+<nav class="pager"></nav>
+<footer class="foot">Built from a plan proposed 24 Nov 2026. When this page and a repository disagree, the repository wins.</footer>
 </main>
 </div>
-
+<script src="assets/colour-rules.js"></script>
 <script>
-(() => {
-  'use strict';
-  // ---------- colour maths (OKLab / OKLCH, WCAG contrast) ----------
-  const toLin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
-  const toGam = (c) => (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055);
-  const hexToRgb = (h) => { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map((x) => x + x).join(''); const n = parseInt(h, 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
-  const rgbToHex = (r, g, b) => '#' + [r, g, b].map((v) => Math.round(Math.min(255, Math.max(0, v))).toString(16).padStart(2, '0')).join('');
-  function rgbToOklab(r, g, b) {
-    r = toLin(r / 255); g = toLin(g / 255); b = toLin(b / 255);
-    const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
-    const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
-    const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
-    return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s];
-  }
-  function oklabToLinear(L, a, b) {
-    const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
-    const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
-    const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
-    return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s];
-  }
-  const inGamut = (rgb) => rgb.every((v) => v >= -0.0005 && v <= 1.0005);
-  // OKLCH → hex, reducing chroma until the colour exists in sRGB
-  function lch(L, C, h) {
-    L = Math.min(1, Math.max(0, L));
-    let lo = 0, hi = C, rgb = oklabToLinear(L, C * Math.cos(h), C * Math.sin(h));
-    if (!inGamut(rgb)) {
-      for (let i = 0; i < 18; i++) { const mid = (lo + hi) / 2; const t = oklabToLinear(L, mid * Math.cos(h), mid * Math.sin(h)); if (inGamut(t)) lo = mid; else hi = mid; }
-      rgb = oklabToLinear(L, lo * Math.cos(h), lo * Math.sin(h));
-    }
-    return rgbToHex(...rgb.map((v) => toGam(Math.min(1, Math.max(0, v))) * 255));
-  }
-  function toLch(hex) { const [L, a, b] = rgbToOklab(...hexToRgb(hex)); return { L, C: Math.hypot(a, b), h: Math.atan2(b, a) }; }
-  function lum(hex) { const [r, g, b] = hexToRgb(hex).map((v) => toLin(v / 255)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; }
-  function contrast(a, b) { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
-  function dist(a, b) { const p = rgbToOklab(...hexToRgb(a)), q = rgbToOklab(...hexToRgb(b)); return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]); }
-
-  // The button colour: the brand colour, nudged lighter or darker only as far as readability needs.
-  function fitAccent(seedHex, bg) {
-    const s = toLch(seedHex);
-    let best = null;
-    for (let L = 0.12; L <= 0.97; L += 0.01) {
-      const acc = lch(L, s.C, s.h);
-      const onLight = '#ffffff', onDark = lch(0.2, Math.min(s.C, 0.04), s.h);
-      const on = contrast(acc, onLight) >= contrast(acc, onDark) ? onLight : onDark;
-      if (contrast(acc, on) < 4.5 || contrast(acc, bg) < 3) continue;
-      const d = Math.abs(L - s.L);
-      if (!best || d < best.d) best = { acc, on, d, L };
-    }
-    if (!best) return { acc: seedHex, on: '#ffffff', drift: 1, ok: false };
-    return { acc: best.acc, on: best.on, drift: best.d, ok: true, fromL: s.L, toL: best.L };
-  }
-
-  // ---------- recipes ----------
-  const R = {
-    clean: { name: 'Clean white', build(s) {
-      const n = (L, c = 0.006) => lch(L, c, s.h);
-      const bg = n(0.99, 0.003), a = fitAccent(s.hex, bg);
-      return { bg, surface: n(0.965), text: n(0.24, 0.02), muted: n(0.47, 0.02), border: n(0.9), head: bg, headtext: n(0.24, 0.02), img: lch(0.9, Math.min(s.C, 0.05), s.h), acc: a.acc, onacc: a.on, fit: a };
-    } },
-    tint: { name: 'Soft brand tint', build(s) {
-      const t = (L, c) => lch(L, Math.min(s.C, c), s.h);
-      const bg = t(0.975, 0.025), a = fitAccent(s.hex, bg);
-      return { bg, surface: t(0.94, 0.04), text: t(0.25, 0.06), muted: t(0.45, 0.05), border: t(0.88, 0.04), head: t(0.92, 0.05), headtext: t(0.25, 0.06), img: t(0.86, 0.07), acc: a.acc, onacc: a.on, fit: a };
-    } },
-    bold: { name: 'Bold header', build(s) {
-      const n = (L, c = 0.006) => lch(L, c, s.h);
-      const bg = n(0.99, 0.003), a = fitAccent(s.hex, bg);
-      return { bg, surface: n(0.965), text: n(0.24, 0.02), muted: n(0.47, 0.02), border: n(0.9), head: a.acc, headtext: a.on, img: lch(0.9, Math.min(s.C, 0.05), s.h), acc: a.acc, onacc: a.on, fit: a };
-    } },
-    dark: { name: 'Dark with brand accent', build(s) {
-      const t = (L, c) => lch(L, Math.min(s.C, c), s.h);
-      const bg = t(0.19, 0.025), a = fitAccent(s.hex, bg);
-      return { bg, surface: t(0.25, 0.035), text: t(0.96, 0.01), muted: t(0.78, 0.02), border: t(0.33, 0.03), head: t(0.15, 0.025), headtext: t(0.96, 0.01), img: t(0.35, 0.06), acc: a.acc, onacc: a.on, fit: a };
-    } },
-    darkBold: { name: 'Dark, brand header', build(s) {
-      const t = (L, c) => lch(L, Math.min(s.C, c), s.h);
-      const bg = t(0.19, 0.025), a = fitAccent(s.hex, bg);
-      return { bg, surface: t(0.25, 0.035), text: t(0.96, 0.01), muted: t(0.78, 0.02), border: t(0.33, 0.03), head: a.acc, headtext: a.on, img: t(0.35, 0.06), acc: a.acc, onacc: a.on, fit: a };
-    } },
-  };
-  const TEMPLATES = {
-    clean: { name: 'Clean Store', recipes: ['clean', 'tint', 'bold'], font: "'Manrope',system-ui,sans-serif", r: '8px', note: 'Clean Store offers three light recipes.' },
-    d2c: { name: 'Modern D2C', recipes: ['tint', 'bold', 'dark'], font: "'Bricolage Grotesque','Manrope',sans-serif", r: '999px', note: 'Modern D2C offers two light recipes and one dark one.' },
-    dark: { name: 'Dark Futuristic', recipes: ['dark', 'darkBold'], font: "'Bricolage Grotesque','Manrope',sans-serif", r: '6px', note: 'Dark Futuristic is designed dark only, so its recipes are both dark.' },
-  };
-
-  // ---------- sample logos ----------
-  const svg = (inner) => 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">${inner}</svg>`);
-  const LOGOS = [
-    { id: 'pickles', name: "Priya's Pickles", headline: 'Pickles from Priya’s kitchen', items: ['Mango pickle', 'Lime pickle', 'Garlic chutney'],
-      src: svg('<circle cx="80" cy="66" r="46" fill="#c62828"/><path d="M80 24c18 6 26 22 22 38-14-4-24-16-22-38z" fill="#2e7d32"/><text x="80" y="140" font-family="Georgia,serif" font-size="22" font-weight="700" text-anchor="middle" fill="#3e2723">Priya’s</text>'),
-      known: [['#c62828', 40], ['#2e7d32', 12], ['#3e2723', 10]] },
-    { id: 'bakes', name: 'Sunny Bakes', headline: 'Fresh bakes every morning', items: ['Banana bread', 'Nankhatai', 'Brownies'],
-      src: svg('<circle cx="80" cy="64" r="34" fill="#f5b700"/><g stroke="#f5b700" stroke-width="8" stroke-linecap="round"><path d="M80 12v12M80 104v12M28 64h12M120 64h12M43 27l9 9M108 92l9 9M117 27l-9 9M52 92l-9 9"/></g><text x="80" y="146" font-family="Arial,sans-serif" font-size="22" font-weight="800" text-anchor="middle" fill="#6d4c41">SUNNY</text>'),
-      known: [['#f5b700', 40], ['#6d4c41', 12]] },
-    { id: 'indigo', name: 'Indigo Threads', headline: 'Hand-block printed sarees', items: ['Indigo saree', 'Dupatta', 'Cotton kurta'],
-      src: svg('<rect x="22" y="18" width="116" height="100" rx="18" fill="#1a237e"/><path d="M40 92 L80 40 L120 92" fill="none" stroke="#c9a227" stroke-width="10" stroke-linejoin="round"/><text x="80" y="148" font-family="Georgia,serif" font-size="20" font-weight="700" text-anchor="middle" fill="#1a237e">INDIGO</text>'),
-      known: [['#1a237e', 45], ['#c9a227', 12]] },
-    { id: 'rose', name: 'Rose Candles', headline: 'Soy candles, poured by hand', items: ['Rose candle', 'Jasmine jar', 'Gift set'],
-      src: svg('<path d="M80 22c26 20 34 40 34 58a34 34 0 0 1-68 0c0-18 8-38 34-58z" fill="#f4a6b8"/><rect x="58" y="86" width="44" height="40" rx="6" fill="#6a1b4d"/><text x="80" y="150" font-family="Georgia,serif" font-size="20" text-anchor="middle" fill="#6a1b4d">rose</text>'),
-      known: [['#f4a6b8', 35], ['#6a1b4d', 20]] },
-    { id: 'mono', name: 'Kala Studio', headline: 'Black and white prints', items: ['Print A4', 'Poster', 'Postcards'],
-      src: svg('<rect x="30" y="20" width="100" height="100" fill="#111"/><circle cx="80" cy="70" r="28" fill="#fff"/><text x="80" y="148" font-family="Arial,sans-serif" font-size="20" font-weight="800" text-anchor="middle" fill="#111">KALA</text>'),
-      known: [['#111111', 50]] },
-  ];
-
-  // ---------- logo colour extraction ----------
-  function extract(img) {
-    const N = 64, cv = document.createElement('canvas');
-    cv.width = N; cv.height = N;
-    const ctx = cv.getContext('2d', { willReadFrequently: true });
-    const k = Math.min(N / img.naturalWidth, N / img.naturalHeight) || 1;
-    const w = Math.max(1, Math.round(img.naturalWidth * k)), h = Math.max(1, Math.round(img.naturalHeight * k));
-    ctx.drawImage(img, 0, 0, w, h);
-    const d = ctx.getImageData(0, 0, w, h).data;
-    // the background: the most common opaque colour along the border (logos on white or a flat colour)
-    const border = new Map();
-    const px = (x, y) => { const i = (y * w + x) * 4; return d[i + 3] < 200 ? null : rgbToHex(d[i], d[i + 1], d[i + 2]); };
-    for (let x = 0; x < w; x++) for (const y of [0, h - 1]) { const c = px(x, y); if (c) border.set(c, (border.get(c) || 0) + 1); }
-    for (let y = 0; y < h; y++) for (const x of [0, w - 1]) { const c = px(x, y); if (c) border.set(c, (border.get(c) || 0) + 1); }
-    let bgHex = null, bgN = 0; for (const [c, n] of border) if (n > bgN) { bgHex = c; bgN = n; }
-    if (bgN < (w + h)) bgHex = null; // only when the border is mostly one colour
-    const bins = new Map(); let total = 0;
-    for (let i = 0; i < d.length; i += 4) {
-      if (d[i + 3] < 128) continue;
-      const hex = rgbToHex(d[i], d[i + 1], d[i + 2]);
-      if (bgHex && dist(hex, bgHex) < 0.06) continue;
-      const [L, a, b] = rgbToOklab(d[i], d[i + 1], d[i + 2]);
-      const key = Math.round(L / 0.07) + ':' + Math.round(a / 0.035) + ':' + Math.round(b / 0.035);
-      const e = bins.get(key) || { n: 0, L: 0, a: 0, b: 0 }; e.n++; e.L += L; e.a += a; e.b += b; bins.set(key, e); total++;
-    }
-    let cols = [...bins.values()].map((e) => { const L = e.L / e.n, a = e.a / e.n, b = e.b / e.n; return { hex: rgbToHex(...oklabToLinear(L, a, b).map((v) => toGam(Math.min(1, Math.max(0, v))) * 255)), n: e.n, C: Math.hypot(a, b) }; }).sort((x, y) => y.n - x.n);
-    const merged = [];
-    for (const c of cols) { const m = merged.find((x) => dist(x.hex, c.hex) < 0.09); if (m) m.n += c.n; else merged.push({ ...c }); }
-    return merged.filter((c) => c.n / total > 0.03).slice(0, 6).map((c) => ({ hex: c.hex, share: c.n / total, C: c.C }));
-  }
-
-  // ---------- state ----------
-  const S = { logo: LOGOS[0], palette: [], seeds: [], tpl: 'clean', schemes: [], chosen: null };
-  const $ = (id) => document.getElementById(id);
-  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const SAFE_SEEDS = ['#1d4ed8', '#0f766e', '#b45309'];
-
-  function makeScheme(seedHex, recipeId) {
-    const s = { ...toLch(seedHex), hex: seedHex };
-    const r = R[recipeId], c = r.build(s);
-    const main = S.palette[0];
-    const logoC = main ? contrast(main.hex, c.head) : 3;
-    const checks = {
-      text: contrast(c.text, c.bg), muted: contrast(c.muted, c.bg), surfaceText: contrast(c.text, c.surface),
-      button: contrast(c.onacc, c.acc), buttonVsBg: contrast(c.acc, c.bg), logo: logoC,
-    };
-    const readable = c.fit.ok && checks.text >= 4.5 && checks.muted >= 4.5 && checks.surfaceText >= 4.5 && checks.button >= 4.5;
-    const logoOk = logoC >= 2;
-    const share = (S.palette.find((x) => x.hex === seedHex) || { share: 0 }).share; // the logo's main colour first
-    const score = 100 + share * 30 - dist(c.acc, seedHex) * 160 - (logoOk ? 0 : 25) - (c.fit.drift > 0.15 ? 10 : 0);
-    return { seed: seedHex, recipe: recipeId, recipeName: r.name, c, checks, readable, logoOk, drift: c.fit.drift, score };
-  }
-
-  function computeSuggestions() {
-    const tpl = TEMPLATES[S.tpl];
-    const all = [];
-    for (const seed of S.seeds) for (const rid of tpl.recipes) { const sc = makeScheme(seed, rid); if (sc.readable) all.push(sc); }
-    all.sort((a, b) => b.score - a.score);
-    // variety: at most two cards per recipe and per seed, up to six
-    const out = [], perR = {}, perS = {};
-    for (const sc of all) { if ((perR[sc.recipe] || 0) >= 2 || (perS[sc.seed] || 0) >= 2) continue; out.push(sc); perR[sc.recipe] = (perR[sc.recipe] || 0) + 1; perS[sc.seed] = (perS[sc.seed] || 0) + 1; if (out.length >= 6) break; }
-    for (const sc of all) { if (out.length >= Math.min(4, all.length)) break; if (!out.includes(sc)) out.push(sc); }
-    return out;
-  }
-
-  function vars(c, tplId) {
-    const t = TEMPLATES[tplId || S.tpl];
-    return `--s-bg:${c.bg};--s-surface:${c.surface};--s-text:${c.text};--s-muted:${c.muted};--s-border:${c.border};--s-head:${c.head};--s-headtext:${c.headtext};--s-acc:${c.acc};--s-onacc:${c.onacc};--s-img:${c.img};--s-font:${t.font};--r:${t.r}`;
-  }
-  function shopHtml(c, mini, logo, tplId) {
-    const L = logo || S.logo;
-    const items = L.items.map((n, i) => `<div class="p"><i></i><div><b>${esc(n)}</b><span>₹${[249, 199, 349][i]}</span></div></div>`).join('');
-    return `<div class="shopv${mini ? ' mini' : ''}" style="${vars(c, tplId)}" aria-hidden="${mini ? 'true' : 'false'}">
-      <div class="hd"><img src="${L.src}" alt=""><b>${esc(L.name)}</b><span>Shop · About · Cart</span></div>
-      <div class="hero"><h4>${esc(L.headline)}</h4><p>Made at home in small batches. Cash on delivery or UPI.</p><span class="cta">Shop now</span></div>
-      <div class="grid3">${items}</div><div class="ft">© ${esc(L.name)} · Powered by StoreEase</div></div>`;
-  }
-  function badgesHtml(sc) {
-    const b = [`<span class="bdg ok">Readable ✓</span>`];
-    b.push(sc.logoOk ? `<span class="bdg ok">Logo clear ✓</span>` : `<span class="bdg wa">Logo fades</span>`);
-    if (sc.drift > 0.15) b.push(`<span class="bdg wa">Shade changed</span>`);
-    return `<div class="badges">${b.join('')}</div>`;
-  }
-
-  // ---------- render ----------
-  function renderLogos() {
-    $('logos').innerHTML = LOGOS.map((l) => `<button type="button" class="logo-pick" data-id="${l.id}" aria-pressed="${S.logo.id === l.id}" aria-label="${esc(l.name)} logo"><img src="${l.src}" alt=""></button>`).join('')
-      + `<button type="button" class="logo-pick up" id="upBtn" aria-pressed="${S.logo.id === 'own'}">Upload<br>your logo</button>`;
-  }
-  function renderPalette() {
-    $('logoImg').src = S.logo.src;
-    $('logoPal').innerHTML = S.palette.map((c) => `<span class="c${S.seeds.includes(c.hex) ? ' seed' : ''}"><i style="background:${c.hex}"></i>${c.hex}<span>${Math.round(c.share * 100)}%</span></span>`).join('') || '<span class="hint">No colours found.</span>';
-    const chromatic = S.palette.filter((c) => c.C > 0.045);
-    $('palNote').innerHTML = chromatic.length
-      ? 'Colours with a green ring become brand colours. Black, white and grey parts are only used to check the logo stays visible.'
-      : 'This logo has no colour of its own, so the suggestions use three safe accent colours (blue, teal and amber). The owner can pick their own below.';
-    $('ownChips').innerHTML = '<span class="hint">From your logo:</span>' + (chromatic.length ? chromatic : S.palette).slice(0, 4).map((c) => `<button type="button" class="chipbtn" data-hex="${c.hex}"><i style="background:${c.hex}"></i>${c.hex}</button>`).join('');
-  }
-  function renderTpl() {
-    $('tplSeg').innerHTML = Object.entries(TEMPLATES).map(([id, t]) => `<button type="button" data-id="${id}" aria-pressed="${S.tpl === id}">${t.name}</button>`).join('');
-    const t = TEMPLATES[S.tpl];
-    $('tplNote').textContent = t.note + ' Recipes: ' + t.recipes.map((r) => R[r].name).join(', ') + '.';
-  }
-  function renderSugs() {
-    S.schemes = computeSuggestions();
-    if (!S.chosen || !S.schemes.some((s) => s.seed === S.chosen.seed && s.recipe === S.chosen.recipe)) S.chosen = S.schemes[0] || null;
-    $('sugs').innerHTML = S.schemes.map((sc, i) => {
-      const c = sc.c; const on = S.chosen && S.chosen.seed === sc.seed && S.chosen.recipe === sc.recipe && !S.chosen.custom;
-      return `<button type="button" class="sug" data-i="${i}" aria-pressed="${on}">${shopHtml(c, true)}
-        <div class="meta"><b>${esc(sc.recipeName)}</b><span class="hint">from ${sc.seed}${i === 0 ? ' · best match' : ''}</span>
-        <div class="sw5">${[c.head, c.bg, c.surface, c.acc, c.text].map((x) => `<i style="background:${x}"></i>`).join('')}</div>${badgesHtml(sc)}</div></button>`;
-    }).join('');
-    renderBig();
-    renderStrip();
-  }
-  function renderBig() {
-    const sc = S.chosen;
-    if (!sc) { $('bigPreview').innerHTML = ''; $('checks').innerHTML = ''; $('roles').innerHTML = ''; return; }
-    $('bigPreview').innerHTML = shopHtml(sc.c, false);
-    const k = sc.checks, f = (x) => x.toFixed(1) + ':1';
-    const row = (ok, label, detail) => `<div><span>${ok === true ? '✅' : ok === 'warn' ? '⚠️' : '❌'}</span><span><span class="k">${label}</span> <span class="hint">${detail}</span></span></div>`;
-    const drift = sc.drift > 0.15;
-    $('checks').innerHTML = `<b>${esc(sc.recipeName)}${sc.custom ? ' · exact button colour' : ''}</b>`
-      + row(k.text >= 4.5, 'Body text', `${f(k.text)} (needs 4.5:1)`)
-      + row(k.muted >= 4.5, 'Prices and hints', `${f(k.muted)} (needs 4.5:1)`)
-      + row(k.button >= 4.5, 'Button text', `${f(k.button)} (needs 4.5:1)`)
-      + row(k.buttonVsBg >= 3, 'Button stands out', `${f(k.buttonVsBg)} against the page (needs 3:1)`)
-      + row(sc.logoOk ? true : 'warn', 'Logo on the header', sc.logoOk ? `${f(k.logo)}, clearly visible` : `${f(k.logo)}: may fade; offer a light badge behind the logo`)
-      + row(drift ? 'warn' : true, 'True to the brand', drift ? `the button had to move from ${sc.seed} to ${sc.c.acc} to be readable` : `button ${sc.c.acc}, close to ${sc.seed}`);
-    const c = sc.c;
-    $('roles').innerHTML = '<b style="font-size:.86rem">The scheme</b>' + [['bg', c.bg], ['surface', c.surface], ['text', c.text], ['muted', c.muted], ['accent', c.acc], ['on-accent', c.onacc], ['head', c.head]].map(([n, v]) => `<div><i style="background:${v}"></i><code>--se-${n}</code><code>${v}</code></div>`).join('');
-  }
-  const TEST = [['red', '#d32f2f'], ['orange', '#ef6c00'], ['yellow', '#fbc02d'], ['lime', '#9ccc65'], ['green', '#2e7d32'], ['teal', '#00897b'], ['sky', '#4fc3f7'], ['navy', '#1a237e'], ['purple', '#6a1b9a'], ['pink', '#f48fb1'], ['brown', '#6d4c41'], ['black', '#111111']];
-  function renderStrip() {
-    const t = TEMPLATES[S.tpl];
-    const head = `<div class="r"><b>${esc(t.name)}</b>${TEST.map(([n, h]) => `<span class="hues"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${h};vertical-align:-1px"></i> ${n}</span>`).join('')}</div>`;
-    const saved = S.palette;
-    S.palette = []; // the strip tests the recipe with each colour; the logo check needs a real logo, so it's left to the owner's preview
-    const rows = t.recipes.map((rid) => `<div class="r"><b>${esc(R[rid].name)}</b>${TEST.map(([n, h]) => {
-      const sc = makeScheme(h, rid);
-      const mark = !sc.readable ? ['✗', 'var(--danger)'] : sc.drift > 0.15 ? ['~', 'var(--warn)'] : ['✓', 'var(--green-text)'];
-      return `<div class="tile" style="${vars(sc.c)}" title="${esc(R[rid].name)} + ${n}"><div class="th"></div><div class="tb"><span>Buy</span></div><em style="color:${mark[1]};background:var(--paper);border-radius:6px;padding:0 3px">${mark[0]}</em></div>`;
-    }).join('')}</div>`).join('');
-    S.palette = saved;
-    $('strip').innerHTML = head + rows;
-  }
-
-  // ---------- loading a logo ----------
-  function setLogo(logo) {
-    S.logo = logo; S.chosen = null;
-    renderLogos();
-    const img = new Image();
-    img.onload = () => {
-      let pal = null;
-      try { pal = extract(img); } catch (e) { pal = null; }
-      if (!pal || !pal.length) pal = (logo.known || []).map(([hex, w]) => ({ hex, share: w / 100, C: toLch(hex).C }));
-      S.palette = pal;
-      const chromatic = pal.filter((c) => c.C > 0.045).slice(0, 3).map((c) => c.hex);
-      S.seeds = chromatic.length ? chromatic : SAFE_SEEDS.slice();
-      renderPalette(); renderSugs();
-    };
-    img.onerror = () => { $('palNote').textContent = "That image couldn't be read. Try a PNG or JPG."; };
-    img.src = logo.src;
-  }
-
-  // ---------- events ----------
-  $('logos').addEventListener('click', (e) => {
-    const b = e.target.closest('button'); if (!b) return;
-    if (b.id === 'upBtn') { $('upload').click(); return; }
-    const l = LOGOS.find((x) => x.id === b.dataset.id); if (l) setLogo(l);
-  });
-  $('upload').addEventListener('change', () => {
-    const f = $('upload').files[0]; if (!f) return;
-    const r = new FileReader();
-    r.onload = () => setLogo({ id: 'own', name: 'Your shop', headline: 'Your products, your colours', items: ['Product one', 'Product two', 'Product three'], src: r.result, known: [] });
-    r.readAsDataURL(f);
-  });
-  $('tplSeg').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S.tpl = b.dataset.id; S.chosen = null; renderTpl(); renderSugs(); });
-  $('sugs').addEventListener('click', (e) => { const b = e.target.closest('.sug'); if (!b) return; S.chosen = S.schemes[+b.dataset.i]; [...$('sugs').children].forEach((x) => x.setAttribute('aria-pressed', String(x === b))); renderBig(); });
-
-  const validHex = (v) => /^#[0-9a-f]{6}$/i.test(v);
-  function useOwn(hex) {
-    if (!validHex(hex)) return;
-    $('ownColour').value = hex; $('ownHex').value = hex;
-    S.seeds = [hex].concat(S.seeds.filter((x) => x !== hex)).slice(0, 3);
-    S.chosen = null; renderPalette(); renderSugs();
-    // put the owner's colour first: pick the best card made from it
-    const mine = S.schemes.find((s) => s.seed === hex) || makeScheme(hex, TEMPLATES[S.tpl].recipes[0]);
-    S.chosen = mine; renderSugs();
-    document.getElementById('sugs').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
-  $('ownColour').addEventListener('input', () => { $('ownHex').value = $('ownColour').value; });
-  $('ownHex').addEventListener('input', () => { if (validHex($('ownHex').value)) $('ownColour').value = $('ownHex').value; });
-  $('ownApply').addEventListener('click', () => useOwn($('ownColour').value));
-  $('ownChips').addEventListener('click', (e) => { const b = e.target.closest('.chipbtn'); if (b) useOwn(b.dataset.hex); });
-
-  function advState() {
-    const hex = $('advColour').value, on = contrast(hex, '#ffffff') >= contrast(hex, '#141414') ? '#ffffff' : '#141414', r = contrast(hex, on);
-    const b = $('advBadge');
-    b.className = 'bdg ' + (r >= 4.5 ? 'ok' : r >= 3 ? 'wa' : 'bad');
-    b.textContent = r >= 4.5 ? `Button text readable (${r.toFixed(1)}:1)` : `Button text too faint (${r.toFixed(1)}:1, needs 4.5)`;
-    return { hex, on, r };
-  }
-  $('advColour').addEventListener('input', advState);
-  $('advFix').addEventListener('click', () => {
-    const base = S.chosen ? S.chosen.c.bg : '#ffffff';
-    const f = fitAccent($('advColour').value, base);
-    $('advColour').value = f.acc; advState();
-  });
-  $('advApply').addEventListener('click', () => {
-    if (!S.chosen) return;
-    const { hex, on } = advState();
-    const c = { ...S.chosen.c, acc: hex, onacc: on };
-    if (S.chosen.c.head === S.chosen.c.acc) { c.head = hex; c.headtext = on; }
-    const sc = { ...S.chosen, c, custom: true };
-    sc.checks = { ...sc.checks, button: contrast(on, hex), buttonVsBg: contrast(hex, c.bg), logo: S.palette[0] ? contrast(S.palette[0].hex, c.head) : 3 };
-    sc.logoOk = sc.checks.logo >= 2; sc.drift = dist(hex, sc.seed) > 0.12 ? 0.2 : 0;
-    S.chosen = sc; [...$('sugs').children].forEach((x) => x.setAttribute('aria-pressed', 'false')); renderBig();
-  });
-
-  // ---------- the plain-language explainers ----------
-  function renderExplainers() {
-    const red = '#c62828', P = LOGOS[0];
-    const saved = S.palette; S.palette = [];
-    // contrast examples
-    const ex = [['#1a1a1a', '#ffffff', 'Dark text on white'], ['#a3a3a3', '#ffffff', 'Light grey on white'], ['#ffffff', '#f5b700', 'White on yellow'], [fitAccent('#f5b700', '#ffffff').on, fitAccent('#f5b700', '#ffffff').acc, 'Dark text on deeper yellow (mustard)']];
-    $('cxDemo').innerHTML = ex.map(([fg, bg, t]) => { const r = contrast(fg, bg), ok = r >= 4.5; return `<div><b class="s" style="color:${fg};background:${bg}">Shop now</b><span><b>${r.toFixed(1)}</b> ${ok ? '✅ easy to read' : '❌ too faint'} <span class="hint">· ${t}</span></span></div>`; }).join('');
-    // shade ladder
-    const s0 = toLch(red), steps = [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.88, 0.94, 0.98];
-    let near = 0; steps.forEach((L, i) => { if (Math.abs(L - s0.L) < Math.abs(steps[near] - s0.L)) near = i; });
-    const ladder = steps.map((L, i) => `<i class="${i === near ? 'me' : ''}" style="background:${i === near ? red : lch(L, s0.C, s0.h)}" title="${i === near ? 'the logo red' : ''}"></i>`).join('');
-    $('ladderDemo').innerHTML = ladder; $('howLadder').innerHTML = ladder;
-    $('howLogo').innerHTML = `<div class="lg"><img src="${P.src}" alt="Priya's Pickles logo"></div><div class="pal">${P.known.map(([h, w]) => `<span class="c${h === red ? ' seed' : ''}"><i style="background:${h}"></i>${h}<span>${h === red ? 'brand colour' : h === '#3e2723' ? 'near-black' : 'second colour'}</span></span>`).join('')}</div>`;
-    // fix demo
-    const y = fitAccent('#f5b700', '#ffffff');
-    $('fixDemo').innerHTML = `<figure><span class="b" style="background:#f5b700;color:#fff">Shop now</span>Sunny's yellow: ${contrast('#ffffff', '#f5b700').toFixed(1)} ❌</figure><span style="font-weight:800">→</span><figure><span class="b" style="background:${y.acc};color:${y.on}">Shop now</span>nearest readable shade: ${contrast(y.on, y.acc).toFixed(1)} ✅</figure>`;
-    // one recipe, three shops
-    const trio = [[LOGOS[0], '#c62828'], [LOGOS[2], '#1a237e'], [LOGOS[3], '#f4a6b8']];
-    $('trioShops').innerHTML = trio.map(([L, h]) => { const sc = makeScheme(h, 'clean'); return `<figure>${shopHtml(sc.c, true, L, 'clean')}<figcaption><b>${esc(L.name)}</b> · brand ${h}${dist(sc.c.acc, h) > 0.03 ? ` → button ${sc.c.acc}` : ''}</figcaption></figure>`; }).join('');
-    $('trioRecipes').innerHTML = ['clean', 'tint', 'bold'].map((rid) => { const sc = makeScheme(red, rid); return `<figure>${shopHtml(sc.c, true, P, 'clean')}<figcaption><b>${R[rid].name}</b></figcaption></figure>`; }).join('');
-    // the five jobs
-    const jc = makeScheme(red, 'tint').c;
-    $('jobWrap').innerHTML = shopHtml(jc, false, P, 'clean');
-    S.palette = saved;
-    const JOBS = [['.hd span', 'Header', 'the bar behind the logo and the menu'], ['.shopv', 'Page', 'the background of the whole page'], ['.p', 'Cards', 'the boxes around each product'], ['.hero h4', 'Text', 'headings, product names, prices'], ['.cta', 'Button', 'what shoppers tap: the strongest colour on the page']];
-    $('jobList').innerHTML = JOBS.map(([, t, d], i) => `<button type="button" data-i="${i}" aria-pressed="false"><b class="n">${i + 1}</b><b>${t}</b><span>${d}</span></button>`).join('');
-    const place = () => {
-      const wrap = $('jobWrap'), box = wrap.getBoundingClientRect();
-      wrap.querySelectorAll('.dot').forEach((d) => d.remove());
-      JOBS.forEach(([sel], i) => {
-        const el = wrap.querySelector(sel); if (!el) return;
-        let r = el.getBoundingClientRect(), x, yy;
-        if (i === 3) { const rg = document.createRange(); rg.selectNodeContents(el); r = rg.getBoundingClientRect(); }
-        if (i === 0) { x = r.left - box.left - 18; yy = r.top - box.top + r.height / 2; }          // left of the menu
-        else if (i === 1) { x = r.right - box.left - 24; yy = r.top - box.top + r.height * 0.42; } // empty page area
-        else if (i === 2) { x = r.right - box.left - 16; yy = r.top - box.top + 14; }             // corner of a card
-        else { x = r.right - box.left + 18; yy = r.top - box.top + r.height / 2; }                // right of the text / button
-        const d = document.createElement('span'); d.className = 'dot'; d.textContent = i + 1; d.style.left = x + 'px'; d.style.top = yy + 'px'; wrap.appendChild(d);
-      });
-    };
-    place(); window.addEventListener('resize', place);
-    $('jobList').addEventListener('click', (e) => {
-      const b = e.target.closest('button'); if (!b) return;
-      const on = b.getAttribute('aria-pressed') !== 'true';
-      $('jobList').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', 'false'));
-      $('jobWrap').querySelectorAll('.hit').forEach((x) => x.classList.remove('hit'));
-      if (on) { b.setAttribute('aria-pressed', 'true'); const sel = +b.dataset.i === 0 ? '.hd' : JOBS[+b.dataset.i][0]; $('jobWrap').querySelectorAll(sel).forEach((x) => x.classList.add('hit')); }
-    });
-  }
-
-  // ---------- recipe builder ----------
-  const MENU = {
-    page:   { label: 'Page', help: 'the background', opts: { white: 'White', offwhite: 'Off-white', 'brand-tint': 'Very light brand tint', 'dark-brand': 'Very dark brand', 'near-black': 'Near-black' } },
-    cards:  { label: 'Cards', help: 'boxes around products', opts: { white: 'White', 'light-grey': 'Light grey', 'brand-tint': 'Light brand tint', 'dark-grey': 'Dark grey', 'dark-brand': 'Dark brand' } },
-    text:   { label: 'Text', help: 'headings, names, prices', opts: { auto: 'Automatic (recommended)', 'dark-brand': 'Dark brand colour' } },
-    button: { label: 'Button', help: 'what shoppers tap', opts: { brand: 'Brand colour', 'dark-brand': 'Dark brand colour', 'near-black': 'Near-black' } },
-    header: { label: 'Header', help: 'the bar behind the logo', opts: { page: 'Same as the page', brand: 'Brand colour', 'brand-tint': 'Light brand tint', 'near-black': 'Near-black' } },
-  };
-  const PRESETS = {
-    'Clean white': { page: 'white', cards: 'light-grey', text: 'auto', button: 'brand', header: 'page' },
-    'Soft brand tint': { page: 'brand-tint', cards: 'brand-tint', text: 'dark-brand', button: 'brand', header: 'brand-tint' },
-    'Bold header': { page: 'white', cards: 'light-grey', text: 'auto', button: 'brand', header: 'brand' },
-    'Dark with brand accent': { page: 'dark-brand', cards: 'dark-brand', text: 'auto', button: 'brand', header: 'near-black' },
-  };
-  const RB = { name: 'Clean white', ch: { ...PRESETS['Clean white'] } };
-  function shade(key, s, role) {
-    const t = (L, c) => lch(L, Math.min(s.C, c), s.h), n = (L) => lch(L, 0.006, s.h);
-    switch (key) {
-      case 'white': return n(0.995);
-      case 'offwhite': return n(0.975);
-      case 'light-grey': return n(0.955);
-      case 'brand-tint': return role === 'cards' ? t(0.935, 0.045) : role === 'header' ? t(0.92, 0.05) : t(0.975, 0.025);
-      case 'dark-brand': return role === 'cards' ? t(0.26, 0.04) : role === 'text' ? t(0.25, 0.07) : role === 'button' ? t(0.32, 0.12) : t(0.19, 0.03);
-      case 'dark-grey': return n(0.27);
-      case 'near-black': return n(0.17);
-    }
-    return n(0.99);
-  }
-  function buildRecipe(seedHex, ch) {
-    const s = { ...toLch(seedHex), hex: seedHex };
-    const bg = shade(ch.page, s, 'page'), surface = shade(ch.cards, s, 'cards');
-    const dark = lum(bg) < 0.2;
-    const autoText = dark ? lch(0.96, 0.01, s.h) : lch(0.22, 0.02, s.h);
-    const text = ch.text === 'auto' ? autoText : shade('dark-brand', s, 'text');
-    const muted = lum(surface) < 0.2 ? lch(0.78, 0.02, s.h) : lch(0.45, 0.02, s.h);
-    let acc, on, drift = 0, ok = true;
-    if (ch.button === 'brand') { const f = fitAccent(seedHex, bg); acc = f.acc; on = f.on; drift = f.drift; ok = f.ok; }
-    else { acc = ch.button === 'near-black' ? lch(dark ? 0.9 : 0.17, 0.006, s.h) : shade('dark-brand', s, 'button'); on = contrast(acc, '#ffffff') >= contrast(acc, '#141414') ? '#ffffff' : '#141414'; }
-    let head = ch.header === 'page' ? bg : ch.header === 'brand' ? acc : shade(ch.header, s, 'header');
-    const headtext = contrast(head, '#ffffff') >= contrast(head, '#141414') ? '#ffffff' : lch(0.22, 0.02, s.h);
-    const c = { bg, surface, text, muted, border: dark ? lch(0.33, 0.03, s.h) : lch(0.9, 0.01, s.h), head, headtext, img: lum(surface) < 0.2 ? lch(0.35, Math.min(s.C, 0.06), s.h) : lch(0.88, Math.min(s.C, 0.06), s.h), acc, onacc: on };
-    const fails = [];
-    if (contrast(text, bg) < 4.5) fails.push('text on the page');
-    if (contrast(text, surface) < 4.5) fails.push('text on the cards');
-    if (contrast(muted, surface) < 4.5) fails.push('prices on the cards');
-    if (!ok || contrast(on, acc) < 4.5) fails.push('button text');
-    if (contrast(acc, bg) < 3) fails.push('button vs page');
-    return { c, fails, drift };
-  }
-  function renderBuilder() {
-    $('rbPresets').innerHTML = Object.keys(PRESETS).map((n) => `<button type="button" class="btn${RB.name === n ? ' go' : ''}" data-n="${esc(n)}">${esc(n)}</button>`).join('');
-    $('rbForm').innerHTML = `<label>Recipe name<input id="rbName" value="${esc(RB.name)}" maxlength="30"><span>what owners see on the card</span></label>` + Object.entries(MENU).map(([job, m]) => `<label>${m.label}<select data-job="${job}">${Object.entries(m.opts).map(([k, v]) => `<option value="${k}"${RB.ch[job] === k ? ' selected' : ''}>${v}</option>`).join('')}</select><span>${m.help}</span></label>`).join('');
-    renderBuilderOut();
-  }
-  function renderBuilderOut() {
-    const shops = [[LOGOS[0], '#c62828'], [LOGOS[2], '#1a237e'], [LOGOS[1], '#f5b700']];
-    $('rbShops').innerHTML = shops.map(([L, h]) => {
-      const r = buildRecipe(h, RB.ch);
-      const verdict = r.fails.length ? `<span class="bdg bad">✗ hard to read: ${esc(r.fails.join(', '))}</span>` : `<span class="bdg ok">✓ readable</span>`;
-      const moved = !r.fails.length && dist(r.c.acc, h) > 0.03 && RB.ch.button === 'brand' ? `<span class="bdg wa">button shade adjusted: ${r.c.acc}</span>` : '';
-      return `<figure>${shopHtml(r.c, true, L, 'clean')}<figcaption><b>${esc(L.name)}</b> · brand ${h}<div class="rbres">${verdict}${moved}</div></figcaption></figure>`;
-    }).join('');
-    const id = (RB.name || 'my-recipe').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'my-recipe';
-    $('rbJson').textContent = JSON.stringify({ id, name: RB.name || 'My recipe', ...RB.ch }, null, 2);
-  }
-  $('rbPresets').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; RB.name = b.dataset.n; RB.ch = { ...PRESETS[b.dataset.n] }; renderBuilder(); });
-  $('rbForm').addEventListener('change', (e) => { const sel = e.target.closest('select'); if (!sel) return; RB.ch[sel.dataset.job] = sel.value; if (PRESETS[RB.name] && JSON.stringify(PRESETS[RB.name]) !== JSON.stringify(RB.ch)) { RB.name = 'My recipe'; $('rbName').value = RB.name; $('rbPresets').querySelectorAll('.btn').forEach((x) => x.classList.remove('go')); } renderBuilderOut(); });
-  $('rbForm').addEventListener('input', (e) => { if (e.target.id === 'rbName') { RB.name = e.target.value; renderBuilderOut(); } });
-
-  renderTpl(); advState(); setLogo(LOGOS[0]); renderExplainers(); renderBuilder();
-})();
-</script>
-
-<script>
-(() => {
-  const $ = (id) => document.getElementById(id);
-  // ---- developer steps ----
-  const steps = [
-    ['Run the skill', 'on the template folder', '$ /parameterize-template templates/clean-store\n<span class="ok">✓</span> found 14 hard-coded texts, 3 images, 6 colours, 1 font\n<span class="ok">✓</span> rewrote them to read parameters (brand colour and logo by default)'],
-    ['API check (hold)', 'does the engine offer what it uses?', '<span class="ok">✓</span> store details, categories, products, search, cart, checkout, account, orders\n<span class="dim">✗</span> wishlist: the engine has no wishlist API\n<span class="dim">HOLD:</span> wrote NEEDS-API.md (what, why, data shape). Nothing else runs until it is decided.'],
-    ['Review the parameters', 'keep, rename, limit or remove', '<span class="ok">✓</span> params.json: 5 sections, 23 fields\n  Home banner → Headline (text, up to 60 characters, default: the store name)\n  Home banner → Photo (image, default: none)\n<span class="dim">Developer reads each one and confirms.</span>'],
-    ['Recipes (new)', 'the skill writes two to four', '<span class="ok">✓</span> colours.recipes: "Clean" (light), "Tint" (light), "Bold header" (light), "Night" (dark)\n<span class="dim">Role variables only (--se-bg, --se-accent…). No hard-coded colours left.</span>'],
-    ['Try on logos (new)', 'one logo, or all of them', '$ npm run recipes -- clean-store --logo kala-studio\n  Clean ✓   Tint ✓   Bold header ✓   Night ✓\n$ npm run recipes -- clean-store --all\n<span class="ok">✓</span> 4 recipes × 18 logos: 70 ✓, 2 ~, 0 ✗ (contact sheet written)'],
-    ['Check and open a PR', 'the pipeline runs the same', '$ npm run check -- clean-store\n<span class="ok">✓</span> builds, renders full and empty shop, colours readable, Lighthouse ≥ 90\n<span class="dim">PR opened; on merge the version is built and the report goes to the admin.</span>']
-  ];
-  let cur = 0;
-  function drawFlow() {
-    $('dfSteps').innerHTML = steps.map((t, i) => (i ? '<span class="arr">→</span>' : '') + '<button type="button" class="step' + (i === cur ? ' g' : '') + '" data-i="' + i + '" aria-pressed="' + (i === cur) + '" style="font:inherit;cursor:pointer;text-align:left"><b>' + t[0] + '</b><span>' + t[1] + '</span></button>').join('');
-    $('dfTerm').innerHTML = steps[cur][2];
-  }
-  $('dfSteps').addEventListener('click', (e) => { const b = e.target.closest('button[data-i]'); if (b) { cur = +b.dataset.i; drawFlow(); } });
-  drawFlow();
-
-  // ---- colour helpers (illustration only: the real code is in the template SDK) ----
-  const h2r = (h) => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
-  const r2h = (a) => '#' + a.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
-  const mix = (a, b, t) => { const x = h2r(a), y = h2r(b); return r2h(x.map((v, i) => v + (y[i] - v) * t)); };
-  const lum = (h) => { const c = h2r(h).map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
-  const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
-  const onTop = (bg) => (cr('#ffffff', bg) >= cr('#111111', bg) ? '#ffffff' : '#111111');
-  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const LOGOS = [['Red kitchen', '#c62828'], ['Sunny yellow', '#f5b700'], ['Deep navy', '#1a237e'], ['Soft pink', '#f4a6b8'], ['Black and white', '#111111'], ['Leaf green', '#2e7d32'], ['Teal studio', '#00796b'], ['Purple craft', '#6a1b9a'], ['Orange bakes', '#ef6c00'], ['Brown coffee', '#5d4037']];
-  const RECIPES = ['Clean', 'Tint', 'Bold header', 'Night'];
-  function build(recipe, brand) {
-    let bg = '#ffffff', head = '#ffffff', text = '#1b1b1b', card = '#f6f6f6', acc = brand;
-    if (recipe === 'Tint') { bg = mix(brand, '#ffffff', 0.92); card = '#ffffff'; head = mix(brand, '#ffffff', 0.85); }
-    if (recipe === 'Bold header') { head = brand; }
-    if (recipe === 'Night') { bg = '#101114'; card = '#1b1d22'; head = '#101114'; text = '#f2f2f2'; }
-    for (let i = 0; i < 12 && cr(acc, bg) < 3; i++) acc = recipe === 'Night' ? mix(acc, '#ffffff', 0.15) : mix(acc, '#000000', 0.12);
-    return { head, bg, card, text, acc };
-  }
-  const full = (c) => ({ ...c, headText: onTop(c.head), onAcc: onTop(c.acc) });
-  const checksOf = (c) => { const f = full(c); return [['Text on the page', cr(f.text, f.bg), 4.5], ['Text on the cards', cr(f.text, f.card), 4.5], ['Button text', cr(f.onAcc, f.acc), 4.5], ['Button against the page', cr(f.acc, f.bg), 3], ['Header text', cr(f.headText, f.head), 4.5]]; };
-  const readable = (c) => checksOf(c).every((x) => x[1] >= x[2]);
-  function fixIt(c) {
-    const n = { ...c }; const f = full(n);
-    if (cr(f.text, f.bg) < 4.5) n.text = onTop(f.bg);
-    if (cr(f.text, f.card) < 4.5) n.card = cr(f.text, '#ffffff') > cr(f.text, '#000000') ? '#ffffff' : '#000000';
-    for (let i = 0; i < 14 && cr(n.acc, n.bg) < 3; i++) n.acc = lum(n.bg) > 0.4 ? mix(n.acc, '#000000', 0.12) : mix(n.acc, '#ffffff', 0.12);
-    return n;
-  }
-  // ---- the editor mock-up ----
-  const S = { mode: 'admin', tab: 'logos', li: 0, sel: { k: 'gen', i: 0 }, saved: [], cols: null, dev: 'd' };
-  const brand = () => LOGOS[S.mode === 'cust' ? 0 : S.li][1];
-  const lname = () => (S.mode === 'cust' ? 'Your shop' : LOGOS[S.li][0]);
-  const setGen = (i) => { S.sel = { k: 'gen', i }; S.cols = build(RECIPES[i], brand()); };
-  setGen(0);
-  const KEYS = [['head', 'Header'], ['bg', 'Page'], ['card', 'Cards'], ['text', 'Text'], ['acc', 'Button']];
-  const sq = (c) => { const f = full(c); return [c.head, f.headText, c.bg, c.card, c.text, c.acc].map((x) => '<i style="background:' + x + '"></i>').join(''); };
-  function drawLeft() {
-    $('edWho').textContent = S.mode === 'admin' ? 'The admin tries things; nothing is kept.' : 'The owner sees only their own logo and their own saved recipes.';
-    const tabs = $('edTab').querySelectorAll('button');
-    tabs[0].hidden = S.mode === 'cust';
-    if (S.mode === 'cust' && S.tab === 'logos') S.tab = 'rec';
-    tabs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === S.tab)));
-    $('edLogos').hidden = S.tab !== 'logos'; $('edRec').hidden = S.tab !== 'rec'; $('edPar').hidden = S.tab !== 'par';
-    $('edLogos').innerHTML = LOGOS.map((l, i) => '<button type="button" class="edc" data-i="' + i + '" aria-pressed="' + (i === S.li) + '"><span class="lg" style="background:' + l[1] + ';color:' + onTop(l[1]) + '">' + esc(l[0].split(' ')[0]) + '</span><b>' + esc(l[0]) + '</b></button>').join('');
-    let cards = RECIPES.map((r, i) => '<button type="button" class="edc" data-g="' + i + '" aria-pressed="' + (S.sel.k === 'gen' && S.sel.i === i) + '"><b>' + r + '</b><span class="sw">' + sq(build(r, brand())) + '</span></button>').join('');
-    if (S.mode === 'cust') cards += S.saved.map((r) => '<button type="button" class="edc" data-s="' + r.id + '" aria-pressed="' + (S.sel.k === 'saved' && S.sel.id === r.id) + '"><b>' + esc(r.name) + '</b><span class="sw">' + sq(r.cols) + '</span><small>yours</small></button>').join('');
-    if (S.sel.k === 'custom') cards += '<button type="button" class="edc" aria-pressed="true"><b>Custom</b><span class="sw">' + sq(S.cols) + '</span><small>' + (S.mode === 'cust' ? 'not saved yet' : 'preview only') + '</small></button>';
-    $('edRecCards').innerHTML = cards;
-    $('edSave').hidden = !(S.mode === 'cust' && S.sel.k === 'custom');
-    $('edRecNote').textContent = S.mode === 'cust' ? 'You can keep up to 10 recipes of your own (' + S.saved.length + ' saved). Only you can see them.' : 'Designer recipes follow the logo you pick. The admin does not see any shop\'s saved recipes.';
-    $('edParNote').textContent = S.mode === 'cust' ? 'Change a colour and a Custom card appears in Recipes. Save it there to keep it.' : 'The admin can change anything here to see the template behave. Nothing is saved.';
-    $('edCols').innerHTML = KEYS.map((k) => '<label>' + k[1] + '<input type="color" data-k="' + k[0] + '" value="' + S.cols[k[0]] + '" aria-label="' + k[1] + ' colour"></label>').join('');
-    const ch = checksOf(S.cols), ok = ch.every((x) => x[1] >= x[2]);
-    $('edChecks').innerHTML = '<b>' + (ok ? '✓ Readable' : '✗ Not readable') + '</b> ' + ch.map((c) => (c[1] >= c[2] ? '✓' : '✗') + ' ' + c[0] + ' ' + c[1].toFixed(1)).join(' · ') + (ok ? '' : ' <button type="button" class="btn" id="edFix">Fix it</button>');
-    $('edSaveBtn').disabled = !ok || S.saved.length >= 10;
-  }
-  function drawPrev() {
-    const f = full(S.cols), w = { d: '100%', t: '78%', m: '44%' }[S.dev];
-    $('edPrev').style.width = w;
-    const about = esc($('edAbout').value).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
-    $('edPrev').innerHTML = '<div class="ph" style="background:' + f.head + ';color:' + f.headText + '"><span>' + esc(lname()) + '</span><span>Cart</span></div><div class="pb" style="background:' + f.bg + ';color:' + f.text + '">' + ($('edBan').checked ? '<div class="ban" style="background:' + f.card + '">' + esc($('edHead').value) + '</div>' : '') + '<div class="pg">' + ['Pickle', 'Jam', 'Chutney'].map((n) => '<div class="pc" style="background:' + f.card + '"><i style="background:' + f.text + '"></i><span>' + n + '</span><span class="bt" style="background:' + f.acc + ';color:' + f.onAcc + '">Add</span></div>').join('') + '</div><div>' + about + '</div></div>';
-  }
-  const draw = () => { drawLeft(); drawPrev(); };
-  $('edMode').addEventListener('click', (e) => { const b = e.target.closest('button[data-v]'); if (!b) return; [].forEach.call($('edMode').querySelectorAll('button'), (x) => x.setAttribute('aria-pressed', String(x === b))); S.mode = b.dataset.v; setGen(0); draw(); });
-  $('edTab').addEventListener('click', (e) => { const b = e.target.closest('button[data-v]'); if (b) { S.tab = b.dataset.v; draw(); } });
-  $('edDev').addEventListener('click', (e) => { const b = e.target.closest('button[data-v]'); if (!b) return; [].forEach.call($('edDev').querySelectorAll('button'), (x) => x.setAttribute('aria-pressed', String(x === b))); S.dev = b.dataset.v; drawPrev(); });
-  $('edLogos').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b) return; S.li = +b.dataset.i; if (S.sel.k === 'gen') setGen(S.sel.i); draw(); });
-  $('edRecCards').addEventListener('click', (e) => {
-    const g = e.target.closest('[data-g]'), s = e.target.closest('[data-s]');
-    if (g) setGen(+g.dataset.g);
-    else if (s) { const r = S.saved.find((x) => x.id === +s.dataset.s); S.sel = { k: 'saved', id: r.id }; S.cols = { ...r.cols }; }
-    draw();
-  });
-  $('edCols').addEventListener('input', (e) => { const k = e.target.dataset.k; if (!k) return; S.cols = { ...S.cols, [k]: e.target.value }; S.sel = { k: 'custom' }; drawLeftKeepFocus(k); drawPrev(); });
-  function drawLeftKeepFocus(k) { const keep = S.tab; drawLeft(); const el = $('edCols').querySelector('[data-k="' + k + '"]'); if (el && keep === 'par') el.focus(); }
-  $('edChecks').addEventListener('click', (e) => { if (e.target.id === 'edFix') { S.cols = fixIt(S.cols); S.sel = { k: 'custom' }; draw(); } });
-  $('edSaveBtn').addEventListener('click', () => { const n = $('edName').value.trim(); if (!n || !readable(S.cols) || S.saved.length >= 10) return; const id = Date.now(); S.saved.push({ id, name: n, cols: { ...S.cols } }); S.sel = { k: 'saved', id }; $('edName').value = ''; draw(); });
-  ['edHead', 'edBan', 'edAbout'].forEach((id) => $(id).addEventListener('input', drawPrev));
-  draw();
+(()=>{
+const LOOKS=[{id:'white',name:'Clean white',page:'white',head:'page'},{id:'tint',name:'Soft tint',page:'tint',head:'tint'},{id:'night',name:'Night',page:'dark',head:'page'},{id:'bold',name:'Bold header',page:'white',head:'brand'}];
+const N={bg:'Page',surface:'Cards',text:'Text',muted:'Small text',accent:'Button','on-accent':'Text on a button',head:'Header','head-text':'Text on the header',border:'Lines','image-tint':'Behind photos'};
+const $=id=>document.getElementById(id);let brand='#c8102e',look='white',s;
+const mini=(q,id,name)=>`<button type="button" data-l="${id}" aria-pressed="${look===id}"><span class="m" style="background:${q.bg}"><u style="background:${q.head}"></u><s style="background:${q.accent}"></s></span>${name}</button>`;
+function draw(){
+ $('looks').innerHTML=LOOKS.map(r=>mini(SE.buildScheme(r,brand).scheme,r.id,r.name)).join('')+(look==='custom'?mini(s,'custom','Custom'):'');
+ paint();
+ $('ten').innerHTML=Object.keys(N).map(k=>`<label><input type="color" data-c="${k}" value="${s[k]}">${N[k]}</label>`).join('');
+}
+function paint(){
+ $('shop').innerHTML=`<div class="hd" style="background:${s.head};color:${s['head-text']}"><span>Priya’s Bakes</span><span>Shop · Cart</span></div><div class="bd" style="background:${s.bg};color:${s.text}"><h4>Fresh things, made at home</h4><p style="color:${s.muted}">Order today, delivered on Saturday.</p><span class="bt" style="background:${s.accent};color:${s['on-accent']}">Order now</span><div class="cs">${['Almond cake ₹450','Honey jar ₹250'].map(t=>`<div style="background:${s.surface};border-color:${s.border}"><div class="ph" style="background:${s['image-tint']}"></div>${t}</div>`).join('')}</div></div>`;
+ const bad=SE.checkScheme(s).filter(c=>!c.pass);$('fix').hidden=!bad.length;
+ $('say').textContent=bad.length?`Hard to read: ${bad.map(c=>c.label.toLowerCase()).join(', ')}. This cannot be saved or published.`:'Everything can be read.';
+}
+const pick=id=>{look=id;if(id!=='custom')s={...SE.buildScheme(LOOKS.find(r=>r.id===id),brand).scheme}};
+$('looks').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;pick(b.dataset.l);draw();document.querySelector(`[data-l="${look}"]`)?.focus()});
+$('brand').addEventListener('input',e=>{brand=e.target.value;pick(look);draw()});
+$('ten').addEventListener('input',e=>{s[e.target.dataset.c]=e.target.value;look='custom';paint()});
+$('ten').addEventListener('change',draw);
+$('fix').addEventListener('click',()=>{s={...SE.fixScheme(s)};look='custom';draw()});
+pick('white');draw();
 })();
 </script>
 <script src="assets/site.js"></script><script src="assets/shell.js"></script>

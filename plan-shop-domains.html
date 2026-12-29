@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A shop's own domain · StoreEase Handbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+<link rel="stylesheet" href="assets/billing.css">
+<style>
+main section>.tbl,main section>.flow,main section>.prose,main section>.callout,main section>.grid,main section>h3{margin-top:14px}
+.recs{display:grid;gap:8px}.rec{font-family:var(--mono);font-size:.82rem;background:var(--chip);border-radius:12px;padding:10px 12px;overflow-wrap:anywhere}.demo input[type=text]{font:inherit;padding:8px 12px;border:2px solid var(--fg);border-radius:12px;background:var(--paper);color:var(--fg);width:100%}
+</style>
+</head>
+<body>
+<div class="frame">
+<aside class="side"></aside>
+<main>
+<header class="top">
+  <span class="eyebrow">Backend modules · built, without the padlock</span>
+  <h1>A shop's own domain</h1>
+  <p class="lead">How an owner adds an address such as <code>shop.priyasweets.com</code>, how StoreEase proves it is theirs, and what the daily check does.</p>
+</header>
+
+<section>
+  <div class="sec-head"><h2>What works today, and what does not</h2></div>
+  <div class="grid g2"><div class="card"><h3>Built</h3><ul><li>The <b>Custom domain</b> page in the dashboard</li><li>The proof that the domain is the owner's</li><li>The backend answers shop requests on that address</li><li>A daily check that the proof is still there</li></ul></div><div class="card"><h3>Not built yet</h3><ul><li>The certificate (padlock) for each domain and the AWS set-up behind it</li><li>The rule that only the ₹999 plan has it</li></ul><p>Both are in the plan <a href="plan-custom-domains.html">Custom domains with HTTPS</a>. Until then a shop cannot really open on its own domain.</p></div></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>How an owner adds one</h2></div>
+  <div class="flow">
+    <div class="step"><b>Enter it</b><span>for example <code>shop.priyasweets.com</code></span></div><span class="arr">→</span>
+    <div class="step"><b>Two records</b><span>StoreEase shows a TXT and a CNAME to copy</span></div><span class="arr">→</span>
+    <div class="step"><b>Add them</b><span>where the domain was bought</span></div><span class="arr">→</span>
+    <div class="step"><b>Check now</b><span>StoreEase looks for the TXT</span></div><span class="arr">→</span>
+    <div class="step g"><b>Verified</b><span>the address belongs to the shop</span></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Record</th><th>Its job</th></tr></thead>
+    <tbody>
+      <tr><td><b>TXT</b> on <code>_storeease.</code> + the name</td><td>Proof. It holds a secret code, and only the owner of the domain can add it</td></tr>
+      <tr><td><b>CNAME</b> on the name</td><td>Sends visitors to us. It is reported, but not needed for the proof</td></tr>
+    </tbody></table></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Try it</h2><p>Tick what the owner has done and press Check now. An example; nothing is looked up.</p></div>
+  <div class="demo">
+    <div>
+      <label>The address the owner wants<input type="text" id="dm" value="shop.priyasweets.com" autocomplete="off" spellcheck="false"></label>
+      <p class="hint" id="dmErr" aria-live="polite"></p>
+      <div class="recs" id="recs"></div>
+    </div>
+    <div>
+      <label><input type="checkbox" id="txt"> The owner added the TXT record</label>
+      <label><input type="checkbox" id="cn"> The owner added the CNAME record</label>
+      <div class="row"><button type="button" class="btn go" id="chk">Check now</button></div>
+      <p id="res" aria-live="polite"><b>Pending.</b> Nothing was checked yet.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>The rules</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Rule</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td><b>Owner only</b></td><td>Staff cannot add, check or remove a domain</td></tr>
+      <tr><td><b>One for each shop</b></td><td>And a domain belongs to one shop only</td></tr>
+      <tr><td><b>Subdomains only</b></td><td><code>shop.</code> or <code>www.</code>; a bare domain cannot have a CNAME</td></tr>
+      <tr><td><b>The StoreEase address stays</b></td><td><code>priya.storeease.in</code> keeps working beside it</td></tr>
+      <tr><td><b>Only the shop</b></td><td>The dashboard and staff sign-in are not found on the owner's own domain</td></tr>
+      <tr><td><b>Links in emails</b></td><td>Use the custom domain once it is verified</td></tr>
+      <tr><td><b>Daily check</b></td><td>When the TXT is gone, the domain stops and the owner is emailed. When DNS itself does not answer, nothing changes</td></tr>
+      <tr><td><b>Never finished</b></td><td>A domain that is still pending after 14 days is dropped</td></tr>
+    </tbody></table></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Where it lives</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Part</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td>Backend</td><td><code>app/services/domains.py</code>; only <code>app/core/dns.py</code> talks to DNS. Details in <code>docs/custom-domains.md</code></td></tr>
+      <tr><td>Tables</td><td><code>domain_verifications</code>, <code>tenants.custom_domain</code></td></tr>
+      <tr><td>Dashboard</td><td><code>features/domain</code></td></tr>
+      <tr><td>DNS explained</td><td><a href="notifications.html">Email, jobs and domains</a></td></tr>
+      <tr><td>Tests by hand</td><td><a href="testing-guide.html">Tester guide</a>, DOM-01</td></tr>
+    </tbody></table></div>
+</section>
+
+<nav class="pager"></nav>
+<footer class="foot">Built from a plan proposed 13 Dec 2026. When this page and a repository disagree, the repository wins.</footer>
+</main>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);let was=false;
+function valid(){const v=$('dm').value.trim().toLowerCase(),p=v.split('.');
+ if(!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(v))return['','Just the name, like shop.example.com.'];
+ if(p.length<3||(p.length===3&&/^(co|com|net|org|gov|ac)$/.test(p[1])&&p[2].length===2))return['','A bare domain does not work. Put a word in front, such as shop. or www.'];
+ if(/(^|\.)storeease\.in$/.test(v))return['','That is one of our own addresses.'];return[v,''];}
+function draw(){const[v,e]=valid();$('dmErr').textContent=e;$('chk').disabled=!v;$('recs').innerHTML='';
+ if(v)for(const t of[`TXT    _storeease.${v}  →  storeease-verify=x7Qe…`,`CNAME  ${v}  →  the address StoreEase shows`]){const d=document.createElement('div');d.className='rec';d.textContent=t;$('recs').append(d)}}
+$('dm').addEventListener('input',()=>{was=false;$('res').innerHTML='<b>Pending.</b> Nothing was checked yet.';draw()});
+$('chk').addEventListener('click',()=>{const t=$('txt').checked,c=$('cn').checked;
+ if(t){was=true;$('res').innerHTML='<b>Verified.</b> The proof was found.'+(c?' The name points to us too.':' The CNAME is still missing, so visitors do not reach us yet.')+' The padlock is still to be built.'}
+ else if(was){was=false;$('res').innerHTML='<b>Failed.</b> The proof has gone, so the shop stops answering here and the owner is emailed.'}
+ else $('res').innerHTML='<b>Pending.</b> The TXT record was not found. DNS can take minutes to a few hours.'});
+draw();
+})();
+</script>
+<script src="assets/site.js"></script><script src="assets/shell.js"></script>
+</body>
+</html>

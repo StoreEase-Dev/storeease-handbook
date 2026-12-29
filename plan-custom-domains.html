@@ -14,29 +14,41 @@
 <aside class="side"></aside>
 <main>
 <header class="top">
-  <span class="eyebrow">Plans · approved, partly built</span>
+  <span class="eyebrow">Plans · approved · what is left</span>
   <h1>Custom domains with HTTPS</h1>
-  <p class="lead">A shop's own web address, working with the padlock and no work by our team.</p>
+  <p class="lead">Give each shop's own address the padlock, with no work by our team. Adding and proving a domain is built: see <a href="plan-shop-domains.html">A shop's own domain</a>.</p>
 </header>
 <section>
-  <div class="sec-head"><h2>Built today</h2></div>
-  <ul><li>The owner adds a domain on the dashboard's Custom domain page, copies the two DNS records and presses Check now.</li><li>StoreEase checks the proof record and links the domain to the store.</li><li>The backend answers shop requests on that domain, and a daily check notices if the record disappears.</li></ul>
+  <div class="sec-head"><h2>Why</h2></div>
+  <div class="prose"><p>An owner can add <code>shop.priyasweets.com</code> and prove it is theirs. But a browser opens it without a warning only when there is a certificate for exactly that name, and today nothing makes one.</p></div>
 </section>
 <section>
-  <div class="sec-head"><h2>Still to build</h2></div>
+  <div class="sec-head"><h2>How it would work</h2></div>
+  <div class="flow">
+    <div class="step"><b>Domain is verified</b><span>built today</span></div><span class="arr">→</span>
+    <div class="step"><b>StoreEase asks CloudFront</b><span>for a certificate for this one name</span></div><span class="arr">→</span>
+    <div class="step"><b>It becomes active</b><span>the owner gets an email</span></div><span class="arr">→</span>
+    <div class="step g"><b>The shop opens</b><span>on its own address, with the padlock</span></div>
+  </div>
+</section>
+<section>
+  <div class="sec-head"><h2>What changes</h2></div>
   <div class="tbl"><table>
     <thead><tr><th>Part</th><th>Work</th></tr></thead>
     <tbody>
-      <tr><td>AWS (once)</td><td>A CloudFront setup that serves many domains, <code>stores.storeease.in</code>, and permission for the backend to manage it</td></tr>
-      <tr><td>Backend</td><td>When a domain verifies, ask CloudFront for its certificate, wait until it works, email the owner; remove it when the domain goes</td></tr>
-            <tr><td>Plan</td><td>A plan feature, like Premium templates: on for Full Thali, off for Chai (a 403 <code>plan_required</code> and an upgrade message). The admin can switch it per plan. A shop that downgrades keeps its verified domain for the usual grace days, then falls back to its StoreEase address</td></tr>
-      <tr><td>Plan</td><td>A plan feature, like Premium templates: on for Full Thali, off for Chai (403 <code>plan_required</code> and an upgrade message), editable by the admin per plan</td></tr>
+      <tr><td>AWS (once)</td><td>A CloudFront set-up that serves many domains, <code>stores.storeease.in</code>, and permission for the backend to manage it</td></tr>
+      <tr><td>Backend</td><td>When a domain verifies, ask CloudFront for its certificate, wait until it works and email the owner. Remove it when the domain goes</td></tr>
       <tr><td>API calls</td><td>Each shop's calls go through CloudFront with the shop's address. Recommended: a private load balancer reached over HTTP inside AWS</td></tr>
+      <tr><td>Plan</td><td>On for Full Thali, off for Chai (403 <code>plan_required</code> and an upgrade message). The admin can switch it for each plan</td></tr>
     </tbody></table></div>
 </section>
 <section>
+  <div class="sec-head"><h2>Decided</h2></div>
+  <div class="prose"><ul><li>A custom domain comes with the ₹999 plan (Full Thali) only. Chai keeps its StoreEase address.</li><li>A shop that drops to Chai keeps its domain for the usual grace days, then goes back to its StoreEase address, as with templates.</li></ul></div>
+</section>
+<section>
   <div class="sec-head"><h2>Questions to answer</h2></div>
-  <ul><li><b>Decided:</b> a shop that drops to Chai keeps its domain for the usual grace days, then falls back to its StoreEase address, as templates do.</li><li><b>Decided:</b> a custom domain comes with the ₹999 plan (Full Thali) only. Chai keeps its StoreEase address.</li><li>Leave bare domains (<code>priyasweets.com</code>) unsupported and ask owners to forward them?</li></ul>
+  <div class="prose"><ul><li>Leave bare domains (<code>priyasweets.com</code>) unsupported and ask owners to forward them? Recommended: yes.</li></ul></div>
 </section>
 
 <nav class="pager"></nav>
