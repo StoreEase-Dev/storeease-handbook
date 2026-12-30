@@ -274,11 +274,11 @@
     <div class="card"><h3>How a template reaches a shop</h3><ul>
       <li>The shop page is one program for every shop. It asks the backend which template this shop published, checks it, downloads it from the CDN and draws it with the owner's settings.</li>
       <li>React and the SDK are <b>not packed into each template</b>. The shop page shares its own copy with the template at run time (a shared shelf in the browser), so there is only one copy, templates stay small, and an SDK fix reaches every shop without rebuilding any template.</li>
-      <li>If anything goes wrong (the CDN is down, the template needs another SDK version, the file is broken) the shop shows its built-in template instead. A shop is never blank.</li>
+      <li>If anything goes wrong (the CDN is down, the template needs another SDK version, the file is broken) the page tries three times, then says so with a <b>Try again</b> button. A shop whose owner has published no template shows the <b>default template</b>, which an admin picks.</li>
     </ul></div>
     <div class="card"><h3>How its versions are kept</h3><ul>
       <li>The SDK has a version number, <b>major.minor.patch</b>. Adding something is a minor release, a fix is a patch, and only a major release may break a template.</li>
-      <li>Each template says which major it was built for. The shop page refuses a template built for another major and shows the built-in template instead, so a mismatch never produces a broken page. Major releases are rare and planned.</li>
+      <li>Each template says which major it was built for. The shop page refuses a template built for another major, so a mismatch never produces a half-broken page. Major releases are rare and planned: the shop page must accept both majors until every shop has moved.</li>
       <li>The SDK's code lives with the engine in the frontend repo. Each released version is stored as one file on the CDN next to the templates and never overwritten. The templates repo installs an exact version.</li>
     </ul></div>
   </div>
@@ -329,7 +329,8 @@ Wrote params.json, updated 6 files, report in SKILL-REPORT.md</div>
       <tr><td><b>Settings</b></td><td>Every template defines its own settings (any names, any number); only the kinds of setting are fixed</td><td>Templates can differ freely; owner input stays safe</td></tr>
       <tr><td><b>SDK and React</b></td><td>Shared with templates at run time through the shop page, not packed into each template; the SDK is versioned and a shop refuses a template built for another major</td><td>One copy of React, small templates, fixes without rebuilds, no surprise breakage</td></tr>
       <tr><td><b>SDK files</b></td><td>The SDK's source stays in the frontend repo; each version is one file on the CDN bucket (never overwritten) that the templates repo installs by exact address</td><td>No access tokens or extra registry; uses the AWS we already have</td></tr>
-      <tr><td><b>If a template fails</b></td><td>The shop shows its built-in template and a warning is logged</td><td>A shop always has a home page</td></tr>
+      <tr><td><b>If a template fails</b></td><td>Three tries, then a plain message with <b>Try again</b></td><td>The designs built into the shop page were removed on 28 Dec 2026: one way to draw a shop</td></tr>
+      <tr><td><b>No template published</b></td><td>The default template: one Regular, Public template on sale that an admin picks. It can't be taken off sale while it is the default</td><td>A shop is never blank, and an owner can open without choosing a design first</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -369,19 +370,16 @@ Wrote params.json, updated 6 files, report in SKILL-REPORT.md</div>
       <div class="flow">
         <div class="step"><b>Premium or Private</b><span>needs the Premium plan</span></div><span class="arr">→</span>
         <div class="step w"><b>Plan lapses</b><span>design kept, still editable, 7 days' grace</span></div><span class="arr">→</span>
-        <div class="step w"><b>After the grace</b><span>the shop shows the default design; settings are kept</span></div><span class="arr">→</span>
+        <div class="step w"><b>After the grace</b><span>the shop shows the default template; settings are kept</span></div><span class="arr">→</span>
         <div class="step g"><b>Upgrade again</b><span>the owner can publish the kept design</span></div>
       </div>
       <p style="margin:10px 0 0;color:var(--muted)">A Private template is shown only to the shops the admin named; other shops never see that it exists.</p>
     </div>
-    <div class="card"><h3>5. The three built-in designs move over</h3>
+    <div class="card"><h3>5. The default template</h3>
       <div class="flow">
-        <div class="step"><b>Release</b><span>Clean Store, Modern D2C, Dark Futuristic at 1.0.0 (flow 1)</span></div><span class="arr">→</span>
-        <div class="step"><b>"Before" shots</b><span>every live shop, phone and desktop</span></div><span class="arr">→</span>
-        <div class="step"><b>Pilot shop</b><span>admin moves one shop</span></div><span class="arr">→</span>
-        <div class="step w"><b>Gate</b><span>"after" shots must match (under 0.5% changed)</span></div><span class="arr">→</span>
-        <div class="step"><b>All shops</b><span>admin moves the rest; shots match again</span></div><span class="arr">→</span>
-        <div class="step g"><b>Fallback stays</b><span>until the gate has passed in production</span></div>
+        <div class="step"><b>Admin picks it</b><span>Regular, Public, on sale: <b>Make this the default</b></span></div><span class="arr">→</span>
+        <div class="step g"><b>Shops with none of their own</b><span>show its newest version at once</span></div><span class="arr">→</span>
+        <div class="step"><b>The owner publishes one</b><span>theirs is shown instead</span></div>
       </div>
     </div>
   </div>
@@ -440,7 +438,7 @@ Wrote params.json, updated 6 files, report in SKILL-REPORT.md</div>
       { t: 'Frozen version', s: 'on the CDN', d: ['Uploaded under its own version number and never changed after that.', 'Registered with the backend; it now shows in the admin dropdown.'] } ] },
     { name: 'Admin', steps: [
       { t: 'Pick a build', s: 'new builds only', d: ['New template: choose from builds not yet used.', 'New version of an existing template: it appears on that template\'s Versions tab.'] },
-      { t: 'Defaults + preview', s: 'Desktop / Mobile', d: ['The editor opens with the developer\'s defaults on the left and the preview on the right.', 'Switch between desktop and phone, and try sample stores of different sizes.'] },
+      { t: 'Defaults + preview', s: 'Desktop / Tablet / Phone', d: ['The editor opens with the developer\'s defaults on the left and the preview on the right.', 'Switch between desktop (16:9), tablet (3:4) and phone (9:16), and try sample stores of different sizes.'] },
       { t: 'Tier and visibility', s: 'Regular, Premium, Private', d: ['Name, description, industry tags, screenshots.', 'Public Regular, Public Premium, or Private with the shop (or shops) it is for.', 'Release notes for each version.'] },
       { t: 'Publish', s: 'into the gallery', g: 1, d: ['Gate 2: the template, or the new version, becomes visible to the shops allowed to see it.', 'Unpublish hides it from new shops; retire a version without breaking shops on it.'] } ] },
     { name: 'Shop owner', steps: [
