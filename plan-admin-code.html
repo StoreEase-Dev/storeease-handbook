@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The admin's second code · StoreEase Handbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/handbook.css">
+<link rel="stylesheet" href="assets/billing.css">
+<style>
+main section>.tbl,main section>.flow,main section>.prose,main section>.callout,main section>.grid,main section>h3{margin-top:14px}
+</style>
+</head>
+<body>
+<div class="frame">
+<aside class="side"></aside>
+<main>
+<header class="top">
+  <span class="eyebrow">Backend modules · built 28 Dec 2026</span>
+  <h1>The admin's second code</h1>
+  <p class="lead">Signing in to the admin takes a password and six digits from the person's own phone. Shop owners and their staff are never asked for it.</p>
+</header>
+
+<section>
+  <div class="sec-head"><h2>How signing in works</h2></div>
+  <div class="flow">
+    <div class="step"><b>Email and password</b><span>at <code>admin.storeease.in</code></span></div><span class="arr">→</span>
+    <div class="step w"><b>First time only</b><span>scan a QR code with a phone app and keep 10 recovery codes</span></div><span class="arr">→</span>
+    <div class="step"><b>Six digits</b><span>from the app, new every 30 seconds</span></div><span class="arr">→</span>
+    <div class="step g"><b>In the admin</b><span>for 24 hours at most</span></div>
+  </div>
+  <div class="grid g2"><div class="card"><h3>Our team: password and a code</h3><p>One stolen password does not open the admin. The app is free, works without a signal, and nothing is sent by SMS or email.</p></div><div class="card"><h3>Shop owners: never asked</h3><p>Many are older people who are not used to codes. They have their password and stay signed in for 90 days.</p></div></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Try it</h2><p>Pick a situation and follow the buttons. An example, not the real page.</p></div>
+  <div class="row" style="margin:10px 0"><div class="seg" role="group" aria-label="Situation" id="acWho">
+    <button type="button" data-k="first" aria-pressed="true">First time</button><button type="button" data-k="daily" aria-pressed="false">Every day</button><button type="button" data-k="thief" aria-pressed="false">Stolen password</button><button type="button" data-k="lost" aria-pressed="false">Lost phone</button><button type="button" data-k="owner" aria-pressed="false">A shop owner</button>
+  </div></div>
+  <div class="card" id="acBox" aria-live="polite" style="display:grid;gap:10px"></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>The rules</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Topic</th><th>Rule</th></tr></thead>
+    <tbody>
+      <tr><td><b>Who</b></td><td>Everybody who signs in at <code>admin.storeease.in</code>, at every sign-in. It cannot be skipped</td></tr>
+      <tr><td><b>The password alone</b></td><td>Opens only the code step, for 5 minutes</td></tr>
+      <tr><td><b>Wrong codes</b></td><td>Count together with wrong passwords. 5 lock the account for 15 minutes, and typing the password again does not give more tries</td></tr>
+      <tr><td><b>Lost phone</b></td><td>A recovery code opens a new set-up. Each works once</td></tr>
+      <tr><td><b>No recovery code either</b></td><td>Somebody who manages Staff presses <b>Reset the phone code</b>. Not for themselves, and not for anybody above them. A full-access admin is reset on the server: <code>storeease-admin reset-code</code></td></tr>
+      <tr><td><b>Emails</b></td><td>The person is told about a set-up, a reset and a used recovery code</td></tr>
+      <tr><td><b>A new password</b></td><td>The emailed password link does not skip the code</td></tr>
+      <tr><td><b>One login per person</b></td><td>The code is on one phone, so a login cannot be shared</td></tr>
+      <tr><td><b>Google</b></td><td>Not for the admin. For owners it is <a href="google-login.html">a plan</a></td></tr>
+    </tbody></table></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Where it lives</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Part</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td>Backend</td><td><code>app/services/auth/admin_code.py</code>; the standard is RFC 6238 (TOTP)</td></tr>
+      <tr><td>Secret</td><td><code>ADMIN_TOTP_KEY</code> locks the stored codes. Terraform makes it, and a deploy stops when it is missing (see <a href="setup.html">Set up production</a>)</td></tr>
+      <tr><td>Admin</td><td>The steps on the sign-in page; <b>Staff</b> shows who has set it up</td></tr>
+      <tr><td>Tests by hand</td><td><a href="testing-guide.html">Tester guide</a>, SUP-19 to SUP-21</td></tr>
+    </tbody></table></div>
+</section>
+
+<nav class="pager"></nav>
+<footer class="foot">Built from a plan proposed 28 Dec 2026. When this page and a repository disagree, the repository wins.</footer>
+</main>
+</div>
+<script>
+(function () {
+  const S = {
+    first: [['Email and password', 'Asha types them as always.', 'Sign in'], ['Set up your phone', 'The page shows a QR code. Asha scans it with the app on her phone and types the six digits it shows.', 'Confirm the code'], ['Keep your recovery codes', 'Ten codes, shown once. Asha prints them and keeps them away from her phone.', 'I have kept them'], ['In the admin', 'Done. This set-up happens once.']],
+    daily: [['Email and password', 'Asha types them as always.', 'Sign in'], ['Six digits', 'Asha opens the app and types the number it shows now.', 'Continue'], ['In the admin', 'For 24 hours at most, then the same again.']],
+    thief: [['Email and password', 'Somebody has Asha’s password and types it.', 'Sign in'], ['Six digits', 'They do not have Asha’s phone. They guess.', 'Guess five times'], ['Locked out', 'Five wrong codes lock the account for 15 minutes. They never saw a single shop.']],
+    lost: [['Six digits', 'Asha’s phone is gone, so she uses one of her recovery codes.', 'Use a recovery code'], ['Set up your new phone', 'The used code is dead. Asha scans a new QR code with the new phone, and gets an email that this happened.', 'Confirm the code'], ['In the admin', 'No recovery codes either? Another admin who manages Staff presses Reset the phone code.']],
+    owner: [['Your shop', 'Priya opens her shop’s dashboard. She signed in 40 days ago and is still signed in.', 'Open the dashboard'], ['In her shop', 'No code, now or ever. After 90 days: her password, nothing else.']]
+  };
+  const box = document.getElementById('acBox'), who = document.getElementById('acWho');
+  let k = 'first', i = 0;
+  function draw() {
+    const s = S[k][i], end = i === S[k].length - 1;
+    box.innerHTML = '<span class="hint">Step ' + (i + 1) + ' of ' + S[k].length + '</span><h3>' + s[0] + '</h3><p>' + s[1] + '</p><div class="row"><button type="button" class="btn' + (end ? '' : ' go') + '">' + (end ? 'Start over' : s[2]) + '</button></div>';
+    box.querySelector('button').addEventListener('click', () => { i = end ? 0 : i + 1; draw(); });
+  }
+  who.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    k = b.dataset.k; i = 0;
+    who.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    draw();
+  });
+  draw();
+})();
+</script>
+<script src="assets/site.js"></script><script src="assets/shell.js"></script>
+</body>
+</html>
