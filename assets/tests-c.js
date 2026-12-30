@@ -460,7 +460,7 @@ t('TPL-20', 'A new version of a template: set it up, try it, publish it', C_ADMI
 
 t('TPL-21', 'Colour looks: the owner picks, changes and saves', 'Shop owner', 'A shop with a logo, a published template whose build carries colour looks (a version made with colour roles, for example clean-store 1.1.0), and a paid plan.', [
   'Open **Templates**, start the template and look at the first section, **Design**.',
-  'Press the small colour circles under **From your logo**, then each card in turn and watch the preview.',
+  'Change **Your brand colour**, then press each card in turn and watch the preview.',
   'Change one of the ten colours (for example **Buttons**) to a very light yellow on a white page.',
   'Press **Fix it**. Then change **Buttons** to a colour you like.',
   'Under **Name your look** type a name (for example `My look`) and press **Save look**.',
@@ -469,7 +469,7 @@ t('TPL-21', 'Colour looks: the owner picks, changes and saves', 'Shop owner', 'A
   'Delete `My look` with its delete button.'
 ], [
   'Each card is a small picture of a shop in that look, with its name under it that fits the card. The preview follows every card at once.',
-  'Picking a brand colour from the logo changes the cards (the looks follow the brand colour).',
+  'Changing the brand colour changes the cards (the looks follow the brand colour).',
   'The unreadable colour shows in the preview only: a warning lists what is hard to read with its numbers and **Fix it** makes it readable.',
   'As soon as a colour is changed the choice moves to the card **Custom**, and a box to name and save the look appears under the colours. It is only kept as a look after it is named and saved.',
   '`My look` brings its colours back when pressed again. Saved looks work in every template of the shop.',
@@ -893,14 +893,14 @@ t('TPL-27', 'The settings of the new designs', 'Shop owner', 'TPL-26 done. A few
 t('TPL-25', 'Design and Parameters: the logo and the preview (owner)', 'Shop owner', 'A shop on a version with colour looks (TPL-21), a logo file (PNG, JPG or WebP) with several colours, and a second, different logo.', [
   'Open the template in **Templates**. Look at the left side and the preview.',
   'In **Parameters** press **Replace logo** (or **Upload a logo**) and choose the multi-colour logo.',
-  'Watch **Design** and the preview while it uploads, then look at the circles under **From your logo**.',
+  'Watch **Design** and the preview while it uploads, then look at **Your brand colour**.',
   'Press the page buttons **Shop**, **Product**, **Cart** and **Page not found**, then **Tablet** and **Phone**.',
   'Upload the second logo.',
   'Open a version of a template that has no colour looks (an older one).'
 ], [
   'The left side has two sections, **Design** and **Parameters**, and the preview has page buttons and three sizes (the same as the admin’s).',
   'The logo is saved as the shop’s logo (you also see it in **Store settings**).',
-  'A loader (the StoreEase switch trying to turn on) covers **Design** and the preview, then the cards update to the logo’s colours and the preview shows the logo.',
+  'A loader (the StoreEase switch trying to turn on) covers **Design** and the preview, then **Your brand colour** is the largest colour of the logo, the cards follow it and the preview shows the logo.',
   'Every page and size works.',
   'The looks follow the second logo’s colours the same way, with the loader again.',
   'A plain note says the version has no colour looks, so its colours cannot be changed here. Nothing breaks.'
@@ -965,16 +965,31 @@ t('TPL-32', 'The preview has the shape of a real screen', 'Shop owner and admin'
 t('TPL-33', 'Try well-known logos (admin)', C_ADMIN, 'An admin’s template preview (TPL-15) of a version with colour looks.', [
   'Open the preview and look at the top of the sample shop.',
   'Under **Parameters**, go to **Or try a well-known logo** and press **Amul**, then **Dabur**, then **Paytm**.',
-  'Look at **From your logo** each time and press the second colour.',
+  'Look at **Your brand colour** each time.',
   'Pick a look other than **Template’s own**, then press two more logos.',
   'Leave the page and open it again.'
 ], [
   'A logo is already there, beside the shop’s name.',
   'Every brand shows its real logo. The one you press replaces the logo in the sample shop.',
-  'A logo with several colours gives several circles (Amul red and green, Paytm dark and light blue). Pressing one changes the small shops under **Pick a look**.',
+  'It is the largest colour of the logo (Amul red, Dabur green, Paytm dark blue), and the small shops under **Pick a look** follow it. There is no row of colour circles to choose from.',
   'The whole sample shop changes colour with each logo.',
   'Nothing was saved: the page opens as it did the first time.'
 ], '2027-01-17');
+
+t('TPL-34', 'The logo stays visible on every header', 'Shop owner', 'A shop on version 1.1.0 or newer of Rasoi, Libaas or Mela, and a colourful PNG logo with a see-through background.', [
+  'In the template editor, under **Parameters**, upload the logo (also if the shop had one before).',
+  'Under **Design** pick the look whose header has your brand colour (Full colour, Festive border or Fairground).',
+  'Pick the dark look, then a white one, then **Template’s own**.',
+  'Change the **Header** colour to one very close to the logo’s own colour.',
+  'Publish, and open the shop on a phone and on a computer.',
+  'Upload a logo that has its own white or coloured background, and pick the look with the coloured header again.'
+], [
+  'On the coloured header the logo sits on a small white patch with rounded corners and is easy to see.',
+  'On a white header there is no patch. On a dark one there is a patch only when much of the logo is dark.',
+  'The patch appears by itself. Nothing asks about it and there is no setting.',
+  'The published shop looks the same as the preview, on both screens. The logo does not overlap the shop’s name or the menu.',
+  'A logo with its own background never gets a patch.'
+], '2027-01-18');
 
 t('UIX-01', 'Loaders: storefront and everything else', 'Anyone', 'A slow connection helps: in Chrome press F12, open the **Network** tab and choose **Slow 4G**. Use a Private window. A live shop, the dashboard and admin logins.', [
   'Open a live shop’s address and reload (Ctrl and F5). Watch the screen before the shop appears.',

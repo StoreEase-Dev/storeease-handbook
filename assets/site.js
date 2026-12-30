@@ -280,6 +280,13 @@ window.HB_SITE = {
        "summary": "One brand colour, the designer's looks, Custom and saved looks, and the check that every text can be read.",
        "fromPlan": "2026-11-24",
        "built": "2026-12-29"
+      },
+      {
+       "file": "plan-logo-colour-and-patch.html",
+       "title": "The shop's logo",
+       "summary": "One main colour taken from the logo, and a small patch behind a logo that would fade into the header.",
+       "fromPlan": "2026-12-29",
+       "built": "2026-12-29"
       }
      ]
     },
